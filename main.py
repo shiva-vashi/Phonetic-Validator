@@ -9,7 +9,7 @@ Usage:
     python main.py --word "shankaracharya"                      # test resolver + IPA for any word
     python main.py --build-mw                                   # download and build the MW dictionary index
     python main.py --stats <pronunciations.json>                # show resolution stats without writing files
-    python main.py <pronunciations.json> --llm                    # use LLM to pick best candidate for ambiguous entries
+    python main.py <pronunciations.json> --llm                    # use Ollama LLM to pick best candidate for ambiguous entries
 """
 import sys
 from pathlib import Path

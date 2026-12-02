@@ -1,15 +1,18 @@
 """LLM-based candidate picker for Sanskrit pronunciation.
 
-Given all candidates from every resolver stage, asks Claude to pick the best one.
+Given all candidates from every resolver stage, asks a local Ollama model to pick the best one.
 """
 from __future__ import annotations
 
 import json
 import logging
 import os
+import re
 from dataclasses import dataclass
 
 log = logging.getLogger(__name__)
+
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:14b")
 
 SYSTEM_PROMPT = """\
 You are a Sanskrit pronunciation expert. You will be given a romanized Sanskrit word \
@@ -18,6 +21,8 @@ Pick the single best candidate for how this word is actually pronounced in Hindu
 
 Respond with ONLY a JSON object: {"pick": <0-based index>, "reason": "<one sentence>"}"""
 
+THINK_BLOCK = re.compile(r"<think>.*?</think>", re.IGNORECASE | re.DOTALL)
+
 
 @dataclass
 class LLMPick:
@@ -25,38 +30,68 @@ class LLMPick:
     reason: str
 
 
-def pick_best(word: str, candidates: list[dict]) -> LLMPick | None:
-    """Ask an LLM to pick the best candidate. Returns None if unavailable."""
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not api_key:
-        return None
+def _strip_thinking(text: str) -> str:
+    """Remove <think>...</think> blocks from reasoning models like qwen3."""
+    text = THINK_BLOCK.sub("", text)
+    lower = text.lower()
+    if "</think>" in lower:
+        text = text[lower.rindex("</think>") + len("</think>"):]
+    elif "<think>" in lower:
+        text = text[:lower.index("<think>")]
+    return text.strip()
 
-    try:
-        import anthropic
-    except ImportError:
-        log.debug("anthropic package not installed, skipping LLM picker")
-        return None
 
-    candidate_lines = []
+def _build_user_msg(word: str, candidates: list[dict]) -> str:
+    lines = [f"Word: {word}", "Candidates:"]
     for i, c in enumerate(candidates):
-        candidate_lines.append(
+        lines.append(
             f"  {i}: IAST={c['iast']}  IPA={c['ipa']}  source={c['source']}  confidence={c['confidence']}"
         )
+    return "\n".join(lines)
 
-    user_msg = f"Word: {word}\nCandidates:\n" + "\n".join(candidate_lines)
 
+def _parse_response(raw: str, num_candidates: int) -> LLMPick | None:
+    text = _strip_thinking(raw)
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end <= start:
+        return None
+    data = json.loads(text[start:end + 1])
+    idx = int(data["pick"])
+    if 0 <= idx < num_candidates:
+        return LLMPick(index=idx, reason=data.get("reason", ""))
+    return None
+
+
+def _get_client():
     try:
-        client = anthropic.Anthropic(api_key=api_key)
-        response = client.messages.create(
-            model="claude-haiku-5-5",
-            max_tokens=256,
-            system=SYSTEM_PROMPT,
-            messages=[{"role": "user", "content": user_msg}],
-        )
+        import ollama
+    except ImportError:
+        log.info("ollama package not installed (pip install ollama), skipping LLM picker")
+        return None
+    try:
+        client = ollama.Client(timeout=30)
+        client.list()
+        return client
+    except Exception as e:
+        log.info("Ollama not reachable (%s), skipping LLM picker", e)
+        return None
 
-        text = next((b.text for b in response.content if b.type == "text"), "")
-        data = json.loads(text)
-        return LLMPick(index=int(data["pick"]), reason=data.get("reason", ""))
+
+def pick_best(word: str, candidates: list[dict]) -> LLMPick | None:
+    """Ask a local LLM to pick the best candidate. Returns None if unavailable."""
+    client = _get_client()
+    if client is None:
+        return None
+    try:
+        response = client.chat(
+            model=OLLAMA_MODEL,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": _build_user_msg(word, candidates)},
+            ],
+        )
+        raw = response["message"]["content"]
+        return _parse_response(raw, len(candidates))
     except Exception as e:
         log.warning("LLM picker failed for %s: %s", word, e)
         return None
@@ -65,44 +100,29 @@ def pick_best(word: str, candidates: list[dict]) -> LLMPick | None:
 def pick_batch(entries: list[tuple[str, list[dict]]]) -> dict[str, LLMPick]:
     """Pick best candidates for multiple words. Returns word -> LLMPick."""
     results: dict[str, LLMPick] = {}
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not api_key:
-        log.info("No ANTHROPIC_API_KEY set, skipping LLM picker")
+    client = _get_client()
+    if client is None:
         return results
 
-    try:
-        import anthropic
-    except ImportError:
-        log.info("anthropic package not installed, skipping LLM picker")
-        return results
-
-    client = anthropic.Anthropic(api_key=api_key)
+    log.info("Using Ollama model: %s", OLLAMA_MODEL)
     total = len(entries)
 
     for i, (word, candidates) in enumerate(entries):
         if len(candidates) <= 1:
             continue
 
-        candidate_lines = []
-        for j, c in enumerate(candidates):
-            candidate_lines.append(
-                f"  {j}: IAST={c['iast']}  IPA={c['ipa']}  source={c['source']}  confidence={c['confidence']}"
-            )
-
-        user_msg = f"Word: {word}\nCandidates:\n" + "\n".join(candidate_lines)
-
         try:
-            response = client.messages.create(
-                model="claude-haiku-5-5",
-                max_tokens=256,
-                system=SYSTEM_PROMPT,
-                messages=[{"role": "user", "content": user_msg}],
+            response = client.chat(
+                model=OLLAMA_MODEL,
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": _build_user_msg(word, candidates)},
+                ],
             )
-            text = next((b.text for b in response.content if b.type == "text"), "")
-            data = json.loads(text)
-            idx = int(data["pick"])
-            if 0 <= idx < len(candidates):
-                results[word] = LLMPick(index=idx, reason=data.get("reason", ""))
+            raw = response["message"]["content"]
+            pick = _parse_response(raw, len(candidates))
+            if pick is not None:
+                results[word] = pick
         except Exception as e:
             log.warning("LLM picker failed for %s: %s", word, e)
 

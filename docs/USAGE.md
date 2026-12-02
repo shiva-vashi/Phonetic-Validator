@@ -60,18 +60,24 @@ By confidence:
 
 ## LLM Picking (Ambiguous Entries)
 
-Use Claude to automatically pick the best candidate for entries with multiple possible transliterations:
+Use a local LLM (via Ollama) to automatically pick the best candidate for entries with multiple possible transliterations:
 
 ```
 python main.py pronunciations.json --llm
 ```
 
-Requires `ANTHROPIC_API_KEY` environment variable. Uses Claude Haiku 5.5 to evaluate all candidates from every resolver stage and pick the best one for Hindu/Vedic tradition pronunciation. Entries resolved by the LLM get `confidence: "high"` and are removed from the review list.
+Requires Ollama running locally (default: `http://localhost:11434`). Uses `qwen3:14b` by default — override with `OLLAMA_MODEL` env var. Evaluates all candidates from every resolver stage and picks the best one for Hindu/Vedic tradition pronunciation. Entries resolved by the LLM get `confidence: "high"` and are removed from the review list.
 
 Combine with verbose to see progress:
 
 ```
 python main.py pronunciations.json --llm -v
+```
+
+Use a different model:
+
+```
+$env:OLLAMA_MODEL="llama3.2"; python main.py pronunciations.json --llm
 ```
 
 ## Test a Single Word

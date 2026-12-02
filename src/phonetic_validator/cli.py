@@ -39,7 +39,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument(
         "--llm", action="store_true",
-        help="Use LLM (Claude) to pick the best candidate for ambiguous entries (requires ANTHROPIC_API_KEY)",
+        help="Use local LLM (Ollama) to pick the best candidate for ambiguous entries",
     )
     args = parser.parse_args(argv)
 
