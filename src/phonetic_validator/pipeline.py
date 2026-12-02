@@ -117,7 +117,7 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = False)
     if use_llm and llm_needed:
         log.info("Running LLM picker on %d ambiguous entries...", len(llm_needed))
         from phonetic_validator.llm_picker import pick_batch
-        picks = pick_batch(llm_needed)
+        picks = pick_batch(llm_needed, output_dir)
         for word, pick in picks.items():
             candidates_meta = result.meta[word]["all_candidates"]
             chosen = candidates_meta[pick.index]

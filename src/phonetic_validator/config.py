@@ -17,7 +17,7 @@ LOCAL_CONFIG_FILE = "config.local.json"
 class LlmConfig:
     provider: str = "ollama"
     model: str = "qwen3:14b"
-    timeout_seconds: float = 30
+    timeout_seconds: float = 600
 
 
 @dataclass(frozen=True)

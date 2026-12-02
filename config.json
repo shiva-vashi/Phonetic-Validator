@@ -4,7 +4,7 @@
   "llm": {
     "provider": "ollama",
     "model": "qwen3:14b",
-    "timeout_seconds": 30
+    "timeout_seconds": 600
   },
   "pipeline": {
     "overwrite_min_confidence": "high",

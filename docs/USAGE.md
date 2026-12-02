@@ -115,6 +115,7 @@ python main.py --word pranayama
 | `output/pronunciations.validated.json` | All entries with generated IPA values |
 | `output/pronunciations.meta.json` | Metadata per entry: source, confidence, IAST, all candidates |
 | `output/pronunciations.review.json` | Entries flagged for human review (ambiguous MW matches, rule-based fallbacks) |
+| `output/llm_picks.json` | Cached LLM picks (delete a word to re-ask next run) |
 
 ## Data Files
 
