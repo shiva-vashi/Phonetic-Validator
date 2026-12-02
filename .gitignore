@@ -18,6 +18,10 @@ htmlcov/
 logs/
 output/
 
+# Generated MW dictionary index (rebuild with: python -m phonetic_validator.mw_build)
+data/mw_index.json
+data/mw.txt
+
 # SQLite state store (BL-02)
 data/*.db
 data/*.db-wal

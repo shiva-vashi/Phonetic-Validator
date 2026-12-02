@@ -1,0 +1,12 @@
+[project]
+name = "phonetic-validator"
+version = "0.1.0"
+description = "Validates and regenerates Sanskrit pronunciation lists as IPA for Kokoro TTS"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+phonetic-validator = "phonetic_validator.cli:main"

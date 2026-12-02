@@ -1,0 +1,40 @@
+{
+  "_note": "IAST → Kokoro IPA mapping. Kokoro has no aspirates or retroflex consonants, so they fold to the nearest English sound. Tune by ear after A/B testing.",
+  "vowels": {
+    "a": "ə",
+    "ā": "ɑː",
+    "i": "ɪ",
+    "ī": "iː",
+    "u": "ʊ",
+    "ū": "uː",
+    "e": "eː",
+    "o": "oː",
+    "ai": "aɪ",
+    "au": "aʊ",
+    "ṛ": "ɹɪ",
+    "ṝ": "ɹiː",
+    "ḷ": "lɪ",
+    "ḹ": "liː"
+  },
+  "consonants": {
+    "k": "k", "kh": "kh", "g": "ɡ", "gh": "ɡh", "ṅ": "ŋ",
+    "c": "tʃ", "ch": "tʃh", "j": "dʒ", "jh": "dʒ", "ñ": "n",
+    "ṭ": "t", "ṭh": "t", "ḍ": "d", "ḍh": "d", "ṇ": "n",
+    "t": "t", "th": "t", "d": "d", "dh": "d", "n": "n",
+    "p": "p", "ph": "p", "b": "b", "bh": "b", "m": "m",
+    "y": "j", "r": "ɹ", "l": "l", "v": "v",
+    "ś": "ʃ", "ṣ": "ʃ", "s": "s",
+    "h": "h",
+    "jñ": "ɡj",
+    "kṣ": "kʃ"
+  },
+  "_anusvara_groups": {
+    "_note": "Anusvara (ṃ) nasalizes to match the following consonant's place of articulation.",
+    "velar": { "triggers": ["k", "kh", "g", "gh"], "ipa": "ŋ" },
+    "palatal": { "triggers": ["c", "ch", "j", "jh"], "ipa": "n" },
+    "retroflex": { "triggers": ["ṭ", "ṭh", "ḍ", "ḍh"], "ipa": "n" },
+    "dental": { "triggers": ["t", "th", "d", "dh"], "ipa": "n" },
+    "labial": { "triggers": ["p", "ph", "b", "bh"], "ipa": "m" },
+    "default": "m"
+  }
+}
