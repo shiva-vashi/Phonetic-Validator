@@ -1,0 +1,41 @@
+{
+  "_note": "IAST -> English respelling (style of the channel's pronunciations.json, e.g. By-ra-vaa). Tune by ear.",
+  "vowels": {
+    "a": "uh",
+    "ā": "aa",
+    "i": "i",
+    "ī": "ee",
+    "u": "oo",
+    "ū": "oo",
+    "ṛ": "ri",
+    "ṝ": "ree",
+    "ḷ": "li",
+    "e": "ay",
+    "ai": "y",
+    "o": "o",
+    "au": "ow"
+  },
+  "closed_vowels": {
+    "a": "u"
+  },
+  "word_initial_vowels": {
+    "a": "uh",
+    "ai": "ai",
+    "i": "i",
+    "ī": "ee"
+  },
+  "consonants": {
+    "k": "k", "kh": "k", "g": "g", "gh": "g", "ṅ": "n",
+    "c": "ch", "ch": "ch", "j": "j", "jh": "j", "ñ": "n",
+    "ṭ": "t", "ṭh": "t", "ḍ": "d", "ḍh": "d", "ṇ": "n",
+    "t": "t", "th": "t", "d": "d", "dh": "d", "n": "n",
+    "p": "p", "ph": "p", "b": "b", "bh": "b", "m": "m",
+    "y": "y", "r": "r", "l": "l", "v": "v",
+    "ś": "sh", "ṣ": "sh", "s": "s", "h": "h",
+    "ṃ": "m", "ḥ": "h"
+  },
+  "clusters": {
+    "jñ": "gy",
+    "kṣ": "ksh"
+  }
+}

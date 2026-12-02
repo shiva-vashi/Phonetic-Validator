@@ -17,8 +17,10 @@ log = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """\
 You are a Sanskrit pronunciation expert. You will be given a romanized Sanskrit word \
-and several candidate IAST transliterations with their IPA pronunciations. \
-Pick the single best candidate for how this word is actually pronounced in Hindu/Vedic tradition.
+and several candidates, each with an English respelling (what a TTS voice will read aloud), \
+its IAST transliteration and IPA. \
+Pick the single candidate whose respelling, read aloud by an English voice, is closest to how \
+this word is actually pronounced in Hindu/Vedic tradition.
 
 Respond with ONLY a JSON object: {"pick": <0-based index>, "reason": "<one sentence>"}"""
 
@@ -47,7 +49,8 @@ def _build_user_msg(word: str, candidates: list[dict]) -> str:
     lines = [f"Word: {word}", "Candidates:"]
     for i, c in enumerate(candidates):
         lines.append(
-            f"  {i}: IAST={c['iast']}  IPA={c['ipa']}  source={c['source']}  confidence={c['confidence']}"
+            f"  {i}: respelling={c['respelling']}  IAST={c['iast']}  IPA={c['ipa']}  "
+            f"source={c['source']}  confidence={c['confidence']}"
         )
     return "\n".join(lines)
 
@@ -142,17 +145,15 @@ def pick_batch(entries: list[tuple[str, list[dict]]], output_dir: Path) -> dict[
             pick = _parse_response(raw, len(candidates))
             if pick is not None:
                 results[word] = pick
-                new_picks[word] = {"pick": pick.index, "reason": pick.reason}
+                new_picks[word] = {"pick": pick.index, "respelling": candidates[pick.index]["respelling"],
+                                   "iast": candidates[pick.index]["iast"], "reason": pick.reason}
+                cached[word] = new_picks[word]
+                save_picks(cached, output_dir)
         except Exception as e:
             log.warning("LLM picker failed for %s: %s", word, e)
 
         if (i + 1) % 10 == 0:
             log.info("LLM picker: %d/%d", i + 1, total)
-
-    # Save all picks (cached + new) to disk
-    all_picks = {**cached, **new_picks}
-    if new_picks:
-        save_picks(all_picks, output_dir)
 
     log.info("LLM picker: resolved %d/%d words (%d new, %d cached)",
              len(results), len(entries), len(new_picks), len(results) - len(new_picks))

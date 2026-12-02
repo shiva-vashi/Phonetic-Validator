@@ -36,6 +36,7 @@ class Candidate:
     kokoro: str
     source: str       # "known", "mw", "rule"
     confidence: str   # "high", "medium", "low"
+    respelling: str = ""
 
 
 @dataclass
@@ -71,6 +72,7 @@ def resolve(key: str) -> Resolution:
 def resolve_all(key: str) -> list[Candidate]:
     """Run every resolver stage and collect all candidates."""
     from phonetic_validator.ipa import iast_to_ipa, format_kokoro
+    from phonetic_validator.respell import iast_to_respelling
 
     lower = key.lower().strip()
     candidates: list[Candidate] = []
@@ -82,7 +84,7 @@ def resolve_all(key: str) -> list[Candidate]:
             ipa = iast_to_ipa(iast)
             candidates.append(Candidate(
                 iast=iast, ipa=ipa, kokoro=format_kokoro(key, ipa),
-                source=source, confidence=confidence,
+                source=source, confidence=confidence, respelling=iast_to_respelling(iast),
             ))
 
     # 1. Known overrides

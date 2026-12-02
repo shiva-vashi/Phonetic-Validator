@@ -96,7 +96,7 @@ Shows all candidates from every resolver stage:
     [0] IAST=śiva  IPA=ˈʃɪvə  source=known (high) <-- best
     [1] IAST=śivā  IPA=ʃɪˈvɑː  source=mw (medium)
     [2] IAST=śiva  IPA=ˈʃɪvə  source=rule (low)
-  Kokoro:     /ˈʃɪvə/
+  Kokoro:     [shiva](/ˈʃɪvə/)
 ```
 
 Test a word not in the known list (uses MW dictionary or rule fallback):
@@ -140,7 +140,7 @@ All settings live in `config.json` at the project root. Machine-specific overrid
   "llm": {
     "provider": "ollama",
     "model": "qwen3:14b",
-    "timeout_seconds": 30
+    "timeout_seconds": 600
   },
   "pipeline": {
     "overwrite_min_confidence": "high",

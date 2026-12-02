@@ -217,5 +217,5 @@ def _syllable_to_ipa(syl: str) -> str:
 
 
 def format_kokoro(word: str, ipa: str) -> str:
-    """Format as a Kokoro pronunciation value: /IPA/."""
+    """Format as Kokoro pronunciation value: /IPA/ (bracket wrapping happens at script generation)."""
     return f"/{ipa}/"
