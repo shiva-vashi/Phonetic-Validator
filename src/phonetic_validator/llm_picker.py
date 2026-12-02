@@ -6,13 +6,12 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import re
 from dataclasses import dataclass
 
-log = logging.getLogger(__name__)
+from phonetic_validator.config import get_config
 
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:14b")
+log = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """\
 You are a Sanskrit pronunciation expert. You will be given a romanized Sanskrit word \
@@ -63,28 +62,29 @@ def _parse_response(raw: str, num_candidates: int) -> LLMPick | None:
 
 
 def _get_client():
+    cfg = get_config().llm
     try:
         import ollama
     except ImportError:
         log.info("ollama package not installed (pip install ollama), skipping LLM picker")
-        return None
+        return None, cfg
     try:
-        client = ollama.Client(timeout=30)
+        client = ollama.Client(timeout=cfg.timeout_seconds)
         client.list()
-        return client
+        return client, cfg
     except Exception as e:
         log.info("Ollama not reachable (%s), skipping LLM picker", e)
-        return None
+        return None, cfg
 
 
 def pick_best(word: str, candidates: list[dict]) -> LLMPick | None:
     """Ask a local LLM to pick the best candidate. Returns None if unavailable."""
-    client = _get_client()
+    client, cfg = _get_client()
     if client is None:
         return None
     try:
         response = client.chat(
-            model=OLLAMA_MODEL,
+            model=cfg.model,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": _build_user_msg(word, candidates)},
@@ -100,11 +100,11 @@ def pick_best(word: str, candidates: list[dict]) -> LLMPick | None:
 def pick_batch(entries: list[tuple[str, list[dict]]]) -> dict[str, LLMPick]:
     """Pick best candidates for multiple words. Returns word -> LLMPick."""
     results: dict[str, LLMPick] = {}
-    client = _get_client()
+    client, cfg = _get_client()
     if client is None:
         return results
 
-    log.info("Using Ollama model: %s", OLLAMA_MODEL)
+    log.info("Using Ollama model: %s", cfg.model)
     total = len(entries)
 
     for i, (word, candidates) in enumerate(entries):
@@ -113,7 +113,7 @@ def pick_batch(entries: list[tuple[str, list[dict]]]) -> dict[str, LLMPick]:
 
         try:
             response = client.chat(
-                model=OLLAMA_MODEL,
+                model=cfg.model,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": _build_user_msg(word, candidates)},

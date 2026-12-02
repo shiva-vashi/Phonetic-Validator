@@ -128,6 +128,40 @@ python main.py --word pranayama
 | `data/slp1_mapping.json` | SLP1 to IAST transliteration + diacritics stripping |
 | `data/mw_index.json` | MW dictionary index (generated, gitignored) |
 
+## Configuration
+
+All settings live in `config.json` at the project root. Machine-specific overrides go in `config.local.json` (gitignored).
+
+```json
+{
+  "output_dir": "output",
+  "data_dir": "data",
+  "llm": {
+    "provider": "ollama",
+    "model": "qwen3:14b",
+    "timeout_seconds": 30
+  },
+  "pipeline": {
+    "overwrite_min_confidence": "high",
+    "review_confidences": ["low", "medium"]
+  },
+  "resolver": {
+    "sources": ["known", "mw", "rule"],
+    "english_stem_suffixes": ["s", "es", "ic"]
+  }
+}
+```
+
+| Setting | Description |
+|---------|-------------|
+| `output_dir` | Where output files are written |
+| `data_dir` | Where linguistic data files live |
+| `llm.model` | Ollama model name |
+| `llm.timeout_seconds` | Per-request timeout for Ollama calls |
+| `pipeline.overwrite_min_confidence` | Minimum confidence for the overwrite file |
+| `pipeline.review_confidences` | Confidence levels that get flagged for review |
+| `resolver.english_stem_suffixes` | Suffixes stripped when looking up known/MW entries |
+
 ## Workflow
 
 1. `python main.py --build-mw` (first time only)

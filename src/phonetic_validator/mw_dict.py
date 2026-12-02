@@ -13,18 +13,28 @@ from phonetic_validator.slp1 import strip_diacritics
 
 log = logging.getLogger(__name__)
 
-_INDEX_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "mw_index.json"
+from phonetic_validator.config import get_config
+
+_INDEX_PATH_CACHED: Path | None = None
+
+
+def _index_path() -> Path:
+    global _INDEX_PATH_CACHED
+    if _INDEX_PATH_CACHED is None:
+        _INDEX_PATH_CACHED = get_config().data_path / "mw_index.json"
+    return _INDEX_PATH_CACHED
 _index: dict[str, list[str]] | None = None
 
 
 def _load() -> dict[str, list[str]]:
     global _index
     if _index is None:
-        if not _INDEX_PATH.is_file():
-            log.warning("MW index not found at %s — run: python -m phonetic_validator.mw_build", _INDEX_PATH)
+        path = _index_path()
+        if not path.is_file():
+            log.warning("MW index not found at %s — run: python -m phonetic_validator.mw_build", path)
             _index = {}
         else:
-            with open(_INDEX_PATH, encoding="utf-8") as f:
+            with open(path, encoding="utf-8") as f:
                 _index = json.load(f)
             log.debug("Loaded MW index: %d keys", len(_index))
     return _index

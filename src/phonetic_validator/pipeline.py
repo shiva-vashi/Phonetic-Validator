@@ -6,16 +6,15 @@ import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from phonetic_validator.config import get_config
 from phonetic_validator.ipa import iast_to_ipa, format_kokoro
 from phonetic_validator.resolver import resolve, resolve_all, Resolution, Candidate
 
 log = logging.getLogger(__name__)
 
-_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
-
 
 def _load_manual_overrides() -> dict[str, str]:
-    path = _DATA_DIR / "manual_overrides.json"
+    path = get_config().data_path / "manual_overrides.json"
     if not path.is_file():
         return {}
     with open(path, encoding="utf-8") as f:
@@ -24,16 +23,12 @@ def _load_manual_overrides() -> dict[str, str]:
 
 
 def _load_confirmed_sections() -> frozenset[str]:
-    path = _DATA_DIR / "confirmed_sections.json"
+    path = get_config().data_path / "confirmed_sections.json"
     if not path.is_file():
         return frozenset()
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     return frozenset(data.get("sections", []))
-
-
-MANUAL_OVERRIDES: dict[str, str] = _load_manual_overrides()
-CONFIRMED_SECTIONS: frozenset[str] = _load_confirmed_sections()
 
 
 @dataclass
@@ -61,15 +56,20 @@ class PipelineResult:
 
 def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = False) -> PipelineResult:
     """Run the full validation pipeline."""
+    cfg = get_config()
     with open(input_path, encoding="utf-8") as f:
         data: dict = json.load(f)
 
     if output_dir is None:
-        output_dir = Path(__file__).resolve().parent.parent.parent / "output"
+        output_dir = cfg.output_path
 
     result = PipelineResult()
     current_section = ""
     llm_needed: list[tuple[str, list[dict]]] = []
+    manual_overrides = _load_manual_overrides()
+    confirmed_sections = _load_confirmed_sections()
+    review_confidences = set(cfg.pipeline.review_confidences)
+    overwrite_min = cfg.pipeline.overwrite_min_confidence
 
     for key, value in data.items():
         if key.startswith("_"):
@@ -79,7 +79,7 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = False)
             continue
 
         result.stats["total"] += 1
-        entry = _process_entry(key, value, current_section)
+        entry = _process_entry(key, value, current_section, manual_overrides, confirmed_sections)
 
         result.entries[key] = entry.value
         meta: dict = {
@@ -95,13 +95,13 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = False)
                 {"iast": c.iast, "ipa": c.ipa, "kokoro": c.kokoro, "source": c.source, "confidence": c.confidence}
                 for c in entry.candidates
             ]
-            if use_llm and entry.confidence != "high":
+            if use_llm and entry.confidence in review_confidences:
                 llm_needed.append((key, meta["all_candidates"]))
 
         result.meta[key] = meta
         result.stats[entry.status] += 1
 
-        if entry.confidence in ("low", "medium"):
+        if entry.confidence in review_confidences:
             review_entry: dict = {
                 "reason": _review_reason(entry),
                 "generated": entry.value,
@@ -131,17 +131,18 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = False)
                 del result.review[word]
                 result.stats["review"] -= 1
 
-    _write_outputs(result, data, output_dir)
+    _write_outputs(result, data, output_dir, overwrite_min)
     _log_stats(result.stats)
     return result
 
 
-def _process_entry(key: str, current_value: str, section: str) -> EntryResult:
+def _process_entry(key: str, current_value: str, section: str,
+                   manual_overrides: dict[str, str], confirmed_sections: frozenset[str]) -> EntryResult:
     """Process a single pronunciation entry through all resolver stages."""
-    if key in MANUAL_OVERRIDES:
-        return EntryResult(key, MANUAL_OVERRIDES[key], "manual")
+    if key in manual_overrides:
+        return EntryResult(key, manual_overrides[key], "manual")
 
-    if section in CONFIRMED_SECTIONS:
+    if section in confirmed_sections:
         return EntryResult(key, current_value, "confirmed")
 
     candidates = resolve_all(key)
@@ -179,7 +180,8 @@ def _review_reason(entry: EntryResult) -> str:
     return "llm_guess"
 
 
-def _write_outputs(result: PipelineResult, original: dict, output_dir: Path) -> None:
+def _write_outputs(result: PipelineResult, original: dict, output_dir: Path,
+                   overwrite_min_confidence: str = "high") -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     validated_path = output_dir / "pronunciations.validated.json"
@@ -206,7 +208,7 @@ def _write_outputs(result: PipelineResult, original: dict, output_dir: Path) -> 
         meta = result.meta.get(key, {})
         status = meta.get("status", "")
         confidence = meta.get("confidence", "")
-        if status == "manual" or confidence == "high":
+        if status == "manual" or confidence == overwrite_min_confidence:
             overwrite[key] = value
             high_count += 1
         else:

@@ -8,11 +8,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+from phonetic_validator.config import get_config
 
 
 def _load_slp1_mapping() -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
-    path = _DATA_DIR / "slp1_mapping.json"
+    path = get_config().data_path / "slp1_mapping.json"
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     slp1_to_iast = {k: v for k, v in data["slp1_to_iast"].items() if not k.startswith("_")}

@@ -14,11 +14,11 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+from phonetic_validator.config import get_config
 
 
 def _load_known_iast() -> dict[str, str]:
-    path = _DATA_DIR / "known_iast.json"
+    path = get_config().data_path / "known_iast.json"
     if not path.is_file():
         return {}
     with open(path, encoding="utf-8") as f:
@@ -55,7 +55,7 @@ def resolve(key: str) -> Resolution:
     if lower in KNOWN_IAST:
         return Resolution(KNOWN_IAST[lower], "known", "high")
 
-    for suffix in ("s", "es", "ic"):
+    for suffix in get_config().resolver.english_stem_suffixes:
         stem = lower.rstrip(suffix) if lower.endswith(suffix) else None
         if stem and stem in KNOWN_IAST:
             return Resolution(KNOWN_IAST[stem], "known", "high")
@@ -88,7 +88,7 @@ def resolve_all(key: str) -> list[Candidate]:
     # 1. Known overrides
     if lower in KNOWN_IAST:
         _add(KNOWN_IAST[lower], "known", "high")
-    for suffix in ("s", "es", "ic"):
+    for suffix in get_config().resolver.english_stem_suffixes:
         if lower.endswith(suffix):
             stem = lower[:-len(suffix)]
             if stem and stem in KNOWN_IAST:
@@ -155,7 +155,7 @@ def _try_mw(key: str) -> Resolution | None:
 
 
 def _load_romanization_rules() -> tuple[list[tuple[str, str]], tuple[str, ...]]:
-    path = _DATA_DIR / "romanization_rules.json"
+    path = get_config().data_path / "romanization_rules.json"
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     rules = [(r[0], r[1]) for r in data["rules"]]

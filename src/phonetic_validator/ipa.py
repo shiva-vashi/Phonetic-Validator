@@ -9,12 +9,12 @@ import json
 import re
 from pathlib import Path
 
-_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+from phonetic_validator.config import get_config
 
 
 def _load_mapping() -> tuple[dict[str, str], dict[str, str], dict[str, list[str]], str]:
     """Load vowel/consonant maps and anusvara groups from ipa_mapping.json."""
-    path = _DATA_DIR / "ipa_mapping.json"
+    path = get_config().data_path / "ipa_mapping.json"
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     vowels = data["vowels"]
