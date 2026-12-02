@@ -64,7 +64,7 @@ def run(input_path: Path, output_dir: Path | None = None) -> PipelineResult:
         data: dict = json.load(f)
 
     if output_dir is None:
-        output_dir = input_path.parent
+        output_dir = Path(__file__).resolve().parent.parent.parent / "output"
 
     result = PipelineResult()
     current_section = ""
