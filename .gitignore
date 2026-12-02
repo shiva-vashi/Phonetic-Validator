@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+secrets.json
+# Machine-specific config (config.py reads it on top of config.json)
+config.local.json
+token.pickle
+token.json
+.token.part.json
+*.mp4
+*.mp3
+.env
+.coverage
+htmlcov/
+# Short-lived files of the safe JSON writes (utilities/files.py)
+*.json.lock
+*.tmp
+
+logs/
+output/
+
+# SQLite state store (BL-02)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/backups/
+data/quarantine/
