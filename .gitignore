@@ -16,7 +16,6 @@ htmlcov/
 *.tmp
 
 logs/
-output/
 
 # Generated MW dictionary index (rebuild with: python -m phonetic_validator.mw_build)
 data/mw_index.json

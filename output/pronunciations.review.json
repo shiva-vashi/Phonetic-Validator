@@ -1,0 +1,8473 @@
+{
+  "Isha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈɪʃə/",
+    "original": "Ee-shaa",
+    "iast": "iśa",
+    "confidence": "low",
+    "candidates": [
+      "iśa"
+    ]
+  },
+  "Katha": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːtə/",
+    "original": "Kuh-tuh",
+    "iast": "kāṭha",
+    "confidence": "medium",
+    "candidates": [
+      "kāṭha",
+      "kathā",
+      "kaṭha",
+      "katha"
+    ]
+  },
+  "Brihadaranyaka": {
+    "reason": "rule_fallback",
+    "generated": "/bɹɪhədəˈɹənəkə/",
+    "original": "Bri-huh-daa-run-yuh-kuh",
+    "iast": "brihadarañaka",
+    "confidence": "low",
+    "candidates": [
+      "brihadarañaka"
+    ]
+  },
+  "Purana": {
+    "reason": "ambiguous",
+    "generated": "/ˈpuːɹənə/",
+    "original": "Poo-raa-nuh",
+    "iast": "pūraṇa",
+    "confidence": "medium",
+    "candidates": [
+      "pūraṇa",
+      "purāṇa",
+      "puraṇa",
+      "purana"
+    ]
+  },
+  "Puranas": {
+    "reason": "ambiguous",
+    "generated": "/ˈpuːɹənə/",
+    "original": "Poo-raa-nuz",
+    "iast": "pūraṇa",
+    "confidence": "medium",
+    "candidates": [
+      "pūraṇa",
+      "purāṇa",
+      "puraṇa",
+      "puranas"
+    ]
+  },
+  "Agama": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːɡəmə/",
+    "original": "Aa-guh-muh",
+    "iast": "āgama",
+    "confidence": "medium",
+    "candidates": [
+      "āgama",
+      "agama"
+    ]
+  },
+  "Agamas": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːɡəmə/",
+    "original": "Aa-guh-muz",
+    "iast": "āgama",
+    "confidence": "medium",
+    "candidates": [
+      "āgama",
+      "agama",
+      "agamas"
+    ]
+  },
+  "Shastras": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəstɹəs/",
+    "original": "Shaas-truz",
+    "iast": "śastras",
+    "confidence": "low",
+    "candidates": [
+      "śastras"
+    ]
+  },
+  "Smriti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsmɹɪtɪ/",
+    "original": "Smri-ti",
+    "iast": "smriti",
+    "confidence": "low",
+    "candidates": [
+      "smriti"
+    ]
+  },
+  "Arthashastra": {
+    "reason": "rule_fallback",
+    "generated": "/əɹtəˈʃəstɹə/",
+    "original": "Ur-tuh-shaas-truh",
+    "iast": "arthaśastra",
+    "confidence": "low",
+    "candidates": [
+      "arthaśastra"
+    ]
+  },
+  "Sahasranama": {
+    "reason": "rule_fallback",
+    "generated": "/səhəsˈɹənəmə/",
+    "original": "Suh-huss-ruh-naa-muh",
+    "iast": "sahasranama",
+    "confidence": "low",
+    "candidates": [
+      "sahasranama"
+    ]
+  },
+  "Mahatmyam": {
+    "reason": "rule_fallback",
+    "generated": "/məˈhətmjəm/",
+    "original": "Maa-haat-myum",
+    "iast": "mahatmyam",
+    "confidence": "low",
+    "candidates": [
+      "mahatmyam"
+    ]
+  },
+  "Chudamani": {
+    "reason": "rule_fallback",
+    "generated": "/tʃʊˈdəmənɪ/",
+    "original": "Choo-daa-ma-ne",
+    "iast": "cudamani",
+    "confidence": "low",
+    "candidates": [
+      "cudamani"
+    ]
+  },
+  "Pancha Kosha": {
+    "reason": "rule_fallback",
+    "generated": "/pəntʃəˈkoːʃə/",
+    "original": "Pun-chuh Koh-shuh",
+    "iast": "panca kośa",
+    "confidence": "low",
+    "candidates": [
+      "panca kośa"
+    ]
+  },
+  "Jiva": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒiːvɑː/",
+    "original": "Jee-vuh",
+    "iast": "jīvā",
+    "confidence": "medium",
+    "candidates": [
+      "jīvā",
+      "jīva",
+      "jiva"
+    ]
+  },
+  "Karuna": {
+    "reason": "ambiguous",
+    "generated": "/ˈkəɹʊnɑː/",
+    "original": "Kuh-roo-naa",
+    "iast": "karuṇā",
+    "confidence": "medium",
+    "candidates": [
+      "karuṇā",
+      "karuṇa",
+      "karuna"
+    ]
+  },
+  "Gandiva": {
+    "reason": "ambiguous",
+    "generated": "/ɡɑːnˈdiːvə/",
+    "original": "Gaan-dee-vuh",
+    "iast": "gāṇḍīva",
+    "confidence": "medium",
+    "candidates": [
+      "gāṇḍīva",
+      "gāṇḍiva",
+      "gandiva"
+    ]
+  },
+  "Devatas": {
+    "reason": "ambiguous",
+    "generated": "/deːˈvɑːtə/",
+    "original": "Day-vuh-taaz",
+    "iast": "devāṭa",
+    "confidence": "medium",
+    "candidates": [
+      "devāṭa",
+      "devatā",
+      "devaṭa",
+      "devatas"
+    ]
+  },
+  "Nakula": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːkʊlə/",
+    "original": "Nuh-koo-luh",
+    "iast": "nākula",
+    "confidence": "medium",
+    "candidates": [
+      "nākula",
+      "nakulā",
+      "nakula"
+    ]
+  },
+  "Sahadeva": {
+    "reason": "ambiguous",
+    "generated": "/sɑːhəˈdeːvə/",
+    "original": "Suh-huh-day-vuh",
+    "iast": "sāhadeva",
+    "confidence": "medium",
+    "candidates": [
+      "sāhadeva",
+      "sahadevā",
+      "sahadeva"
+    ]
+  },
+  "Ashvatthama": {
+    "reason": "rule_fallback",
+    "generated": "/əʃˈvəttəmə/",
+    "original": "Ush-vut-taa-maa",
+    "iast": "aśvatthama",
+    "confidence": "low",
+    "candidates": [
+      "aśvatthama"
+    ]
+  },
+  "Kripa": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkɹɪpə/",
+    "original": "Kri-puh",
+    "iast": "kripa",
+    "confidence": "low",
+    "candidates": [
+      "kripa"
+    ]
+  },
+  "Drupada": {
+    "reason": "ambiguous",
+    "generated": "/dɹʊˈpɑːdə/",
+    "original": "Droo-puh-duh",
+    "iast": "drupāda",
+    "confidence": "medium",
+    "candidates": [
+      "drupāda",
+      "drupadā",
+      "drupada"
+    ]
+  },
+  "Dhrishtadyumna": {
+    "reason": "rule_fallback",
+    "generated": "/dɹɪʃtədˈjʊmnə/",
+    "original": "Drish-tuh-dyoom-nuh",
+    "iast": "dhriśtadyumna",
+    "confidence": "low",
+    "candidates": [
+      "dhriśtadyumna"
+    ]
+  },
+  "Shikhandi": {
+    "reason": "rule_fallback",
+    "generated": "/ʃɪˈkhəndɪ/",
+    "original": "Shi-kun-dee",
+    "iast": "śikhandi",
+    "confidence": "low",
+    "candidates": [
+      "śikhandi"
+    ]
+  },
+  "Virata": {
+    "reason": "ambiguous",
+    "generated": "/ˈviːɹətɑː/",
+    "original": "Vi-raa-tuh",
+    "iast": "vīratā",
+    "confidence": "medium",
+    "candidates": [
+      "vīratā",
+      "virāṭa",
+      "virata",
+      "viraṭa"
+    ]
+  },
+  "Panchajanya": {
+    "reason": "rule_fallback",
+    "generated": "/pənˈtʃədʒənə/",
+    "original": "Paan-chuh-jun-yuh",
+    "iast": "pancajaña",
+    "confidence": "low",
+    "candidates": [
+      "pancajaña"
+    ]
+  },
+  "Devadatta": {
+    "reason": "ambiguous",
+    "generated": "/deːvəˈdəttɑː/",
+    "original": "Day-vuh-dut-tuh",
+    "iast": "devadattā",
+    "confidence": "medium",
+    "candidates": [
+      "devadattā",
+      "devadatta"
+    ]
+  },
+  "Hrishikesha": {
+    "reason": "rule_fallback",
+    "generated": "/hɹɪʃɪˈkeːʃə/",
+    "original": "Hri-shee-kay-shuh",
+    "iast": "hriśikeśa",
+    "confidence": "low",
+    "candidates": [
+      "hriśikeśa"
+    ]
+  },
+  "Keshava": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkeːʃəvə/",
+    "original": "Kay-shuh-vuh",
+    "iast": "keśava",
+    "confidence": "low",
+    "candidates": [
+      "keśava"
+    ]
+  },
+  "Vasudeva": {
+    "reason": "ambiguous",
+    "generated": "/vɑːsʊˈdeːvə/",
+    "original": "Vaa-soo-day-vuh",
+    "iast": "vāsudeva",
+    "confidence": "medium",
+    "candidates": [
+      "vāsudeva",
+      "vasudevā",
+      "vasudeva"
+    ]
+  },
+  "Janardana": {
+    "reason": "ambiguous",
+    "generated": "/dʒɑːˈnɑːɹdənə/",
+    "original": "Juh-naar-duh-nuh",
+    "iast": "jānārdana",
+    "confidence": "medium",
+    "candidates": [
+      "jānārdana",
+      "janārdana",
+      "janardana"
+    ]
+  },
+  "Dhananjaya": {
+    "reason": "rule_fallback",
+    "generated": "/dəˈnəndʒəjə/",
+    "original": "Duh-nun-juh-yuh",
+    "iast": "dhananjaya",
+    "confidence": "low",
+    "candidates": [
+      "dhananjaya"
+    ]
+  },
+  "Gudakesha": {
+    "reason": "rule_fallback",
+    "generated": "/ɡʊdəˈkeːʃə/",
+    "original": "Goo-daa-kay-shuh",
+    "iast": "gudakeśa",
+    "confidence": "low",
+    "candidates": [
+      "gudakeśa"
+    ]
+  },
+  "Kshatriya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkʃətɹɪjə/",
+    "original": "Kshuh-tri-yuh",
+    "iast": "kṣatriya",
+    "confidence": "low",
+    "candidates": [
+      "kṣatriya"
+    ]
+  },
+  "Nishkama Karma": {
+    "reason": "rule_fallback",
+    "generated": "/nɪʃkəməˈkəɹmə/",
+    "original": "Nish-kaa-muh Kar-muh",
+    "iast": "niśkama karma",
+    "confidence": "low",
+    "candidates": [
+      "niśkama karma"
+    ]
+  },
+  "Gunas": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡuːnə/",
+    "original": "Goo-nuz",
+    "iast": "gūna",
+    "confidence": "medium",
+    "candidates": [
+      "gūna",
+      "guṇā",
+      "guṇa",
+      "gunas"
+    ]
+  },
+  "Sattva": {
+    "reason": "ambiguous",
+    "generated": "/ˈsɑːttvə/",
+    "original": "Sut-vuh",
+    "iast": "sāttva",
+    "confidence": "medium",
+    "candidates": [
+      "sāttva",
+      "sattva",
+      "ṣaṭtva"
+    ]
+  },
+  "Har Har Mahadev": {
+    "reason": "rule_fallback",
+    "generated": "/həɹhəɹˈməhədeːv/",
+    "original": "Hur Hur Muh-haa-dayv",
+    "iast": "har har mahadev",
+    "confidence": "low",
+    "candidates": [
+      "har har mahadev"
+    ]
+  },
+  "Ardhanarishvara": {
+    "reason": "rule_fallback",
+    "generated": "/əɹdənəˈɹɪʃvəɹə/",
+    "original": "Ur-duh-naa-reesh-vuh-ruh",
+    "iast": "ardhanariśvara",
+    "confidence": "low",
+    "candidates": [
+      "ardhanariśvara"
+    ]
+  },
+  "Dakshinamurti": {
+    "reason": "rule_fallback",
+    "generated": "/dəkʃɪnəˈmʊɹtɪ/",
+    "original": "Duk-shi-naa-moor-ti",
+    "iast": "dakṣinamurti",
+    "confidence": "low",
+    "candidates": [
+      "dakṣinamurti"
+    ]
+  },
+  "Neelakantha": {
+    "reason": "rule_fallback",
+    "generated": "/niːləˈkəntə/",
+    "original": "Nee-luh-kun-tuh",
+    "iast": "nīlakantha",
+    "confidence": "low",
+    "candidates": [
+      "nīlakantha"
+    ]
+  },
+  "Kashi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkəʃɪ/",
+    "original": "Kaa-shee",
+    "iast": "kaśi",
+    "confidence": "low",
+    "candidates": [
+      "kaśi"
+    ]
+  },
+  "Sati": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃɑːtiː/",
+    "original": "Suh-tee",
+    "iast": "śāṭī",
+    "confidence": "medium",
+    "candidates": [
+      "śāṭī",
+      "śāṭi",
+      "śatī",
+      "śaṭi",
+      "sāti",
+      "satī",
+      "sati",
+      "saṭi"
+    ]
+  },
+  "Daksha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdəkʃə/",
+    "original": "Duk-shuh",
+    "iast": "dakṣa",
+    "confidence": "low",
+    "candidates": [
+      "dakṣa"
+    ]
+  },
+  "Panchakshara": {
+    "reason": "rule_fallback",
+    "generated": "/pənˈtʃəkʃəɹə/",
+    "original": "Pun-chaak-shuh-ruh",
+    "iast": "pancakṣara",
+    "confidence": "low",
+    "candidates": [
+      "pancakṣara"
+    ]
+  },
+  "Mahamrityunjaya": {
+    "reason": "rule_fallback",
+    "generated": "/məhəmɹɪtˈjʊndʒəjə/",
+    "original": "Muh-haa-mrit-yoon-juh-yuh",
+    "iast": "mahamrityunjaya",
+    "confidence": "low",
+    "candidates": [
+      "mahamrityunjaya"
+    ]
+  },
+  "Rudram": {
+    "reason": "rule_fallback",
+    "generated": "/ˈɹʊdɹəm/",
+    "original": "Roo-drum",
+    "iast": "rudram",
+    "confidence": "low",
+    "candidates": [
+      "rudram"
+    ]
+  },
+  "Aghora": {
+    "reason": "ambiguous",
+    "generated": "/əˈɡhoːɹɑː/",
+    "original": "Uh-goh-ruh",
+    "iast": "aghorā",
+    "confidence": "medium",
+    "candidates": [
+      "aghorā",
+      "aghora"
+    ]
+  },
+  "Aghori": {
+    "reason": "rule_fallback",
+    "generated": "/əˈɡhoːɹɪ/",
+    "original": "Uh-goh-ree",
+    "iast": "aghori",
+    "confidence": "low",
+    "candidates": [
+      "aghori"
+    ]
+  },
+  "Nayanars": {
+    "reason": "rule_fallback",
+    "generated": "/ˈnəjənəɹs/",
+    "original": "Naa-yuh-naars",
+    "iast": "nayanars",
+    "confidence": "low",
+    "candidates": [
+      "nayanars"
+    ]
+  },
+  "Gorakhnath": {
+    "reason": "rule_fallback",
+    "generated": "/ɡoːˈɹəkhnət/",
+    "original": "Goh-ruk-naat",
+    "iast": "gorakhnath",
+    "confidence": "low",
+    "candidates": [
+      "gorakhnath"
+    ]
+  },
+  "Matsyendranath": {
+    "reason": "rule_fallback",
+    "generated": "/mətsˈjeːndɹənət/",
+    "original": "Mut-syayn-druh-naat",
+    "iast": "matsyendranath",
+    "confidence": "low",
+    "candidates": [
+      "matsyendranath"
+    ]
+  },
+  "Ashtakam": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəʃtəkəm/",
+    "original": "Ush-tuh-kum",
+    "iast": "aśtakam",
+    "confidence": "low",
+    "candidates": [
+      "aśtakam"
+    ]
+  },
+  "Batuk": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbətʊk/",
+    "original": "Buh-took",
+    "iast": "batuk",
+    "confidence": "low",
+    "candidates": [
+      "batuk"
+    ]
+  },
+  "Kshetrapala": {
+    "reason": "rule_fallback",
+    "generated": "/kʃeːtˈɹəpələ/",
+    "original": "Kshay-truh-paa-luh",
+    "iast": "kṣetrapala",
+    "confidence": "low",
+    "candidates": [
+      "kṣetrapala"
+    ]
+  },
+  "Kotwal": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkoːtvəl/",
+    "original": "Koht-waal",
+    "iast": "kotval",
+    "confidence": "low",
+    "candidates": [
+      "kotval"
+    ]
+  },
+  "Kapala": {
+    "reason": "ambiguous",
+    "generated": "/kɑːˈpɑːlə/",
+    "original": "Kuh-paa-luh",
+    "iast": "kāpāla",
+    "confidence": "medium",
+    "candidates": [
+      "kāpāla",
+      "kapāla",
+      "kapala"
+    ]
+  },
+  "Prajnanam Brahma": {
+    "reason": "rule_fallback",
+    "generated": "/pɹəɡjənəmbˈɹəhmə/",
+    "original": "Pruh-gyaa-num Bruh-muh",
+    "iast": "prajñanam brahma",
+    "confidence": "low",
+    "candidates": [
+      "prajñanam brahma"
+    ]
+  },
+  "Ayam Atma Brahma": {
+    "reason": "rule_fallback",
+    "generated": "/əjəmətməbˈɹəhmə/",
+    "original": "Uh-yum Aat-maa Bruh-muh",
+    "iast": "ayam atma brahma",
+    "confidence": "low",
+    "candidates": [
+      "ayam atma brahma"
+    ]
+  },
+  "Svapna": {
+    "reason": "ambiguous",
+    "generated": "/ˈsvɑːpnə/",
+    "original": "Svup-nuh",
+    "iast": "svāpna",
+    "confidence": "medium",
+    "candidates": [
+      "svāpna",
+      "svapna"
+    ]
+  },
+  "Sushupti": {
+    "reason": "rule_fallback",
+    "generated": "/sʊˈʃʊptɪ/",
+    "original": "Soo-shoop-ti",
+    "iast": "suśupti",
+    "confidence": "low",
+    "candidates": [
+      "suśupti"
+    ]
+  },
+  "Sakshi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsəkʃɪ/",
+    "original": "Saak-shee",
+    "iast": "sakṣi",
+    "confidence": "low",
+    "candidates": [
+      "sakṣi"
+    ]
+  },
+  "Avidya": {
+    "reason": "ambiguous",
+    "generated": "/əˈvɪdjɑː/",
+    "original": "Uh-vid-yaa",
+    "iast": "avidyā",
+    "confidence": "medium",
+    "candidates": [
+      "avidyā",
+      "avidya"
+    ]
+  },
+  "Vidya": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɪdjɑː/",
+    "original": "Vid-yaa",
+    "iast": "vidyā",
+    "confidence": "medium",
+    "candidates": [
+      "vidyā",
+      "vidya"
+    ]
+  },
+  "Mumukshutva": {
+    "reason": "rule_fallback",
+    "generated": "/mʊmʊˈkʃʊtvə/",
+    "original": "Moo-mook-shoot-vuh",
+    "iast": "mumukṣutva",
+    "confidence": "low",
+    "candidates": [
+      "mumukṣutva"
+    ]
+  },
+  "Shravana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɹəvənə/",
+    "original": "Shruh-vuh-nuh",
+    "iast": "śravana",
+    "confidence": "low",
+    "candidates": [
+      "śravana"
+    ]
+  },
+  "Manana": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːnənə/",
+    "original": "Muh-nuh-nuh",
+    "iast": "mānana",
+    "confidence": "medium",
+    "candidates": [
+      "mānana",
+      "manāna",
+      "mananā",
+      "manana"
+    ]
+  },
+  "Omkara": {
+    "reason": "ambiguous",
+    "generated": "/oːmˈkɑːɹɑː/",
+    "original": "Om-kaa-ruh",
+    "iast": "oṃkārā",
+    "confidence": "medium",
+    "candidates": [
+      "oṃkārā",
+      "oṃkāra",
+      "omkara"
+    ]
+  },
+  "Prakriti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpɹəkɹɪtɪ/",
+    "original": "Pruh-kri-ti",
+    "iast": "prakriti",
+    "confidence": "low",
+    "candidates": [
+      "prakriti"
+    ]
+  },
+  "Purusha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpʊɹʊʃə/",
+    "original": "Poo-roo-shuh",
+    "iast": "puruśa",
+    "confidence": "low",
+    "candidates": [
+      "puruśa"
+    ]
+  },
+  "Manas": {
+    "reason": "ambiguous",
+    "generated": "/ˈmənəʃ/",
+    "original": "Muh-nus",
+    "iast": "manaś",
+    "confidence": "medium",
+    "candidates": [
+      "manaś",
+      "manas"
+    ]
+  },
+  "Chitta": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃɪttə/",
+    "original": "Chit-tuh",
+    "iast": "citta",
+    "confidence": "low",
+    "candidates": [
+      "citta"
+    ]
+  },
+  "Sadhana": {
+    "reason": "ambiguous",
+    "generated": "/sɑːˈdɑːnə/",
+    "original": "Saa-duh-nuh",
+    "iast": "sādhāna",
+    "confidence": "medium",
+    "candidates": [
+      "sādhāna",
+      "sādhanā",
+      "sādhana",
+      "sadhana"
+    ]
+  },
+  "Tapas": {
+    "reason": "ambiguous",
+    "generated": "/ˈtəpəʃ/",
+    "original": "Tuh-pus",
+    "iast": "tapaś",
+    "confidence": "medium",
+    "candidates": [
+      "tapaś",
+      "tapas"
+    ]
+  },
+  "Japa": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒɑːpə/",
+    "original": "Juh-puh",
+    "iast": "jāpa",
+    "confidence": "medium",
+    "candidates": [
+      "jāpa",
+      "japā",
+      "japa"
+    ]
+  },
+  "Nada": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːdə/",
+    "original": "Naa-duh",
+    "iast": "nāda",
+    "confidence": "medium",
+    "candidates": [
+      "nāda",
+      "nāḍā",
+      "nāḍa",
+      "nada",
+      "naḍa"
+    ]
+  },
+  "Chidabhasa": {
+    "reason": "rule_fallback",
+    "generated": "/tʃɪˈdəbəsə/",
+    "original": "Chi-daa-baa-suh",
+    "iast": "cidabhasa",
+    "confidence": "low",
+    "candidates": [
+      "cidabhasa"
+    ]
+  },
+  "Vyavaharika": {
+    "reason": "ambiguous",
+    "generated": "/vjɑːvəˈhɑːɹɪkə/",
+    "original": "Vyaa-vuh-haa-ri-kuh",
+    "iast": "vyāvahārika",
+    "confidence": "medium",
+    "candidates": [
+      "vyāvahārika",
+      "vyavahārikā",
+      "vyavahārika",
+      "vyavaharika"
+    ]
+  },
+  "Parinama": {
+    "reason": "ambiguous",
+    "generated": "/pəɹiːˈnɑːmə/",
+    "original": "Puh-ri-naa-muh",
+    "iast": "parīṇāma",
+    "confidence": "medium",
+    "candidates": [
+      "parīṇāma",
+      "pariṇāma",
+      "parinama"
+    ]
+  },
+  "Anirvachaniya": {
+    "reason": "rule_fallback",
+    "generated": "/ənɪɹvəˈtʃənɪjə/",
+    "original": "Uh-nir-vuh-chuh-nee-yuh",
+    "iast": "anirvacaniya",
+    "confidence": "low",
+    "candidates": [
+      "anirvacaniya"
+    ]
+  },
+  "Kosha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkoːʃə/",
+    "original": "Koh-shuh",
+    "iast": "kośa",
+    "confidence": "low",
+    "candidates": [
+      "kośa"
+    ]
+  },
+  "Chatushtaya": {
+    "reason": "rule_fallback",
+    "generated": "/tʃəˈtʊʃtəjə/",
+    "original": "Chuh-toosh-tuh-yuh",
+    "iast": "catuśtaya",
+    "confidence": "low",
+    "candidates": [
+      "catuśtaya"
+    ]
+  },
+  "Shatsampatti": {
+    "reason": "rule_fallback",
+    "generated": "/ʃətsəmˈpəttɪ/",
+    "original": "Shut-sum-put-ti",
+    "iast": "śatsampatti",
+    "confidence": "low",
+    "candidates": [
+      "śatsampatti"
+    ]
+  },
+  "Sama": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃɑːmɑː/",
+    "original": "Shuh-muh",
+    "iast": "śāmā",
+    "confidence": "medium",
+    "candidates": [
+      "śāmā",
+      "śāma",
+      "śamā",
+      "śama",
+      "sāma",
+      "samā",
+      "sama"
+    ]
+  },
+  "Dama": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɑːmɑː/",
+    "original": "Duh-muh",
+    "iast": "dāmā",
+    "confidence": "medium",
+    "candidates": [
+      "dāmā",
+      "dāma",
+      "dama",
+      "ḍama"
+    ]
+  },
+  "Titiksha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtɪtɪkʃə/",
+    "original": "Ti-ti-kshaa",
+    "iast": "titikṣa",
+    "confidence": "low",
+    "candidates": [
+      "titikṣa"
+    ]
+  },
+  "Shraddha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɹəddə/",
+    "original": "Shruh-daa",
+    "iast": "śraddha",
+    "confidence": "low",
+    "candidates": [
+      "śraddha"
+    ]
+  },
+  "Shruti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɹʊtɪ/",
+    "original": "Shroo-ti",
+    "iast": "śruti",
+    "confidence": "low",
+    "candidates": [
+      "śruti"
+    ]
+  },
+  "Shabda": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəbdə/",
+    "original": "Shub-duh",
+    "iast": "śabda",
+    "confidence": "low",
+    "candidates": [
+      "śabda"
+    ]
+  },
+  "Samkhya": {
+    "reason": "ambiguous",
+    "generated": "/ˈsɑːmkhjə/",
+    "original": "Saan-kyuh",
+    "iast": "sāṃkhya",
+    "confidence": "medium",
+    "candidates": [
+      "sāṃkhya",
+      "saṃkhyā",
+      "saṃkhya",
+      "samkhya"
+    ]
+  },
+  "Yama": {
+    "reason": "ambiguous",
+    "generated": "/ˈjɑːmə/",
+    "original": "Yuh-muh",
+    "iast": "yāma",
+    "confidence": "medium",
+    "candidates": [
+      "yāma",
+      "yama"
+    ]
+  },
+  "Nitya": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɪtjɑː/",
+    "original": "Nit-yuh",
+    "iast": "nityā",
+    "confidence": "medium",
+    "candidates": [
+      "nityā",
+      "nitya"
+    ]
+  },
+  "Vastu": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːstʊ/",
+    "original": "Vus-too",
+    "iast": "vāstu",
+    "confidence": "medium",
+    "candidates": [
+      "vāstu",
+      "vastu"
+    ]
+  },
+  "Advaitic": {
+    "reason": "rule_fallback",
+    "generated": "/ədˈvaɪtɪtʃ/",
+    "original": "Ud-vy-tik",
+    "iast": "advaitic",
+    "confidence": "low",
+    "candidates": [
+      "advaitic"
+    ]
+  },
+  "Purushas": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpʊɹʊʃəs/",
+    "original": "Poo-roo-shuz",
+    "iast": "puruśas",
+    "confidence": "low",
+    "candidates": [
+      "puruśas"
+    ]
+  },
+  "Shanti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəntɪ/",
+    "original": "Shaan-ti",
+    "iast": "śanti",
+    "confidence": "low",
+    "candidates": [
+      "śanti"
+    ]
+  },
+  "Bhashya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbəʃjə/",
+    "original": "Baash-yuh",
+    "iast": "bhaśya",
+    "confidence": "low",
+    "candidates": [
+      "bhaśya"
+    ]
+  },
+  "Bhashyas": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbəʃjəs/",
+    "original": "Baash-yuz",
+    "iast": "bhaśyas",
+    "confidence": "low",
+    "candidates": [
+      "bhaśyas"
+    ]
+  },
+  "Shivoham": {
+    "reason": "rule_fallback",
+    "generated": "/ʃɪˈvoːhəm/",
+    "original": "Shi-voh-hum",
+    "iast": "śivoham",
+    "confidence": "low",
+    "candidates": [
+      "śivoham"
+    ]
+  },
+  "Stotram": {
+    "reason": "rule_fallback",
+    "generated": "/ˈstoːtɹəm/",
+    "original": "Stoh-trum",
+    "iast": "stotram",
+    "confidence": "low",
+    "candidates": [
+      "stotram"
+    ]
+  },
+  "Nirvana": {
+    "reason": "ambiguous",
+    "generated": "/nɪɹˈvɑːnə/",
+    "original": "Nir-vaa-nuh",
+    "iast": "nirvāṇa",
+    "confidence": "medium",
+    "candidates": [
+      "nirvāṇa",
+      "nirvaṇa",
+      "nirvana"
+    ]
+  },
+  "Shatkam": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃətkəm/",
+    "original": "Shut-kum",
+    "iast": "śatkam",
+    "confidence": "low",
+    "candidates": [
+      "śatkam"
+    ]
+  },
+  "Govindam": {
+    "reason": "rule_fallback",
+    "generated": "/ɡoːˈvɪndəm/",
+    "original": "Goh-vin-dum",
+    "iast": "govindam",
+    "confidence": "low",
+    "candidates": [
+      "govindam"
+    ]
+  },
+  "Aparokshanubhuti": {
+    "reason": "rule_fallback",
+    "generated": "/əpəɹoːkʃəˈnʊbʊtɪ/",
+    "original": "Uh-puh-roh-kshaa-noo-boo-ti",
+    "iast": "aparokṣanubhuti",
+    "confidence": "low",
+    "candidates": [
+      "aparokṣanubhuti"
+    ]
+  },
+  "Vritti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvɹɪttɪ/",
+    "original": "Vrit-ti",
+    "iast": "vritti",
+    "confidence": "low",
+    "candidates": [
+      "vritti"
+    ]
+  },
+  "Sannyasa": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsənnjəsə/",
+    "original": "Sun-nyaa-suh",
+    "iast": "saṇṇyasa",
+    "confidence": "low",
+    "candidates": [
+      "saṇṇyasa"
+    ]
+  },
+  "Sannyasi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsənnjəsɪ/",
+    "original": "Sun-nyaa-see",
+    "iast": "saṇṇyasi",
+    "confidence": "low",
+    "candidates": [
+      "saṇṇyasi"
+    ]
+  },
+  "Kaladi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkələdɪ/",
+    "original": "Kaa-luh-di",
+    "iast": "kaladi",
+    "confidence": "low",
+    "candidates": [
+      "kaladi"
+    ]
+  },
+  "Shivaguru": {
+    "reason": "rule_fallback",
+    "generated": "/ʃɪˈvəɡʊɹʊ/",
+    "original": "Shi-vuh-goo-roo",
+    "iast": "śivaguru",
+    "confidence": "low",
+    "candidates": [
+      "śivaguru"
+    ]
+  },
+  "Aryamba": {
+    "reason": "rule_fallback",
+    "generated": "/əɹˈjəmbə/",
+    "original": "Aar-yaam-baa",
+    "iast": "aryamba",
+    "confidence": "low",
+    "candidates": [
+      "aryamba"
+    ]
+  },
+  "Bhagavatpada": {
+    "reason": "rule_fallback",
+    "generated": "/bəɡəˈvətpədə/",
+    "original": "Buh-guh-vut-paa-duh",
+    "iast": "bhagavatpada",
+    "confidence": "low",
+    "candidates": [
+      "bhagavatpada"
+    ]
+  },
+  "Mandana": {
+    "reason": "ambiguous",
+    "generated": "/ˈməndənə/",
+    "original": "Mun-duh-nuh",
+    "iast": "maṇḍana",
+    "confidence": "medium",
+    "candidates": [
+      "maṇḍana",
+      "mandana"
+    ]
+  },
+  "Mishra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈmɪʃɹə/",
+    "original": "Mish-ruh",
+    "iast": "miśra",
+    "confidence": "low",
+    "candidates": [
+      "miśra"
+    ]
+  },
+  "Ubhaya": {
+    "reason": "ambiguous",
+    "generated": "/ˈʊbəjɑː/",
+    "original": "Oo-buh-yuh",
+    "iast": "ubhayā",
+    "confidence": "medium",
+    "candidates": [
+      "ubhayā",
+      "ubhaya"
+    ]
+  },
+  "Bharati": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɑːɹətiː/",
+    "original": "Baa-ruh-tee",
+    "iast": "bhāratī",
+    "confidence": "medium",
+    "candidates": [
+      "bhāratī",
+      "bharatī",
+      "bharati"
+    ]
+  },
+  "Matha": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːtə/",
+    "original": "Muh-tuh",
+    "iast": "mātha",
+    "confidence": "medium",
+    "candidates": [
+      "mātha",
+      "māṭha",
+      "mathā",
+      "matha",
+      "maṭha"
+    ]
+  },
+  "Mathas": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːtə/",
+    "original": "Muh-tuz",
+    "iast": "mātha",
+    "confidence": "medium",
+    "candidates": [
+      "mātha",
+      "māṭha",
+      "mathā",
+      "matha",
+      "maṭha",
+      "mathas"
+    ]
+  },
+  "Dashanami": {
+    "reason": "rule_fallback",
+    "generated": "/dəˈʃənəmɪ/",
+    "original": "Duh-shuh-naa-mee",
+    "iast": "daśanami",
+    "confidence": "low",
+    "candidates": [
+      "daśanami"
+    ]
+  },
+  "Shvetaketu": {
+    "reason": "rule_fallback",
+    "generated": "/ʃveːtəˈkeːtʊ/",
+    "original": "Shvay-tuh-kay-too",
+    "iast": "śvetaketu",
+    "confidence": "low",
+    "candidates": [
+      "śvetaketu"
+    ]
+  },
+  "Vighnesha": {
+    "reason": "rule_fallback",
+    "generated": "/vɪɡhˈneːʃə/",
+    "original": "Vig-nay-shuh",
+    "iast": "vighneśa",
+    "confidence": "low",
+    "candidates": [
+      "vighneśa"
+    ]
+  },
+  "Vighneshvara": {
+    "reason": "rule_fallback",
+    "generated": "/vɪɡhˈneːʃvəɹə/",
+    "original": "Vig-nay-shvuh-ruh",
+    "iast": "vighneśvara",
+    "confidence": "low",
+    "candidates": [
+      "vighneśvara"
+    ]
+  },
+  "Mushika": {
+    "reason": "rule_fallback",
+    "generated": "/ˈmʊʃɪkə/",
+    "original": "Moo-shi-kuh",
+    "iast": "muśika",
+    "confidence": "low",
+    "candidates": [
+      "muśika"
+    ]
+  },
+  "Narayana": {
+    "reason": "ambiguous",
+    "generated": "/nɑːˈɹɑːjənə/",
+    "original": "Naa-raa-yuh-nuh",
+    "iast": "nārāyaṇa",
+    "confidence": "medium",
+    "candidates": [
+      "nārāyaṇa",
+      "narāyaṇa",
+      "narayāṇa",
+      "narayāna",
+      "narayana"
+    ]
+  },
+  "Hari": {
+    "reason": "ambiguous",
+    "generated": "/ˈhɑːɹiː/",
+    "original": "Huh-ri",
+    "iast": "hārī",
+    "confidence": "medium",
+    "candidates": [
+      "hārī",
+      "hāri",
+      "harī",
+      "hari"
+    ]
+  },
+  "Vamana": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːmənɑː/",
+    "original": "Vaa-muh-nuh",
+    "iast": "vāmanā",
+    "confidence": "medium",
+    "candidates": [
+      "vāmanā",
+      "vāmana",
+      "vamana"
+    ]
+  },
+  "Varaha": {
+    "reason": "ambiguous",
+    "generated": "/vɑːˈɹɑːhə/",
+    "original": "Vuh-raa-huh",
+    "iast": "vārāha",
+    "confidence": "medium",
+    "candidates": [
+      "vārāha",
+      "varāha",
+      "varaha"
+    ]
+  },
+  "Narasimha": {
+    "reason": "ambiguous",
+    "generated": "/nɑːˈɹəsɪmhə/",
+    "original": "Nuh-ruh-sim-huh",
+    "iast": "nārasiṃha",
+    "confidence": "medium",
+    "candidates": [
+      "nārasiṃha",
+      "narasiṃha",
+      "narasimha"
+    ]
+  },
+  "Parashurama": {
+    "reason": "rule_fallback",
+    "generated": "/pəɹəˈʃʊɹəmə/",
+    "original": "Puh-ruh-shoo-raa-muh",
+    "iast": "paraśurama",
+    "confidence": "low",
+    "candidates": [
+      "paraśurama"
+    ]
+  },
+  "Vishvarupa": {
+    "reason": "rule_fallback",
+    "generated": "/vɪʃˈvəɹʊpə/",
+    "original": "Vish-vuh-roo-puh",
+    "iast": "viśvarupa",
+    "confidence": "low",
+    "candidates": [
+      "viśvarupa"
+    ]
+  },
+  "Ananta": {
+    "reason": "ambiguous",
+    "generated": "/əˈnəntɑː/",
+    "original": "Uh-nun-tuh",
+    "iast": "anantā",
+    "confidence": "medium",
+    "candidates": [
+      "anantā",
+      "ananta"
+    ]
+  },
+  "Achyuta": {
+    "reason": "rule_fallback",
+    "generated": "/ˈətʃjʊtə/",
+    "original": "Uh-chyoo-tuh",
+    "iast": "acyuta",
+    "confidence": "low",
+    "candidates": [
+      "acyuta"
+    ]
+  },
+  "Jagannatha": {
+    "reason": "ambiguous",
+    "generated": "/dʒəɡənˈnɑːtɑː/",
+    "original": "Juh-gun-naa-tuh",
+    "iast": "jagannāthā",
+    "confidence": "medium",
+    "candidates": [
+      "jagannāthā",
+      "jagannātha",
+      "jagaṇṇatha"
+    ]
+  },
+  "Venkatesha": {
+    "reason": "rule_fallback",
+    "generated": "/veːŋkəˈteːʃə/",
+    "original": "Vayn-kuh-tay-shuh",
+    "iast": "veṅkateśa",
+    "confidence": "low",
+    "candidates": [
+      "veṅkateśa"
+    ]
+  },
+  "Srinivasa": {
+    "reason": "ambiguous",
+    "generated": "/ʃɹiːnɪˈvɑːsɑː/",
+    "original": "Shree-ni-vaa-suh",
+    "iast": "śrīnivāsā",
+    "confidence": "medium",
+    "candidates": [
+      "śrīnivāsā",
+      "śrīnivāsa",
+      "srinivasa"
+    ]
+  },
+  "Vishnu Sahasranama": {
+    "reason": "rule_fallback",
+    "generated": "/vɪʃnʊsəhəsˈɹənəmə/",
+    "original": "Vish-noo Suh-huss-ruh-naa-muh",
+    "iast": "viśnu sahasranama",
+    "confidence": "low",
+    "candidates": [
+      "viśnu sahasranama"
+    ]
+  },
+  "Durga": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʊɹɡɑː/",
+    "original": "Door-gaa",
+    "iast": "durgā",
+    "confidence": "medium",
+    "candidates": [
+      "durgā",
+      "durga"
+    ]
+  },
+  "Lakshmi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈləkʃmɪ/",
+    "original": "Luk-shmee",
+    "iast": "lakṣmi",
+    "confidence": "low",
+    "candidates": [
+      "lakṣmi"
+    ]
+  },
+  "Saraswati": {
+    "reason": "rule_fallback",
+    "generated": "/səˈɹəsvətɪ/",
+    "original": "Suh-rus-vuh-tee",
+    "iast": "sarasvati",
+    "confidence": "low",
+    "candidates": [
+      "sarasvati"
+    ]
+  },
+  "Kali": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːliː/",
+    "original": "Kaa-lee",
+    "iast": "kālī",
+    "confidence": "medium",
+    "candidates": [
+      "kālī",
+      "kali"
+    ]
+  },
+  "Gauri": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡaʊɹiː/",
+    "original": "Gow-ree",
+    "iast": "gaurī",
+    "confidence": "medium",
+    "candidates": [
+      "gaurī",
+      "gauri"
+    ]
+  },
+  "Ambika": {
+    "reason": "ambiguous",
+    "generated": "/ˈəmbɪkɑː/",
+    "original": "Um-bi-kaa",
+    "iast": "ambikā",
+    "confidence": "medium",
+    "candidates": [
+      "ambikā",
+      "ambika"
+    ]
+  },
+  "Chamunda": {
+    "reason": "rule_fallback",
+    "generated": "/tʃəˈmʊndə/",
+    "original": "Chaa-moon-daa",
+    "iast": "camunda",
+    "confidence": "low",
+    "candidates": [
+      "camunda"
+    ]
+  },
+  "Mahishasuramardini": {
+    "reason": "rule_fallback",
+    "generated": "/məhɪʃəsʊɹəˈməɹdɪnɪ/",
+    "original": "Muh-hi-shaa-soo-ruh-mur-di-nee",
+    "iast": "mahiśasuramardini",
+    "confidence": "low",
+    "candidates": [
+      "mahiśasuramardini"
+    ]
+  },
+  "Annapurna": {
+    "reason": "ambiguous",
+    "generated": "/ənnəˈpuːɹnɑː/",
+    "original": "Un-nuh-poor-naa",
+    "iast": "annapūrṇā",
+    "confidence": "medium",
+    "candidates": [
+      "annapūrṇā",
+      "annapūrṇa",
+      "aṇṇapurna"
+    ]
+  },
+  "Bhuvaneshvari": {
+    "reason": "rule_fallback",
+    "generated": "/bʊvəˈneːʃvəɹɪ/",
+    "original": "Boo-vuh-nay-shvuh-ree",
+    "iast": "bhuvaneśvari",
+    "confidence": "low",
+    "candidates": [
+      "bhuvaneśvari"
+    ]
+  },
+  "Chandi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəndɪ/",
+    "original": "Chun-dee",
+    "iast": "candi",
+    "confidence": "low",
+    "candidates": [
+      "candi"
+    ]
+  },
+  "Vaishnavi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvaɪʃnəvɪ/",
+    "original": "Vysh-nuh-vee",
+    "iast": "vaiśnavi",
+    "confidence": "low",
+    "candidates": [
+      "vaiśnavi"
+    ]
+  },
+  "Ashwini": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəʃvɪnɪ/",
+    "original": "Ush-vi-nee",
+    "iast": "aśvini",
+    "confidence": "low",
+    "candidates": [
+      "aśvini"
+    ]
+  },
+  "Bharani": {
+    "reason": "ambiguous",
+    "generated": "/ˈbəɹəniː/",
+    "original": "Buh-ruh-nee",
+    "iast": "bharaṇī",
+    "confidence": "medium",
+    "candidates": [
+      "bharaṇī",
+      "bharaṇi",
+      "bharani"
+    ]
+  },
+  "Krittika": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkɹɪttɪkə/",
+    "original": "Krit-ti-kaa",
+    "iast": "krittika",
+    "confidence": "low",
+    "candidates": [
+      "krittika"
+    ]
+  },
+  "Rohini": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹoːhɪniː/",
+    "original": "Roh-hi-nee",
+    "iast": "rohiṇī",
+    "confidence": "medium",
+    "candidates": [
+      "rohiṇī",
+      "rohiṇi",
+      "rohini"
+    ]
+  },
+  "Mrigashira": {
+    "reason": "rule_fallback",
+    "generated": "/mɹɪˈɡəʃɪɹə/",
+    "original": "Mri-guh-shi-ruh",
+    "iast": "mrigaśira",
+    "confidence": "low",
+    "candidates": [
+      "mrigaśira"
+    ]
+  },
+  "Ardra": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːɹdɹɑː/",
+    "original": "Aar-draa",
+    "iast": "ārdrā",
+    "confidence": "medium",
+    "candidates": [
+      "ārdrā",
+      "ārdra",
+      "ardra"
+    ]
+  },
+  "Pushya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpʊʃjə/",
+    "original": "Poosh-yuh",
+    "iast": "puśya",
+    "confidence": "low",
+    "candidates": [
+      "puśya"
+    ]
+  },
+  "Ashlesha": {
+    "reason": "rule_fallback",
+    "generated": "/əʃˈleːʃə/",
+    "original": "Aash-lay-shaa",
+    "iast": "aśleśa",
+    "confidence": "low",
+    "candidates": [
+      "aśleśa"
+    ]
+  },
+  "Magha": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːɡhə/",
+    "original": "Muh-gaa",
+    "iast": "māgha",
+    "confidence": "medium",
+    "candidates": [
+      "māgha",
+      "maghā",
+      "magha"
+    ]
+  },
+  "Phalguni": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːlɡʊniː/",
+    "original": "Pul-goo-nee",
+    "iast": "phālguṇī",
+    "confidence": "medium",
+    "candidates": [
+      "phālguṇī",
+      "phālgunī",
+      "phālguni",
+      "phalguṇī",
+      "phalgunī",
+      "phalguni"
+    ]
+  },
+  "Hasta": {
+    "reason": "ambiguous",
+    "generated": "/ˈhɑːstə/",
+    "original": "Hus-tuh",
+    "iast": "hāsta",
+    "confidence": "medium",
+    "candidates": [
+      "hāsta",
+      "hastā",
+      "hasta"
+    ]
+  },
+  "Chitra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃɪtɹə/",
+    "original": "Chit-raa",
+    "iast": "citra",
+    "confidence": "low",
+    "candidates": [
+      "citra"
+    ]
+  },
+  "Swati": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsvətɪ/",
+    "original": "Svaa-tee",
+    "iast": "svati",
+    "confidence": "low",
+    "candidates": [
+      "svati"
+    ]
+  },
+  "Vishakha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvɪʃəkhə/",
+    "original": "Vi-shaa-kaa",
+    "iast": "viśakha",
+    "confidence": "low",
+    "candidates": [
+      "viśakha"
+    ]
+  },
+  "Anuradha": {
+    "reason": "ambiguous",
+    "generated": "/ənuːˈɹɑːdə/",
+    "original": "Uh-noo-raa-daa",
+    "iast": "anūrādha",
+    "confidence": "medium",
+    "candidates": [
+      "anūrādha",
+      "anurādhā",
+      "anurādha",
+      "anuradha"
+    ]
+  },
+  "Jyeshtha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdʒjeːʃtə/",
+    "original": "Jyaysh-taa",
+    "iast": "jyeśtha",
+    "confidence": "low",
+    "candidates": [
+      "jyeśtha"
+    ]
+  },
+  "Mula": {
+    "reason": "ambiguous",
+    "generated": "/ˈmuːlɑː/",
+    "original": "Moo-luh",
+    "iast": "mūlā",
+    "confidence": "medium",
+    "candidates": [
+      "mūlā",
+      "mūla",
+      "mula"
+    ]
+  },
+  "Ashadha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəʃədə/",
+    "original": "Uh-shaa-daa",
+    "iast": "aśadha",
+    "confidence": "low",
+    "candidates": [
+      "aśadha"
+    ]
+  },
+  "Dhanishta": {
+    "reason": "rule_fallback",
+    "generated": "/dəˈnɪʃtə/",
+    "original": "Duh-nish-taa",
+    "iast": "dhaniśta",
+    "confidence": "low",
+    "candidates": [
+      "dhaniśta"
+    ]
+  },
+  "Shatabhisha": {
+    "reason": "rule_fallback",
+    "generated": "/ʃəˈtəbɪʃə/",
+    "original": "Shuh-tuh-bi-shaa",
+    "iast": "śatabhiśa",
+    "confidence": "low",
+    "candidates": [
+      "śatabhiśa"
+    ]
+  },
+  "Bhadrapada": {
+    "reason": "ambiguous",
+    "generated": "/bɑːdˈɹəpədɑː/",
+    "original": "Baa-druh-puh-daa",
+    "iast": "bhādrapadā",
+    "confidence": "medium",
+    "candidates": [
+      "bhādrapadā",
+      "bhādrapada",
+      "bhadrapāda",
+      "bhadrapadā",
+      "bhadrapada"
+    ]
+  },
+  "Revati": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹeːvətiː/",
+    "original": "Ray-vuh-tee",
+    "iast": "revatī",
+    "confidence": "medium",
+    "candidates": [
+      "revatī",
+      "revati"
+    ]
+  },
+  "Mesha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈmeːʃə/",
+    "original": "May-shuh",
+    "iast": "meśa",
+    "confidence": "low",
+    "candidates": [
+      "meśa"
+    ]
+  },
+  "Vrishabha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvɹɪʃəbə/",
+    "original": "Vri-shuh-buh",
+    "iast": "vriśabha",
+    "confidence": "low",
+    "candidates": [
+      "vriśabha"
+    ]
+  },
+  "Karka": {
+    "reason": "ambiguous",
+    "generated": "/ˈkəɹkɑː/",
+    "original": "Kur-kuh",
+    "iast": "karkā",
+    "confidence": "medium",
+    "candidates": [
+      "karkā",
+      "karka"
+    ]
+  },
+  "Simha": {
+    "reason": "ambiguous",
+    "generated": "/ˈsɪmhɑː/",
+    "original": "Sim-huh",
+    "iast": "siṃhā",
+    "confidence": "medium",
+    "candidates": [
+      "siṃhā",
+      "siṃha",
+      "simha"
+    ]
+  },
+  "Kanya": {
+    "reason": "ambiguous",
+    "generated": "/ˈkənjɑː/",
+    "original": "Kun-yaa",
+    "iast": "kanyā",
+    "confidence": "medium",
+    "candidates": [
+      "kanyā",
+      "kanya",
+      "kaña"
+    ]
+  },
+  "Tula": {
+    "reason": "ambiguous",
+    "generated": "/ˈtuːlɑː/",
+    "original": "Too-laa",
+    "iast": "tūlā",
+    "confidence": "medium",
+    "candidates": [
+      "tūlā",
+      "tūla",
+      "tulā",
+      "tula"
+    ]
+  },
+  "Vrishchika": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvɹɪʃtʃɪkə/",
+    "original": "Vrish-chi-kuh",
+    "iast": "vriścika",
+    "confidence": "low",
+    "candidates": [
+      "vriścika"
+    ]
+  },
+  "Dhanu": {
+    "reason": "ambiguous",
+    "generated": "/ˈdənuː/",
+    "original": "Duh-noo",
+    "iast": "dhanū",
+    "confidence": "medium",
+    "candidates": [
+      "dhanū",
+      "dhanu"
+    ]
+  },
+  "Makara": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːkəɹə/",
+    "original": "Muh-kuh-ruh",
+    "iast": "mākara",
+    "confidence": "medium",
+    "candidates": [
+      "mākara",
+      "makāra",
+      "makara"
+    ]
+  },
+  "Kumbha": {
+    "reason": "ambiguous",
+    "generated": "/ˈkʊmbɑː/",
+    "original": "Koom-buh",
+    "iast": "kumbhā",
+    "confidence": "medium",
+    "candidates": [
+      "kumbhā",
+      "kumbha"
+    ]
+  },
+  "Meena": {
+    "reason": "rule_fallback",
+    "generated": "/ˈmiːnə/",
+    "original": "Mee-nuh",
+    "iast": "mīna",
+    "confidence": "low",
+    "candidates": [
+      "mīna"
+    ]
+  },
+  "Surya": {
+    "reason": "ambiguous",
+    "generated": "/ˈsuːɹjɑː/",
+    "original": "Soor-yuh",
+    "iast": "sūryā",
+    "confidence": "medium",
+    "candidates": [
+      "sūryā",
+      "sūrya",
+      "surya"
+    ]
+  },
+  "Chandra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəndɹə/",
+    "original": "Chun-druh",
+    "iast": "candra",
+    "confidence": "low",
+    "candidates": [
+      "candra"
+    ]
+  },
+  "Mangala": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːŋɡələ/",
+    "original": "Mun-guh-luh",
+    "iast": "māṅgala",
+    "confidence": "medium",
+    "candidates": [
+      "māṅgala",
+      "maṅgalā",
+      "maṅgala"
+    ]
+  },
+  "Budha": {
+    "reason": "ambiguous",
+    "generated": "/ˈbʊdɑː/",
+    "original": "Boo-duh",
+    "iast": "budhā",
+    "confidence": "medium",
+    "candidates": [
+      "budhā",
+      "budha"
+    ]
+  },
+  "Brihaspati": {
+    "reason": "rule_fallback",
+    "generated": "/bɹɪˈhəspətɪ/",
+    "original": "Bri-hus-puh-ti",
+    "iast": "brihaspati",
+    "confidence": "low",
+    "candidates": [
+      "brihaspati"
+    ]
+  },
+  "Shukra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃʊkɹə/",
+    "original": "Shook-ruh",
+    "iast": "śukra",
+    "confidence": "low",
+    "candidates": [
+      "śukra"
+    ]
+  },
+  "Shani": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃənɪ/",
+    "original": "Shuh-ni",
+    "iast": "śani",
+    "confidence": "low",
+    "candidates": [
+      "śani"
+    ]
+  },
+  "Svadhishthana": {
+    "reason": "rule_fallback",
+    "generated": "/svəˈdɪʃtənə/",
+    "original": "Svaa-dish-taa-nuh",
+    "iast": "svadhiśthana",
+    "confidence": "low",
+    "candidates": [
+      "svadhiśthana"
+    ]
+  },
+  "Manipura": {
+    "reason": "ambiguous",
+    "generated": "/mənɪˈpuːɹə/",
+    "original": "Muh-ni-poo-ruh",
+    "iast": "maṇipūra",
+    "confidence": "medium",
+    "candidates": [
+      "maṇipūra",
+      "maṇipura",
+      "manipura"
+    ]
+  },
+  "Vishuddha": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈʃʊddə/",
+    "original": "Vi-shoo-duh",
+    "iast": "viśuddha",
+    "confidence": "low",
+    "candidates": [
+      "viśuddha"
+    ]
+  },
+  "Ajna": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːɡjɑː/",
+    "original": "Aag-yaa",
+    "iast": "ājñā",
+    "confidence": "medium",
+    "candidates": [
+      "ājñā",
+      "ajña"
+    ]
+  },
+  "Ida": {
+    "reason": "ambiguous",
+    "generated": "/ˈiːdɑː/",
+    "original": "I-daa",
+    "iast": "īḍā",
+    "confidence": "medium",
+    "candidates": [
+      "īḍā",
+      "idā",
+      "iḍā",
+      "iḍa",
+      "ida"
+    ]
+  },
+  "Pingala": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɪŋɡəlɑː/",
+    "original": "Ping-guh-laa",
+    "iast": "piṅgalā",
+    "confidence": "medium",
+    "candidates": [
+      "piṅgalā",
+      "piṅgala"
+    ]
+  },
+  "Sushumna": {
+    "reason": "rule_fallback",
+    "generated": "/sʊˈʃʊmnə/",
+    "original": "Soo-shoom-naa",
+    "iast": "suśumna",
+    "confidence": "low",
+    "candidates": [
+      "suśumna"
+    ]
+  },
+  "Nadi": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːdɪ/",
+    "original": "Naa-dee",
+    "iast": "nādi",
+    "confidence": "medium",
+    "candidates": [
+      "nādi",
+      "nāḍī",
+      "nāḍi",
+      "nadī",
+      "nadi"
+    ]
+  },
+  "Mahakaleshwar": {
+    "reason": "rule_fallback",
+    "generated": "/məhəkəˈleːʃvəɹ/",
+    "original": "Muh-haa-kaa-lay-shvuh-ruh",
+    "iast": "mahakaleśvar",
+    "confidence": "low",
+    "candidates": [
+      "mahakaleśvar"
+    ]
+  },
+  "Omkareshwar": {
+    "reason": "rule_fallback",
+    "generated": "/oːmkəˈɹeːʃvəɹ/",
+    "original": "Om-kaa-ray-shvuh-ruh",
+    "iast": "omkareśvar",
+    "confidence": "low",
+    "candidates": [
+      "omkareśvar"
+    ]
+  },
+  "Kedarnath": {
+    "reason": "rule_fallback",
+    "generated": "/keːˈdəɹnət/",
+    "original": "Kay-daar-naat",
+    "iast": "kedarnath",
+    "confidence": "low",
+    "candidates": [
+      "kedarnath"
+    ]
+  },
+  "Bhimashankar": {
+    "reason": "rule_fallback",
+    "generated": "/bɪməˈʃəŋkəɹ/",
+    "original": "Bee-maa-shun-kuh-ruh",
+    "iast": "bhimaśaṅkar",
+    "confidence": "low",
+    "candidates": [
+      "bhimaśaṅkar"
+    ]
+  },
+  "Vishwanath": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvɪʃvənət/",
+    "original": "Vish-vuh-naat",
+    "iast": "viśvanath",
+    "confidence": "low",
+    "candidates": [
+      "viśvanath"
+    ]
+  },
+  "Trimbakeshwar": {
+    "reason": "rule_fallback",
+    "generated": "/tɹɪmbəˈkeːʃvəɹ/",
+    "original": "Trim-buh-kay-shvuh-ruh",
+    "iast": "trimbakeśvar",
+    "confidence": "low",
+    "candidates": [
+      "trimbakeśvar"
+    ]
+  },
+  "Vaidyanath": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvaɪdjənət/",
+    "original": "Vy-dyuh-naat",
+    "iast": "vaidyanath",
+    "confidence": "low",
+    "candidates": [
+      "vaidyanath"
+    ]
+  },
+  "Nageshwar": {
+    "reason": "rule_fallback",
+    "generated": "/nəˈɡeːʃvəɹ/",
+    "original": "Naa-gay-shvuh-ruh",
+    "iast": "nageśvar",
+    "confidence": "low",
+    "candidates": [
+      "nageśvar"
+    ]
+  },
+  "Rameshwaram": {
+    "reason": "rule_fallback",
+    "generated": "/ɹəˈmeːʃvəɹəm/",
+    "original": "Raa-may-shvuh-rum",
+    "iast": "rameśvaram",
+    "confidence": "low",
+    "candidates": [
+      "rameśvaram"
+    ]
+  },
+  "Grishneshwar": {
+    "reason": "rule_fallback",
+    "generated": "/ɡɹɪʃˈneːʃvəɹ/",
+    "original": "Grish-nay-shvuh-ruh",
+    "iast": "griśneśvar",
+    "confidence": "low",
+    "candidates": [
+      "griśneśvar"
+    ]
+  },
+  "Satya": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃɑːtjə/",
+    "original": "Sut-yuh",
+    "iast": "śāṭya",
+    "confidence": "medium",
+    "candidates": [
+      "śāṭya",
+      "śatya",
+      "sātya",
+      "satyā",
+      "satya"
+    ]
+  },
+  "Rita": {
+    "reason": "rule_fallback",
+    "generated": "/ˈɹɪtə/",
+    "original": "Ri-tuh",
+    "iast": "rita",
+    "confidence": "low",
+    "candidates": [
+      "rita"
+    ]
+  },
+  "Yajna": {
+    "reason": "ambiguous",
+    "generated": "/ˈjɑːɡjə/",
+    "original": "Yug-yuh",
+    "iast": "yājña",
+    "confidence": "medium",
+    "candidates": [
+      "yājña",
+      "yajña"
+    ]
+  },
+  "Havan": {
+    "reason": "rule_fallback",
+    "generated": "/ˈhəvən/",
+    "original": "Huh-vun",
+    "iast": "havan",
+    "confidence": "low",
+    "candidates": [
+      "havan"
+    ]
+  },
+  "Darshana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdəɹʃənə/",
+    "original": "Dur-shuh-nuh",
+    "iast": "darśana",
+    "confidence": "low",
+    "candidates": [
+      "darśana"
+    ]
+  },
+  "Prasada": {
+    "reason": "ambiguous",
+    "generated": "/pɹɑːˈsɑːdə/",
+    "original": "Pruh-saa-duh",
+    "iast": "prāsāda",
+    "confidence": "medium",
+    "candidates": [
+      "prāsāda",
+      "prasāda",
+      "prasada"
+    ]
+  },
+  "Aarti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈɑːɹtɪ/",
+    "original": "Aar-tee",
+    "iast": "ārti",
+    "confidence": "low",
+    "candidates": [
+      "ārti"
+    ]
+  },
+  "Abhisheka": {
+    "reason": "rule_fallback",
+    "generated": "/əbɪˈʃeːkə/",
+    "original": "Uh-bi-shay-kuh",
+    "iast": "abhiśeka",
+    "confidence": "low",
+    "candidates": [
+      "abhiśeka"
+    ]
+  },
+  "Sankalpa": {
+    "reason": "rule_fallback",
+    "generated": "/səŋˈkəlpə/",
+    "original": "Sun-kul-puh",
+    "iast": "saṅkalpa",
+    "confidence": "low",
+    "candidates": [
+      "saṅkalpa"
+    ]
+  },
+  "Kalpa": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːlpə/",
+    "original": "Kul-puh",
+    "iast": "kālpa",
+    "confidence": "medium",
+    "candidates": [
+      "kālpa",
+      "kalpa"
+    ]
+  },
+  "Deva": {
+    "reason": "ambiguous",
+    "generated": "/ˈdeːvɑː/",
+    "original": "Day-vuh",
+    "iast": "devā",
+    "confidence": "medium",
+    "candidates": [
+      "devā",
+      "deva"
+    ]
+  },
+  "Asura": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːsʊɹə/",
+    "original": "Uh-soo-ruh",
+    "iast": "āsura",
+    "confidence": "medium",
+    "candidates": [
+      "āsura",
+      "asūra",
+      "asurā",
+      "asura"
+    ]
+  },
+  "Rakshasa": {
+    "reason": "rule_fallback",
+    "generated": "/ˈɹəkʃəsə/",
+    "original": "Raak-shuh-suh",
+    "iast": "rakṣasa",
+    "confidence": "low",
+    "candidates": [
+      "rakṣasa"
+    ]
+  },
+  "Gandharva": {
+    "reason": "ambiguous",
+    "generated": "/ɡɑːnˈdəɹvə/",
+    "original": "Gun-dur-vuh",
+    "iast": "gāndharva",
+    "confidence": "medium",
+    "candidates": [
+      "gāndharva",
+      "gandharvā",
+      "gandharva"
+    ]
+  },
+  "Yaksha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈjəkʃə/",
+    "original": "Yuk-shuh",
+    "iast": "yakṣa",
+    "confidence": "low",
+    "candidates": [
+      "yakṣa"
+    ]
+  },
+  "Naga": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːɡə/",
+    "original": "Naa-guh",
+    "iast": "nāga",
+    "confidence": "medium",
+    "candidates": [
+      "nāga",
+      "naga"
+    ]
+  },
+  "Garuda": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡɑːɹʊdə/",
+    "original": "Guh-roo-duh",
+    "iast": "gāruḍa",
+    "confidence": "medium",
+    "candidates": [
+      "gāruḍa",
+      "garuḍa",
+      "garuda"
+    ]
+  },
+  "Kinnara": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkɪnnəɹə/",
+    "original": "Kin-nuh-ruh",
+    "iast": "kiṇṇara",
+    "confidence": "low",
+    "candidates": [
+      "kiṇṇara"
+    ]
+  },
+  "Vaikuntha": {
+    "reason": "ambiguous",
+    "generated": "/vaɪˈkʊntɑː/",
+    "original": "Vy-koon-tuh",
+    "iast": "vaikuṇṭhā",
+    "confidence": "medium",
+    "candidates": [
+      "vaikuṇṭhā",
+      "vaikuṇṭha",
+      "vaikuntha"
+    ]
+  },
+  "Patala": {
+    "reason": "ambiguous",
+    "generated": "/pɑːˈtɑːlə/",
+    "original": "Paa-taa-luh",
+    "iast": "pātāla",
+    "confidence": "medium",
+    "candidates": [
+      "pātāla",
+      "pāṭalā",
+      "pāṭala",
+      "paṭala",
+      "patala"
+    ]
+  },
+  "Tryambaka": {
+    "reason": "ambiguous",
+    "generated": "/ˈtɹjəmbəkɑː/",
+    "original": "Tryum-buh-kuh",
+    "iast": "tryambakā",
+    "confidence": "medium",
+    "candidates": [
+      "tryambakā",
+      "tryambaka"
+    ]
+  },
+  "Chandrashekhara": {
+    "reason": "rule_fallback",
+    "generated": "/tʃəndɹəˈʃeːkhəɹə/",
+    "original": "Chun-druh-shay-kuh-ruh",
+    "iast": "candraśekhara",
+    "confidence": "low",
+    "candidates": [
+      "candraśekhara"
+    ]
+  },
+  "Gangadhara": {
+    "reason": "ambiguous",
+    "generated": "/ɡəŋɡɑːˈdɑːɹə/",
+    "original": "Gun-gaa-duh-ruh",
+    "iast": "gaṅgādhāra",
+    "confidence": "medium",
+    "candidates": [
+      "gaṅgādhāra",
+      "gaṅgādhara",
+      "gaṅgadhara"
+    ]
+  },
+  "Trilochana": {
+    "reason": "rule_fallback",
+    "generated": "/tɹɪˈloːtʃənə/",
+    "original": "Tri-loh-chuh-nuh",
+    "iast": "trilocana",
+    "confidence": "low",
+    "candidates": [
+      "trilocana"
+    ]
+  },
+  "Shulapani": {
+    "reason": "rule_fallback",
+    "generated": "/ʃʊˈləpənɪ/",
+    "original": "Shoo-luh-paa-nee",
+    "iast": "śulapani",
+    "confidence": "low",
+    "candidates": [
+      "śulapani"
+    ]
+  },
+  "Chandramouli": {
+    "reason": "rule_fallback",
+    "generated": "/tʃəndɹəˈmaʊlɪ/",
+    "original": "Chun-druh-mow-lee",
+    "iast": "candramauli",
+    "confidence": "low",
+    "candidates": [
+      "candramauli"
+    ]
+  },
+  "Vishveshwara": {
+    "reason": "rule_fallback",
+    "generated": "/vɪʃˈveːʃvəɹə/",
+    "original": "Vish-vay-shvuh-ruh",
+    "iast": "viśveśvara",
+    "confidence": "low",
+    "candidates": [
+      "viśveśvara"
+    ]
+  },
+  "Kapardi": {
+    "reason": "rule_fallback",
+    "generated": "/kəˈpəɹdɪ/",
+    "original": "Kuh-pur-dee",
+    "iast": "kapardi",
+    "confidence": "low",
+    "candidates": [
+      "kapardi"
+    ]
+  },
+  "Girisha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈɡɪɹɪʃə/",
+    "original": "Gi-ree-shuh",
+    "iast": "giriśa",
+    "confidence": "low",
+    "candidates": [
+      "giriśa"
+    ]
+  },
+  "Bilva": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɪlvɑː/",
+    "original": "Bil-vuh",
+    "iast": "bilvā",
+    "confidence": "medium",
+    "candidates": [
+      "bilvā",
+      "bilva"
+    ]
+  },
+  "Mrityunjaya": {
+    "reason": "rule_fallback",
+    "generated": "/mɹɪtˈjʊndʒəjə/",
+    "original": "Mrit-yoon-juh-yuh",
+    "iast": "mrityunjaya",
+    "confidence": "low",
+    "candidates": [
+      "mrityunjaya"
+    ]
+  },
+  "Sita": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃiːtɑː/",
+    "original": "See-taa",
+    "iast": "śītā",
+    "confidence": "medium",
+    "candidates": [
+      "śītā",
+      "śīta",
+      "śita",
+      "śiṭā",
+      "sītā",
+      "sitā",
+      "sita"
+    ]
+  },
+  "Lakshmana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈləkʃmənə/",
+    "original": "Luk-shmuh-nuh",
+    "iast": "lakṣmana",
+    "confidence": "low",
+    "candidates": [
+      "lakṣmana"
+    ]
+  },
+  "Bharata": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɑːɹətə/",
+    "original": "Buh-ruh-tuh",
+    "iast": "bhārata",
+    "confidence": "medium",
+    "candidates": [
+      "bhārata",
+      "bharatā",
+      "bharata",
+      "bharaṭa"
+    ]
+  },
+  "Shatrughna": {
+    "reason": "rule_fallback",
+    "generated": "/ʃətˈɹʊɡhnə/",
+    "original": "Shuh-troog-nuh",
+    "iast": "śatrughna",
+    "confidence": "low",
+    "candidates": [
+      "śatrughna"
+    ]
+  },
+  "Ravana": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹɑːvənə/",
+    "original": "Raa-vuh-nuh",
+    "iast": "rāvaṇa",
+    "confidence": "medium",
+    "candidates": [
+      "rāvaṇa",
+      "ravāṇa",
+      "ravaṇa",
+      "ravana"
+    ]
+  },
+  "Vibhishana": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈbɪʃənə/",
+    "original": "Vi-bee-shuh-nuh",
+    "iast": "vibhiśana",
+    "confidence": "low",
+    "candidates": [
+      "vibhiśana"
+    ]
+  },
+  "Vali": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːliː/",
+    "original": "Vaa-lee",
+    "iast": "vālī",
+    "confidence": "medium",
+    "candidates": [
+      "vālī",
+      "vāli",
+      "valī",
+      "vali"
+    ]
+  },
+  "Dasharatha": {
+    "reason": "rule_fallback",
+    "generated": "/dəˈʃəɹətə/",
+    "original": "Duh-shuh-ruh-tuh",
+    "iast": "daśaratha",
+    "confidence": "low",
+    "candidates": [
+      "daśaratha"
+    ]
+  },
+  "Kaushalya": {
+    "reason": "rule_fallback",
+    "generated": "/kaʊˈʃəljə/",
+    "original": "Kow-sul-yaa",
+    "iast": "kauśalya",
+    "confidence": "low",
+    "candidates": [
+      "kauśalya"
+    ]
+  },
+  "Sumitra": {
+    "reason": "ambiguous",
+    "generated": "/sʊˈmɪtɹɑː/",
+    "original": "Soo-mit-raa",
+    "iast": "sumitrā",
+    "confidence": "medium",
+    "candidates": [
+      "sumitrā",
+      "sumitra"
+    ]
+  },
+  "Angada": {
+    "reason": "ambiguous",
+    "generated": "/ˈəŋɡədɑː/",
+    "original": "Un-guh-duh",
+    "iast": "aṅgadā",
+    "confidence": "medium",
+    "candidates": [
+      "aṅgadā",
+      "aṅgada"
+    ]
+  },
+  "Janaka": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒɑːnəkə/",
+    "original": "Juh-nuh-kuh",
+    "iast": "jānaka",
+    "confidence": "medium",
+    "candidates": [
+      "jānaka",
+      "janaka"
+    ]
+  },
+  "Urmila": {
+    "reason": "ambiguous",
+    "generated": "/ˈuːɹmɪlɑː/",
+    "original": "Oor-mi-laa",
+    "iast": "ūrmilā",
+    "confidence": "medium",
+    "candidates": [
+      "ūrmilā",
+      "urmilā",
+      "urmila"
+    ]
+  },
+  "Jambavan": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdʒəmbəvən/",
+    "original": "Jaam-buh-vaan",
+    "iast": "jambavan",
+    "confidence": "low",
+    "candidates": [
+      "jambavan"
+    ]
+  },
+  "Shabari": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəbəɹɪ/",
+    "original": "Shuh-buh-ree",
+    "iast": "śabari",
+    "confidence": "low",
+    "candidates": [
+      "śabari"
+    ]
+  },
+  "Vyasa": {
+    "reason": "ambiguous",
+    "generated": "/ˈvjɑːʃɑː/",
+    "original": "Vyaa-suh",
+    "iast": "vyāśā",
+    "confidence": "medium",
+    "candidates": [
+      "vyāśā",
+      "vyāsa",
+      "vyasa"
+    ]
+  },
+  "Kunti": {
+    "reason": "ambiguous",
+    "generated": "/ˈkʊntiː/",
+    "original": "Koon-tee",
+    "iast": "kuntī",
+    "confidence": "medium",
+    "candidates": [
+      "kuntī",
+      "kunti"
+    ]
+  },
+  "Gandhari": {
+    "reason": "ambiguous",
+    "generated": "/ɡɑːnˈdɑːɹiː/",
+    "original": "Gaan-daa-ree",
+    "iast": "gāndhārī",
+    "confidence": "medium",
+    "candidates": [
+      "gāndhārī",
+      "gāndhāri",
+      "gandhārī",
+      "gandhāri",
+      "gandhari"
+    ]
+  },
+  "Vidura": {
+    "reason": "ambiguous",
+    "generated": "/vɪˈduːɹə/",
+    "original": "Vi-doo-ruh",
+    "iast": "vidūra",
+    "confidence": "medium",
+    "candidates": [
+      "vidūra",
+      "vidura"
+    ]
+  },
+  "Shakuni": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəkʊnɪ/",
+    "original": "Shuh-koo-ni",
+    "iast": "śakuni",
+    "confidence": "low",
+    "candidates": [
+      "śakuni"
+    ]
+  },
+  "Dushasana": {
+    "reason": "rule_fallback",
+    "generated": "/dʊˈʃəsənə/",
+    "original": "Doo-shaa-suh-nuh",
+    "iast": "duśasana",
+    "confidence": "low",
+    "candidates": [
+      "duśasana"
+    ]
+  },
+  "Jayadratha": {
+    "reason": "ambiguous",
+    "generated": "/dʒɑːˈjədɹətə/",
+    "original": "Juh-yuh-druh-tuh",
+    "iast": "jāyadratha",
+    "confidence": "medium",
+    "candidates": [
+      "jāyadratha",
+      "jayadratha"
+    ]
+  },
+  "Ghatotkacha": {
+    "reason": "rule_fallback",
+    "generated": "/ɡhəˈtoːtkətʃə/",
+    "original": "Guh-toht-kuh-chuh",
+    "iast": "ghatotkaca",
+    "confidence": "low",
+    "candidates": [
+      "ghatotkaca"
+    ]
+  },
+  "Subhadra": {
+    "reason": "ambiguous",
+    "generated": "/sʊˈbədɹɑː/",
+    "original": "Soo-buh-draa",
+    "iast": "subhadrā",
+    "confidence": "medium",
+    "candidates": [
+      "subhadrā",
+      "subhadra"
+    ]
+  },
+  "Ekalavya": {
+    "reason": "ambiguous",
+    "generated": "/eːkəˈləvjɑː/",
+    "original": "Ay-kuh-luv-yuh",
+    "iast": "ekalavyā",
+    "confidence": "medium",
+    "candidates": [
+      "ekalavyā",
+      "ekalavya"
+    ]
+  },
+  "Madri": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːdɹiː/",
+    "original": "Maad-ree",
+    "iast": "mādrī",
+    "confidence": "medium",
+    "candidates": [
+      "mādrī",
+      "mādri",
+      "madrī",
+      "madri"
+    ]
+  },
+  "Shalya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəljə/",
+    "original": "Shul-yuh",
+    "iast": "śalya",
+    "confidence": "low",
+    "candidates": [
+      "śalya"
+    ]
+  },
+  "Uttara": {
+    "reason": "ambiguous",
+    "generated": "/ʊtˈtɑːɹə/",
+    "original": "Oot-tuh-ruh",
+    "iast": "uttāra",
+    "confidence": "medium",
+    "candidates": [
+      "uttāra",
+      "uttarā",
+      "uttara"
+    ]
+  },
+  "Bhrigu": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbɹɪɡʊ/",
+    "original": "Bri-goo",
+    "iast": "bhrigu",
+    "confidence": "low",
+    "candidates": [
+      "bhrigu"
+    ]
+  },
+  "Marichi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈməɹɪtʃɪ/",
+    "original": "Muh-ree-chi",
+    "iast": "marici",
+    "confidence": "low",
+    "candidates": [
+      "marici"
+    ]
+  },
+  "Bharadwaja": {
+    "reason": "rule_fallback",
+    "generated": "/bəˈɹədvədʒə/",
+    "original": "Buh-rud-vaa-juh",
+    "iast": "bharadvaja",
+    "confidence": "low",
+    "candidates": [
+      "bharadvaja"
+    ]
+  },
+  "Kashyapa": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkəʃjəpə/",
+    "original": "Kush-yuh-puh",
+    "iast": "kaśyapa",
+    "confidence": "low",
+    "candidates": [
+      "kaśyapa"
+    ]
+  },
+  "Vishwamitra": {
+    "reason": "rule_fallback",
+    "generated": "/vɪʃvəˈmɪtɹə/",
+    "original": "Vish-vaa-mit-ruh",
+    "iast": "viśvamitra",
+    "confidence": "low",
+    "candidates": [
+      "viśvamitra"
+    ]
+  },
+  "Durvasa": {
+    "reason": "ambiguous",
+    "generated": "/dʊɹˈvɑːsə/",
+    "original": "Door-vaa-suh",
+    "iast": "durvāsa",
+    "confidence": "medium",
+    "candidates": [
+      "durvāsa",
+      "durvasa"
+    ]
+  },
+  "Agastya": {
+    "reason": "ambiguous",
+    "generated": "/ɑːˈɡəstjə/",
+    "original": "Uh-gust-yuh",
+    "iast": "āgastya",
+    "confidence": "medium",
+    "candidates": [
+      "āgastya",
+      "agastya"
+    ]
+  },
+  "Valmiki": {
+    "reason": "ambiguous",
+    "generated": "/vɑːlˈmiːkɪ/",
+    "original": "Vaal-mee-ki",
+    "iast": "vālmīki",
+    "confidence": "medium",
+    "candidates": [
+      "vālmīki",
+      "valmiki"
+    ]
+  },
+  "Patanjali": {
+    "reason": "ambiguous",
+    "generated": "/pɑːˈtəndʒəlɪ/",
+    "original": "Puh-tun-juh-li",
+    "iast": "pātañjali",
+    "confidence": "medium",
+    "candidates": [
+      "pātañjali",
+      "patañjali",
+      "patanjali"
+    ]
+  },
+  "Kapila": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːpɪlə/",
+    "original": "Kuh-pi-luh",
+    "iast": "kāpila",
+    "confidence": "medium",
+    "candidates": [
+      "kāpila",
+      "kapilā",
+      "kapila"
+    ]
+  },
+  "Indra": {
+    "reason": "ambiguous",
+    "generated": "/ˈɪndɹɑː/",
+    "original": "In-druh",
+    "iast": "indrā",
+    "confidence": "medium",
+    "candidates": [
+      "indrā",
+      "indra"
+    ]
+  },
+  "Varuna": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːɹʊnə/",
+    "original": "Vuh-roo-nuh",
+    "iast": "vāruṇa",
+    "confidence": "medium",
+    "candidates": [
+      "vāruṇa",
+      "varuṇā",
+      "varuṇa",
+      "varuna"
+    ]
+  },
+  "Soma": {
+    "reason": "ambiguous",
+    "generated": "/ˈsoːmɑː/",
+    "original": "Soh-muh",
+    "iast": "somā",
+    "confidence": "medium",
+    "candidates": [
+      "somā",
+      "soma"
+    ]
+  },
+  "Prajapati": {
+    "reason": "ambiguous",
+    "generated": "/pɹɑːˈdʒɑːpətiː/",
+    "original": "Pruh-jaa-puh-ti",
+    "iast": "prājāpatī",
+    "confidence": "medium",
+    "candidates": [
+      "prājāpatī",
+      "prajāpatī",
+      "prajāpati",
+      "prajapati"
+    ]
+  },
+  "Vishvakarma": {
+    "reason": "rule_fallback",
+    "generated": "/vɪʃvəˈkəɹmə/",
+    "original": "Vish-vuh-kur-maa",
+    "iast": "viśvakarma",
+    "confidence": "low",
+    "candidates": [
+      "viśvakarma"
+    ]
+  },
+  "Gayatri": {
+    "reason": "ambiguous",
+    "generated": "/ɡɑːˈjətɹiː/",
+    "original": "Gaa-yuh-tree",
+    "iast": "gāyatrī",
+    "confidence": "medium",
+    "candidates": [
+      "gāyatrī",
+      "gāyatri",
+      "gayatri"
+    ]
+  },
+  "Savitri": {
+    "reason": "ambiguous",
+    "generated": "/sɑːˈvɪtɹiː/",
+    "original": "Saa-vi-tree",
+    "iast": "sāvitrī",
+    "confidence": "medium",
+    "candidates": [
+      "sāvitrī",
+      "sāvitri",
+      "savitrī",
+      "savitri"
+    ]
+  },
+  "Ushas": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʊʃəs/",
+    "original": "Oo-shus",
+    "iast": "uśas",
+    "confidence": "low",
+    "candidates": [
+      "uśas"
+    ]
+  },
+  "Ashvins": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəʃvɪns/",
+    "original": "Ush-vinz",
+    "iast": "aśvins",
+    "confidence": "low",
+    "candidates": [
+      "aśvins"
+    ]
+  },
+  "Yamuna": {
+    "reason": "ambiguous",
+    "generated": "/ˈjɑːmʊnə/",
+    "original": "Yuh-moo-naa",
+    "iast": "yāmuna",
+    "confidence": "medium",
+    "candidates": [
+      "yāmuna",
+      "yamunā",
+      "yamuna"
+    ]
+  },
+  "Narmada": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːɹmədə/",
+    "original": "Nur-muh-daa",
+    "iast": "nārmada",
+    "confidence": "medium",
+    "candidates": [
+      "nārmada",
+      "narmadā",
+      "narmada"
+    ]
+  },
+  "Sarayu": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃəɹəjʊ/",
+    "original": "Suh-ruh-yoo",
+    "iast": "śarayu",
+    "confidence": "medium",
+    "candidates": [
+      "śarayu",
+      "sarayū",
+      "sarayu"
+    ]
+  },
+  "Tungabhadra": {
+    "reason": "ambiguous",
+    "generated": "/tʊŋɡəˈbədɹɑː/",
+    "original": "Toon-guh-buh-draa",
+    "iast": "tuṅgabhadrā",
+    "confidence": "medium",
+    "candidates": [
+      "tuṅgabhadrā",
+      "tuṅgabhadra"
+    ]
+  },
+  "Gomati": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡoːmətiː/",
+    "original": "Goh-muh-tee",
+    "iast": "gomatī",
+    "confidence": "medium",
+    "candidates": [
+      "gomatī",
+      "gomati"
+    ]
+  },
+  "Prithvi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpɹɪtvɪ/",
+    "original": "Prit-vee",
+    "iast": "prithvi",
+    "confidence": "low",
+    "candidates": [
+      "prithvi"
+    ]
+  },
+  "Jala": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒɑːlə/",
+    "original": "Juh-luh",
+    "iast": "jāla",
+    "confidence": "medium",
+    "candidates": [
+      "jāla",
+      "jalā",
+      "jala"
+    ]
+  },
+  "Akasha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəkəʃə/",
+    "original": "Aa-kaa-shuh",
+    "iast": "akaśa",
+    "confidence": "low",
+    "candidates": [
+      "akaśa"
+    ]
+  },
+  "Sparsha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈspəɹʃə/",
+    "original": "Spur-shuh",
+    "iast": "sparśa",
+    "confidence": "low",
+    "candidates": [
+      "sparśa"
+    ]
+  },
+  "Rupa": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹuːpɑː/",
+    "original": "Roo-puh",
+    "iast": "rūpā",
+    "confidence": "medium",
+    "candidates": [
+      "rūpā",
+      "rūpa",
+      "rupa"
+    ]
+  },
+  "Rasa": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹɑːsə/",
+    "original": "Ruh-suh",
+    "iast": "rāsa",
+    "confidence": "medium",
+    "candidates": [
+      "rāsa",
+      "rasā",
+      "rasa"
+    ]
+  },
+  "Gandha": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡəndɑː/",
+    "original": "Gun-duh",
+    "iast": "gandhā",
+    "confidence": "medium",
+    "candidates": [
+      "gandhā",
+      "gandha"
+    ]
+  },
+  "Niyama": {
+    "reason": "ambiguous",
+    "generated": "/nɪˈjɑːmə/",
+    "original": "Ni-yuh-muh",
+    "iast": "niyāma",
+    "confidence": "medium",
+    "candidates": [
+      "niyāma",
+      "niyama"
+    ]
+  },
+  "Asana": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːʃənə/",
+    "original": "Aa-suh-nuh",
+    "iast": "āśana",
+    "confidence": "medium",
+    "candidates": [
+      "āśana",
+      "āsanā",
+      "āsana",
+      "aśanā",
+      "aśana",
+      "asanā",
+      "asana"
+    ]
+  },
+  "Dharana": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɑːɹənɑː/",
+    "original": "Daa-ruh-nuh",
+    "iast": "dhāraṇā",
+    "confidence": "medium",
+    "candidates": [
+      "dhāraṇā",
+      "dhāraṇa",
+      "dharaṇa",
+      "dharana"
+    ]
+  },
+  "Ashtanga": {
+    "reason": "rule_fallback",
+    "generated": "/əʃˈtəŋɡə/",
+    "original": "Ush-taan-guh",
+    "iast": "aśtaṅga",
+    "confidence": "low",
+    "candidates": [
+      "aśtaṅga"
+    ]
+  },
+  "Padmasana": {
+    "reason": "ambiguous",
+    "generated": "/pədˈmɑːsənɑː/",
+    "original": "Pud-maa-suh-nuh",
+    "iast": "padmāsanā",
+    "confidence": "medium",
+    "candidates": [
+      "padmāsanā",
+      "padmāsana",
+      "padmasana"
+    ]
+  },
+  "Shavasana": {
+    "reason": "rule_fallback",
+    "generated": "/ʃəˈvəsənə/",
+    "original": "Shuh-vaa-suh-nuh",
+    "iast": "śavasana",
+    "confidence": "low",
+    "candidates": [
+      "śavasana"
+    ]
+  },
+  "Tadasana": {
+    "reason": "rule_fallback",
+    "generated": "/təˈdəsənə/",
+    "original": "Taa-daa-suh-nuh",
+    "iast": "tadasana",
+    "confidence": "low",
+    "candidates": [
+      "tadasana"
+    ]
+  },
+  "Bhujangasana": {
+    "reason": "rule_fallback",
+    "generated": "/bʊdʒəŋˈɡəsənə/",
+    "original": "Boo-jung-gaa-suh-nuh",
+    "iast": "bhujaṅgasana",
+    "confidence": "low",
+    "candidates": [
+      "bhujaṅgasana"
+    ]
+  },
+  "Trikonasana": {
+    "reason": "rule_fallback",
+    "generated": "/tɹɪkoːˈnəsənə/",
+    "original": "Tri-koh-naa-suh-nuh",
+    "iast": "trikonasana",
+    "confidence": "low",
+    "candidates": [
+      "trikonasana"
+    ]
+  },
+  "Sarvangasana": {
+    "reason": "rule_fallback",
+    "generated": "/səɹvəŋˈɡəsənə/",
+    "original": "Sur-vaan-gaa-suh-nuh",
+    "iast": "sarvaṅgasana",
+    "confidence": "low",
+    "candidates": [
+      "sarvaṅgasana"
+    ]
+  },
+  "Shirshasana": {
+    "reason": "rule_fallback",
+    "generated": "/ʃɪɹˈʃəsənə/",
+    "original": "Sheer-shaa-suh-nuh",
+    "iast": "śirśasana",
+    "confidence": "low",
+    "candidates": [
+      "śirśasana"
+    ]
+  },
+  "Halasana": {
+    "reason": "rule_fallback",
+    "generated": "/həˈləsənə/",
+    "original": "Huh-laa-suh-nuh",
+    "iast": "halasana",
+    "confidence": "low",
+    "candidates": [
+      "halasana"
+    ]
+  },
+  "Bhastrika": {
+    "reason": "ambiguous",
+    "generated": "/ˈbəstɹɪkɑː/",
+    "original": "Bus-tri-kaa",
+    "iast": "bhastrikā",
+    "confidence": "medium",
+    "candidates": [
+      "bhastrikā",
+      "bhastrika"
+    ]
+  },
+  "Ujjayi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʊdʒdʒəjɪ/",
+    "original": "Ooj-jaa-yee",
+    "iast": "ujjayi",
+    "confidence": "low",
+    "candidates": [
+      "ujjayi"
+    ]
+  },
+  "Bhramari": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɹɑːməɹiː/",
+    "original": "Bruh-muh-ree",
+    "iast": "bhrāmarī",
+    "confidence": "medium",
+    "candidates": [
+      "bhrāmarī",
+      "bhramarī",
+      "bhramari"
+    ]
+  },
+  "Sheetali": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃiːtəlɪ/",
+    "original": "Shee-tuh-lee",
+    "iast": "śītali",
+    "confidence": "low",
+    "candidates": [
+      "śītali"
+    ]
+  },
+  "Anuloma": {
+    "reason": "ambiguous",
+    "generated": "/ənʊˈloːmɑː/",
+    "original": "Uh-noo-loh-muh",
+    "iast": "anulomā",
+    "confidence": "medium",
+    "candidates": [
+      "anulomā",
+      "anuloma"
+    ]
+  },
+  "Jalandhara": {
+    "reason": "rule_fallback",
+    "generated": "/dʒəˈləndəɹə/",
+    "original": "Jaa-lun-duh-ruh",
+    "iast": "jalandhara",
+    "confidence": "low",
+    "candidates": [
+      "jalandhara"
+    ]
+  },
+  "Uddiyana": {
+    "reason": "ambiguous",
+    "generated": "/ʊdˈdiːjənə/",
+    "original": "Ood-dee-yaa-nuh",
+    "iast": "uḍḍīyana",
+    "confidence": "medium",
+    "candidates": [
+      "uḍḍīyana",
+      "uḍḍiyāṇa",
+      "uḍḍiyāna",
+      "uddiyana"
+    ]
+  },
+  "Abhaya": {
+    "reason": "ambiguous",
+    "generated": "/ˈəbəjɑː/",
+    "original": "Uh-buh-yuh",
+    "iast": "abhayā",
+    "confidence": "medium",
+    "candidates": [
+      "abhayā",
+      "abhaya"
+    ]
+  },
+  "Varada": {
+    "reason": "ambiguous",
+    "generated": "/ˈvəɹədɑː/",
+    "original": "Vuh-ruh-duh",
+    "iast": "varadā",
+    "confidence": "medium",
+    "candidates": [
+      "varadā",
+      "varada"
+    ]
+  },
+  "Mudra": {
+    "reason": "ambiguous",
+    "generated": "/ˈmʊdɹɑː/",
+    "original": "Mood-raa",
+    "iast": "mudrā",
+    "confidence": "medium",
+    "candidates": [
+      "mudrā",
+      "mudra"
+    ]
+  },
+  "Artha": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːɹtə/",
+    "original": "Ur-tuh",
+    "iast": "ārtha",
+    "confidence": "medium",
+    "candidates": [
+      "ārtha",
+      "artha"
+    ]
+  },
+  "Kama": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːmɑː/",
+    "original": "Kaa-muh",
+    "iast": "kāmā",
+    "confidence": "medium",
+    "candidates": [
+      "kāmā",
+      "kāma",
+      "kamā",
+      "kama"
+    ]
+  },
+  "Brahmacharya": {
+    "reason": "rule_fallback",
+    "generated": "/bɹəhməˈtʃəɹjə/",
+    "original": "Bruh-muh-chur-yuh",
+    "iast": "brahmacarya",
+    "confidence": "low",
+    "candidates": [
+      "brahmacarya"
+    ]
+  },
+  "Grihastha": {
+    "reason": "rule_fallback",
+    "generated": "/ɡɹɪˈhəstə/",
+    "original": "Gri-hus-tuh",
+    "iast": "grihastha",
+    "confidence": "low",
+    "candidates": [
+      "grihastha"
+    ]
+  },
+  "Vanaprastha": {
+    "reason": "ambiguous",
+    "generated": "/vɑːnəpˈɹəstə/",
+    "original": "Vaa-nuh-prus-tuh",
+    "iast": "vānaprastha",
+    "confidence": "medium",
+    "candidates": [
+      "vānaprastha",
+      "vanaprastha"
+    ]
+  },
+  "Vaishya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvaɪʃjə/",
+    "original": "Vysh-yuh",
+    "iast": "vaiśya",
+    "confidence": "low",
+    "candidates": [
+      "vaiśya"
+    ]
+  },
+  "Shudra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃʊdɹə/",
+    "original": "Shoo-druh",
+    "iast": "śudra",
+    "confidence": "low",
+    "candidates": [
+      "śudra"
+    ]
+  },
+  "Varna": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːɹnə/",
+    "original": "Vur-nuh",
+    "iast": "vārṇa",
+    "confidence": "medium",
+    "candidates": [
+      "vārṇa",
+      "varṇā",
+      "varṇa",
+      "varna"
+    ]
+  },
+  "Ashrama": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəʃɹəmə/",
+    "original": "Aash-ruh-muh",
+    "iast": "aśrama",
+    "confidence": "low",
+    "candidates": [
+      "aśrama"
+    ]
+  },
+  "Namakam": {
+    "reason": "rule_fallback",
+    "generated": "/ˈnəməkəm/",
+    "original": "Nuh-muh-kum",
+    "iast": "namakam",
+    "confidence": "low",
+    "candidates": [
+      "namakam"
+    ]
+  },
+  "Chamakam": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəməkəm/",
+    "original": "Chuh-muh-kum",
+    "iast": "camakam",
+    "confidence": "low",
+    "candidates": [
+      "camakam"
+    ]
+  },
+  "Lingashtakam": {
+    "reason": "rule_fallback",
+    "generated": "/lɪŋˈɡəʃtəkəm/",
+    "original": "Ling-gaash-tuh-kum",
+    "iast": "liṅgaśtakam",
+    "confidence": "low",
+    "candidates": [
+      "liṅgaśtakam"
+    ]
+  },
+  "Bilvashtakam": {
+    "reason": "rule_fallback",
+    "generated": "/bɪlˈvəʃtəkəm/",
+    "original": "Bil-vaash-tuh-kum",
+    "iast": "bilvaśtakam",
+    "confidence": "low",
+    "candidates": [
+      "bilvaśtakam"
+    ]
+  },
+  "Rudrashtakam": {
+    "reason": "rule_fallback",
+    "generated": "/ɹʊdˈɹəʃtəkəm/",
+    "original": "Roo-draash-tuh-kum",
+    "iast": "rudraśtakam",
+    "confidence": "low",
+    "candidates": [
+      "rudraśtakam"
+    ]
+  },
+  "Shivashtakam": {
+    "reason": "rule_fallback",
+    "generated": "/ʃɪˈvəʃtəkəm/",
+    "original": "Shi-vaash-tuh-kum",
+    "iast": "śivaśtakam",
+    "confidence": "low",
+    "candidates": [
+      "śivaśtakam"
+    ]
+  },
+  "Mahimna": {
+    "reason": "ambiguous",
+    "generated": "/məˈhɪmnɑː/",
+    "original": "Muh-him-nuh",
+    "iast": "mahimnā",
+    "confidence": "medium",
+    "candidates": [
+      "mahimnā",
+      "mahimna"
+    ]
+  },
+  "Shivamahimna": {
+    "reason": "rule_fallback",
+    "generated": "/ʃɪvəməˈhɪmnə/",
+    "original": "Shi-vuh-muh-him-nuh",
+    "iast": "śivamahimna",
+    "confidence": "low",
+    "candidates": [
+      "śivamahimna"
+    ]
+  },
+  "Shivatandava": {
+    "reason": "rule_fallback",
+    "generated": "/ʃɪvəˈtəndəvə/",
+    "original": "Shi-vuh-taan-duh-vuh",
+    "iast": "śivatandava",
+    "confidence": "low",
+    "candidates": [
+      "śivatandava"
+    ]
+  },
+  "Shivadrishti": {
+    "reason": "rule_fallback",
+    "generated": "/ʃɪvədˈɹɪʃtɪ/",
+    "original": "Shi-vuh-drish-ti",
+    "iast": "śivadriśti",
+    "confidence": "low",
+    "candidates": [
+      "śivadriśti"
+    ]
+  },
+  "Shrimata": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɹiːmətə/",
+    "original": "Shree-maa-taa",
+    "iast": "śrīmata",
+    "confidence": "low",
+    "candidates": [
+      "śrīmata"
+    ]
+  },
+  "Chidagnikunda": {
+    "reason": "rule_fallback",
+    "generated": "/tʃɪdəɡjɪˈkʊndə/",
+    "original": "Chi-dug-ni-koon-duh",
+    "iast": "cidajñikunda",
+    "confidence": "low",
+    "candidates": [
+      "cidajñikunda"
+    ]
+  },
+  "Bhandasura": {
+    "reason": "rule_fallback",
+    "generated": "/bənˈdəsʊɹə/",
+    "original": "Bun-daa-soo-ruh",
+    "iast": "bhandasura",
+    "confidence": "low",
+    "candidates": [
+      "bhandasura"
+    ]
+  },
+  "Pundarikaksha": {
+    "reason": "rule_fallback",
+    "generated": "/pʊndəˈɹɪkəkʃə/",
+    "original": "Poon-duh-ree-kaak-shuh",
+    "iast": "pundarikakṣa",
+    "confidence": "low",
+    "candidates": [
+      "pundarikakṣa"
+    ]
+  },
+  "Vashatkara": {
+    "reason": "rule_fallback",
+    "generated": "/vəˈʃətkəɹə/",
+    "original": "Vuh-shut-kaa-ruh",
+    "iast": "vaśatkara",
+    "confidence": "low",
+    "candidates": [
+      "vaśatkara"
+    ]
+  },
+  "Kamakshi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkəməkʃɪ/",
+    "original": "Kaa-maak-shee",
+    "iast": "kamakṣi",
+    "confidence": "low",
+    "candidates": [
+      "kamakṣi"
+    ]
+  },
+  "Meenakshi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈmiːnəkʃɪ/",
+    "original": "Mee-naak-shee",
+    "iast": "mīnakṣi",
+    "confidence": "low",
+    "candidates": [
+      "mīnakṣi"
+    ]
+  },
+  "Akhilandeshwari": {
+    "reason": "rule_fallback",
+    "generated": "/əkhɪlənˈdeːʃvəɹɪ/",
+    "original": "Uh-ki-laan-day-shvuh-ree",
+    "iast": "akhilandeśvari",
+    "confidence": "low",
+    "candidates": [
+      "akhilandeśvari"
+    ]
+  },
+  "Rajarajeshwari": {
+    "reason": "rule_fallback",
+    "generated": "/ɹədʒəɹəˈdʒeːʃvəɹɪ/",
+    "original": "Raa-juh-raa-jay-shvuh-ree",
+    "iast": "rajarajeśvari",
+    "confidence": "low",
+    "candidates": [
+      "rajarajeśvari"
+    ]
+  },
+  "Sharada": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəɹədə/",
+    "original": "Shaa-ruh-daa",
+    "iast": "śarada",
+    "confidence": "low",
+    "candidates": [
+      "śarada"
+    ]
+  },
+  "Vaishvanara": {
+    "reason": "rule_fallback",
+    "generated": "/vaɪʃˈvənəɹə/",
+    "original": "Vysh-vaa-nuh-ruh",
+    "iast": "vaiśvanara",
+    "confidence": "low",
+    "candidates": [
+      "vaiśvanara"
+    ]
+  },
+  "Prajna": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɹɑːɡjɑː/",
+    "original": "Praag-yuh",
+    "iast": "prājñā",
+    "confidence": "medium",
+    "candidates": [
+      "prājñā",
+      "prājña",
+      "prajñā",
+      "prajña"
+    ]
+  },
+  "Hiranyagarbha": {
+    "reason": "ambiguous",
+    "generated": "/hɪɹənjəˈɡəɹbɑː/",
+    "original": "Hi-run-yuh-gur-buh",
+    "iast": "hiraṇyagarbhā",
+    "confidence": "medium",
+    "candidates": [
+      "hiraṇyagarbhā",
+      "hiraṇyagarbha",
+      "hirañagarbha"
+    ]
+  },
+  "Upadhi": {
+    "reason": "ambiguous",
+    "generated": "/ʊˈpɑːdɪ/",
+    "original": "Oo-paa-di",
+    "iast": "upādhi",
+    "confidence": "medium",
+    "candidates": [
+      "upādhi",
+      "upadhi"
+    ]
+  },
+  "Abhasa": {
+    "reason": "ambiguous",
+    "generated": "/ɑːˈbɑːsə/",
+    "original": "Aa-baa-suh",
+    "iast": "ābhāsa",
+    "confidence": "medium",
+    "candidates": [
+      "ābhāsa",
+      "ābhāṣa",
+      "abhasa"
+    ]
+  },
+  "Vasana": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːʃənə/",
+    "original": "Vaa-suh-naa",
+    "iast": "vāśana",
+    "confidence": "medium",
+    "candidates": [
+      "vāśana",
+      "vāsanā",
+      "vāsana",
+      "vaśana",
+      "vasana"
+    ]
+  },
+  "Nirvishesha": {
+    "reason": "rule_fallback",
+    "generated": "/nɪɹvɪˈʃeːʃə/",
+    "original": "Nir-vi-shay-shuh",
+    "iast": "nirviśeśa",
+    "confidence": "low",
+    "candidates": [
+      "nirviśeśa"
+    ]
+  },
+  "Akhandakara": {
+    "reason": "rule_fallback",
+    "generated": "/əkhənˈdəkəɹə/",
+    "original": "Uh-kun-daa-kaa-ruh",
+    "iast": "akhandakara",
+    "confidence": "low",
+    "candidates": [
+      "akhandakara"
+    ]
+  },
+  "Antaryami": {
+    "reason": "rule_fallback",
+    "generated": "/ənˈtəɹjəmɪ/",
+    "original": "Un-tur-yaa-mee",
+    "iast": "antaryami",
+    "confidence": "low",
+    "candidates": [
+      "antaryami"
+    ]
+  },
+  "Nishprapancha": {
+    "reason": "rule_fallback",
+    "generated": "/nɪʃpɹəˈpəntʃə/",
+    "original": "Nish-pruh-pun-chuh",
+    "iast": "niśprapanca",
+    "confidence": "low",
+    "candidates": [
+      "niśprapanca"
+    ]
+  },
+  "Vikshepa": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈkʃeːpə/",
+    "original": "Vik-shay-puh",
+    "iast": "vikṣepa",
+    "confidence": "low",
+    "candidates": [
+      "vikṣepa"
+    ]
+  },
+  "Bimba": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɪmbɑː/",
+    "original": "Bim-buh",
+    "iast": "bimbā",
+    "confidence": "medium",
+    "candidates": [
+      "bimbā",
+      "bimba"
+    ]
+  },
+  "Chaitanya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃaɪtənə/",
+    "original": "Chy-tun-yuh",
+    "iast": "caitaña",
+    "confidence": "low",
+    "candidates": [
+      "caitaña"
+    ]
+  },
+  "Kevala": {
+    "reason": "ambiguous",
+    "generated": "/keːˈvɑːlɑː/",
+    "original": "Kay-vuh-luh",
+    "iast": "kevālā",
+    "confidence": "medium",
+    "candidates": [
+      "kevālā",
+      "kevalā",
+      "kevala"
+    ]
+  },
+  "Abhava": {
+    "reason": "ambiguous",
+    "generated": "/əˈbɑːvə/",
+    "original": "Uh-baa-vuh",
+    "iast": "abhāva",
+    "confidence": "medium",
+    "candidates": [
+      "abhāva",
+      "abhava"
+    ]
+  },
+  "Samanya": {
+    "reason": "ambiguous",
+    "generated": "/sɑːˈmɑːnjɑː/",
+    "original": "Saa-maan-yuh",
+    "iast": "sāmānyā",
+    "confidence": "medium",
+    "candidates": [
+      "sāmānyā",
+      "sāmānya",
+      "sāmanya",
+      "samānyā",
+      "samanya",
+      "samaña"
+    ]
+  },
+  "Vishesha": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈʃeːʃə/",
+    "original": "Vi-shay-shuh",
+    "iast": "viśeśa",
+    "confidence": "low",
+    "candidates": [
+      "viśeśa"
+    ]
+  },
+  "Samavaya": {
+    "reason": "ambiguous",
+    "generated": "/səmɑːˈvɑːjə/",
+    "original": "Suh-muh-vaa-yuh",
+    "iast": "samāvāya",
+    "confidence": "medium",
+    "candidates": [
+      "samāvāya",
+      "samavāya",
+      "samavaya"
+    ]
+  },
+  "Sphota": {
+    "reason": "ambiguous",
+    "generated": "/ˈspoːtɑː/",
+    "original": "Sphoh-tuh",
+    "iast": "sphoṭā",
+    "confidence": "medium",
+    "candidates": [
+      "sphoṭā",
+      "sphoṭa",
+      "sphota"
+    ]
+  },
+  "Drishya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdɹɪʃjə/",
+    "original": "Drish-yuh",
+    "iast": "driśya",
+    "confidence": "low",
+    "candidates": [
+      "driśya"
+    ]
+  },
+  "Drik": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdɹɪk/",
+    "original": "Drik",
+    "iast": "drik",
+    "confidence": "low",
+    "candidates": [
+      "drik"
+    ]
+  },
+  "Kshetra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkʃeːtɹə/",
+    "original": "Kshay-truh",
+    "iast": "kṣetra",
+    "confidence": "low",
+    "candidates": [
+      "kṣetra"
+    ]
+  },
+  "Kshetrajna": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkʃeːtɹəɡjə/",
+    "original": "Kshay-truh-gyuh",
+    "iast": "kṣetrajña",
+    "confidence": "low",
+    "candidates": [
+      "kṣetrajña"
+    ]
+  },
+  "Akshara": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəkʃəɹə/",
+    "original": "Uk-shuh-ruh",
+    "iast": "akṣara",
+    "confidence": "low",
+    "candidates": [
+      "akṣara"
+    ]
+  },
+  "Kshara": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkʃəɹə/",
+    "original": "Kshuh-ruh",
+    "iast": "kṣara",
+    "confidence": "low",
+    "candidates": [
+      "kṣara"
+    ]
+  },
+  "Yogakshema": {
+    "reason": "rule_fallback",
+    "generated": "/joːɡəˈkʃeːmə/",
+    "original": "Yoh-guh-kshay-muh",
+    "iast": "yogakṣema",
+    "confidence": "low",
+    "candidates": [
+      "yogakṣema"
+    ]
+  },
+  "Lokasangraha": {
+    "reason": "rule_fallback",
+    "generated": "/loːkəˈsəŋɡɹəhə/",
+    "original": "Loh-kuh-sun-gruh-huh",
+    "iast": "lokasaṅgraha",
+    "confidence": "low",
+    "candidates": [
+      "lokasaṅgraha"
+    ]
+  },
+  "Sanatkumara": {
+    "reason": "ambiguous",
+    "generated": "/sɑːnətkʊˈmɑːɹə/",
+    "original": "Suh-nut-koo-maa-ruh",
+    "iast": "sānatkumāra",
+    "confidence": "medium",
+    "candidates": [
+      "sānatkumāra",
+      "sanatkumāra",
+      "sanatkumara"
+    ]
+  },
+  "Aruni": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːɹʊniː/",
+    "original": "Aa-roo-ni",
+    "iast": "āruṇī",
+    "confidence": "medium",
+    "candidates": [
+      "āruṇī",
+      "āruṇi",
+      "aruṇī",
+      "aruṇi",
+      "aruni"
+    ]
+  },
+  "Pratardana": {
+    "reason": "ambiguous",
+    "generated": "/pɹɑːˈtəɹdənə/",
+    "original": "Pruh-tur-duh-nuh",
+    "iast": "prātardana",
+    "confidence": "medium",
+    "candidates": [
+      "prātardana",
+      "pratardana"
+    ]
+  },
+  "Trika": {
+    "reason": "ambiguous",
+    "generated": "/ˈtɹɪkɑː/",
+    "original": "Tri-kuh",
+    "iast": "trikā",
+    "confidence": "medium",
+    "candidates": [
+      "trikā",
+      "trika"
+    ]
+  },
+  "Vimarsha": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈməɹʃə/",
+    "original": "Vi-mur-shuh",
+    "iast": "vimarśa",
+    "confidence": "low",
+    "candidates": [
+      "vimarśa"
+    ]
+  },
+  "Prakasha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpɹəkəʃə/",
+    "original": "Pruh-kaa-shuh",
+    "iast": "prakaśa",
+    "confidence": "low",
+    "candidates": [
+      "prakaśa"
+    ]
+  },
+  "Shambhavopaya": {
+    "reason": "rule_fallback",
+    "generated": "/ʃəmbəˈvoːpəjə/",
+    "original": "Shaam-buh-voh-paa-yuh",
+    "iast": "śambhavopaya",
+    "confidence": "low",
+    "candidates": [
+      "śambhavopaya"
+    ]
+  },
+  "Shaktopaya": {
+    "reason": "rule_fallback",
+    "generated": "/ʃəkˈtoːpəjə/",
+    "original": "Shaak-toh-paa-yuh",
+    "iast": "śaktopaya",
+    "confidence": "low",
+    "candidates": [
+      "śaktopaya"
+    ]
+  },
+  "Anavopaya": {
+    "reason": "rule_fallback",
+    "generated": "/ənəˈvoːpəjə/",
+    "original": "Aa-nuh-voh-paa-yuh",
+    "iast": "anavopaya",
+    "confidence": "low",
+    "candidates": [
+      "anavopaya"
+    ]
+  },
+  "Unmesha": {
+    "reason": "rule_fallback",
+    "generated": "/ʊnˈmeːʃə/",
+    "original": "Oon-may-shuh",
+    "iast": "unmeśa",
+    "confidence": "low",
+    "candidates": [
+      "unmeśa"
+    ]
+  },
+  "Nimesha": {
+    "reason": "rule_fallback",
+    "generated": "/nɪˈmeːʃə/",
+    "original": "Ni-may-shuh",
+    "iast": "nimeśa",
+    "confidence": "low",
+    "candidates": [
+      "nimeśa"
+    ]
+  },
+  "Paramashiva": {
+    "reason": "rule_fallback",
+    "generated": "/pəɹəˈməʃɪvə/",
+    "original": "Puh-ruh-muh-shi-vuh",
+    "iast": "paramaśiva",
+    "confidence": "low",
+    "candidates": [
+      "paramaśiva"
+    ]
+  },
+  "Samvit": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsəmvɪt/",
+    "original": "Sum-vit",
+    "iast": "samvit",
+    "confidence": "low",
+    "candidates": [
+      "samvit"
+    ]
+  },
+  "Aham": {
+    "reason": "ambiguous",
+    "generated": "/ˈəhəm/",
+    "original": "Uh-hum",
+    "iast": "ahaṃ",
+    "confidence": "medium",
+    "candidates": [
+      "ahaṃ",
+      "aham"
+    ]
+  },
+  "Ahanta": {
+    "reason": "rule_fallback",
+    "generated": "/əˈhəntə/",
+    "original": "Uh-hun-taa",
+    "iast": "ahanta",
+    "confidence": "low",
+    "candidates": [
+      "ahanta"
+    ]
+  },
+  "Idanta": {
+    "reason": "ambiguous",
+    "generated": "/ɪˈdəntɑː/",
+    "original": "I-dun-taa",
+    "iast": "idantā",
+    "confidence": "medium",
+    "candidates": [
+      "idantā",
+      "iḍānta",
+      "idanta"
+    ]
+  },
+  "Skanda": {
+    "reason": "ambiguous",
+    "generated": "/ˈskɑːndə/",
+    "original": "Skun-duh",
+    "iast": "skānda",
+    "confidence": "medium",
+    "candidates": [
+      "skānda",
+      "skanda"
+    ]
+  },
+  "Subrahmanya": {
+    "reason": "ambiguous",
+    "generated": "/sʊbɹəhˈmənjɑː/",
+    "original": "Soo-bruh-mun-yuh",
+    "iast": "subrahmaṇyā",
+    "confidence": "medium",
+    "candidates": [
+      "subrahmaṇyā",
+      "subrahmaṇya",
+      "subrahmaña"
+    ]
+  },
+  "Shanmukha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃənmʊkhə/",
+    "original": "Shun-moo-kuh",
+    "iast": "śanmukha",
+    "confidence": "low",
+    "candidates": [
+      "śanmukha"
+    ]
+  },
+  "Nrisimha": {
+    "reason": "rule_fallback",
+    "generated": "/nɹɪˈsɪmhə/",
+    "original": "Nri-sim-huh",
+    "iast": "nrisimha",
+    "confidence": "low",
+    "candidates": [
+      "nrisimha"
+    ]
+  },
+  "Guha": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡuːhə/",
+    "original": "Goo-huh",
+    "iast": "gūha",
+    "confidence": "medium",
+    "candidates": [
+      "gūha",
+      "guhā",
+      "guha"
+    ]
+  },
+  "Sthula": {
+    "reason": "ambiguous",
+    "generated": "/ˈstuːlɑː/",
+    "original": "Stoo-luh",
+    "iast": "sthūlā",
+    "confidence": "medium",
+    "candidates": [
+      "sthūlā",
+      "sthūla",
+      "sthula"
+    ]
+  },
+  "Sukshma": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsʊkʃmə/",
+    "original": "Sook-shmuh",
+    "iast": "sukṣma",
+    "confidence": "low",
+    "candidates": [
+      "sukṣma"
+    ]
+  },
+  "Sharira": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəɹɪɹə/",
+    "original": "Shuh-ree-ruh",
+    "iast": "śarira",
+    "confidence": "low",
+    "candidates": [
+      "śarira"
+    ]
+  },
+  "Karana": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːɹənɑː/",
+    "original": "Kaa-ruh-nuh",
+    "iast": "kāraṇā",
+    "confidence": "medium",
+    "candidates": [
+      "kāraṇā",
+      "kāraṇa",
+      "karaṇa",
+      "karana"
+    ]
+  },
+  "Apana": {
+    "reason": "ambiguous",
+    "generated": "/ɑːˈpɑːnə/",
+    "original": "Uh-paa-nuh",
+    "iast": "āpāna",
+    "confidence": "medium",
+    "candidates": [
+      "āpāna",
+      "āpaṇa",
+      "āpana",
+      "apāna",
+      "apana"
+    ]
+  },
+  "Samana": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃɑːmənə/",
+    "original": "Suh-maa-nuh",
+    "iast": "śāmana",
+    "confidence": "medium",
+    "candidates": [
+      "śāmana",
+      "śamana",
+      "sāmāna",
+      "sāmana",
+      "samāna",
+      "samanā",
+      "samana"
+    ]
+  },
+  "Ajnana": {
+    "reason": "ambiguous",
+    "generated": "/ɑːˈɡjɑːnə/",
+    "original": "Ug-yaa-nuh",
+    "iast": "ājñāna",
+    "confidence": "medium",
+    "candidates": [
+      "ājñāna",
+      "ajñāna",
+      "ajñana"
+    ]
+  },
+  "Paramananda": {
+    "reason": "ambiguous",
+    "generated": "/pəɹəmɑːˈnəndə/",
+    "original": "Puh-ruh-maa-nun-duh",
+    "iast": "paramānanda",
+    "confidence": "medium",
+    "candidates": [
+      "paramānanda",
+      "paramananda"
+    ]
+  },
+  "Brahmanishtha": {
+    "reason": "rule_fallback",
+    "generated": "/bɹəhməˈnɪʃtə/",
+    "original": "Bruh-muh-nish-tuh",
+    "iast": "brahmaniśtha",
+    "confidence": "low",
+    "candidates": [
+      "brahmaniśtha"
+    ]
+  },
+  "Shrotriya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɹoːtɹɪjə/",
+    "original": "Shroht-ri-yuh",
+    "iast": "śrotriya",
+    "confidence": "low",
+    "candidates": [
+      "śrotriya"
+    ]
+  },
+  "Aparoksha": {
+    "reason": "rule_fallback",
+    "generated": "/əpəˈɹoːkʃə/",
+    "original": "Uh-puh-rohk-shuh",
+    "iast": "aparokṣa",
+    "confidence": "low",
+    "candidates": [
+      "aparokṣa"
+    ]
+  },
+  "Paroksha": {
+    "reason": "rule_fallback",
+    "generated": "/pəˈɹoːkʃə/",
+    "original": "Puh-rohk-shuh",
+    "iast": "parokṣa",
+    "confidence": "low",
+    "candidates": [
+      "parokṣa"
+    ]
+  },
+  "Bhrama": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɹɑːmə/",
+    "original": "Bruh-muh",
+    "iast": "bhrāma",
+    "confidence": "medium",
+    "candidates": [
+      "bhrāma",
+      "bhrama"
+    ]
+  },
+  "Rajju": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹɑːdʒdʒʊ/",
+    "original": "Ruj-joo",
+    "iast": "rājju",
+    "confidence": "medium",
+    "candidates": [
+      "rājju",
+      "rajju"
+    ]
+  },
+  "Sarpa": {
+    "reason": "ambiguous",
+    "generated": "/ˈsɑːɹpə/",
+    "original": "Sur-puh",
+    "iast": "sārpa",
+    "confidence": "medium",
+    "candidates": [
+      "sārpa",
+      "sarpa"
+    ]
+  },
+  "Shukti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃʊktɪ/",
+    "original": "Shook-ti",
+    "iast": "śukti",
+    "confidence": "low",
+    "candidates": [
+      "śukti"
+    ]
+  },
+  "Rajata": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹɑːdʒətɑː/",
+    "original": "Ruh-juh-tuh",
+    "iast": "rājatā",
+    "confidence": "medium",
+    "candidates": [
+      "rājatā",
+      "rājata",
+      "rajata"
+    ]
+  },
+  "Adhishthana": {
+    "reason": "rule_fallback",
+    "generated": "/əˈdɪʃtənə/",
+    "original": "Uh-dish-taa-nuh",
+    "iast": "adhiśthana",
+    "confidence": "low",
+    "candidates": [
+      "adhiśthana"
+    ]
+  },
+  "Brahmaiva": {
+    "reason": "rule_fallback",
+    "generated": "/bɹəhˈmaɪvə/",
+    "original": "Bruh-my-vuh",
+    "iast": "brahmaiva",
+    "confidence": "low",
+    "candidates": [
+      "brahmaiva"
+    ]
+  },
+  "Lakshana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈləkʃənə/",
+    "original": "Luk-shuh-nuh",
+    "iast": "lakṣana",
+    "confidence": "low",
+    "candidates": [
+      "lakṣana"
+    ]
+  },
+  "Svarupa": {
+    "reason": "ambiguous",
+    "generated": "/svɑːˈɹuːpɑː/",
+    "original": "Svuh-roo-puh",
+    "iast": "svārūpā",
+    "confidence": "medium",
+    "candidates": [
+      "svārūpā",
+      "svarūpā",
+      "svarūpa",
+      "svarupa"
+    ]
+  },
+  "Bhagatyaga": {
+    "reason": "rule_fallback",
+    "generated": "/bəˈɡətjəɡə/",
+    "original": "Baa-guh-tyaa-guh",
+    "iast": "bhagatyaga",
+    "confidence": "low",
+    "candidates": [
+      "bhagatyaga"
+    ]
+  },
+  "Vachyartha": {
+    "reason": "rule_fallback",
+    "generated": "/vətʃˈjəɹtə/",
+    "original": "Vaach-yaar-tuh",
+    "iast": "vacyartha",
+    "confidence": "low",
+    "candidates": [
+      "vacyartha"
+    ]
+  },
+  "Lakshyartha": {
+    "reason": "rule_fallback",
+    "generated": "/ləkʃˈjəɹtə/",
+    "original": "Luk-shyaar-tuh",
+    "iast": "lakṣyartha",
+    "confidence": "low",
+    "candidates": [
+      "lakṣyartha"
+    ]
+  },
+  "Upadana": {
+    "reason": "ambiguous",
+    "generated": "/ʊpɑːˈdɑːnə/",
+    "original": "Oo-paa-daa-nuh",
+    "iast": "upādāna",
+    "confidence": "medium",
+    "candidates": [
+      "upādāna",
+      "upadāna",
+      "upadana"
+    ]
+  },
+  "Karya": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːɹjɑː/",
+    "original": "Kaar-yuh",
+    "iast": "kāryā",
+    "confidence": "medium",
+    "candidates": [
+      "kāryā",
+      "kārya",
+      "karya"
+    ]
+  },
+  "Mukta": {
+    "reason": "ambiguous",
+    "generated": "/ˈmʊktɑː/",
+    "original": "Mook-tuh",
+    "iast": "muktā",
+    "confidence": "medium",
+    "candidates": [
+      "muktā",
+      "mukta"
+    ]
+  },
+  "Mumukshu": {
+    "reason": "rule_fallback",
+    "generated": "/ˈmʊmʊkʃʊ/",
+    "original": "Moo-mook-shoo",
+    "iast": "mumukṣu",
+    "confidence": "low",
+    "candidates": [
+      "mumukṣu"
+    ]
+  },
+  "Sadhaka": {
+    "reason": "ambiguous",
+    "generated": "/ˈsɑːdəkɑː/",
+    "original": "Saa-duh-kuh",
+    "iast": "sādhakā",
+    "confidence": "medium",
+    "candidates": [
+      "sādhakā",
+      "sādhaka",
+      "sadhaka"
+    ]
+  },
+  "Abhyasa": {
+    "reason": "ambiguous",
+    "generated": "/əbˈjɑːʃə/",
+    "original": "Ub-yaa-suh",
+    "iast": "abhyāśa",
+    "confidence": "medium",
+    "candidates": [
+      "abhyāśa",
+      "abhyāsa",
+      "abhyasa"
+    ]
+  },
+  "Para": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːɹɑː/",
+    "original": "Puh-raa",
+    "iast": "pārā",
+    "confidence": "medium",
+    "candidates": [
+      "pārā",
+      "pāra",
+      "parā",
+      "para"
+    ]
+  },
+  "Parapara": {
+    "reason": "ambiguous",
+    "generated": "/pɑːɹɑːˈpɑːɹə/",
+    "original": "Puh-raa-puh-raa",
+    "iast": "pārāpāra",
+    "confidence": "medium",
+    "candidates": [
+      "pārāpāra",
+      "pārapāra",
+      "parāpara",
+      "parapara"
+    ]
+  },
+  "Apara": {
+    "reason": "ambiguous",
+    "generated": "/əˈpɑːɹə/",
+    "original": "Uh-puh-raa",
+    "iast": "apāra",
+    "confidence": "medium",
+    "candidates": [
+      "apāra",
+      "aparā",
+      "apara"
+    ]
+  },
+  "Shuddhavidya": {
+    "reason": "rule_fallback",
+    "generated": "/ʃʊddəˈvɪdjə/",
+    "original": "Shood-duh-vid-yaa",
+    "iast": "śuddhavidya",
+    "confidence": "low",
+    "candidates": [
+      "śuddhavidya"
+    ]
+  },
+  "Raga": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹɑːɡɑː/",
+    "original": "Raa-guh",
+    "iast": "rāgā",
+    "confidence": "medium",
+    "candidates": [
+      "rāgā",
+      "rāga",
+      "raga"
+    ]
+  },
+  "Kaala": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkɑːlə/",
+    "original": "Kaa-luh",
+    "iast": "kāla",
+    "confidence": "low",
+    "candidates": [
+      "kāla"
+    ]
+  },
+  "Niyati": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɪjətiː/",
+    "original": "Ni-yuh-ti",
+    "iast": "niyatī",
+    "confidence": "medium",
+    "candidates": [
+      "niyatī",
+      "niyati"
+    ]
+  },
+  "Kanchuka": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkəntʃʊkə/",
+    "original": "Kun-choo-kuh",
+    "iast": "kancuka",
+    "confidence": "low",
+    "candidates": [
+      "kancuka"
+    ]
+  },
+  "Mala": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːlɑː/",
+    "original": "Muh-luh",
+    "iast": "mālā",
+    "confidence": "medium",
+    "candidates": [
+      "mālā",
+      "māla",
+      "malā",
+      "mala"
+    ]
+  },
+  "Anavamala": {
+    "reason": "rule_fallback",
+    "generated": "/ənəˈvəmələ/",
+    "original": "Aa-nuh-vuh-muh-luh",
+    "iast": "anavamala",
+    "confidence": "low",
+    "candidates": [
+      "anavamala"
+    ]
+  },
+  "Mayiyamala": {
+    "reason": "rule_fallback",
+    "generated": "/məjɪˈjəmələ/",
+    "original": "Maa-yee-yuh-muh-luh",
+    "iast": "mayiyamala",
+    "confidence": "low",
+    "candidates": [
+      "mayiyamala"
+    ]
+  },
+  "Karmamala": {
+    "reason": "rule_fallback",
+    "generated": "/kəɹˈməmələ/",
+    "original": "Kaar-muh-muh-luh",
+    "iast": "karmamala",
+    "confidence": "low",
+    "candidates": [
+      "karmamala"
+    ]
+  },
+  "Tantraloka": {
+    "reason": "rule_fallback",
+    "generated": "/təntɹəˈloːkə/",
+    "original": "Tun-traa-loh-kuh",
+    "iast": "tantraloka",
+    "confidence": "low",
+    "candidates": [
+      "tantraloka"
+    ]
+  },
+  "Paratrishika": {
+    "reason": "rule_fallback",
+    "generated": "/pəɹətˈɹɪʃɪkə/",
+    "original": "Puh-raa-tree-shi-kaa",
+    "iast": "paratriśika",
+    "confidence": "low",
+    "candidates": [
+      "paratriśika"
+    ]
+  },
+  "Ishvarapratyabhijna": {
+    "reason": "rule_fallback",
+    "generated": "/ɪʃvəɹəpɹətˈjəbɪɡjə/",
+    "original": "Eesh-vuh-ruh-prut-yuh-bi-gyaa",
+    "iast": "iśvarapratyabhijña",
+    "confidence": "low",
+    "candidates": [
+      "iśvarapratyabhijña"
+    ]
+  },
+  "Utpaladeva": {
+    "reason": "rule_fallback",
+    "generated": "/ʊtpələˈdeːvə/",
+    "original": "Oot-puh-luh-day-vuh",
+    "iast": "utpaladeva",
+    "confidence": "low",
+    "candidates": [
+      "utpaladeva"
+    ]
+  },
+  "Lakshmanagupta": {
+    "reason": "rule_fallback",
+    "generated": "/ləkʃmənəˈɡʊptə/",
+    "original": "Luk-shmuh-nuh-goop-tuh",
+    "iast": "lakṣmanagupta",
+    "confidence": "low",
+    "candidates": [
+      "lakṣmanagupta"
+    ]
+  },
+  "Sphuratta": {
+    "reason": "rule_fallback",
+    "generated": "/spʊˈɹəttə/",
+    "original": "Sfoo-rut-taa",
+    "iast": "sphuratta",
+    "confidence": "low",
+    "candidates": [
+      "sphuratta"
+    ]
+  },
+  "Vikasa": {
+    "reason": "ambiguous",
+    "generated": "/viːˈkɑːʃə/",
+    "original": "Vi-kaa-suh",
+    "iast": "vīkāśa",
+    "confidence": "medium",
+    "candidates": [
+      "vīkāśa",
+      "vikāśa",
+      "vikāsa",
+      "vikasā",
+      "vikasa"
+    ]
+  },
+  "Sankocha": {
+    "reason": "rule_fallback",
+    "generated": "/səŋˈkoːtʃə/",
+    "original": "Sun-koh-chuh",
+    "iast": "saṅkoca",
+    "confidence": "low",
+    "candidates": [
+      "saṅkoca"
+    ]
+  },
+  "Matrika": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːtɹɪkɑː/",
+    "original": "Maa-tri-kaa",
+    "iast": "mātrikā",
+    "confidence": "medium",
+    "candidates": [
+      "mātrikā",
+      "mātrika",
+      "matrika"
+    ]
+  },
+  "Mantravirya": {
+    "reason": "rule_fallback",
+    "generated": "/məntɹəˈvɪɹjə/",
+    "original": "Mun-truh-veer-yuh",
+    "iast": "mantravirya",
+    "confidence": "low",
+    "candidates": [
+      "mantravirya"
+    ]
+  },
+  "Khechari": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkheːtʃəɹɪ/",
+    "original": "Kay-chuh-ree",
+    "iast": "khecari",
+    "confidence": "low",
+    "candidates": [
+      "khecari"
+    ]
+  },
+  "Chidananda": {
+    "reason": "rule_fallback",
+    "generated": "/tʃɪdəˈnəndə/",
+    "original": "Chi-daa-nun-duh",
+    "iast": "cidananda",
+    "confidence": "low",
+    "candidates": [
+      "cidananda"
+    ]
+  },
+  "Hridaya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈhɹɪdəjə/",
+    "original": "Hri-duh-yuh",
+    "iast": "hridaya",
+    "confidence": "low",
+    "candidates": [
+      "hridaya"
+    ]
+  },
+  "Pratyabhijnahridaya": {
+    "reason": "rule_fallback",
+    "generated": "/pɹətjəbɪɡjəhˈɹɪdəjə/",
+    "original": "Prut-yuh-bi-gyaa-hri-duh-yuh",
+    "iast": "pratyabhijñahridaya",
+    "confidence": "low",
+    "candidates": [
+      "pratyabhijñahridaya"
+    ]
+  },
+  "Shaktipata": {
+    "reason": "rule_fallback",
+    "generated": "/ʃəkˈtɪpətə/",
+    "original": "Shuk-ti-paa-tuh",
+    "iast": "śaktipata",
+    "confidence": "low",
+    "candidates": [
+      "śaktipata"
+    ]
+  },
+  "Diksha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdɪkʃə/",
+    "original": "Deek-shaa",
+    "iast": "dikṣa",
+    "confidence": "low",
+    "candidates": [
+      "dikṣa"
+    ]
+  },
+  "Samavesha": {
+    "reason": "rule_fallback",
+    "generated": "/səməˈveːʃə/",
+    "original": "Suh-maa-vay-shuh",
+    "iast": "samaveśa",
+    "confidence": "low",
+    "candidates": [
+      "samaveśa"
+    ]
+  },
+  "Maheshvarya": {
+    "reason": "rule_fallback",
+    "generated": "/məheːʃˈvəɹjə/",
+    "original": "Maa-haysh-vur-yuh",
+    "iast": "maheśvarya",
+    "confidence": "low",
+    "candidates": [
+      "maheśvarya"
+    ]
+  },
+  "Kriya": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɹɪjɑː/",
+    "original": "Kri-yaa",
+    "iast": "kriyā",
+    "confidence": "medium",
+    "candidates": [
+      "kriyā",
+      "kriya"
+    ]
+  },
+  "Pratibha": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɹɑːtɪbɑː/",
+    "original": "Pruh-ti-baa",
+    "iast": "prātibhā",
+    "confidence": "medium",
+    "candidates": [
+      "prātibhā",
+      "prātibha",
+      "pratibhā",
+      "pratibha"
+    ]
+  },
+  "Srishti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsɹɪʃtɪ/",
+    "original": "Srish-ti",
+    "iast": "sriśti",
+    "confidence": "low",
+    "candidates": [
+      "sriśti"
+    ]
+  },
+  "Samhara": {
+    "reason": "ambiguous",
+    "generated": "/sɑːmˈhɑːɹə/",
+    "original": "Sum-haa-ruh",
+    "iast": "sāṃhāra",
+    "confidence": "medium",
+    "candidates": [
+      "sāṃhāra",
+      "saṃhāra",
+      "saṃhara",
+      "samhara"
+    ]
+  },
+  "Shrotra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɹoːtɹə/",
+    "original": "Shroht-ruh",
+    "iast": "śrotra",
+    "confidence": "low",
+    "candidates": [
+      "śrotra"
+    ]
+  },
+  "Chakshus": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəkʃʊs/",
+    "original": "Chuk-shoos",
+    "iast": "cakṣus",
+    "confidence": "low",
+    "candidates": [
+      "cakṣus"
+    ]
+  },
+  "Jihva": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒɪhvɑː/",
+    "original": "Jih-vaa",
+    "iast": "jihvā",
+    "confidence": "medium",
+    "candidates": [
+      "jihvā",
+      "jihva"
+    ]
+  },
+  "Ghrana": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡhɹɑːnɑː/",
+    "original": "Graa-nuh",
+    "iast": "ghrāṇā",
+    "confidence": "medium",
+    "candidates": [
+      "ghrāṇā",
+      "ghrāṇa",
+      "ghrana"
+    ]
+  },
+  "Vak": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːk/",
+    "original": "Vaak",
+    "iast": "vāk",
+    "confidence": "medium",
+    "candidates": [
+      "vāk",
+      "vak"
+    ]
+  },
+  "Pani": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːniː/",
+    "original": "Paa-ni",
+    "iast": "pāṇī",
+    "confidence": "medium",
+    "candidates": [
+      "pāṇī",
+      "pāṇi",
+      "paṇi",
+      "pani"
+    ]
+  },
+  "Pada": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːdə/",
+    "original": "Paa-duh",
+    "iast": "pāda",
+    "confidence": "medium",
+    "candidates": [
+      "pāda",
+      "pada"
+    ]
+  },
+  "Upastha": {
+    "reason": "ambiguous",
+    "generated": "/ʊˈpɑːstɑː/",
+    "original": "Oo-pus-tuh",
+    "iast": "upāsthā",
+    "confidence": "medium",
+    "candidates": [
+      "upāsthā",
+      "upasthā",
+      "upastha"
+    ]
+  },
+  "Trikona": {
+    "reason": "ambiguous",
+    "generated": "/tɹɪˈkoːnɑː/",
+    "original": "Tri-koh-nuh",
+    "iast": "trikoṇā",
+    "confidence": "medium",
+    "candidates": [
+      "trikoṇā",
+      "trikoṇa",
+      "trikona"
+    ]
+  },
+  "Shatkona": {
+    "reason": "rule_fallback",
+    "generated": "/ʃətˈkoːnə/",
+    "original": "Shut-koh-nuh",
+    "iast": "śatkona",
+    "confidence": "low",
+    "candidates": [
+      "śatkona"
+    ]
+  },
+  "Kameshvara": {
+    "reason": "rule_fallback",
+    "generated": "/kəˈmeːʃvəɹə/",
+    "original": "Kaa-may-shvuh-ruh",
+    "iast": "kameśvara",
+    "confidence": "low",
+    "candidates": [
+      "kameśvara"
+    ]
+  },
+  "Kameshvari": {
+    "reason": "rule_fallback",
+    "generated": "/kəˈmeːʃvəɹɪ/",
+    "original": "Kaa-may-shvuh-ree",
+    "iast": "kameśvari",
+    "confidence": "low",
+    "candidates": [
+      "kameśvari"
+    ]
+  },
+  "Panchadashi": {
+    "reason": "rule_fallback",
+    "generated": "/pənˈtʃədəʃɪ/",
+    "original": "Pun-chuh-duh-shee",
+    "iast": "pancadaśi",
+    "confidence": "low",
+    "candidates": [
+      "pancadaśi"
+    ]
+  },
+  "Shodashi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃoːdəʃɪ/",
+    "original": "Shoh-duh-shee",
+    "iast": "śodaśi",
+    "confidence": "low",
+    "candidates": [
+      "śodaśi"
+    ]
+  },
+  "Bala": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɑːlɑː/",
+    "original": "Baa-laa",
+    "iast": "bālā",
+    "confidence": "medium",
+    "candidates": [
+      "bālā",
+      "bāla",
+      "baLā",
+      "balā",
+      "bala"
+    ]
+  },
+  "Tara": {
+    "reason": "ambiguous",
+    "generated": "/ˈtɑːɹɑː/",
+    "original": "Taa-raa",
+    "iast": "tārā",
+    "confidence": "medium",
+    "candidates": [
+      "tārā",
+      "tāra",
+      "tara",
+      "ṭāra"
+    ]
+  },
+  "Chhinnamasta": {
+    "reason": "rule_fallback",
+    "generated": "/tʃhɪnnəˈməstə/",
+    "original": "Chin-nuh-mus-taa",
+    "iast": "chiṇṇamasta",
+    "confidence": "low",
+    "candidates": [
+      "chiṇṇamasta"
+    ]
+  },
+  "Bagalamukhi": {
+    "reason": "rule_fallback",
+    "generated": "/bəɡəˈləmʊkhɪ/",
+    "original": "Buh-guh-laa-moo-kee",
+    "iast": "bagalamukhi",
+    "confidence": "low",
+    "candidates": [
+      "bagalamukhi"
+    ]
+  },
+  "Kamala": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːməlɑː/",
+    "original": "Kuh-muh-laa",
+    "iast": "kāmalā",
+    "confidence": "medium",
+    "candidates": [
+      "kāmalā",
+      "kāmala",
+      "kamalā",
+      "kamala"
+    ]
+  },
+  "Matangi": {
+    "reason": "rule_fallback",
+    "generated": "/məˈtəŋɡɪ/",
+    "original": "Maa-tun-gee",
+    "iast": "mataṅgi",
+    "confidence": "low",
+    "candidates": [
+      "mataṅgi"
+    ]
+  },
+  "Bhuvaneshwari": {
+    "reason": "rule_fallback",
+    "generated": "/bʊvəˈneːʃvəɹɪ/",
+    "original": "Boo-vuh-nay-shvuh-ree",
+    "iast": "bhuvaneśvari",
+    "confidence": "low",
+    "candidates": [
+      "bhuvaneśvari"
+    ]
+  },
+  "Shailaputri": {
+    "reason": "rule_fallback",
+    "generated": "/ʃaɪləˈpʊtɹɪ/",
+    "original": "Shy-luh-poot-ree",
+    "iast": "śailaputri",
+    "confidence": "low",
+    "candidates": [
+      "śailaputri"
+    ]
+  },
+  "Brahmacharini": {
+    "reason": "rule_fallback",
+    "generated": "/bɹəhməˈtʃəɹɪnɪ/",
+    "original": "Bruh-muh-chaa-ri-nee",
+    "iast": "brahmacarini",
+    "confidence": "low",
+    "candidates": [
+      "brahmacarini"
+    ]
+  },
+  "Chandraghanta": {
+    "reason": "rule_fallback",
+    "generated": "/tʃəndɹəˈɡhəntə/",
+    "original": "Chun-druh-gun-taa",
+    "iast": "candraghanta",
+    "confidence": "low",
+    "candidates": [
+      "candraghanta"
+    ]
+  },
+  "Kushmanda": {
+    "reason": "rule_fallback",
+    "generated": "/kʊʃˈməndə/",
+    "original": "Koosh-maan-daa",
+    "iast": "kuśmanda",
+    "confidence": "low",
+    "candidates": [
+      "kuśmanda"
+    ]
+  },
+  "Skandamata": {
+    "reason": "rule_fallback",
+    "generated": "/skənˈdəmətə/",
+    "original": "Skun-duh-maa-taa",
+    "iast": "skandamata",
+    "confidence": "low",
+    "candidates": [
+      "skandamata"
+    ]
+  },
+  "Kalaratri": {
+    "reason": "ambiguous",
+    "generated": "/kɑːləˈɹɑːtɹiː/",
+    "original": "Kaa-luh-raat-ri",
+    "iast": "kālarātrī",
+    "confidence": "medium",
+    "candidates": [
+      "kālarātrī",
+      "kālarātri",
+      "kalaratri"
+    ]
+  },
+  "Archana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəɹtʃənə/",
+    "original": "Ur-chuh-naa",
+    "iast": "arcana",
+    "confidence": "low",
+    "candidates": [
+      "arcana"
+    ]
+  },
+  "Kavacha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkəvətʃə/",
+    "original": "Kuh-vuh-chuh",
+    "iast": "kavaca",
+    "confidence": "low",
+    "candidates": [
+      "kavaca"
+    ]
+  },
+  "Shishya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɪʃjə/",
+    "original": "Shish-yuh",
+    "iast": "śiśya",
+    "confidence": "low",
+    "candidates": [
+      "śiśya"
+    ]
+  },
+  "Bija": {
+    "reason": "ambiguous",
+    "generated": "/ˈbiːdʒɑː/",
+    "original": "Bee-juh",
+    "iast": "bījā",
+    "confidence": "medium",
+    "candidates": [
+      "bījā",
+      "bīja",
+      "bija"
+    ]
+  },
+  "Bijakshara": {
+    "reason": "rule_fallback",
+    "generated": "/bɪˈdʒəkʃəɹə/",
+    "original": "Bee-jaak-shuh-ruh",
+    "iast": "bijakṣara",
+    "confidence": "low",
+    "candidates": [
+      "bijakṣara"
+    ]
+  },
+  "Shatchakra": {
+    "reason": "rule_fallback",
+    "generated": "/ʃətˈtʃəkɹə/",
+    "original": "Shut-chuk-ruh",
+    "iast": "śatcakra",
+    "confidence": "low",
+    "candidates": [
+      "śatcakra"
+    ]
+  },
+  "Samaya": {
+    "reason": "ambiguous",
+    "generated": "/ʃəˈmɑːjə/",
+    "original": "Suh-muh-yuh",
+    "iast": "śamāya",
+    "confidence": "medium",
+    "candidates": [
+      "śamāya",
+      "sāmaya",
+      "samāyā",
+      "samāya",
+      "samayā",
+      "samaya"
+    ]
+  },
+  "Panchamakara": {
+    "reason": "rule_fallback",
+    "generated": "/pəntʃəˈməkəɹə/",
+    "original": "Pun-chuh-muh-kaa-ruh",
+    "iast": "pancamakara",
+    "confidence": "low",
+    "candidates": [
+      "pancamakara"
+    ]
+  },
+  "Shrim": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɹiːm/",
+    "original": "Shreem",
+    "iast": "śrīm",
+    "confidence": "low",
+    "candidates": [
+      "śrīm"
+    ]
+  },
+  "Klim": {
+    "reason": "rule_fallback",
+    "generated": "/ˈklɪm/",
+    "original": "Kleem",
+    "iast": "klim",
+    "confidence": "low",
+    "candidates": [
+      "klim"
+    ]
+  },
+  "Krim": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkɹɪm/",
+    "original": "Kreem",
+    "iast": "krim",
+    "confidence": "low",
+    "candidates": [
+      "krim"
+    ]
+  },
+  "Aim": {
+    "reason": "rule_fallback",
+    "generated": "/ˈaɪm/",
+    "original": "Ime",
+    "iast": "aim",
+    "confidence": "low",
+    "candidates": [
+      "aim"
+    ]
+  },
+  "Dum": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdʊm/",
+    "original": "Doom",
+    "iast": "dum",
+    "confidence": "low",
+    "candidates": [
+      "dum"
+    ]
+  },
+  "Hum": {
+    "reason": "ambiguous",
+    "generated": "/ˈhuːm/",
+    "original": "Hoom",
+    "iast": "hūm",
+    "confidence": "medium",
+    "candidates": [
+      "hūm",
+      "huṃ",
+      "hum"
+    ]
+  },
+  "Phat": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːt/",
+    "original": "Phut",
+    "iast": "phāṭ",
+    "confidence": "medium",
+    "candidates": [
+      "phāṭ",
+      "phat",
+      "phaṭ"
+    ]
+  },
+  "Vashat": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvəʃət/",
+    "original": "Vuh-shut",
+    "iast": "vaśat",
+    "confidence": "low",
+    "candidates": [
+      "vaśat"
+    ]
+  },
+  "Gam": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡɑːm/",
+    "original": "Gum",
+    "iast": "gāṃ",
+    "confidence": "medium",
+    "candidates": [
+      "gāṃ",
+      "gam"
+    ]
+  },
+  "Ishana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈɪʃənə/",
+    "original": "Ee-shaa-nuh",
+    "iast": "iśana",
+    "confidence": "low",
+    "candidates": [
+      "iśana"
+    ]
+  },
+  "Tatpurusha": {
+    "reason": "rule_fallback",
+    "generated": "/tətˈpʊɹʊʃə/",
+    "original": "Tut-poo-roo-shuh",
+    "iast": "tatpuruśa",
+    "confidence": "low",
+    "candidates": [
+      "tatpuruśa"
+    ]
+  },
+  "Sadyojata": {
+    "reason": "ambiguous",
+    "generated": "/sədjoːˈdʒɑːtɑː/",
+    "original": "Sud-yoh-jaa-tuh",
+    "iast": "sadyojātā",
+    "confidence": "medium",
+    "candidates": [
+      "sadyojātā",
+      "sadyojāta",
+      "sadyojata"
+    ]
+  },
+  "Panchanana": {
+    "reason": "rule_fallback",
+    "generated": "/pənˈtʃənənə/",
+    "original": "Pun-chaa-nuh-nuh",
+    "iast": "pancanana",
+    "confidence": "low",
+    "candidates": [
+      "pancanana"
+    ]
+  },
+  "Panchabrahma": {
+    "reason": "rule_fallback",
+    "generated": "/pəntʃəbˈɹəhmə/",
+    "original": "Pun-chuh-bruh-muh",
+    "iast": "pancabrahma",
+    "confidence": "low",
+    "candidates": [
+      "pancabrahma"
+    ]
+  },
+  "Sharva": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəɹvə/",
+    "original": "Shur-vuh",
+    "iast": "śarva",
+    "confidence": "low",
+    "candidates": [
+      "śarva"
+    ]
+  },
+  "Bhava": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɑːvə/",
+    "original": "Buh-vuh",
+    "iast": "bhāva",
+    "confidence": "medium",
+    "candidates": [
+      "bhāva",
+      "bhavā",
+      "bhava"
+    ]
+  },
+  "Ugra": {
+    "reason": "ambiguous",
+    "generated": "/ˈʊɡɹɑː/",
+    "original": "Oog-ruh",
+    "iast": "ugrā",
+    "confidence": "medium",
+    "candidates": [
+      "ugrā",
+      "ugra"
+    ]
+  },
+  "Hara": {
+    "reason": "ambiguous",
+    "generated": "/ˈhɑːɹɑː/",
+    "original": "Huh-ruh",
+    "iast": "hārā",
+    "confidence": "medium",
+    "candidates": [
+      "hārā",
+      "hāra",
+      "hara"
+    ]
+  },
+  "Maheshwara": {
+    "reason": "rule_fallback",
+    "generated": "/məˈheːʃvəɹə/",
+    "original": "Muh-haysh-vuh-ruh",
+    "iast": "maheśvara",
+    "confidence": "low",
+    "candidates": [
+      "maheśvara"
+    ]
+  },
+  "Parameshwara": {
+    "reason": "rule_fallback",
+    "generated": "/pəɹəˈmeːʃvəɹə/",
+    "original": "Puh-ruh-maysh-vuh-ruh",
+    "iast": "parameśvara",
+    "confidence": "low",
+    "candidates": [
+      "parameśvara"
+    ]
+  },
+  "Sarveshwara": {
+    "reason": "rule_fallback",
+    "generated": "/səɹˈveːʃvəɹə/",
+    "original": "Sur-vaysh-vuh-ruh",
+    "iast": "sarveśvara",
+    "confidence": "low",
+    "candidates": [
+      "sarveśvara"
+    ]
+  },
+  "Jagadisha": {
+    "reason": "rule_fallback",
+    "generated": "/dʒəˈɡədɪʃə/",
+    "original": "Juh-guh-dee-shuh",
+    "iast": "jagadiśa",
+    "confidence": "low",
+    "candidates": [
+      "jagadiśa"
+    ]
+  },
+  "Kritivasa": {
+    "reason": "rule_fallback",
+    "generated": "/kɹɪˈtɪvəsə/",
+    "original": "Krit-ti-vaa-suh",
+    "iast": "kritivasa",
+    "confidence": "low",
+    "candidates": [
+      "kritivasa"
+    ]
+  },
+  "Kalantaka": {
+    "reason": "ambiguous",
+    "generated": "/kɑːˈlɑːntəkə/",
+    "original": "Kaa-laan-tuh-kuh",
+    "iast": "kālāntaka",
+    "confidence": "medium",
+    "candidates": [
+      "kālāntaka",
+      "kalantaka"
+    ]
+  },
+  "Bhikshatana": {
+    "reason": "rule_fallback",
+    "generated": "/bɪˈkʃətənə/",
+    "original": "Bik-shaa-tuh-nuh",
+    "iast": "bhikṣatana",
+    "confidence": "low",
+    "candidates": [
+      "bhikṣatana"
+    ]
+  },
+  "Lingodbhava": {
+    "reason": "rule_fallback",
+    "generated": "/lɪŋˈɡoːdbəvə/",
+    "original": "Ling-gohd-buh-vuh",
+    "iast": "liṅgodbhava",
+    "confidence": "low",
+    "candidates": [
+      "liṅgodbhava"
+    ]
+  },
+  "Somaskanda": {
+    "reason": "rule_fallback",
+    "generated": "/soːməsˈkəndə/",
+    "original": "Soh-maas-kun-duh",
+    "iast": "somaskanda",
+    "confidence": "low",
+    "candidates": [
+      "somaskanda"
+    ]
+  },
+  "Virupaksha": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈɹʊpəkʃə/",
+    "original": "Vi-roo-paak-shuh",
+    "iast": "virupakṣa",
+    "confidence": "low",
+    "candidates": [
+      "virupakṣa"
+    ]
+  },
+  "Vishalaksha": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈʃələkʃə/",
+    "original": "Vi-shaa-laak-shuh",
+    "iast": "viśalakṣa",
+    "confidence": "low",
+    "candidates": [
+      "viśalakṣa"
+    ]
+  },
+  "Trinetra": {
+    "reason": "ambiguous",
+    "generated": "/tɹɪˈneːtɹɑː/",
+    "original": "Tri-nay-truh",
+    "iast": "trinetrā",
+    "confidence": "medium",
+    "candidates": [
+      "trinetrā",
+      "trinetra"
+    ]
+  },
+  "Vyomakesha": {
+    "reason": "rule_fallback",
+    "generated": "/vjoːməˈkeːʃə/",
+    "original": "Vyoh-muh-kay-shuh",
+    "iast": "vyomakeśa",
+    "confidence": "low",
+    "candidates": [
+      "vyomakeśa"
+    ]
+  },
+  "Gaurishankara": {
+    "reason": "rule_fallback",
+    "generated": "/ɡaʊɹɪˈʃəŋkəɹə/",
+    "original": "Gow-ree-shun-kuh-ruh",
+    "iast": "gauriśaṅkara",
+    "confidence": "low",
+    "candidates": [
+      "gauriśaṅkara"
+    ]
+  },
+  "Umamaheshwara": {
+    "reason": "rule_fallback",
+    "generated": "/ʊməməˈheːʃvəɹə/",
+    "original": "Oo-maa-muh-haysh-vuh-ruh",
+    "iast": "umamaheśvara",
+    "confidence": "low",
+    "candidates": [
+      "umamaheśvara"
+    ]
+  },
+  "Pashupata": {
+    "reason": "rule_fallback",
+    "generated": "/pəˈʃʊpətə/",
+    "original": "Paa-shoo-puh-tuh",
+    "iast": "paśupata",
+    "confidence": "low",
+    "candidates": [
+      "paśupata"
+    ]
+  },
+  "Lakulisha": {
+    "reason": "rule_fallback",
+    "generated": "/ləˈkʊlɪʃə/",
+    "original": "Luh-koo-lee-shuh",
+    "iast": "lakuliśa",
+    "confidence": "low",
+    "candidates": [
+      "lakuliśa"
+    ]
+  },
+  "Kapalika": {
+    "reason": "ambiguous",
+    "generated": "/kɑːˈpɑːlɪkə/",
+    "original": "Kaa-paa-li-kuh",
+    "iast": "kāpālika",
+    "confidence": "medium",
+    "candidates": [
+      "kāpālika",
+      "kapālikā",
+      "kapalika"
+    ]
+  },
+  "Virashaiva": {
+    "reason": "rule_fallback",
+    "generated": "/vɪɹəˈʃaɪvə/",
+    "original": "Vee-ruh-shy-vuh",
+    "iast": "viraśaiva",
+    "confidence": "low",
+    "candidates": [
+      "viraśaiva"
+    ]
+  },
+  "Lingayat": {
+    "reason": "rule_fallback",
+    "generated": "/ˈlɪŋɡəjət/",
+    "original": "Ling-gaa-yut",
+    "iast": "liṅgayat",
+    "confidence": "low",
+    "candidates": [
+      "liṅgayat"
+    ]
+  },
+  "Basava": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbəsəvə/",
+    "original": "Buh-suh-vuh",
+    "iast": "basava",
+    "confidence": "low",
+    "candidates": [
+      "basava"
+    ]
+  },
+  "Allama": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəlləmə/",
+    "original": "Ul-luh-muh",
+    "iast": "allama",
+    "confidence": "low",
+    "candidates": [
+      "allama"
+    ]
+  },
+  "Pati": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːtɪ/",
+    "original": "Puh-ti",
+    "iast": "pāti",
+    "confidence": "medium",
+    "candidates": [
+      "pāti",
+      "pāṭī",
+      "pati",
+      "paṭī",
+      "paṭi"
+    ]
+  },
+  "Pashu": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpəʃʊ/",
+    "original": "Puh-shoo",
+    "iast": "paśu",
+    "confidence": "low",
+    "candidates": [
+      "paśu"
+    ]
+  },
+  "Pasha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpəʃə/",
+    "original": "Paa-shuh",
+    "iast": "paśa",
+    "confidence": "low",
+    "candidates": [
+      "paśa"
+    ]
+  },
+  "Charya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəɹjə/",
+    "original": "Chur-yaa",
+    "iast": "carya",
+    "confidence": "low",
+    "candidates": [
+      "carya"
+    ]
+  },
+  "Sakala": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃɑːkələ/",
+    "original": "Suh-kuh-luh",
+    "iast": "śākala",
+    "confidence": "medium",
+    "candidates": [
+      "śākala",
+      "śakala",
+      "sākala",
+      "sakāla",
+      "sakala"
+    ]
+  },
+  "Nishkala": {
+    "reason": "rule_fallback",
+    "generated": "/ˈnɪʃkələ/",
+    "original": "Nish-kuh-luh",
+    "iast": "niśkala",
+    "confidence": "low",
+    "candidates": [
+      "niśkala"
+    ]
+  },
+  "Chidambaram": {
+    "reason": "rule_fallback",
+    "generated": "/tʃɪˈdəmbəɹəm/",
+    "original": "Chi-dum-buh-rum",
+    "iast": "cidambaram",
+    "confidence": "low",
+    "candidates": [
+      "cidambaram"
+    ]
+  },
+  "Appar": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəppəɹ/",
+    "original": "Up-pur",
+    "iast": "appar",
+    "confidence": "low",
+    "candidates": [
+      "appar"
+    ]
+  },
+  "Sambandar": {
+    "reason": "rule_fallback",
+    "generated": "/səmˈbəndəɹ/",
+    "original": "Sum-bun-dur",
+    "iast": "sambandar",
+    "confidence": "low",
+    "candidates": [
+      "sambandar"
+    ]
+  },
+  "Sundarar": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsʊndəɹəɹ/",
+    "original": "Soon-duh-rur",
+    "iast": "sundarar",
+    "confidence": "low",
+    "candidates": [
+      "sundarar"
+    ]
+  },
+  "Manikkavacakar": {
+    "reason": "rule_fallback",
+    "generated": "/mənɪkkəˈvətʃəkəɹ/",
+    "original": "Maa-nik-kuh-vaa-chuh-kur",
+    "iast": "manikkavacakar",
+    "confidence": "low",
+    "candidates": [
+      "manikkavacakar"
+    ]
+  },
+  "Tirumular": {
+    "reason": "rule_fallback",
+    "generated": "/tɪˈɹʊmʊləɹ/",
+    "original": "Ti-roo-moo-lur",
+    "iast": "tirumular",
+    "confidence": "low",
+    "candidates": [
+      "tirumular"
+    ]
+  },
+  "Tirumantiram": {
+    "reason": "rule_fallback",
+    "generated": "/tɪɹʊˈməntɪɹəm/",
+    "original": "Ti-roo-mun-ti-rum",
+    "iast": "tirumantiram",
+    "confidence": "low",
+    "candidates": [
+      "tirumantiram"
+    ]
+  },
+  "Tevaram": {
+    "reason": "rule_fallback",
+    "generated": "/ˈteːvəɹəm/",
+    "original": "Tay-vaa-rum",
+    "iast": "tevaram",
+    "confidence": "low",
+    "candidates": [
+      "tevaram"
+    ]
+  },
+  "Tiruvasagam": {
+    "reason": "rule_fallback",
+    "generated": "/tɪɹʊˈvəsəɡəm/",
+    "original": "Ti-roo-vaa-suh-gum",
+    "iast": "tiruvasagam",
+    "confidence": "low",
+    "candidates": [
+      "tiruvasagam"
+    ]
+  },
+  "Kashikapuri": {
+    "reason": "rule_fallback",
+    "generated": "/kəʃɪˈkəpʊɹɪ/",
+    "original": "Kaa-shi-kaa-poo-ree",
+    "iast": "kaśikapuri",
+    "confidence": "low",
+    "candidates": [
+      "kaśikapuri"
+    ]
+  },
+  "Bhaje": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbədʒeː/",
+    "original": "Buh-jay",
+    "iast": "bhaje",
+    "confidence": "low",
+    "candidates": [
+      "bhaje"
+    ]
+  },
+  "Pavana": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːvənə/",
+    "original": "Paa-vuh-nuh",
+    "iast": "pāvana",
+    "confidence": "medium",
+    "candidates": [
+      "pāvana",
+      "pavana"
+    ]
+  },
+  "Indushekhara": {
+    "reason": "rule_fallback",
+    "generated": "/ɪndʊˈʃeːkhəɹə/",
+    "original": "In-doo-shay-kuh-ruh",
+    "iast": "induśekhara",
+    "confidence": "low",
+    "candidates": [
+      "induśekhara"
+    ]
+  },
+  "Shekhara": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃeːkhəɹə/",
+    "original": "Shay-kuh-ruh",
+    "iast": "śekhara",
+    "confidence": "low",
+    "candidates": [
+      "śekhara"
+    ]
+  },
+  "Kripakara": {
+    "reason": "rule_fallback",
+    "generated": "/kɹɪˈpəkəɹə/",
+    "original": "Kri-paa-kuh-ruh",
+    "iast": "kripakara",
+    "confidence": "low",
+    "candidates": [
+      "kripakara"
+    ]
+  },
+  "Yogivrinda": {
+    "reason": "rule_fallback",
+    "generated": "/joːɡɪvˈɹɪndə/",
+    "original": "Yoh-gi-vrin-duh",
+    "iast": "yogivrinda",
+    "confidence": "low",
+    "candidates": [
+      "yogivrinda"
+    ]
+  },
+  "Vrinda": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvɹɪndə/",
+    "original": "Vrin-duh",
+    "iast": "vrinda",
+    "confidence": "low",
+    "candidates": [
+      "vrinda"
+    ]
+  },
+  "Bhanukoti": {
+    "reason": "rule_fallback",
+    "generated": "/bənʊˈkoːtɪ/",
+    "original": "Baa-noo-koh-ti",
+    "iast": "bhanukoti",
+    "confidence": "low",
+    "candidates": [
+      "bhanukoti"
+    ]
+  },
+  "Koti": {
+    "reason": "ambiguous",
+    "generated": "/ˈkoːtiː/",
+    "original": "Koh-ti",
+    "iast": "koṭī",
+    "confidence": "medium",
+    "candidates": [
+      "koṭī",
+      "koṭi",
+      "koti"
+    ]
+  },
+  "Taraka": {
+    "reason": "ambiguous",
+    "generated": "/ˈtɑːɹəkɑː/",
+    "original": "Taa-ruh-kuh",
+    "iast": "tārakā",
+    "confidence": "medium",
+    "candidates": [
+      "tārakā",
+      "tāraka",
+      "taraka"
+    ]
+  },
+  "Ipsitartha": {
+    "reason": "rule_fallback",
+    "generated": "/ɪpsɪˈtəɹtə/",
+    "original": "Eep-si-taar-tuh",
+    "iast": "ipsitartha",
+    "confidence": "low",
+    "candidates": [
+      "ipsitartha"
+    ]
+  },
+  "Ambujaksha": {
+    "reason": "rule_fallback",
+    "generated": "/əmˈbʊdʒəkʃə/",
+    "original": "Um-boo-jaak-shuh",
+    "iast": "ambujakṣa",
+    "confidence": "low",
+    "candidates": [
+      "ambujakṣa"
+    ]
+  },
+  "Aksha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəkʃə/",
+    "original": "Uk-shuh",
+    "iast": "akṣa",
+    "confidence": "low",
+    "candidates": [
+      "akṣa"
+    ]
+  },
+  "Shula": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃʊlə/",
+    "original": "Shoo-luh",
+    "iast": "śula",
+    "confidence": "low",
+    "candidates": [
+      "śula"
+    ]
+  },
+  "Tanka": {
+    "reason": "ambiguous",
+    "generated": "/ˈtəŋkə/",
+    "original": "Tun-kuh",
+    "iast": "taṅka",
+    "confidence": "medium",
+    "candidates": [
+      "taṅka",
+      "ṭāṅka",
+      "ṭaṅkā",
+      "ṭaṅka"
+    ]
+  },
+  "Danda": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɑːndɑː/",
+    "original": "Dun-duh",
+    "iast": "dāṇḍā",
+    "confidence": "medium",
+    "candidates": [
+      "dāṇḍā",
+      "dāṇḍa",
+      "daṇḍā",
+      "daṇḍa",
+      "danda"
+    ]
+  },
+  "Shyama": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃjəmə/",
+    "original": "Shyaa-muh",
+    "iast": "śyama",
+    "confidence": "low",
+    "candidates": [
+      "śyama"
+    ]
+  },
+  "Kaya": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːjə/",
+    "original": "Kaa-yuh",
+    "iast": "kāya",
+    "confidence": "medium",
+    "candidates": [
+      "kāya",
+      "kayā",
+      "kaya"
+    ]
+  },
+  "Vikrama": {
+    "reason": "ambiguous",
+    "generated": "/vɪkˈɹɑːmə/",
+    "original": "Vik-ruh-muh",
+    "iast": "vikrāma",
+    "confidence": "medium",
+    "candidates": [
+      "vikrāma",
+      "vikrama"
+    ]
+  },
+  "Prabhu": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɹəbuː/",
+    "original": "Pruh-boo",
+    "iast": "prabhū",
+    "confidence": "medium",
+    "candidates": [
+      "prabhū",
+      "prabhu"
+    ]
+  },
+  "Vichitra": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈtʃɪtɹə/",
+    "original": "Vi-chit-ruh",
+    "iast": "vicitra",
+    "confidence": "low",
+    "candidates": [
+      "vicitra"
+    ]
+  },
+  "Priya": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɹɪjɑː/",
+    "original": "Pri-yuh",
+    "iast": "priyā",
+    "confidence": "medium",
+    "candidates": [
+      "priyā",
+      "priya"
+    ]
+  },
+  "Prashasta": {
+    "reason": "rule_fallback",
+    "generated": "/pɹəˈʃəstə/",
+    "original": "Pruh-shus-tuh",
+    "iast": "praśasta",
+    "confidence": "low",
+    "candidates": [
+      "praśasta"
+    ]
+  },
+  "Charu": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəɹʊ/",
+    "original": "Chaa-roo",
+    "iast": "caru",
+    "confidence": "low",
+    "candidates": [
+      "caru"
+    ]
+  },
+  "Vigraha": {
+    "reason": "ambiguous",
+    "generated": "/vɪɡˈɹɑːhə/",
+    "original": "Vig-ruh-huh",
+    "iast": "vigrāha",
+    "confidence": "medium",
+    "candidates": [
+      "vigrāha",
+      "vigraha"
+    ]
+  },
+  "Samasta": {
+    "reason": "ambiguous",
+    "generated": "/sɑːˈməstə/",
+    "original": "Suh-mus-tuh",
+    "iast": "sāmasta",
+    "confidence": "medium",
+    "candidates": [
+      "sāmasta",
+      "samasta"
+    ]
+  },
+  "Manojna": {
+    "reason": "ambiguous",
+    "generated": "/məˈnoːɡjɑː/",
+    "original": "Muh-nohg-yuh",
+    "iast": "manojñā",
+    "confidence": "medium",
+    "candidates": [
+      "manojñā",
+      "manojña"
+    ]
+  },
+  "Hema": {
+    "reason": "ambiguous",
+    "generated": "/ˈheːmɑː/",
+    "original": "Hay-muh",
+    "iast": "hemā",
+    "confidence": "medium",
+    "candidates": [
+      "hemā",
+      "hema"
+    ]
+  },
+  "Kinkini": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɪŋkɪniː/",
+    "original": "Kin-ki-nee",
+    "iast": "kiṅkiṇī",
+    "confidence": "medium",
+    "candidates": [
+      "kiṅkiṇī",
+      "kiṅkiṇi",
+      "kiṅkini"
+    ]
+  },
+  "Kati": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːtɪ/",
+    "original": "Kuh-ti",
+    "iast": "kāti",
+    "confidence": "medium",
+    "candidates": [
+      "kāti",
+      "kati",
+      "kaṭī",
+      "kaṭi"
+    ]
+  },
+  "Setu": {
+    "reason": "ambiguous",
+    "generated": "/ˈseːtʊ/",
+    "original": "Say-too",
+    "iast": "setu",
+    "confidence": "medium",
+    "candidates": [
+      "setu",
+      "seṭu"
+    ]
+  },
+  "Palaka": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːləkə/",
+    "original": "Paa-luh-kuh",
+    "iast": "pālaka",
+    "confidence": "medium",
+    "candidates": [
+      "pālaka",
+      "palāka",
+      "palaka"
+    ]
+  },
+  "Adharma": {
+    "reason": "ambiguous",
+    "generated": "/əˈdəɹmɑː/",
+    "original": "Uh-dur-muh",
+    "iast": "adharmā",
+    "confidence": "medium",
+    "candidates": [
+      "adharmā",
+      "adharma"
+    ]
+  },
+  "Marga": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːɹɡə/",
+    "original": "Maar-guh",
+    "iast": "mārga",
+    "confidence": "medium",
+    "candidates": [
+      "mārga",
+      "marga"
+    ]
+  },
+  "Nashaka": {
+    "reason": "rule_fallback",
+    "generated": "/ˈnəʃəkə/",
+    "original": "Naa-shuh-kuh",
+    "iast": "naśaka",
+    "confidence": "low",
+    "candidates": [
+      "naśaka"
+    ]
+  },
+  "Mochaka": {
+    "reason": "rule_fallback",
+    "generated": "/ˈmoːtʃəkə/",
+    "original": "Moh-chuh-kuh",
+    "iast": "mocaka",
+    "confidence": "low",
+    "candidates": [
+      "mocaka"
+    ]
+  },
+  "Vibhu": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɪbuː/",
+    "original": "Vi-boo",
+    "iast": "vibhū",
+    "confidence": "medium",
+    "candidates": [
+      "vibhū",
+      "vibhu"
+    ]
+  },
+  "Shesha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃeːʃə/",
+    "original": "Shay-shuh",
+    "iast": "śeśa",
+    "confidence": "low",
+    "candidates": [
+      "śeśa"
+    ]
+  },
+  "Shobhita": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃoːbɪtə/",
+    "original": "Shoh-bi-tuh",
+    "iast": "śobhita",
+    "confidence": "low",
+    "candidates": [
+      "śobhita"
+    ]
+  },
+  "Anga": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːŋɡə/",
+    "original": "Un-guh",
+    "iast": "āṅga",
+    "confidence": "medium",
+    "candidates": [
+      "āṅga",
+      "aṅga"
+    ]
+  },
+  "Ratna": {
+    "reason": "ambiguous",
+    "generated": "/ˈɹɑːtnə/",
+    "original": "Rut-nuh",
+    "iast": "rātna",
+    "confidence": "medium",
+    "candidates": [
+      "rātna",
+      "ratna"
+    ]
+  },
+  "Paduka": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːdʊkɑː/",
+    "original": "Paa-doo-kaa",
+    "iast": "pādukā",
+    "confidence": "medium",
+    "candidates": [
+      "pādukā",
+      "pāduka",
+      "paduka"
+    ]
+  },
+  "Ishta": {
+    "reason": "rule_fallback",
+    "generated": "/ˈɪʃtə/",
+    "original": "Ish-tuh",
+    "iast": "iśta",
+    "confidence": "low",
+    "candidates": [
+      "iśta"
+    ]
+  },
+  "Niranjana": {
+    "reason": "ambiguous",
+    "generated": "/nɪˈɹəndʒənɑː/",
+    "original": "Ni-run-juh-nuh",
+    "iast": "nirañjanā",
+    "confidence": "medium",
+    "candidates": [
+      "nirañjanā",
+      "nirañjana",
+      "niranjana"
+    ]
+  },
+  "Mrityu": {
+    "reason": "rule_fallback",
+    "generated": "/ˈmɹɪtjʊ/",
+    "original": "Mrit-yoo",
+    "iast": "mrityu",
+    "confidence": "low",
+    "candidates": [
+      "mrityu"
+    ]
+  },
+  "Karala": {
+    "reason": "ambiguous",
+    "generated": "/kəˈɹɑːlɑː/",
+    "original": "Kuh-raa-luh",
+    "iast": "karālā",
+    "confidence": "medium",
+    "candidates": [
+      "karālā",
+      "karāla",
+      "karala"
+    ]
+  },
+  "Damshtra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdəmʃtɹə/",
+    "original": "Dumsh-truh",
+    "iast": "damśtra",
+    "confidence": "low",
+    "candidates": [
+      "damśtra"
+    ]
+  },
+  "Bhushana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbʊʃənə/",
+    "original": "Boo-shuh-nuh",
+    "iast": "bhuśana",
+    "confidence": "low",
+    "candidates": [
+      "bhuśana"
+    ]
+  },
+  "Santati": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsəntətɪ/",
+    "original": "Sun-tuh-ti",
+    "iast": "santati",
+    "confidence": "low",
+    "candidates": [
+      "santati"
+    ]
+  },
+  "Drishti": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdɹɪʃtɪ/",
+    "original": "Drish-ti",
+    "iast": "driśti",
+    "confidence": "low",
+    "candidates": [
+      "driśti"
+    ]
+  },
+  "Drishtipata": {
+    "reason": "rule_fallback",
+    "generated": "/dɹɪʃˈtɪpətə/",
+    "original": "Drish-ti-paa-tuh",
+    "iast": "driśtipata",
+    "confidence": "low",
+    "candidates": [
+      "driśtipata"
+    ]
+  },
+  "Nashta": {
+    "reason": "rule_fallback",
+    "generated": "/ˈnəʃtə/",
+    "original": "Nush-tuh",
+    "iast": "naśta",
+    "confidence": "low",
+    "candidates": [
+      "naśta"
+    ]
+  },
+  "Papa": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːpɑː/",
+    "original": "Paa-puh",
+    "iast": "pāpā",
+    "confidence": "medium",
+    "candidates": [
+      "pāpā",
+      "pāpa",
+      "papa"
+    ]
+  },
+  "Shasana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəsənə/",
+    "original": "Shaa-suh-nuh",
+    "iast": "śasana",
+    "confidence": "low",
+    "candidates": [
+      "śasana"
+    ]
+  },
+  "Ashtasiddhi": {
+    "reason": "rule_fallback",
+    "generated": "/əʃtəˈsɪddɪ/",
+    "original": "Ush-tuh-sid-di",
+    "iast": "aśtasiddhi",
+    "confidence": "low",
+    "candidates": [
+      "aśtasiddhi"
+    ]
+  },
+  "Malika": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːlɪkɑː/",
+    "original": "Maa-li-kaa",
+    "iast": "mālikā",
+    "confidence": "medium",
+    "candidates": [
+      "mālikā",
+      "mālika",
+      "malika"
+    ]
+  },
+  "Bhutasangha": {
+    "reason": "rule_fallback",
+    "generated": "/bʊtəˈsəŋɡhə/",
+    "original": "Boo-tuh-sun-guh",
+    "iast": "bhutasaṅgha",
+    "confidence": "low",
+    "candidates": [
+      "bhutasaṅgha"
+    ]
+  },
+  "Sangha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsəŋɡhə/",
+    "original": "Sun-guh",
+    "iast": "saṅgha",
+    "confidence": "low",
+    "candidates": [
+      "saṅgha"
+    ]
+  },
+  "Nayaka": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːjəkə/",
+    "original": "Naa-yuh-kuh",
+    "iast": "nāyaka",
+    "confidence": "medium",
+    "candidates": [
+      "nāyaka",
+      "nayaka"
+    ]
+  },
+  "Vishala": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvɪʃələ/",
+    "original": "Vi-shaa-luh",
+    "iast": "viśala",
+    "confidence": "low",
+    "candidates": [
+      "viśala"
+    ]
+  },
+  "Kashivasa": {
+    "reason": "rule_fallback",
+    "generated": "/kəˈʃɪvəsə/",
+    "original": "Kaa-shee-vaa-suh",
+    "iast": "kaśivasa",
+    "confidence": "low",
+    "candidates": [
+      "kaśivasa"
+    ]
+  },
+  "Punya": {
+    "reason": "ambiguous",
+    "generated": "/ˈpʊnjɑː/",
+    "original": "Poon-yuh",
+    "iast": "puṇyā",
+    "confidence": "medium",
+    "candidates": [
+      "puṇyā",
+      "puṇya",
+      "puña"
+    ]
+  },
+  "Shodhaka": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃoːdəkə/",
+    "original": "Shoh-duh-kuh",
+    "iast": "śodhaka",
+    "confidence": "low",
+    "candidates": [
+      "śodhaka"
+    ]
+  },
+  "Manohara": {
+    "reason": "ambiguous",
+    "generated": "/məˈnoːhəɹɑː/",
+    "original": "Muh-noh-huh-ruh",
+    "iast": "manoharā",
+    "confidence": "medium",
+    "candidates": [
+      "manoharā",
+      "manohara"
+    ]
+  },
+  "Shoka": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃoːkə/",
+    "original": "Shoh-kuh",
+    "iast": "śoka",
+    "confidence": "low",
+    "candidates": [
+      "śoka"
+    ]
+  },
+  "Tapa": {
+    "reason": "ambiguous",
+    "generated": "/ˈtɑːpə/",
+    "original": "Taa-puh",
+    "iast": "tāpa",
+    "confidence": "medium",
+    "candidates": [
+      "tāpa",
+      "tapā",
+      "tapa"
+    ]
+  },
+  "Prayanti": {
+    "reason": "rule_fallback",
+    "generated": "/pɹəˈjəntɪ/",
+    "original": "Pruh-yaan-ti",
+    "iast": "prayanti",
+    "confidence": "low",
+    "candidates": [
+      "prayanti"
+    ]
+  },
+  "Sannidhi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsənnɪdɪ/",
+    "original": "Sun-ni-di",
+    "iast": "saṇṇidhi",
+    "confidence": "low",
+    "candidates": [
+      "saṇṇidhi"
+    ]
+  },
+  "Nara": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːɹə/",
+    "original": "Nuh-ruh",
+    "iast": "nāra",
+    "confidence": "medium",
+    "candidates": [
+      "nāra",
+      "nara"
+    ]
+  },
+  "Dhruva": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɹʊvɑː/",
+    "original": "Droo-vuh",
+    "iast": "dhruvā",
+    "confidence": "medium",
+    "candidates": [
+      "dhruvā",
+      "dhruva"
+    ]
+  },
+  "Patanti": {
+    "reason": "rule_fallback",
+    "generated": "/pəˈtəntɪ/",
+    "original": "Puh-tun-ti",
+    "iast": "patanti",
+    "confidence": "low",
+    "candidates": [
+      "patanti"
+    ]
+  },
+  "Bhumi": {
+    "reason": "ambiguous",
+    "generated": "/ˈbuːmiː/",
+    "original": "Boo-mi",
+    "iast": "bhūmī",
+    "confidence": "medium",
+    "candidates": [
+      "bhūmī",
+      "bhūmi",
+      "bhumi"
+    ]
+  },
+  "Panchavayu": {
+    "reason": "rule_fallback",
+    "generated": "/pənˈtʃəvəjʊ/",
+    "original": "Pun-chuh-vaa-yoo",
+    "iast": "pancavayu",
+    "confidence": "low",
+    "candidates": [
+      "pancavayu"
+    ]
+  },
+  "Dvesha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdveːʃə/",
+    "original": "Dvay-shuh",
+    "iast": "dveśa",
+    "confidence": "low",
+    "candidates": [
+      "dveśa"
+    ]
+  },
+  "Mada": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːdə/",
+    "original": "Muh-duh",
+    "iast": "māda",
+    "confidence": "medium",
+    "candidates": [
+      "māda",
+      "māḍa",
+      "mada"
+    ]
+  },
+  "Bhojya": {
+    "reason": "ambiguous",
+    "generated": "/ˈboːdʒjɑː/",
+    "original": "Bohj-yuh",
+    "iast": "bhojyā",
+    "confidence": "medium",
+    "candidates": [
+      "bhojyā",
+      "bhojya"
+    ]
+  },
+  "Bhokta": {
+    "reason": "rule_fallback",
+    "generated": "/ˈboːktə/",
+    "original": "Bohk-taa",
+    "iast": "bhokta",
+    "confidence": "low",
+    "candidates": [
+      "bhokta"
+    ]
+  },
+  "Jati": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒɑːtiː/",
+    "original": "Jaa-ti",
+    "iast": "jātī",
+    "confidence": "medium",
+    "candidates": [
+      "jātī",
+      "jāti",
+      "jaṭī",
+      "jaṭi",
+      "jati"
+    ]
+  },
+  "Bheda": {
+    "reason": "ambiguous",
+    "generated": "/ˈbeːdə/",
+    "original": "Bay-duh",
+    "iast": "bheda",
+    "confidence": "medium",
+    "candidates": [
+      "bheda",
+      "bheḍa"
+    ]
+  },
+  "Pita": {
+    "reason": "ambiguous",
+    "generated": "/ˈpiːtɑː/",
+    "original": "Pi-taa",
+    "iast": "pītā",
+    "confidence": "medium",
+    "candidates": [
+      "pītā",
+      "pīta",
+      "pitā",
+      "piṭa",
+      "pita"
+    ]
+  },
+  "Mata": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːtɑː/",
+    "original": "Maa-taa",
+    "iast": "mātā",
+    "confidence": "medium",
+    "candidates": [
+      "mātā",
+      "māta",
+      "mata",
+      "maṭa"
+    ]
+  },
+  "Bandhu": {
+    "reason": "ambiguous",
+    "generated": "/ˈbənduː/",
+    "original": "Bun-doo",
+    "iast": "bandhū",
+    "confidence": "medium",
+    "candidates": [
+      "bandhū",
+      "bandhu"
+    ]
+  },
+  "Mitra": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɪtɹɑː/",
+    "original": "Mit-ruh",
+    "iast": "mitrā",
+    "confidence": "medium",
+    "candidates": [
+      "mitrā",
+      "mitra"
+    ]
+  },
+  "Mudha": {
+    "reason": "ambiguous",
+    "generated": "/ˈmuːdə/",
+    "original": "Moo-duh",
+    "iast": "mūḍha",
+    "confidence": "medium",
+    "candidates": [
+      "mūḍha",
+      "mudhā",
+      "mudha"
+    ]
+  },
+  "Trishna": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtɹɪʃnə/",
+    "original": "Trish-naa",
+    "iast": "triśna",
+    "confidence": "low",
+    "candidates": [
+      "triśna"
+    ]
+  },
+  "Sadbuddhi": {
+    "reason": "rule_fallback",
+    "generated": "/sədˈbʊddɪ/",
+    "original": "Sud-bood-di",
+    "iast": "sadbuddhi",
+    "confidence": "low",
+    "candidates": [
+      "sadbuddhi"
+    ]
+  },
+  "Vitrishna": {
+    "reason": "rule_fallback",
+    "generated": "/vɪtˈɹɪʃnə/",
+    "original": "Vi-trish-naa",
+    "iast": "vitriśna",
+    "confidence": "low",
+    "candidates": [
+      "vitriśna"
+    ]
+  },
+  "Nari": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːɹiː/",
+    "original": "Naa-ree",
+    "iast": "nārī",
+    "confidence": "medium",
+    "candidates": [
+      "nārī",
+      "nāri",
+      "narī",
+      "nari"
+    ]
+  },
+  "Avesha": {
+    "reason": "rule_fallback",
+    "generated": "/əˈveːʃə/",
+    "original": "Aa-vay-shuh",
+    "iast": "aveśa",
+    "confidence": "low",
+    "candidates": [
+      "aveśa"
+    ]
+  },
+  "Nalini": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːlɪniː/",
+    "original": "Nuh-li-nee",
+    "iast": "nālinī",
+    "confidence": "medium",
+    "candidates": [
+      "nālinī",
+      "nalinī",
+      "nalini"
+    ]
+  },
+  "Dala": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɑːlɑː/",
+    "original": "Duh-luh",
+    "iast": "dālā",
+    "confidence": "medium",
+    "candidates": [
+      "dālā",
+      "dāla",
+      "dala",
+      "ḍāla"
+    ]
+  },
+  "Chapala": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəpələ/",
+    "original": "Chuh-puh-luh",
+    "iast": "capala",
+    "confidence": "low",
+    "candidates": [
+      "capala"
+    ]
+  },
+  "Tarala": {
+    "reason": "ambiguous",
+    "generated": "/ˈtɑːɹələ/",
+    "original": "Tuh-ruh-luh",
+    "iast": "tārala",
+    "confidence": "medium",
+    "candidates": [
+      "tārala",
+      "taralā",
+      "tarala"
+    ]
+  },
+  "Vitta": {
+    "reason": "ambiguous",
+    "generated": "/ˈviːttə/",
+    "original": "Vit-tuh",
+    "iast": "vītta",
+    "confidence": "medium",
+    "candidates": [
+      "vītta",
+      "vittā",
+      "vitta"
+    ]
+  },
+  "Parivara": {
+    "reason": "ambiguous",
+    "generated": "/pəɹiːˈvɑːɹə/",
+    "original": "Puh-ri-vaa-ruh",
+    "iast": "parīvāra",
+    "confidence": "medium",
+    "candidates": [
+      "parīvāra",
+      "parivāra",
+      "parivara"
+    ]
+  },
+  "Nissanga": {
+    "reason": "rule_fallback",
+    "generated": "/nɪsˈsəŋɡə/",
+    "original": "Nis-sun-guh",
+    "iast": "nissaṅga",
+    "confidence": "low",
+    "candidates": [
+      "nissaṅga"
+    ]
+  },
+  "Nishchala": {
+    "reason": "rule_fallback",
+    "generated": "/ˈnɪʃtʃələ/",
+    "original": "Nish-chuh-luh",
+    "iast": "niścala",
+    "confidence": "low",
+    "candidates": [
+      "niścala"
+    ]
+  },
+  "Kanta": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːntɑː/",
+    "original": "Kaan-taa",
+    "iast": "kāntā",
+    "confidence": "medium",
+    "candidates": [
+      "kāntā",
+      "kānta",
+      "kaṇṭa",
+      "kanta"
+    ]
+  },
+  "Punarapi": {
+    "reason": "rule_fallback",
+    "generated": "/pʊˈnəɹəpɪ/",
+    "original": "Poo-nuh-ruh-pi",
+    "iast": "punarapi",
+    "confidence": "low",
+    "candidates": [
+      "punarapi"
+    ]
+  },
+  "Janani": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒənəniː/",
+    "original": "Juh-nuh-nee",
+    "iast": "jananī",
+    "confidence": "medium",
+    "candidates": [
+      "jananī",
+      "janani"
+    ]
+  },
+  "Jathara": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒɑːtəɹə/",
+    "original": "Juh-tuh-ruh",
+    "iast": "jāṭhara",
+    "confidence": "medium",
+    "candidates": [
+      "jāṭhara",
+      "jaṭhara",
+      "jathara"
+    ]
+  },
+  "Vishva": {
+    "reason": "rule_fallback",
+    "generated": "/ˈvɪʃvə/",
+    "original": "Vish-vuh",
+    "iast": "viśva",
+    "confidence": "low",
+    "candidates": [
+      "viśva"
+    ]
+  },
+  "Drishyamana": {
+    "reason": "rule_fallback",
+    "generated": "/dɹɪʃˈjəmənə/",
+    "original": "Drish-yuh-maa-nuh",
+    "iast": "driśyamana",
+    "confidence": "low",
+    "candidates": [
+      "driśyamana"
+    ]
+  },
+  "Nagari": {
+    "reason": "ambiguous",
+    "generated": "/nɑːˈɡɑːɹɪ/",
+    "original": "Nuh-guh-ree",
+    "iast": "nāgāri",
+    "confidence": "medium",
+    "candidates": [
+      "nāgāri",
+      "nāgarī",
+      "nagāri",
+      "nagarī",
+      "nagari"
+    ]
+  },
+  "Ankura": {
+    "reason": "ambiguous",
+    "generated": "/əŋˈkuːɹə/",
+    "original": "Un-koo-ruh",
+    "iast": "aṅkūra",
+    "confidence": "medium",
+    "candidates": [
+      "aṅkūra",
+      "aṅkura"
+    ]
+  },
+  "Nana": {
+    "reason": "ambiguous",
+    "generated": "/ˈnɑːnɑː/",
+    "original": "Naa-naa",
+    "iast": "nānā",
+    "confidence": "medium",
+    "candidates": [
+      "nānā",
+      "nāna",
+      "nanā",
+      "nana"
+    ]
+  },
+  "Chhidra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃhɪdɹə/",
+    "original": "Chid-ruh",
+    "iast": "chidra",
+    "confidence": "low",
+    "candidates": [
+      "chidra"
+    ]
+  },
+  "Ghata": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡhɑːtə/",
+    "original": "Guh-tuh",
+    "iast": "ghāta",
+    "confidence": "medium",
+    "candidates": [
+      "ghāta",
+      "ghāṭā",
+      "ghāṭa",
+      "ghaṭā",
+      "ghaṭa",
+      "ghata"
+    ]
+  },
+  "Samacchadana": {
+    "reason": "rule_fallback",
+    "generated": "/səmətʃˈtʃədənə/",
+    "original": "Suh-maach-chaa-duh-nuh",
+    "iast": "samaccadana",
+    "confidence": "low",
+    "candidates": [
+      "samaccadana"
+    ]
+  },
+  "Shunya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃʊnə/",
+    "original": "Shoon-yuh",
+    "iast": "śuña",
+    "confidence": "low",
+    "candidates": [
+      "śuña"
+    ]
+  },
+  "Jada": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒədɑː/",
+    "original": "Juh-duh",
+    "iast": "jaḍā",
+    "confidence": "medium",
+    "candidates": [
+      "jaḍā",
+      "jaḍa",
+      "jada"
+    ]
+  },
+  "Bhu": {
+    "reason": "ambiguous",
+    "generated": "/ˈbuː/",
+    "original": "Boo",
+    "iast": "bhū",
+    "confidence": "medium",
+    "candidates": [
+      "bhū",
+      "bhu"
+    ]
+  },
+  "Anala": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːnələ/",
+    "original": "Uh-nuh-luh",
+    "iast": "ānala",
+    "confidence": "medium",
+    "candidates": [
+      "ānala",
+      "anāla",
+      "anala"
+    ]
+  },
+  "Anila": {
+    "reason": "ambiguous",
+    "generated": "/ɑːˈniːlə/",
+    "original": "Uh-ni-luh",
+    "iast": "ānīla",
+    "confidence": "medium",
+    "candidates": [
+      "ānīla",
+      "ānila",
+      "anīLa",
+      "anīla",
+      "anila"
+    ]
+  },
+  "Puman": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpʊmən/",
+    "original": "Poo-maan",
+    "iast": "puman",
+    "confidence": "low",
+    "candidates": [
+      "puman"
+    ]
+  },
+  "Nagendra": {
+    "reason": "ambiguous",
+    "generated": "/nɑːˈɡeːndɹə/",
+    "original": "Naa-gayn-druh",
+    "iast": "nāgendra",
+    "confidence": "medium",
+    "candidates": [
+      "nāgendra",
+      "nagendra"
+    ]
+  },
+  "Haara": {
+    "reason": "rule_fallback",
+    "generated": "/ˈhɑːɹə/",
+    "original": "Haa-ruh",
+    "iast": "hāra",
+    "confidence": "low",
+    "candidates": [
+      "hāra"
+    ]
+  },
+  "Shuddha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃʊddə/",
+    "original": "Shood-duh",
+    "iast": "śuddha",
+    "confidence": "low",
+    "candidates": [
+      "śuddha"
+    ]
+  },
+  "Nakara": {
+    "reason": "ambiguous",
+    "generated": "/ŋəˈkɑːɹə/",
+    "original": "Nuh-kaa-ruh",
+    "iast": "ṅakāra",
+    "confidence": "medium",
+    "candidates": [
+      "ṅakāra",
+      "ṇakāra",
+      "ñakāra",
+      "nakāra",
+      "nakara"
+    ]
+  },
+  "Salila": {
+    "reason": "ambiguous",
+    "generated": "/səˈliːlə/",
+    "original": "Suh-li-luh",
+    "iast": "salīla",
+    "confidence": "medium",
+    "candidates": [
+      "salīla",
+      "salilā",
+      "salila"
+    ]
+  },
+  "Charchita": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəɹtʃɪtə/",
+    "original": "Chur-chi-tuh",
+    "iast": "carcita",
+    "confidence": "low",
+    "candidates": [
+      "carcita"
+    ]
+  },
+  "Nandishvara": {
+    "reason": "rule_fallback",
+    "generated": "/nənˈdɪʃvəɹə/",
+    "original": "Nun-dee-shvuh-ruh",
+    "iast": "nandiśvara",
+    "confidence": "low",
+    "candidates": [
+      "nandiśvara"
+    ]
+  },
+  "Pramatha": {
+    "reason": "ambiguous",
+    "generated": "/pɹəˈmɑːtə/",
+    "original": "Pruh-muh-tuh",
+    "iast": "pramātha",
+    "confidence": "medium",
+    "candidates": [
+      "pramātha",
+      "pramathā",
+      "pramatha"
+    ]
+  },
+  "Mandara": {
+    "reason": "ambiguous",
+    "generated": "/mɑːnˈdɑːɹə/",
+    "original": "Mun-daa-ruh",
+    "iast": "māndāra",
+    "confidence": "medium",
+    "candidates": [
+      "māndāra",
+      "maṇḍara",
+      "mandāra",
+      "mandara"
+    ]
+  },
+  "Pushpa": {
+    "reason": "rule_fallback",
+    "generated": "/ˈpʊʃpə/",
+    "original": "Poosh-puh",
+    "iast": "puśpa",
+    "confidence": "low",
+    "candidates": [
+      "puśpa"
+    ]
+  },
+  "Vadana": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːdənə/",
+    "original": "Vuh-duh-nuh",
+    "iast": "vādana",
+    "confidence": "medium",
+    "candidates": [
+      "vādana",
+      "vadana"
+    ]
+  },
+  "Abja": {
+    "reason": "ambiguous",
+    "generated": "/ˈəbdʒɑː/",
+    "original": "Ub-juh",
+    "iast": "abjā",
+    "confidence": "medium",
+    "candidates": [
+      "abjā",
+      "abja"
+    ]
+  },
+  "Adhvara": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːdvəɹə/",
+    "original": "Ud-vuh-ruh",
+    "iast": "ādhvara",
+    "confidence": "medium",
+    "candidates": [
+      "ādhvara",
+      "adhvara"
+    ]
+  },
+  "Munindra": {
+    "reason": "ambiguous",
+    "generated": "/mʊˈniːndɹɑː/",
+    "original": "Moo-neen-druh",
+    "iast": "munīndrā",
+    "confidence": "medium",
+    "candidates": [
+      "munīndrā",
+      "munīndra",
+      "munindra"
+    ]
+  },
+  "Archita": {
+    "reason": "rule_fallback",
+    "generated": "/ˈəɹtʃɪtə/",
+    "original": "Ur-chi-tuh",
+    "iast": "arcita",
+    "confidence": "low",
+    "candidates": [
+      "arcita"
+    ]
+  },
+  "Chandrarka": {
+    "reason": "rule_fallback",
+    "generated": "/tʃəndˈɹəɹkə/",
+    "original": "Chun-draar-kuh",
+    "iast": "candrarka",
+    "confidence": "low",
+    "candidates": [
+      "candrarka"
+    ]
+  },
+  "Arka": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːɹkə/",
+    "original": "Ur-kuh",
+    "iast": "ārka",
+    "confidence": "medium",
+    "candidates": [
+      "ārka",
+      "arka"
+    ]
+  },
+  "Lochana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈloːtʃənə/",
+    "original": "Loh-chuh-nuh",
+    "iast": "locana",
+    "confidence": "low",
+    "candidates": [
+      "locana"
+    ]
+  },
+  "Jata": {
+    "reason": "ambiguous",
+    "generated": "/ˈdʒɑːtɑː/",
+    "original": "Juh-taa",
+    "iast": "jātā",
+    "confidence": "medium",
+    "candidates": [
+      "jātā",
+      "jāta",
+      "jaṭā",
+      "jaṭa",
+      "jata"
+    ]
+  },
+  "Divya": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɪvjɑː/",
+    "original": "Div-yuh",
+    "iast": "divyā",
+    "confidence": "medium",
+    "candidates": [
+      "divyā",
+      "divya"
+    ]
+  },
+  "Surarchita": {
+    "reason": "rule_fallback",
+    "generated": "/sʊˈɹəɹtʃɪtə/",
+    "original": "Soo-raar-chi-tuh",
+    "iast": "surarcita",
+    "confidence": "low",
+    "candidates": [
+      "surarcita"
+    ]
+  },
+  "Sura": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃuːɹə/",
+    "original": "Soo-ruh",
+    "iast": "śūra",
+    "confidence": "medium",
+    "candidates": [
+      "śūra",
+      "śura",
+      "sūra",
+      "surā",
+      "sura"
+    ]
+  },
+  "Bhasita": {
+    "reason": "ambiguous",
+    "generated": "/ˈbɑːʃɪtə/",
+    "original": "Buh-si-tuh",
+    "iast": "bhāṣita",
+    "confidence": "medium",
+    "candidates": [
+      "bhāṣita",
+      "bhasita",
+      "bhaṣita"
+    ]
+  },
+  "Janmaja": {
+    "reason": "rule_fallback",
+    "generated": "/ˈdʒənmədʒə/",
+    "original": "Jun-muh-juh",
+    "iast": "janmaja",
+    "confidence": "low",
+    "candidates": [
+      "janmaja"
+    ]
+  },
+  "Vinashaka": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈnəʃəkə/",
+    "original": "Vi-naa-shuh-kuh",
+    "iast": "vinaśaka",
+    "confidence": "low",
+    "candidates": [
+      "vinaśaka"
+    ]
+  },
+  "Pranamami": {
+    "reason": "rule_fallback",
+    "generated": "/pɹəˈnəməmɪ/",
+    "original": "Pruh-nuh-maa-mi",
+    "iast": "pranamami",
+    "confidence": "low",
+    "candidates": [
+      "pranamami"
+    ]
+  },
+  "Pravara": {
+    "reason": "ambiguous",
+    "generated": "/pɹɑːˈvɑːɹə/",
+    "original": "Pruh-vuh-ruh",
+    "iast": "prāvāra",
+    "confidence": "medium",
+    "candidates": [
+      "prāvāra",
+      "prāvara",
+      "pravāra",
+      "pravarā",
+      "pravara"
+    ]
+  },
+  "Dahana": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɑːhənə/",
+    "original": "Duh-huh-nuh",
+    "iast": "dāhana",
+    "confidence": "medium",
+    "candidates": [
+      "dāhana",
+      "dahanā",
+      "dahana"
+    ]
+  },
+  "Vinashana": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈnəʃənə/",
+    "original": "Vi-naa-shuh-nuh",
+    "iast": "vinaśana",
+    "confidence": "low",
+    "candidates": [
+      "vinaśana"
+    ]
+  },
+  "Sugandha": {
+    "reason": "ambiguous",
+    "generated": "/sʊˈɡəndɑː/",
+    "original": "Soo-gun-duh",
+    "iast": "sugandhā",
+    "confidence": "medium",
+    "candidates": [
+      "sugandhā",
+      "sugandha"
+    ]
+  },
+  "Siddha": {
+    "reason": "ambiguous",
+    "generated": "/ˈsɪddɑː/",
+    "original": "Sid-duh",
+    "iast": "siddhā",
+    "confidence": "medium",
+    "candidates": [
+      "siddhā",
+      "siddha"
+    ]
+  },
+  "Kanaka": {
+    "reason": "ambiguous",
+    "generated": "/ˈkɑːnəkə/",
+    "original": "Kuh-nuh-kuh",
+    "iast": "kānaka",
+    "confidence": "medium",
+    "candidates": [
+      "kānaka",
+      "kanakā",
+      "kanaka"
+    ]
+  },
+  "Mahamani": {
+    "reason": "ambiguous",
+    "generated": "/məˈhɑːmənɪ/",
+    "original": "Muh-haa-muh-ni",
+    "iast": "mahāmaṇi",
+    "confidence": "medium",
+    "candidates": [
+      "mahāmaṇi",
+      "mahāmani",
+      "mahamani"
+    ]
+  },
+  "Mani": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːnɪ/",
+    "original": "Muh-ni",
+    "iast": "māṇi",
+    "confidence": "medium",
+    "candidates": [
+      "māṇi",
+      "mānī",
+      "māni",
+      "maṇi",
+      "mani"
+    ]
+  },
+  "Bhushita": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbʊʃɪtə/",
+    "original": "Boo-shi-tuh",
+    "iast": "bhuśita",
+    "confidence": "low",
+    "candidates": [
+      "bhuśita"
+    ]
+  },
+  "Phani": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːnɪ/",
+    "original": "Puh-ni",
+    "iast": "phāṇi",
+    "confidence": "medium",
+    "candidates": [
+      "phāṇi",
+      "phaṇī",
+      "phaṇi",
+      "phani"
+    ]
+  },
+  "Veshtita": {
+    "reason": "rule_fallback",
+    "generated": "/ˈveːʃtɪtə/",
+    "original": "Vaysh-ti-tuh",
+    "iast": "veśtita",
+    "confidence": "low",
+    "candidates": [
+      "veśtita"
+    ]
+  },
+  "Ashtadala": {
+    "reason": "rule_fallback",
+    "generated": "/əʃˈtədələ/",
+    "original": "Ush-tuh-duh-luh",
+    "iast": "aśtadala",
+    "confidence": "low",
+    "candidates": [
+      "aśtadala"
+    ]
+  },
+  "Daridra": {
+    "reason": "ambiguous",
+    "generated": "/dɑːˈɹɪdɹə/",
+    "original": "Duh-rid-ruh",
+    "iast": "dāridra",
+    "confidence": "medium",
+    "candidates": [
+      "dāridra",
+      "daridra"
+    ]
+  },
+  "Surupa": {
+    "reason": "ambiguous",
+    "generated": "/sʊˈɹuːpɑː/",
+    "original": "Soo-roo-puh",
+    "iast": "surūpā",
+    "confidence": "medium",
+    "candidates": [
+      "surūpā",
+      "surūpa",
+      "surupa"
+    ]
+  },
+  "Yashas": {
+    "reason": "rule_fallback",
+    "generated": "/ˈjəʃəs/",
+    "original": "Yuh-shus",
+    "iast": "yaśas",
+    "confidence": "low",
+    "candidates": [
+      "yaśas"
+    ]
+  },
+  "Dhana": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɑːnɑː/",
+    "original": "Duh-nuh",
+    "iast": "dhānā",
+    "confidence": "medium",
+    "candidates": [
+      "dhānā",
+      "dhāna",
+      "dhana"
+    ]
+  },
+  "Shadanga": {
+    "reason": "rule_fallback",
+    "generated": "/ʃəˈdəŋɡə/",
+    "original": "Shuh-dun-guh",
+    "iast": "śadaṅga",
+    "confidence": "low",
+    "candidates": [
+      "śadaṅga"
+    ]
+  },
+  "Shastra": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəstɹə/",
+    "original": "Shaas-truh",
+    "iast": "śastra",
+    "confidence": "low",
+    "candidates": [
+      "śastra"
+    ]
+  },
+  "Padya": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːdjə/",
+    "original": "Pud-yuh",
+    "iast": "pādya",
+    "confidence": "medium",
+    "candidates": [
+      "pādya",
+      "padyā",
+      "padya"
+    ]
+  },
+  "Videsha": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈdeːʃə/",
+    "original": "Vi-day-shuh",
+    "iast": "videśa",
+    "confidence": "low",
+    "candidates": [
+      "videśa"
+    ]
+  },
+  "Svadesha": {
+    "reason": "rule_fallback",
+    "generated": "/svəˈdeːʃə/",
+    "original": "Svuh-day-shuh",
+    "iast": "svadeśa",
+    "confidence": "low",
+    "candidates": [
+      "svadeśa"
+    ]
+  },
+  "Dhanya": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɑːnjə/",
+    "original": "Dun-yuh",
+    "iast": "dhānya",
+    "confidence": "medium",
+    "candidates": [
+      "dhānya",
+      "dhanyā",
+      "dhanya",
+      "dhaña"
+    ]
+  },
+  "Kshama": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkʃəmə/",
+    "original": "Kshuh-maa",
+    "iast": "kṣama",
+    "confidence": "low",
+    "candidates": [
+      "kṣama"
+    ]
+  },
+  "Bhupala": {
+    "reason": "ambiguous",
+    "generated": "/buːˈpɑːlə/",
+    "original": "Boo-paa-luh",
+    "iast": "bhūpāla",
+    "confidence": "medium",
+    "candidates": [
+      "bhūpāla",
+      "bhūpala",
+      "bhupala"
+    ]
+  },
+  "Charana": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃəɹənə/",
+    "original": "Chuh-ruh-nuh",
+    "iast": "carana",
+    "confidence": "low",
+    "candidates": [
+      "carana"
+    ]
+  },
+  "Pulaka": {
+    "reason": "ambiguous",
+    "generated": "/puːˈlɑːkə/",
+    "original": "Poo-luh-kuh",
+    "iast": "pūlāka",
+    "confidence": "medium",
+    "candidates": [
+      "pūlāka",
+      "pulāka",
+      "pulaka"
+    ]
+  },
+  "Bhringa": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbɹɪŋɡə/",
+    "original": "Bring-guh",
+    "iast": "bhriṅga",
+    "confidence": "low",
+    "candidates": [
+      "bhriṅga"
+    ]
+  },
+  "Tamala": {
+    "reason": "ambiguous",
+    "generated": "/ˈtɑːmələ/",
+    "original": "Tuh-maa-luh",
+    "iast": "tāmala",
+    "confidence": "medium",
+    "candidates": [
+      "tāmala",
+      "tamāla",
+      "tamala"
+    ]
+  },
+  "Shri": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃɹiː/",
+    "original": "Shree",
+    "iast": "śrī",
+    "confidence": "low",
+    "candidates": [
+      "śrī"
+    ]
+  },
+  "Sagara": {
+    "reason": "ambiguous",
+    "generated": "/ˈsɑːɡəɹə/",
+    "original": "Saa-guh-ruh",
+    "iast": "sāgara",
+    "confidence": "medium",
+    "candidates": [
+      "sāgara",
+      "sagara"
+    ]
+  },
+  "Sambhava": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃɑːmbəvə/",
+    "original": "Sum-buh-vuh",
+    "iast": "śāmbhava",
+    "confidence": "medium",
+    "candidates": [
+      "śāmbhava",
+      "śambhava",
+      "sambhava"
+    ]
+  },
+  "Prema": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɹeːmɑː/",
+    "original": "Pray-muh",
+    "iast": "premā",
+    "confidence": "medium",
+    "candidates": [
+      "premā",
+      "prema"
+    ]
+  },
+  "Kamalalaya": {
+    "reason": "ambiguous",
+    "generated": "/kəməˈlɑːləjɑː/",
+    "original": "Kuh-muh-laa-luh-yuh",
+    "iast": "kamalālayā",
+    "confidence": "medium",
+    "candidates": [
+      "kamalālayā",
+      "kamalālaya",
+      "kamalalaya"
+    ]
+  },
+  "Alaya": {
+    "reason": "ambiguous",
+    "generated": "/ˈɑːləjə/",
+    "original": "Aa-luh-yuh",
+    "iast": "ālaya",
+    "confidence": "medium",
+    "candidates": [
+      "ālaya",
+      "alaya"
+    ]
+  },
+  "Haripriya": {
+    "reason": "ambiguous",
+    "generated": "/həˈɹɪpɹɪjɑː/",
+    "original": "Huh-ri-pri-yaa",
+    "iast": "haripriyā",
+    "confidence": "medium",
+    "candidates": [
+      "haripriyā",
+      "haripriya"
+    ]
+  },
+  "Kataksha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkətəkʃə/",
+    "original": "Kuh-taak-shuh",
+    "iast": "katakṣa",
+    "confidence": "low",
+    "candidates": [
+      "katakṣa"
+    ]
+  },
+  "Dhara": {
+    "reason": "ambiguous",
+    "generated": "/ˈdɑːɹɑː/",
+    "original": "Daa-raa",
+    "iast": "dhārā",
+    "confidence": "medium",
+    "candidates": [
+      "dhārā",
+      "dhāra",
+      "dharā",
+      "dhara"
+    ]
+  },
+  "Hiranya": {
+    "reason": "ambiguous",
+    "generated": "/hɪˈɹənjɑː/",
+    "original": "Hi-run-yuh",
+    "iast": "hiraṇyā",
+    "confidence": "medium",
+    "candidates": [
+      "hiraṇyā",
+      "hiraṇya",
+      "hiraña"
+    ]
+  },
+  "Saundarya": {
+    "reason": "ambiguous",
+    "generated": "/ʃaʊnˈdəɹjə/",
+    "original": "Sown-dur-yuh",
+    "iast": "śauṇḍarya",
+    "confidence": "medium",
+    "candidates": [
+      "śauṇḍarya",
+      "saundarya"
+    ]
+  },
+  "Ratnakara": {
+    "reason": "ambiguous",
+    "generated": "/ɹətˈnɑːkəɹə/",
+    "original": "Rut-naa-kuh-ruh",
+    "iast": "ratnākara",
+    "confidence": "medium",
+    "candidates": [
+      "ratnākara",
+      "ratnakara"
+    ]
+  },
+  "Kashipura": {
+    "reason": "rule_fallback",
+    "generated": "/kəˈʃɪpʊɹə/",
+    "original": "Kaa-shee-poo-ruh",
+    "iast": "kaśipura",
+    "confidence": "low",
+    "candidates": [
+      "kaśipura"
+    ]
+  },
+  "Adhishvari": {
+    "reason": "rule_fallback",
+    "generated": "/əˈdɪʃvəɹɪ/",
+    "original": "Uh-dee-shvuh-ree",
+    "iast": "adhiśvari",
+    "confidence": "low",
+    "candidates": [
+      "adhiśvari"
+    ]
+  },
+  "Bhiksha": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbɪkʃə/",
+    "original": "Bik-shaa",
+    "iast": "bhikṣa",
+    "confidence": "low",
+    "candidates": [
+      "bhikṣa"
+    ]
+  },
+  "Annapurneshvari": {
+    "reason": "rule_fallback",
+    "generated": "/ənnəpʊɹˈneːʃvəɹɪ/",
+    "original": "Un-nuh-poor-naysh-vuh-ree",
+    "iast": "aṇṇapurneśvari",
+    "confidence": "low",
+    "candidates": [
+      "aṇṇapurneśvari"
+    ]
+  },
+  "Hemambara": {
+    "reason": "rule_fallback",
+    "generated": "/heːˈməmbəɹə/",
+    "original": "Hay-maam-buh-ruh",
+    "iast": "hemambara",
+    "confidence": "low",
+    "candidates": [
+      "hemambara"
+    ]
+  },
+  "Yogananda": {
+    "reason": "ambiguous",
+    "generated": "/joːɡɑːˈnəndə/",
+    "original": "Yoh-gaa-nun-duh",
+    "iast": "yogānanda",
+    "confidence": "medium",
+    "candidates": [
+      "yogānanda",
+      "yogananda"
+    ]
+  },
+  "Kshaya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈkʃəjə/",
+    "original": "Kshuh-yuh",
+    "iast": "kṣaya",
+    "confidence": "low",
+    "candidates": [
+      "kṣaya"
+    ]
+  },
+  "Lahari": {
+    "reason": "ambiguous",
+    "generated": "/ˈləhəɹiː/",
+    "original": "Luh-huh-ree",
+    "iast": "laharī",
+    "confidence": "medium",
+    "candidates": [
+      "laharī",
+      "lahari"
+    ]
+  },
+  "Girija": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡɪɹɪdʒɑː/",
+    "original": "Gi-ri-jaa",
+    "iast": "girijā",
+    "confidence": "medium",
+    "candidates": [
+      "girijā",
+      "girija"
+    ]
+  },
+  "Vishalakshi": {
+    "reason": "rule_fallback",
+    "generated": "/vɪˈʃələkʃɪ/",
+    "original": "Vi-shaa-laak-shee",
+    "iast": "viśalakṣi",
+    "confidence": "low",
+    "candidates": [
+      "viśalakṣi"
+    ]
+  },
+  "Annada": {
+    "reason": "ambiguous",
+    "generated": "/ənˈnɑːdə/",
+    "original": "Un-nuh-duh",
+    "iast": "annāda",
+    "confidence": "medium",
+    "candidates": [
+      "annāda",
+      "annada",
+      "aṇṇada"
+    ]
+  },
+  "Shankari": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəŋkəɹɪ/",
+    "original": "Shun-kuh-ree",
+    "iast": "śaṅkari",
+    "confidence": "low",
+    "candidates": [
+      "śaṅkari"
+    ]
+  },
+  "Maheshi": {
+    "reason": "rule_fallback",
+    "generated": "/məˈheːʃɪ/",
+    "original": "Muh-hay-shee",
+    "iast": "maheśi",
+    "confidence": "low",
+    "candidates": [
+      "maheśi"
+    ]
+  },
+  "Varanasi": {
+    "reason": "ambiguous",
+    "generated": "/vɑːˈɹɑːnəsiː/",
+    "original": "Vuh-raa-nuh-see",
+    "iast": "vārāṇasī",
+    "confidence": "medium",
+    "candidates": [
+      "vārāṇasī",
+      "vāraṇasī",
+      "varāṇasī",
+      "varaṇāśī",
+      "varaṇasī",
+      "varanasi"
+    ]
+  },
+  "Chuda": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃʊdə/",
+    "original": "Choo-daa",
+    "iast": "cuda",
+    "confidence": "low",
+    "candidates": [
+      "cuda"
+    ]
+  },
+  "Alankrita": {
+    "reason": "rule_fallback",
+    "generated": "/əˈləŋkɹɪtə/",
+    "original": "Uh-lun-kri-tuh",
+    "iast": "alaṅkrita",
+    "confidence": "low",
+    "candidates": [
+      "alaṅkrita"
+    ]
+  },
+  "Shashikala": {
+    "reason": "rule_fallback",
+    "generated": "/ʃəˈʃɪkələ/",
+    "original": "Shuh-shi-kuh-laa",
+    "iast": "śaśikala",
+    "confidence": "low",
+    "candidates": [
+      "śaśikala"
+    ]
+  },
+  "Shashi": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəʃɪ/",
+    "original": "Shuh-shi",
+    "iast": "śaśi",
+    "confidence": "low",
+    "candidates": [
+      "śaśi"
+    ]
+  },
+  "Phala": {
+    "reason": "ambiguous",
+    "generated": "/ˈpɑːlə/",
+    "original": "Puh-luh",
+    "iast": "phāla",
+    "confidence": "medium",
+    "candidates": [
+      "phāla",
+      "phalā",
+      "phala"
+    ]
+  },
+  "Upala": {
+    "reason": "ambiguous",
+    "generated": "/ˈʊpəlɑː/",
+    "original": "Oo-puh-luh",
+    "iast": "upalā",
+    "confidence": "medium",
+    "candidates": [
+      "upalā",
+      "upala"
+    ]
+  },
+  "Suchika": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsʊtʃɪkə/",
+    "original": "Soo-chi-kaa",
+    "iast": "sucika",
+    "confidence": "low",
+    "candidates": [
+      "sucika"
+    ]
+  },
+  "Lata": {
+    "reason": "ambiguous",
+    "generated": "/ˈlɑːtə/",
+    "original": "Luh-taa",
+    "iast": "lāta",
+    "confidence": "medium",
+    "candidates": [
+      "lāta",
+      "lāṭa",
+      "latā",
+      "laṭa",
+      "lata"
+    ]
+  },
+  "Kshitiruha": {
+    "reason": "rule_fallback",
+    "generated": "/kʃɪˈtɪɹʊhə/",
+    "original": "Kshi-ti-roo-huh",
+    "iast": "kṣitiruha",
+    "confidence": "low",
+    "candidates": [
+      "kṣitiruha"
+    ]
+  },
+  "Vallabha": {
+    "reason": "ambiguous",
+    "generated": "/ˈvəlləbɑː/",
+    "original": "Vul-luh-buh",
+    "iast": "vallabhā",
+    "confidence": "medium",
+    "candidates": [
+      "vallabhā",
+      "vallabha"
+    ]
+  },
+  "Padaravinda": {
+    "reason": "ambiguous",
+    "generated": "/pɑːdɑːɹəˈvɪndə/",
+    "original": "Paa-daa-ruh-vin-duh",
+    "iast": "pādāravinda",
+    "confidence": "medium",
+    "candidates": [
+      "pādāravinda",
+      "padāravinda",
+      "padaravinda"
+    ]
+  },
+  "Chetas": {
+    "reason": "rule_fallback",
+    "generated": "/ˈtʃeːtəs/",
+    "original": "Chay-tus",
+    "iast": "cetas",
+    "confidence": "low",
+    "candidates": [
+      "cetas"
+    ]
+  },
+  "Kasara": {
+    "reason": "ambiguous",
+    "generated": "/kɑːˈsɑːɹə/",
+    "original": "Kaa-saa-ruh",
+    "iast": "kāsāra",
+    "confidence": "medium",
+    "candidates": [
+      "kāsāra",
+      "kāsara",
+      "kasāra",
+      "kasara"
+    ]
+  },
+  "Vijana": {
+    "reason": "ambiguous",
+    "generated": "/ˈviːdʒənə/",
+    "original": "Vi-juh-nuh",
+    "iast": "vījana",
+    "confidence": "medium",
+    "candidates": [
+      "vījana",
+      "vijāna",
+      "vijana"
+    ]
+  },
+  "Ghora": {
+    "reason": "ambiguous",
+    "generated": "/ˈɡhoːɹɑː/",
+    "original": "Goh-ruh",
+    "iast": "ghorā",
+    "confidence": "medium",
+    "candidates": [
+      "ghorā",
+      "ghora"
+    ]
+  },
+  "Shaila": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃaɪlə/",
+    "original": "Shy-luh",
+    "iast": "śaila",
+    "confidence": "low",
+    "candidates": [
+      "śaila"
+    ]
+  },
+  "Bhramati": {
+    "reason": "rule_fallback",
+    "generated": "/ˈbɹəmətɪ/",
+    "original": "Bruh-muh-ti",
+    "iast": "bhramati",
+    "confidence": "low",
+    "candidates": [
+      "bhramati"
+    ]
+  },
+  "Markata": {
+    "reason": "ambiguous",
+    "generated": "/ˈmɑːɹkətə/",
+    "original": "Mur-kuh-tuh",
+    "iast": "mārkaṭa",
+    "confidence": "medium",
+    "candidates": [
+      "mārkaṭa",
+      "markaṭa",
+      "markata"
+    ]
+  },
+  "Sarvagya": {
+    "reason": "rule_fallback",
+    "generated": "/ˈsəɹvəɡjə/",
+    "original": "Sur-vug-yuh",
+    "iast": "sarvajña",
+    "confidence": "low",
+    "candidates": [
+      "sarvajña"
+    ]
+  },
+  "Smara": {
+    "reason": "ambiguous",
+    "generated": "/ˈsmɑːɹə/",
+    "original": "Smuh-ruh",
+    "iast": "smāra",
+    "confidence": "medium",
+    "candidates": [
+      "smāra",
+      "smara"
+    ]
+  },
+  "Chandrakala": {
+    "reason": "rule_fallback",
+    "generated": "/tʃəndˈɹəkələ/",
+    "original": "Chun-druh-kuh-laa",
+    "iast": "candrakala",
+    "confidence": "low",
+    "candidates": [
+      "candrakala"
+    ]
+  },
+  "Bhujanga": {
+    "reason": "rule_fallback",
+    "generated": "/bʊˈdʒəŋɡə/",
+    "original": "Boo-jun-guh",
+    "iast": "bhujaṅga",
+    "confidence": "low",
+    "candidates": [
+      "bhujaṅga"
+    ]
+  },
+  "Halahala": {
+    "reason": "ambiguous",
+    "generated": "/hɑːˈlɑːhəlɑː/",
+    "original": "Huh-laa-huh-luh",
+    "iast": "hālāhalā",
+    "confidence": "medium",
+    "candidates": [
+      "hālāhalā",
+      "hālāhala",
+      "hālahāla",
+      "hālahala",
+      "halāhala",
+      "halahalā",
+      "halahala"
+    ]
+  },
+  "Kantha": {
+    "reason": "ambiguous",
+    "generated": "/ˈkəntə/",
+    "original": "Kun-tuh",
+    "iast": "kaṇṭha",
+    "confidence": "medium",
+    "candidates": [
+      "kaṇṭha",
+      "kanthā",
+      "kantha"
+    ]
+  },
+  "Smarana": {
+    "reason": "ambiguous",
+    "generated": "/ˈsmɑːɹənɑː/",
+    "original": "Smuh-ruh-nuh",
+    "iast": "smāraṇā",
+    "confidence": "medium",
+    "candidates": [
+      "smāraṇā",
+      "smāraṇa",
+      "smaraṇa",
+      "smarana"
+    ]
+  },
+  "Vandana": {
+    "reason": "ambiguous",
+    "generated": "/ˈvɑːndənə/",
+    "original": "Vun-duh-nuh",
+    "iast": "vāndana",
+    "confidence": "medium",
+    "candidates": [
+      "vāndana",
+      "vandanā",
+      "vandana"
+    ]
+  },
+  "Kirtana": {
+    "reason": "ambiguous",
+    "generated": "/ˈkiːɹtənɑː/",
+    "original": "Keer-tuh-nuh",
+    "iast": "kīrtanā",
+    "confidence": "medium",
+    "candidates": [
+      "kīrtanā",
+      "kīrtana",
+      "kirtana"
+    ]
+  },
+  "Sakhya": {
+    "reason": "ambiguous",
+    "generated": "/ˈʃɑːkhjə/",
+    "original": "Sukh-yuh",
+    "iast": "śākhya",
+    "confidence": "medium",
+    "candidates": [
+      "śākhya",
+      "sākhya",
+      "sakhya"
+    ]
+  },
+  "Sayujya": {
+    "reason": "ambiguous",
+    "generated": "/sɑːˈjʊdʒjə/",
+    "original": "Saa-yooj-yuh",
+    "iast": "sāyujya",
+    "confidence": "medium",
+    "candidates": [
+      "sāyujya",
+      "sayujya"
+    ]
+  },
+  "Salokya": {
+    "reason": "ambiguous",
+    "generated": "/sɑːˈloːkjə/",
+    "original": "Saa-lohk-yuh",
+    "iast": "sālokya",
+    "confidence": "medium",
+    "candidates": [
+      "sālokya",
+      "salokya"
+    ]
+  },
+  "Shambho": {
+    "reason": "rule_fallback",
+    "generated": "/ˈʃəmboː/",
+    "original": "Shum-boh",
+    "iast": "śambho",
+    "confidence": "low",
+    "candidates": [
+      "śambho"
+    ]
+  }
+}
