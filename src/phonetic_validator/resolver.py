@@ -30,39 +30,88 @@ KNOWN_IAST: dict[str, str] = _load_known_iast()
 
 
 @dataclass
-class Resolution:
+class Candidate:
     iast: str
+    ipa: str
+    kokoro: str
     source: str       # "known", "mw", "rule"
     confidence: str   # "high", "medium", "low"
+
+
+@dataclass
+class Resolution:
+    iast: str
+    source: str       # "known", "mw", "rule", "llm"
+    confidence: str   # "high", "medium", "low"
     lang: str = "sanskrit"
-    candidates: list[str] | None = None
+    candidates: list[Candidate] | None = None
+    picked_by: str = ""  # "llm" if LLM chose, else ""
 
 
 def resolve(key: str) -> Resolution:
-    """Resolve a loose romanized key to its IAST form.
-
-    Chain: known overrides → MW dictionary → rule-based fallback.
-    """
+    """Resolve a loose romanized key to its IAST form (first-match, no LLM)."""
     lower = key.lower().strip()
 
-    # 1. Known overrides
     if lower in KNOWN_IAST:
         return Resolution(KNOWN_IAST[lower], "known", "high")
 
-    # 2. Check for English suffixes (Vedas, Upanishads, etc.)
     for suffix in ("s", "es", "ic"):
         stem = lower.rstrip(suffix) if lower.endswith(suffix) else None
         if stem and stem in KNOWN_IAST:
             return Resolution(KNOWN_IAST[stem], "known", "high")
 
-    # 3. Monier-Williams dictionary
     mw_result = _try_mw(lower)
     if mw_result is not None:
         return mw_result
 
-    # 4. Rule-based transliteration
     iast = _rules_to_iast(lower)
     return Resolution(iast, "rule", "low")
+
+
+def resolve_all(key: str) -> list[Candidate]:
+    """Run every resolver stage and collect all candidates."""
+    from phonetic_validator.ipa import iast_to_ipa, format_kokoro
+
+    lower = key.lower().strip()
+    candidates: list[Candidate] = []
+    seen_iast: set[str] = set()
+
+    def _add(iast: str, source: str, confidence: str) -> None:
+        if iast and iast not in seen_iast:
+            seen_iast.add(iast)
+            ipa = iast_to_ipa(iast)
+            candidates.append(Candidate(
+                iast=iast, ipa=ipa, kokoro=format_kokoro(key, ipa),
+                source=source, confidence=confidence,
+            ))
+
+    # 1. Known overrides
+    if lower in KNOWN_IAST:
+        _add(KNOWN_IAST[lower], "known", "high")
+    for suffix in ("s", "es", "ic"):
+        if lower.endswith(suffix):
+            stem = lower[:-len(suffix)]
+            if stem and stem in KNOWN_IAST:
+                _add(KNOWN_IAST[stem], "known", "high")
+
+    # 2. MW dictionary — all candidates
+    from phonetic_validator.mw_dict import lookup
+    mw_candidates = lookup(lower)
+    if not mw_candidates:
+        for suffix in _ENGLISH_SUFFIXES:
+            if lower.endswith(suffix) and len(lower) > len(suffix) + 2:
+                mw_candidates = lookup(lower[:-len(suffix)])
+                if mw_candidates:
+                    break
+    for mw_iast in (mw_candidates or []):
+        conf = "high" if len(mw_candidates) == 1 else "medium"
+        _add(mw_iast, "mw", conf)
+
+    # 3. Rule-based
+    rule_iast = _rules_to_iast(lower)
+    _add(rule_iast, "rule", "low")
+
+    return candidates
 
 
 def _try_mw(key: str) -> Resolution | None:

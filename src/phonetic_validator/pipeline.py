@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from phonetic_validator.ipa import iast_to_ipa, format_kokoro
-from phonetic_validator.resolver import resolve, Resolution
+from phonetic_validator.resolver import resolve, resolve_all, Resolution, Candidate
 
 log = logging.getLogger(__name__)
 
@@ -45,7 +45,8 @@ class EntryResult:
     source: str = ""     # resolver source
     lang: str = "sanskrit"
     confidence: str = ""
-    candidates: list[str] | None = None
+    candidates: list[Candidate] | None = None
+    picked_by: str = ""  # "llm" if LLM chose the winner
 
 
 @dataclass
@@ -58,7 +59,7 @@ class PipelineResult:
     })
 
 
-def run(input_path: Path, output_dir: Path | None = None) -> PipelineResult:
+def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = False) -> PipelineResult:
     """Run the full validation pipeline."""
     with open(input_path, encoding="utf-8") as f:
         data: dict = json.load(f)
@@ -68,12 +69,12 @@ def run(input_path: Path, output_dir: Path | None = None) -> PipelineResult:
 
     result = PipelineResult()
     current_section = ""
+    llm_needed: list[tuple[str, list[dict]]] = []
 
     for key, value in data.items():
         if key.startswith("_"):
             if key.startswith("_section_"):
                 current_section = key
-            # Preserve notes and section markers.
             result.entries[key] = value
             continue
 
@@ -81,7 +82,7 @@ def run(input_path: Path, output_dir: Path | None = None) -> PipelineResult:
         entry = _process_entry(key, value, current_section)
 
         result.entries[key] = entry.value
-        result.meta[key] = {
+        meta: dict = {
             "status": entry.status,
             **({"iast": entry.iast} if entry.iast else {}),
             **({"source": entry.source} if entry.source else {}),
@@ -89,6 +90,15 @@ def run(input_path: Path, output_dir: Path | None = None) -> PipelineResult:
             **({"confidence": entry.confidence} if entry.confidence else {}),
             **({"original": value} if entry.value != value else {}),
         }
+        if entry.candidates and len(entry.candidates) > 1:
+            meta["all_candidates"] = [
+                {"iast": c.iast, "ipa": c.ipa, "kokoro": c.kokoro, "source": c.source, "confidence": c.confidence}
+                for c in entry.candidates
+            ]
+            if use_llm and entry.confidence != "high":
+                llm_needed.append((key, meta["all_candidates"]))
+
+        result.meta[key] = meta
         result.stats[entry.status] += 1
 
         if entry.confidence in ("low", "medium"):
@@ -100,9 +110,26 @@ def run(input_path: Path, output_dir: Path | None = None) -> PipelineResult:
                 "confidence": entry.confidence,
             }
             if entry.candidates:
-                review_entry["candidates"] = entry.candidates
+                review_entry["candidates"] = [c.iast for c in entry.candidates]
             result.review[key] = review_entry
             result.stats["review"] += 1
+
+    if use_llm and llm_needed:
+        log.info("Running LLM picker on %d ambiguous entries...", len(llm_needed))
+        from phonetic_validator.llm_picker import pick_batch
+        picks = pick_batch(llm_needed)
+        for word, pick in picks.items():
+            candidates_meta = result.meta[word]["all_candidates"]
+            chosen = candidates_meta[pick.index]
+            result.entries[word] = chosen["kokoro"]
+            result.meta[word]["iast"] = chosen["iast"]
+            result.meta[word]["source"] = chosen["source"]
+            result.meta[word]["confidence"] = "high"
+            result.meta[word]["picked_by"] = "llm"
+            result.meta[word]["llm_reason"] = pick.reason
+            if word in result.review:
+                del result.review[word]
+                result.stats["review"] -= 1
 
     _write_outputs(result, data, output_dir)
     _log_stats(result.stats)
@@ -110,29 +137,35 @@ def run(input_path: Path, output_dir: Path | None = None) -> PipelineResult:
 
 
 def _process_entry(key: str, current_value: str, section: str) -> EntryResult:
-    """Process a single pronunciation entry."""
-    # 1. Manual overrides always win.
+    """Process a single pronunciation entry through all resolver stages."""
     if key in MANUAL_OVERRIDES:
         return EntryResult(key, MANUAL_OVERRIDES[key], "manual")
 
-    # 2. Confirmed sections keep their respellings.
     if section in CONFIRMED_SECTIONS:
         return EntryResult(key, current_value, "confirmed")
 
-    # 3. Resolve to IAST and generate IPA.
-    resolution = resolve(key)
-    ipa = iast_to_ipa(resolution.iast)
-    kokoro_value = format_kokoro(key, ipa)
+    candidates = resolve_all(key)
+
+    if not candidates:
+        iast = key.lower()
+        ipa = iast_to_ipa(iast)
+        return EntryResult(key, format_kokoro(key, ipa), "generated", iast=iast, source="rule", confidence="low")
+
+    best = candidates[0]
+    for c in candidates:
+        if c.confidence == "high":
+            best = c
+            break
 
     return EntryResult(
         word=key,
-        value=kokoro_value,
+        value=best.kokoro,
         status="generated",
-        iast=resolution.iast,
-        source=resolution.source,
-        lang=resolution.lang,
-        confidence=resolution.confidence,
-        candidates=resolution.candidates,
+        iast=best.iast,
+        source=best.source,
+        lang="sanskrit",
+        confidence=best.confidence,
+        candidates=candidates,
     )
 
 

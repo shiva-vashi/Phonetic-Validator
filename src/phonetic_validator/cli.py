@@ -37,6 +37,10 @@ def main(argv: list[str] | None = None) -> None:
         "--stats", action="store_true",
         help="Show resolution stats (source breakdown) without writing output files",
     )
+    parser.add_argument(
+        "--llm", action="store_true",
+        help="Use LLM (Claude) to pick the best candidate for ambiguous entries (requires ANTHROPIC_API_KEY)",
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(
@@ -50,17 +54,16 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.word:
-        from phonetic_validator.resolver import resolve
+        from phonetic_validator.resolver import resolve_all
         from phonetic_validator.ipa import iast_to_ipa, format_kokoro
-        res = resolve(args.word)
-        ipa = iast_to_ipa(res.iast)
-        print(f"  Key:        {args.word}")
-        print(f"  IAST:       {res.iast}")
-        print(f"  Source:     {res.source} ({res.confidence})")
-        print(f"  IPA:        {ipa}")
-        print(f"  Kokoro:     {format_kokoro(args.word, ipa)}")
-        if res.candidates and len(res.candidates) > 1:
-            print(f"  Candidates: {', '.join(res.candidates)}")
+        candidates = resolve_all(args.word)
+        print(f"  Word: {args.word}")
+        print(f"  Candidates ({len(candidates)}):")
+        for i, c in enumerate(candidates):
+            marker = " <-- best" if i == 0 else ""
+            print(f"    [{i}] IAST={c.iast}  IPA={c.ipa}  source={c.source} ({c.confidence}){marker}")
+        if candidates:
+            print(f"  Kokoro:     {candidates[0].kokoro}")
         return
 
     if args.input is None:
@@ -70,7 +73,7 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Error: {args.input} not found", file=sys.stderr)
         sys.exit(1)
 
-    result = run(args.input, args.output_dir)
+    result = run(args.input, args.output_dir, use_llm=args.llm)
 
     print(f"\n{result.stats['total']} entries processed:")
     print(f"  {result.stats['manual']} manual overrides")

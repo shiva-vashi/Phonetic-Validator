@@ -58,6 +58,22 @@ By confidence:
   unknown    7
 ```
 
+## LLM Picking (Ambiguous Entries)
+
+Use Claude to automatically pick the best candidate for entries with multiple possible transliterations:
+
+```
+python main.py pronunciations.json --llm
+```
+
+Requires `ANTHROPIC_API_KEY` environment variable. Uses Claude Haiku 5.5 to evaluate all candidates from every resolver stage and pick the best one for Hindu/Vedic tradition pronunciation. Entries resolved by the LLM get `confidence: "high"` and are removed from the review list.
+
+Combine with verbose to see progress:
+
+```
+python main.py pronunciations.json --llm -v
+```
+
 ## Test a Single Word
 
 Check how any word resolves and what IPA is generated:
@@ -66,24 +82,15 @@ Check how any word resolves and what IPA is generated:
 python main.py --word shiva
 ```
 
+Shows all candidates from every resolver stage:
+
 ```
-  Key:        shiva
-  IAST:       śiva
-  Source:     known (high)
-  IPA:        ˈʃɪvə
+  Word: shiva
+  Candidates (3):
+    [0] IAST=śiva  IPA=ˈʃɪvə  source=known (high) <-- best
+    [1] IAST=śivā  IPA=ʃɪˈvɑː  source=mw (medium)
+    [2] IAST=śiva  IPA=ˈʃɪvə  source=rule (low)
   Kokoro:     /ˈʃɪvə/
-```
-
-```
-python main.py --word shankaracharya
-```
-
-```
-  Key:        shankaracharya
-  IAST:       śaṅkarācārya
-  Source:     known (high)
-  IPA:        ʃəŋkəɹɑːˈtʃɑːɹjə
-  Kokoro:     /ʃəŋkəɹɑːˈtʃɑːɹjə/
 ```
 
 Test a word not in the known list (uses MW dictionary or rule fallback):
@@ -98,7 +105,9 @@ python main.py --word pranayama
 
 | File | Description |
 |------|-------------|
-| `output/pronunciations.validated.json` | All entries with IPA values — drop-in replacement for the channel's `pronunciations.json` |
+| `output/pronunciations.json` | Overwrite file — only high-confidence entries replaced, rest keep original values |
+| `output/pronunciations.validated.json` | All entries with generated IPA values |
+| `output/pronunciations.meta.json` | Metadata per entry: source, confidence, IAST, all candidates |
 | `output/pronunciations.review.json` | Entries flagged for human review (ambiguous MW matches, rule-based fallbacks) |
 
 ## Data Files
