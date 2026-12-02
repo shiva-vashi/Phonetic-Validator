@@ -5,49 +5,27 @@ We need SLP1 → IAST to read the Monier-Williams headwords.
 """
 from __future__ import annotations
 
-# SLP1 → IAST character map (single characters only; SLP1 is 1-to-1).
-_SLP1_TO_IAST: dict[str, str] = {
-    # Vowels
-    "a": "a", "A": "ā", "i": "i", "I": "ī", "u": "u", "U": "ū",
-    "f": "ṛ", "F": "ṝ", "x": "ḷ", "X": "ḹ",
-    "e": "e", "E": "ai", "o": "o", "O": "au",
-    # Anusvara, visarga, avagraha
-    "M": "ṃ", "H": "ḥ", "'": "'",
-    # Velars
-    "k": "k", "K": "kh", "g": "g", "G": "gh", "N": "ṅ",
-    # Palatals
-    "c": "c", "C": "ch", "j": "j", "J": "jh", "Y": "ñ",
-    # Retroflex
-    "w": "ṭ", "W": "ṭh", "q": "ḍ", "Q": "ḍh", "R": "ṇ",
-    # Dental
-    "t": "t", "T": "th", "d": "d", "D": "dh", "n": "n",
-    # Labial
-    "p": "p", "P": "ph", "b": "b", "B": "bh", "m": "m",
-    # Semivowels
-    "y": "y", "r": "r", "l": "l", "v": "v",
-    # Sibilants
-    "S": "ś", "z": "ṣ", "s": "s",
-    # Aspirate
-    "h": "h",
-    # Candrabindu (rare)
-    "~": "m̐",
-}
+import json
+from pathlib import Path
 
-# IAST → SLP1 (reverse map).
-_IAST_TO_SLP1: dict[str, str] = {v: k for k, v in _SLP1_TO_IAST.items()}
-# Multi-char IAST values need longest-first matching.
-_IAST_TO_SLP1["ai"] = "E"
-_IAST_TO_SLP1["au"] = "O"
-_IAST_TO_SLP1["kh"] = "K"
-_IAST_TO_SLP1["gh"] = "G"
-_IAST_TO_SLP1["ch"] = "C"
-_IAST_TO_SLP1["jh"] = "J"
-_IAST_TO_SLP1["ṭh"] = "W"
-_IAST_TO_SLP1["ḍh"] = "Q"
-_IAST_TO_SLP1["th"] = "T"
-_IAST_TO_SLP1["dh"] = "D"
-_IAST_TO_SLP1["ph"] = "P"
-_IAST_TO_SLP1["bh"] = "B"
+_DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+
+
+def _load_slp1_mapping() -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    path = _DATA_DIR / "slp1_mapping.json"
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    slp1_to_iast = {k: v for k, v in data["slp1_to_iast"].items() if not k.startswith("_")}
+    # Build reverse map; multi-char IAST values need explicit entries.
+    iast_to_slp1: dict[str, str] = {v: k for k, v in slp1_to_iast.items()}
+    for k, v in slp1_to_iast.items():
+        if len(v) > 1:
+            iast_to_slp1[v] = k
+    diacritics = data["strip_diacritics"]
+    return slp1_to_iast, iast_to_slp1, diacritics
+
+
+_SLP1_TO_IAST, _IAST_TO_SLP1, _DIACRITICS_TABLE = _load_slp1_mapping()
 
 
 def slp1_to_iast(text: str) -> str:
@@ -78,9 +56,4 @@ def strip_diacritics(iast: str) -> str:
 
     'lalitā' → 'lalita', 'śaṅkara' → 'sankara', 'kṛṣṇa' → 'krsna'.
     """
-    table: dict[str, str] = {
-        "ā": "a", "ī": "i", "ū": "u", "ṛ": "r", "ṝ": "r", "ḷ": "l", "ḹ": "l",
-        "ṅ": "n", "ñ": "n", "ṭ": "t", "ḍ": "d", "ṇ": "n",
-        "ś": "s", "ṣ": "s", "ṃ": "m", "ḥ": "h",
-    }
-    return "".join(table.get(c, c) for c in iast.lower())
+    return "".join(_DIACRITICS_TABLE.get(c, c) for c in iast.lower())

@@ -65,9 +65,6 @@ def resolve(key: str) -> Resolution:
     return Resolution(iast, "rule", "low")
 
 
-_ENGLISH_SUFFIXES = ("s", "es")
-
-
 def _try_mw(key: str) -> Resolution | None:
     """Look up in the MW dictionary. Returns None if not found."""
     from phonetic_validator.mw_dict import lookup
@@ -108,73 +105,16 @@ def _try_mw(key: str) -> Resolution | None:
     )
 
 
-# --- Rule-based English romanization → IAST ---
-# Handles the most common patterns in how Sanskrit words are written in English.
+def _load_romanization_rules() -> tuple[list[tuple[str, str]], tuple[str, ...]]:
+    path = _DATA_DIR / "romanization_rules.json"
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    rules = [(r[0], r[1]) for r in data["rules"]]
+    suffixes = tuple(data["english_suffixes"])
+    return rules, suffixes
 
-# Sorted longest-first so multi-char patterns match before singles.
-_ROMAN_TO_IAST: list[tuple[str, str]] = [
-    # Clusters and digraphs first
-    ("shri", "śrī"),
-    ("shr", "śr"),
-    ("sh", "ś"),
-    ("chh", "ch"),
-    ("ch", "c"),
-    ("th", "th"),
-    ("dh", "dh"),
-    ("bh", "bh"),
-    ("ph", "ph"),
-    ("gh", "gh"),
-    ("kh", "kh"),
-    ("jh", "jh"),
-    ("jn", "jñ"),
-    ("gn", "jñ"),
-    ("gy", "jñ"),  # as in "gyaana" for jñāna
-    ("ksh", "kṣ"),
-    ("ks", "kṣ"),
-    ("nh", "ṇh"),
-    ("ny", "ñ"),
-    ("ng", "ṅg"),
-    ("nk", "ṅk"),
-    # Retroflex (common romanizations)
-    ("tt", "tt"),
-    ("dd", "dd"),
-    ("nn", "ṇṇ"),
-    # Vowels — long forms written in English
-    ("aa", "ā"),
-    ("ee", "ī"),
-    ("oo", "ū"),
-    ("ai", "ai"),
-    ("au", "au"),
-    ("ou", "au"),
-    ("ei", "ai"),
-    # Single letters
-    ("a", "a"),
-    ("i", "i"),
-    ("u", "u"),
-    ("e", "e"),
-    ("o", "o"),
-    ("k", "k"),
-    ("g", "g"),
-    ("c", "c"),
-    ("j", "j"),
-    ("t", "t"),
-    ("d", "d"),
-    ("n", "n"),
-    ("p", "p"),
-    ("b", "b"),
-    ("m", "m"),
-    ("y", "y"),
-    ("r", "r"),
-    ("l", "l"),
-    ("v", "v"),
-    ("w", "v"),
-    ("s", "s"),
-    ("h", "h"),
-    ("f", "ph"),
-    ("z", "j"),
-    ("q", "k"),
-    ("x", "kṣ"),
-]
+
+_ROMAN_TO_IAST, _ENGLISH_SUFFIXES = _load_romanization_rules()
 
 _ROMAN_PATTERN = re.compile(
     "|".join(re.escape(rom) for rom, _ in _ROMAN_TO_IAST),
