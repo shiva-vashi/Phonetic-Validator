@@ -104,7 +104,7 @@ def run(input_path: Path, output_dir: Path | None = None) -> PipelineResult:
             result.review[key] = review_entry
             result.stats["review"] += 1
 
-    _write_outputs(result, output_dir)
+    _write_outputs(result, data, output_dir)
     _log_stats(result.stats)
     return result
 
@@ -146,7 +146,7 @@ def _review_reason(entry: EntryResult) -> str:
     return "llm_guess"
 
 
-def _write_outputs(result: PipelineResult, output_dir: Path) -> None:
+def _write_outputs(result: PipelineResult, original: dict, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     validated_path = output_dir / "pronunciations.validated.json"
@@ -162,6 +162,28 @@ def _write_outputs(result: PipelineResult, output_dir: Path) -> None:
     with open(meta_path, "w", encoding="utf-8") as f:
         json.dump(result.meta, f, indent=2, ensure_ascii=False)
     log.info("Wrote %s", meta_path)
+
+    overwrite: dict[str, str] = {}
+    high_count = 0
+    kept_count = 0
+    for key, value in result.entries.items():
+        if key.startswith("_"):
+            overwrite[key] = value
+            continue
+        meta = result.meta.get(key, {})
+        status = meta.get("status", "")
+        confidence = meta.get("confidence", "")
+        if status == "manual" or confidence == "high":
+            overwrite[key] = value
+            high_count += 1
+        else:
+            overwrite[key] = original.get(key, value)
+            kept_count += 1
+
+    overwrite_path = output_dir / "pronunciations.json"
+    with open(overwrite_path, "w", encoding="utf-8") as f:
+        json.dump(overwrite, f, indent=2, ensure_ascii=False)
+    log.info("Wrote %s (%d high-confidence, %d kept original)", overwrite_path, high_count, kept_count)
 
     if result.review:
         review_path = output_dir / "pronunciations.review.json"
