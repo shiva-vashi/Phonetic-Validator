@@ -192,6 +192,10 @@
     "iast": "ākṣara",
     "reason": "The term 'akshara' in Sanskrit is correctly transliterated with long 'a' (ā), 'k' followed by 'ṣ' (ṣa), and 'r' with a dot (ṛ) in IAST."
   },
+  "Alaya": {
+    "iast": "ālaya",
+    "reason": "Correct IAST spelling of the Sanskrit term 'ālaya' (abode) used in the Kanakadhara Shatakam."
+  },
   "Allama": {
     "iast": "ācārya",
     "reason": "Allama is an Islamic title, not a Sanskrit term; the Sanskrit equivalent for a scholar is ācārya."
@@ -1432,6 +1436,10 @@
     "iast": "idanta",
     "reason": "The term 'idanta' is correctly spelled in IAST without additional diacritics as it appears in Kashmir Shaivism texts."
   },
+  "Indira": {
+    "iast": "indirā",
+    "reason": "The final 'a' is a long vowel, indicated by the macron in IAST."
+  },
   "Indra": {
     "iast": "indrā",
     "reason": "The Vedic deity Indra is correctly spelled with a long 'ā' in Sanskrit, denoted by the diacritic."
@@ -1679,6 +1687,10 @@
   "Kamala": {
     "iast": "kāmālā",
     "reason": "Kamala is the Sanskrit name of the goddess associated with the Dasha Mahavidya, requiring long vowels and proper diacritics."
+  },
+  "Kamalalaya": {
+    "iast": "kāmālālaya",
+    "reason": "Proper IAST spelling with long vowels for 'kamala' and 'alaya'."
   },
   "Kameshvara": {
     "iast": "kāmeśvara",
@@ -2364,6 +2376,10 @@
     "iast": "mudrā",
     "reason": "The original Sanskrit term uses a long 'a' diacritic (ā) to denote the vowel quality."
   },
+  "Mugdha": {
+    "iast": "mūḍhā",
+    "reason": "Standard IAST spelling of the Sanskrit term 'Mugdha' with correct diacritics for long vowels and consonant."
+  },
   "Mukta": {
     "iast": "mukta",
     "reason": "It is the standard transliteration of the Sanskrit term meaning 'liberated' or 'freed,' commonly associated with moksha (liberation) in Hindu philosophy."
@@ -2659,6 +2675,10 @@
   "Padmasana": {
     "iast": "padmāsana",
     "reason": "Padmāsana is the correct IAST spelling for the yoga pose, with long vowels and proper diacritics."
+  },
+  "Padmini": {
+    "iast": "padmīnī",
+    "reason": "Padmini is correctly spelled with long vowels and diacritics in Sanskrit as Padmīnī, reflecting its etymology from 'padma' (lotus) and 'nī' (a suffix)."
   },
   "Paduka": {
     "iast": "padukā",
@@ -2984,6 +3004,10 @@
     "iast": "prayanti",
     "reason": "It is the third person plural present tense of the verb 'pra-√gacch' (to go forth)."
   },
+  "Prema": {
+    "iast": "prema",
+    "reason": "Prema is a standard Sanskrit term meaning 'love' or 'devotion,' commonly used in Vaishnavite contexts, and does not require additional diacritics in its base form."
+  },
   "Prithvi": {
     "iast": "pṛthvī",
     "reason": "The correct IAST spelling includes the diacritic for ṛ and the long ī vowel."
@@ -3247,6 +3271,10 @@
   "Sambandar": {
     "iast": "saṃbāndara",
     "reason": "It follows the standard transliteration of the Tamil name into Sanskrit script with appropriate diacritics."
+  },
+  "Sambhava": {
+    "iast": "sambhava",
+    "reason": "The word 'Sambhava' is already correctly spelled in IAST without additional diacritics."
   },
   "Samhara": {
     "iast": "samhāra",
@@ -4007,6 +4035,10 @@
   "Titiksha": {
     "iast": "titikṣā",
     "reason": "Correct IAST spelling with diacritics for the Sanskrit term meaning 'forbearance' in Vedanta philosophy."
+  },
+  "Trapa": {
+    "iast": "trapā",
+    "reason": "Trapā (त्रपा) is the Sanskrit term for a type of plant, and the romanization 'Trapa' corresponds to this spelling with the long 'a' marked by the macron."
   },
   "Trayi": {
     "iast": "trayī",
