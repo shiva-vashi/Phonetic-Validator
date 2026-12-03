@@ -44563,5 +44563,1654 @@
         "confidence": "high"
       }
     ]
+  },
+  "Lochana": {
+    "status": "generated",
+    "respelling": "Lo-chuh-nuh",
+    "iast": "locana",
+    "ipa": "ˈloːtʃənə",
+    "sources": [
+      "rule",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 provides an IPA transcription (ˈloːtʃənə) with sources (rule, llm), which offers more structured phonetic guidance compared to Candidate 1's respelling without IAST or IPA, making it more aligned with traditional pronunciation conventions.",
+    "original": "Loh-chuh-nuh",
+    "all_candidates": [
+      {
+        "respelling": "Lo-chuh-nuh",
+        "iast": "locana",
+        "ipa": "ˈloːtʃənə",
+        "sources": [
+          "rule",
+          "llm"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Loh-chuh-nuh",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Jatadhara": {
+    "status": "generated",
+    "respelling": "Juh-taa-duh-ruh",
+    "iast": "jaṭādhara",
+    "ipa": "dʒəˈtɑːdəɹə",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA (dʒəˈtɑːdəɹə) with long 'a' in the second syllable aligns with the IAST jaṭādhara's ṭā diacritic, supported by high-confidence source 'mw' (Monier-Williams), which is authoritative for Sanskrit pronunciation.",
+    "all_candidates": [
+      {
+        "respelling": "Juh-taa-duh-ruh",
+        "iast": "jaṭādhara",
+        "ipa": "dʒəˈtɑːdəɹə",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Juh-tuh-duh-ruh",
+        "iast": "jatadhara",
+        "ipa": "dʒəˈtədəɹə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Juh-tuh-daa-ruh",
+        "iast": "jataḍhāra",
+        "ipa": "dʒətəˈdɑːɹə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Jata": {
+    "status": "generated",
+    "respelling": "Jaa-tuh",
+    "iast": "jāta",
+    "ipa": "ˈdʒɑːtə",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Jaa-tuh' with IPA ˈdʒɑːtə aligns with authoritative sources (mw,apte) and traditional Sanskrit pronunciation rules, where the first syllable has a long 'a' and the second a short 'a'.",
+    "original": "Juh-taa",
+    "all_candidates": [
+      {
+        "respelling": "Jaa-tuh",
+        "iast": "jāta",
+        "ipa": "ˈdʒɑːtə",
+        "sources": [
+          "learned",
+          "mw",
+          "apte",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Jaa-taa",
+        "iast": "jātā",
+        "ipa": "ˈdʒɑːtɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Juh-taa",
+        "iast": "jaṭā",
+        "ipa": "ˈdʒətɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Juh-tuh",
+        "iast": "jaṭa",
+        "ipa": "ˈdʒətə",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Juh-tuh",
+        "iast": "jata",
+        "ipa": "ˈdʒətə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Juh-taa",
+        "iast": "jatā",
+        "ipa": "ˈdʒətɑː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Pinaka": {
+    "status": "generated",
+    "respelling": "Pi-naa-kuh",
+    "iast": "pināka",
+    "ipa": "pɪˈnɑːkə",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 matches the high-confidence source 'mw' with the correct long 'ā' vowel in IAST and IPA, aligning with traditional Sanskrit pronunciation rules for 'Pinaka'.",
+    "all_candidates": [
+      {
+        "respelling": "Pi-naa-kuh",
+        "iast": "pināka",
+        "ipa": "pɪˈnɑːkə",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Pi-nuh-kuh",
+        "iast": "pinaka",
+        "ipa": "ˈpɪnəkə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Pi-naa-kuh",
+        "iast": "piṇāka",
+        "ipa": "pɪˈnɑːkə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Sanatana": {
+    "status": "generated",
+    "respelling": "Suh-naa-tuh-nuh",
+    "iast": "sanātana",
+    "ipa": "səˈnɑːtənə",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with authoritative sources (mw, apte) and correctly represents the long 'ā' vowel in Sanskrit pronunciation, as evidenced by the IPA səˈnɑːtənə, which matches traditional Vedic pronunciation rules.",
+    "all_candidates": [
+      {
+        "respelling": "Suh-naa-tuh-nuh",
+        "iast": "sanātana",
+        "ipa": "səˈnɑːtənə",
+        "sources": [
+          "learned",
+          "mw",
+          "apte",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Suh-nuh-tuh-nuh",
+        "iast": "sanatana",
+        "ipa": "səˈnətənə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Suh-naa-tuh-nuh",
+        "iast": "saṇātana",
+        "ipa": "səˈnɑːtənə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Divya": {
+    "status": "generated",
+    "respelling": "Div-yuh",
+    "iast": "divya",
+    "ipa": "ˈdɪvjə",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IPA ˈdɪvjə with short 'a' sound (ə) aligns better with traditional Sanskrit pronunciation of 'divya' (short 'a') compared to candidate 0's long 'ā' (ɑː) which may represent a different variant.",
+    "all_candidates": [
+      {
+        "respelling": "Div-yuh",
+        "iast": "divya",
+        "ipa": "ˈdɪvjə",
+        "sources": [
+          "learned",
+          "mw",
+          "apte",
+          "rule",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Div-yaa",
+        "iast": "divyā",
+        "ipa": "ˈdɪvjɑː",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Murari": {
+    "status": "generated",
+    "respelling": "Moo-raa-ri",
+    "iast": "murāri",
+    "ipa": "mʊˈɹɑːɹɪ",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA (mʊˈɹɑːɹɪ) with long 'a' (ɑː) aligns with Sanskrit's traditional emphasis on long vowels in Vedic pronunciation, supported by authoritative sources (mw, apte, llm) compared to candidate 1's short 'e' (ə) and limited source (rule).",
+    "all_candidates": [
+      {
+        "respelling": "Moo-raa-ri",
+        "iast": "murāri",
+        "ipa": "mʊˈɹɑːɹɪ",
+        "sources": [
+          "learned",
+          "mw",
+          "apte",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Moo-ruh-ri",
+        "iast": "murari",
+        "ipa": "ˈmʊɹəɹɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Surarchita": {
+    "status": "generated",
+    "respelling": "Soo-raar-chi-tuh",
+    "iast": "surārchita",
+    "ipa": "sʊˈɹɑːɹtʃhɪtə",
+    "sources": [
+      "learned",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IPA with long 'a' (ɑː) aligns better with Sanskrit phonology rules for vowel length in 'surārchita' compared to candidate 0's short 'a' (ə).",
+    "all_candidates": [
+      {
+        "respelling": "Soo-raar-chi-tuh",
+        "iast": "surārchita",
+        "ipa": "sʊˈɹɑːɹtʃhɪtə",
+        "sources": [
+          "learned",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Soo-rur-chi-tuh",
+        "iast": "surarcita",
+        "ipa": "sʊˈɹəɹtʃɪtə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Sura": {
+    "status": "generated",
+    "respelling": "Soo-ruh",
+    "iast": "sūra",
+    "ipa": "ˈsuːɹə",
+    "sources": [
+      "learned",
+      "mw",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 2's 'Soo-ruh' with IAST 'sūra' aligns with traditional Sanskrit pronunciation using a 's' sound and long 'u' vowel, supported by authoritative sources.",
+    "all_candidates": [
+      {
+        "respelling": "Soo-ruh",
+        "iast": "sūra",
+        "ipa": "ˈsuːɹə",
+        "sources": [
+          "learned",
+          "mw",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Shoo-ruh",
+        "iast": "śūra",
+        "ipa": "ˈʃuːɹə",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Shoo-ruh",
+        "iast": "śura",
+        "ipa": "ˈʃʊɹə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Soo-raa",
+        "iast": "surā",
+        "ipa": "ˈsʊɹɑː",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Soo-ruh",
+        "iast": "sura",
+        "ipa": "ˈsʊɹə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Nirmala": {
+    "status": "generated",
+    "respelling": "Nir-muh-luh",
+    "iast": "nirmala",
+    "ipa": "ˈnɪɹmələ",
+    "sources": [
+      "learned",
+      "mw",
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules and sources, using short vowels and stress pattern typical of Vedic tradition, whereas candidate 1's long vowels and different stress pattern lack strong traditional evidence.",
+    "all_candidates": [
+      {
+        "respelling": "Nir-muh-luh",
+        "iast": "nirmala",
+        "ipa": "ˈnɪɹmələ",
+        "sources": [
+          "learned",
+          "mw",
+          "rule",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Nir-maa-laa",
+        "iast": "nirmālā",
+        "ipa": "nɪɹˈmɑːlɑː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Bhasita": {
+    "status": "generated",
+    "respelling": "Baa-shi-tuh",
+    "iast": "bhāṣita",
+    "ipa": "ˈbɑːʃɪtə",
+    "sources": [
+      "learned",
+      "mw",
+      "apte"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Baa-shi-tuh' aligns with the IAST 'bhāṣita' and IPA ˈbɑːʃɪtə, which accurately reflects the long 'ā' and retroflex 'ṣ' sound (approximated as 'sh') in traditional Sanskrit pronunciation.",
+    "original": "Buh-si-tuh",
+    "all_candidates": [
+      {
+        "respelling": "Baa-shi-tuh",
+        "iast": "bhāṣita",
+        "ipa": "ˈbɑːʃɪtə",
+        "sources": [
+          "learned",
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Buh-si-tuh",
+        "iast": "bhasita",
+        "ipa": "ˈbəsɪtə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Buh-shi-tuh",
+        "iast": "bhaṣita",
+        "ipa": "ˈbəʃɪtə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Janmaja": {
+    "status": "generated",
+    "respelling": "Jun-maa-juh",
+    "iast": "janmāja",
+    "ipa": "dʒənˈmɑːdʒə",
+    "sources": [
+      "learned",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Jun-maa-juh' with the long 'aa' sound (IPA ɑː) aligns better with Sanskrit's traditional emphasis on long vowels in 'janmāja' (IAST), whereas candidate 0's short 'uh' (ə) misrepresents the vowel length.",
+    "original": "Jun-muh-juh",
+    "all_candidates": [
+      {
+        "respelling": "Jun-maa-juh",
+        "iast": "janmāja",
+        "ipa": "dʒənˈmɑːdʒə",
+        "sources": [
+          "learned",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Jun-muh-juh",
+        "iast": "janmaja",
+        "ipa": "ˈdʒənmədʒə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Vinashaka": {
+    "status": "generated",
+    "respelling": "Vi-naa-shuh-kuh",
+    "iast": "vināśaka",
+    "ipa": "vɪˈnɑːʃəkə",
+    "sources": [
+      "learned",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IPA /ɑː/ for the long 'ā' vowel in vināśaka aligns with Sanskrit phonetic rules for long vowels, whereas candidate 0's /ə/ represents a short vowel which is less likely in this context.",
+    "all_candidates": [
+      {
+        "respelling": "Vi-naa-shuh-kuh",
+        "iast": "vināśaka",
+        "ipa": "vɪˈnɑːʃəkə",
+        "sources": [
+          "learned",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Vi-nuh-shuh-kuh",
+        "iast": "vinaśaka",
+        "ipa": "vɪˈnəʃəkə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Pranamami": {
+    "status": "generated",
+    "respelling": "Pruh-naa-maa-mi",
+    "iast": "praṇāmāmi",
+    "ipa": "pɹənɑːˈmɑːmɪ",
+    "sources": [
+      "learned",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling with long vowels ('naa-maa') better matches Sanskrit's phonological rules for 'praṇāmāmi', where long vowels are crucial, whereas candidate 0's short vowels ('nuh-muh') misrepresent the original pronunciation.",
+    "original": "Pruh-nuh-maa-mi",
+    "all_candidates": [
+      {
+        "respelling": "Pruh-naa-maa-mi",
+        "iast": "praṇāmāmi",
+        "ipa": "pɹənɑːˈmɑːmɪ",
+        "sources": [
+          "learned",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Pruh-nuh-muh-mi",
+        "iast": "pranamami",
+        "ipa": "pɹəˈnəməmɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Pravara": {
+    "status": "generated",
+    "respelling": "Praa-vaa-ruh",
+    "iast": "prāvāra",
+    "ipa": "pɹɑːˈvɑːɹə",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Praa-vaa-ruh' aligns with the IAST 'prāvāra' and IPA 'pɹɑːˈvɑːɹə', which accurately reflects the long vowels and stress pattern expected in Vedic/Hindu tradition.",
+    "original": "Pruh-vuh-ruh",
+    "all_candidates": [
+      {
+        "respelling": "Praa-vaa-ruh",
+        "iast": "prāvāra",
+        "ipa": "pɹɑːˈvɑːɹə",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Praa-vuh-ruh",
+        "iast": "prāvara",
+        "ipa": "ˈpɹɑːvəɹə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Pruh-vaa-ruh",
+        "iast": "pravāra",
+        "ipa": "pɹəˈvɑːɹə",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Pruh-vuh-raa",
+        "iast": "pravarā",
+        "ipa": "ˈpɹəvəɹɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Pruh-vuh-ruh",
+        "iast": "pravara",
+        "ipa": "ˈpɹəvəɹə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Kamadahana": {
+    "status": "generated",
+    "respelling": "Kaa-muh-duh-huh-nuh",
+    "iast": "kāmadahana",
+    "ipa": "kɑːməˈdəhənə",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA (kɑːməˈdəhənə) with long 'a' in the first syllable and short vowels elsewhere aligns with traditional Sanskrit pronunciation rules and is supported by the authoritative source 'mw'.",
+    "all_candidates": [
+      {
+        "respelling": "Kaa-muh-duh-huh-nuh",
+        "iast": "kāmadahana",
+        "ipa": "kɑːməˈdəhənə",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kuh-muh-duh-huh-nuh",
+        "iast": "kamadahana",
+        "ipa": "kəməˈdəhənə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Kaa-muh-daa-huh-nuh",
+        "iast": "kāmadāhana",
+        "ipa": "kɑːməˈdɑːhənə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Dahana": {
+    "status": "generated",
+    "respelling": "Daa-huh-nuh",
+    "iast": "dāhana",
+    "ipa": "ˈdɑːhənə",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Daa-huh-nuh' aligns with the long 'ā' in IAST 'dāhana' and high-confidence sources, matching the Vedic pronunciation of the long 'a' in the first syllable.",
+    "original": "Duh-huh-nuh",
+    "all_candidates": [
+      {
+        "respelling": "Daa-huh-nuh",
+        "iast": "dāhana",
+        "ipa": "ˈdɑːhənə",
+        "sources": [
+          "learned",
+          "mw",
+          "apte",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Duh-huh-naa",
+        "iast": "dahanā",
+        "ipa": "ˈdəhənɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Duh-huh-nuh",
+        "iast": "dahana",
+        "ipa": "ˈdəhənə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule",
+          "llm"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Karunakara": {
+    "status": "generated",
+    "respelling": "Kuh-roo-naa-kuh-ruh",
+    "iast": "karuṇākara",
+    "ipa": "kəɹʊˈnɑːkəɹə",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with authoritative source 'mw' (high confidence) and correctly represents the long 'a' vowel (/nɑː/) in both IPA and respelling, consistent with traditional Sanskrit pronunciation rules.",
+    "all_candidates": [
+      {
+        "respelling": "Kuh-roo-naa-kuh-ruh",
+        "iast": "karuṇākara",
+        "ipa": "kəɹʊˈnɑːkəɹə",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kuh-roo-nuh-kuh-ruh",
+        "iast": "karunakara",
+        "ipa": "kəɹʊˈnəkəɹə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Kuh-roo-naa-kuh-ruh",
+        "iast": "karunākara",
+        "ipa": "kəɹʊˈnɑːkəɹə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Vinashana": {
+    "status": "generated",
+    "respelling": "Vi-naa-shuh-nuh",
+    "iast": "vināśana",
+    "ipa": "vɪˈnɑːʃənə",
+    "sources": [
+      "learned",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Vi-naa-shuh-nuh' with IPA /vɪˈnɑːʃənə/ aligns with Sanskrit's long 'ā' vowel in 'vināśana', whereas candidate 0's short 'a' (/nə/) misrepresents the original long vowel.",
+    "all_candidates": [
+      {
+        "respelling": "Vi-naa-shuh-nuh",
+        "iast": "vināśana",
+        "ipa": "vɪˈnɑːʃənə",
+        "sources": [
+          "learned",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Vi-nuh-shuh-nuh",
+        "iast": "vinaśana",
+        "ipa": "vɪˈnəʃənə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Sugandha": {
+    "status": "generated",
+    "respelling": "Soo-gun-duh",
+    "iast": "sugandha",
+    "ipa": "sʊˈɡəndə",
+    "sources": [
+      "learned",
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Soo-gun-duh' with IPA /sʊˈɡəndə/ aligns with traditional Sanskrit pronunciation rules for short 'a' and schwa, supported by multiple authoritative sources.",
+    "all_candidates": [
+      {
+        "respelling": "Soo-gun-duh",
+        "iast": "sugandha",
+        "ipa": "sʊˈɡəndə",
+        "sources": [
+          "learned",
+          "mw",
+          "rule",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Soo-gun-daa",
+        "iast": "sugandhā",
+        "ipa": "sʊˈɡəndɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Vivardhana": {
+    "status": "generated",
+    "respelling": "Vi-vur-duh-nuh",
+    "iast": "vivardhana",
+    "ipa": "vɪˈvəɹdənə",
+    "sources": [
+      "learned",
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "confidence": "high"
+  },
+  "Siddha": {
+    "status": "generated",
+    "respelling": "Sid-daa",
+    "iast": "siddhā",
+    "ipa": "ˈsɪddɑː",
+    "sources": [
+      "learned",
+      "mw",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA ˈsɪddɑː with long 'a' (ɑː) aligns with Vedic Sanskrit pronunciation of 'siddha' as a long vowel, while candidate 1's short 'ə' deviates from traditional articulation.",
+    "original": "Sid-duh",
+    "all_candidates": [
+      {
+        "respelling": "Sid-daa",
+        "iast": "siddhā",
+        "ipa": "ˈsɪddɑː",
+        "sources": [
+          "learned",
+          "mw",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Sid-duh",
+        "iast": "siddha",
+        "ipa": "ˈsɪddə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Surasura": {
+    "status": "generated",
+    "respelling": "Soo-raa-soo-ruh",
+    "iast": "surāsura",
+    "ipa": "sʊˈɹɑːsʊɹə",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with the IAST 'surāsura' (with long 'ā') and the high-confidence source 'mw', accurately reflecting the traditional pronunciation with a long 'a' in the first syllable.",
+    "all_candidates": [
+      {
+        "respelling": "Soo-raa-soo-ruh",
+        "iast": "surāsura",
+        "ipa": "sʊˈɹɑːsʊɹə",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Soo-ruh-soo-ruh",
+        "iast": "surasura",
+        "ipa": "sʊˈɹəsʊɹə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Soo-ruh-soo-ruh",
+        "iast": "sūrasūra",
+        "ipa": "suːɹəˈsuːɹə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Kanaka": {
+    "status": "generated",
+    "respelling": "Kaa-nuh-kuh",
+    "iast": "kānaka",
+    "ipa": "ˈkɑːnəkə",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with authoritative sources (mw, apte) and correctly reflects the long 'ā' in the first syllable (IPA ˈkɑːnəkə) as per traditional Sanskrit pronunciation.",
+    "original": "Kuh-nuh-kuh",
+    "all_candidates": [
+      {
+        "respelling": "Kaa-nuh-kuh",
+        "iast": "kānaka",
+        "ipa": "ˈkɑːnəkə",
+        "sources": [
+          "learned",
+          "mw",
+          "apte",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kuh-nuh-kaa",
+        "iast": "kanakā",
+        "ipa": "ˈkənəkɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Kuh-nuh-kuh",
+        "iast": "kanaka",
+        "ipa": "ˈkənəkə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Kaa-nuh-kuh",
+        "iast": "kāṇaka",
+        "ipa": "ˈkɑːnəkə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Mahamani": {
+    "status": "generated",
+    "respelling": "Muh-haa-muh-ni",
+    "iast": "mahāmaṇi",
+    "ipa": "məˈhɑːmənɪ",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IAST (mahāmaṇi) correctly includes the anusvara (ṇ) on the 'n' as per traditional Sanskrit orthography, while candidate 1 omits it, and candidate 3's IAST (mahāmāṇi) incorrectly duplicates the long 'ā'.",
+    "all_candidates": [
+      {
+        "respelling": "Muh-haa-muh-ni",
+        "iast": "mahāmaṇi",
+        "ipa": "məˈhɑːmənɪ",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Muh-haa-muh-ni",
+        "iast": "mahāmani",
+        "ipa": "məˈhɑːmənɪ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Muh-huh-muh-ni",
+        "iast": "mahamani",
+        "ipa": "məˈhəmənɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Muh-haa-maa-ni",
+        "iast": "mahāmāṇi",
+        "ipa": "məhɑːˈmɑːnɪ",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Mani": {
+    "status": "generated",
+    "respelling": "Maa-ni",
+    "iast": "māṇi",
+    "ipa": "ˈmɑːnɪ",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 and 2 share identical respelling, IAST, and IPA, aligning with traditional Sanskrit pronunciation where 'māṇi' (माणि) has a long 'a' sound (IPA ˈmɑːnɪ), supported by sources like Monier-Williams (mw) and consistent with Vedic/Hindu tradition.",
+    "original": "Muh-ni",
+    "all_candidates": [
+      {
+        "respelling": "Maa-ni",
+        "iast": "māṇi",
+        "ipa": "ˈmɑːnɪ",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Maa-nee",
+        "iast": "mānī",
+        "ipa": "ˈmɑːniː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Maa-ni",
+        "iast": "māni",
+        "ipa": "ˈmɑːnɪ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Muh-ni",
+        "iast": "maṇi",
+        "ipa": "ˈmənɪ",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Muh-ni",
+        "iast": "mani",
+        "ipa": "ˈmənɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Bhushita": {
+    "status": "generated",
+    "respelling": "Boo-shi-tuh",
+    "iast": "bhuśita",
+    "ipa": "ˈbʊʃɪtə",
+    "sources": [
+      "learned",
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA ˈbʊʃɪtə aligns with traditional Sanskrit pronunciation rules for 'ś' as a voiceless postalveolar fricative, whereas candidate 1's IPA bʊsˈhiːtə misrepresents 'ś' as an 's' sound.",
+    "all_candidates": [
+      {
+        "respelling": "Boo-shi-tuh",
+        "iast": "bhuśita",
+        "ipa": "ˈbʊʃɪtə",
+        "sources": [
+          "learned",
+          "rule",
+          "input"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Boos-hee-tuh",
+        "iast": "bhushīta",
+        "ipa": "bʊsˈhiːtə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Phanipati": {
+    "status": "generated",
+    "respelling": "Puh-ni-puh-ti",
+    "iast": "phaṇipati",
+    "ipa": "pəˈnɪpətɪ",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Puh-ni-puh-ti' with IAST 'phaṇipati' and IPA 'pəˈnɪpətɪ' aligns with traditional Sanskrit pronunciation rules and is supported by a high-confidence source (mw), whereas candidate 2's longer vowels ('Paa-ni-paa-ti') deviate from standard short vowel pronunciation in Vedic tradition.",
+    "all_candidates": [
+      {
+        "respelling": "Puh-ni-puh-ti",
+        "iast": "phaṇipati",
+        "ipa": "pəˈnɪpətɪ",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-ni-puh-ti",
+        "iast": "phanipati",
+        "ipa": "pəˈnɪpətɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Paa-ni-paa-ti",
+        "iast": "phāṇipāti",
+        "ipa": "pɑːnɪˈpɑːtɪ",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Phani": {
+    "status": "generated",
+    "respelling": "Paa-ni",
+    "iast": "phāṇi",
+    "ipa": "ˈpɑːnɪ",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with authoritative sources (MW, Apté) and accurately reflects the long 'ā' vowel and nasal 'ṇ' in traditional Vedic pronunciation.",
+    "original": "Puh-ni",
+    "all_candidates": [
+      {
+        "respelling": "Paa-ni",
+        "iast": "phāṇi",
+        "ipa": "ˈpɑːnɪ",
+        "sources": [
+          "learned",
+          "mw",
+          "apte",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-nee",
+        "iast": "phaṇī",
+        "ipa": "ˈpəniː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Puh-ni",
+        "iast": "phaṇi",
+        "ipa": "ˈpənɪ",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-ni",
+        "iast": "phani",
+        "ipa": "ˈpənɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Veshtita": {
+    "status": "generated",
+    "respelling": "Vaysh-ti-tuh",
+    "iast": "veśtita",
+    "ipa": "ˈveːʃtɪtə",
+    "sources": [
+      "learned",
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA (ˈveːʃtɪtə) accurately reflects the Sanskrit 'ś' sound as a voiceless postalveolar fricative, whereas candidate 1's 'sht' (ˈveːshtɪtə) incorrectly introduces an aspirated 'h' not present in traditional pronunciation.",
+    "all_candidates": [
+      {
+        "respelling": "Vaysh-ti-tuh",
+        "iast": "veśtita",
+        "ipa": "ˈveːʃtɪtə",
+        "sources": [
+          "learned",
+          "rule",
+          "input"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Vaysh-ti-tuh",
+        "iast": "veshtita",
+        "ipa": "ˈveːshtɪtə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Kunkuma": {
+    "status": "generated",
+    "respelling": "Koon-koo-muh",
+    "iast": "kuṅkuma",
+    "ipa": "ˈkʊŋkʊmə",
+    "sources": [
+      "learned",
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "confidence": "high"
+  },
+  "Ashtadala": {
+    "status": "generated",
+    "respelling": "Ush-taa-duh-luh",
+    "iast": "aṣṭādala",
+    "ipa": "əʃˈtɑːdələ",
+    "sources": [
+      "learned",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IAST 'aṣṭādala' with IPA 'əʃˈtɑːdələ' aligns with traditional Sanskrit pronunciation rules for 'aṣṭa' (eight) and long 'ā' vowel, despite IPA simplifications.",
+    "original": "Ush-tuh-duh-luh",
+    "all_candidates": [
+      {
+        "respelling": "Ush-taa-duh-luh",
+        "iast": "aṣṭādala",
+        "ipa": "əʃˈtɑːdələ",
+        "sources": [
+          "learned",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Ush-tuh-duh-luh",
+        "iast": "aśtadala",
+        "ipa": "əʃˈtədələ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Samudbhava": {
+    "status": "generated",
+    "respelling": "Suh-mood-buh-vuh",
+    "iast": "samudbhava",
+    "ipa": "səˈmʊdbəvə",
+    "sources": [
+      "learned",
+      "mw",
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Suh-mood-buh-vuh' aligns with traditional Vedic pronunciation rules and authoritative sources (mw, rule), whereas candidate 1's 'Suh-mood-baa-vuh' reflects a non-traditional long 'a' vowel likely influenced by modern linguistic models (llm).",
+    "all_candidates": [
+      {
+        "respelling": "Suh-mood-buh-vuh",
+        "iast": "samudbhava",
+        "ipa": "səˈmʊdbəvə",
+        "sources": [
+          "learned",
+          "mw",
+          "rule",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Suh-mood-baa-vuh",
+        "iast": "samudbhāva",
+        "ipa": "səmʊdˈbɑːvə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Daridra": {
+    "status": "generated",
+    "respelling": "Duh-ri-druh",
+    "iast": "daridra",
+    "ipa": "dəˈɹɪdɹə",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1 aligns with authoritative sources (mw, apte, rule, llm) and has a higher confidence level, with IPA dəˈɹɪdɹə reflecting standard Sanskrit pronunciation for 'daridra'.",
+    "original": "Duh-rid-ruh",
+    "all_candidates": [
+      {
+        "respelling": "Duh-ri-druh",
+        "iast": "daridra",
+        "ipa": "dəˈɹɪdɹə",
+        "sources": [
+          "learned",
+          "mw",
+          "apte",
+          "rule",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Daa-ri-druh",
+        "iast": "dāridra",
+        "ipa": "dɑːˈɹɪdɹə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Duh-ri-draa",
+        "iast": "daridrā",
+        "ipa": "dəˈɹɪdɹɑː",
+        "sources": [
+          "apte"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Suraguru": {
+    "status": "generated",
+    "respelling": "Soo-ruh-goo-roo",
+    "iast": "suraguru",
+    "ipa": "sʊˈɹəɡʊɹʊ",
+    "sources": [
+      "learned",
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "confidence": "high"
+  },
+  "Surupa": {
+    "status": "generated",
+    "respelling": "Soo-roo-paa",
+    "iast": "surūpā",
+    "ipa": "sʊˈɹuːpɑː",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Soo-roo-paa' with IAST 'surūpā' and IPA 'sʊˈɹuːpɑː' aligns with traditional Sanskrit feminine noun endings (long 'ā') and is supported by authoritative sources (mw).",
+    "original": "Soo-roo-puh",
+    "all_candidates": [
+      {
+        "respelling": "Soo-roo-paa",
+        "iast": "surūpā",
+        "ipa": "sʊˈɹuːpɑː",
+        "sources": [
+          "learned",
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Soo-roo-puh",
+        "iast": "surūpa",
+        "ipa": "sʊˈɹuːpə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Soo-roo-puh",
+        "iast": "surupa",
+        "ipa": "ˈsʊɹʊpə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Shoo-roo-puh",
+        "iast": "śurūpa",
+        "ipa": "ʃʊˈɹuːpə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Kalatra": {
+    "status": "generated",
+    "respelling": "Kaa-luh-truh",
+    "iast": "kālatra",
+    "ipa": "kɑːˈlətɹə",
+    "sources": [
+      "learned",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Kaa-luh-truh' better approximates the long 'ā' vowel (IPA ɑː) in Sanskrit, which is crucial for traditional pronunciation, despite lower confidence.",
+    "original": "Kuh-lut-ruh",
+    "all_candidates": [
+      {
+        "respelling": "Kaa-luh-truh",
+        "iast": "kālatra",
+        "ipa": "kɑːˈlətɹə",
+        "sources": [
+          "learned",
+          "input",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kuh-luh-truh",
+        "iast": "kalatra",
+        "ipa": "kəˈlətɹə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Yashas": {
+    "status": "generated",
+    "respelling": "Yuh-shus",
+    "iast": "yaśas",
+    "ipa": "ˈjəʃəs",
+    "sources": [
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Yuh-shus' with short 'a' (IPA /ə/) aligns with traditional Sanskrit pronunciation rules for 'yaśas' (यशस्), whereas candidate 1's long 'a' (IPA /ɑː/) is likely an over-elongation not supported by historical sources.",
+    "all_candidates": [
+      {
+        "respelling": "Yuh-shus",
+        "iast": "yaśas",
+        "ipa": "ˈjəʃəs",
+        "sources": [
+          "rule",
+          "input"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Yaa-shus",
+        "iast": "yāśas",
+        "ipa": "ˈjɑːʃəs",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }
