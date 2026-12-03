@@ -1424,6 +1424,10 @@
     "iast": "īśvara",
     "reason": "Standard IAST spelling with long ī and ś diacritic for the 'sh' sound."
   },
+  "Ishvarapratyabhijna": {
+    "iast": "īśvarapratyabhijñā",
+    "reason": "Correct IAST spelling with long ī, ś, and ñ diacritics for the Trika text title."
+  },
   "Jada": {
     "iast": "jāda",
     "reason": "The term 'jāda' (जाद) means 'dull' or 'insensitive' in Sanskrit, and the correct IAST spelling includes the long 'ā' diacritic."
@@ -2067,6 +2071,10 @@
   "Maheshvarya": {
     "iast": "māheśvārya",
     "reason": "The term 'Maheshvarya' is correctly spelled with the long 'ā' and 'ṛ' diacritics in Sanskrit, reflecting its association with Shiva in the trika doctrine."
+  },
+  "Maheshwara": {
+    "iast": "mahāīśvara",
+    "reason": "The term is derived from 'īśvara' (lord) with 'maha' (great), requiring correct diacritics for ā and ṛ."
   },
   "Mahimna": {
     "iast": "mahimnā",
@@ -3196,6 +3204,10 @@
     "iast": "sāṅkhya",
     "reason": "The correct IAST spelling includes the long ā and nasal ṅ, as used in the Bhagavad Gita."
   },
+  "Sankocha": {
+    "iast": "saṃkoca",
+    "reason": "It is the standard transliteration of the Sanskrit term used in the Trika doctrine, with proper diacritics for anusvara and long vowels."
+  },
   "Sannidhi": {
     "iast": "saṃnidhi",
     "reason": "The correct IAST spelling includes the visarga (ṃ) after the first 'a' and proper diacritics."
@@ -3879,6 +3891,10 @@
   "Trika": {
     "iast": "trikā",
     "reason": "The term 'Trika' in Kashmir Shaivism is correctly spelled with a long 'ā' (ā) in Sanskrit, as it denotes a specific philosophical system."
+  },
+  "Trikona": {
+    "iast": "trikoṇa",
+    "reason": "The term 'Trikona' in Srividya context refers to a triangular symbol (yantra) associated with Tripura Sundari, requiring the long 'ō' in 'kōṇa' for correct IAST spelling."
   },
   "Trikonasana": {
     "iast": "trikoṇāsana",

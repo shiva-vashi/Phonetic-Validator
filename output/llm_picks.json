@@ -1926,6 +1926,12 @@
     "iast": "īśvara",
     "reason": "Candidate 1's respelling 'Eesh-vuh-ruh' aligns with the long 'ī' sound (IPA /iː/) in Vedic Sanskrit, which is more accurate than candidate 0's short 'i' (/ɪ/) for the first syllable."
   },
+  "Ishvarapratyabhijna": {
+    "pick": 2,
+    "respelling": "Eesh-vuh-ruh-prut-yuh-bi-gyaa",
+    "iast": "īśvarapratyabhijñā",
+    "reason": "Candidate 2's IPA (iːʃvəɹəpɹətˈjəbɪɡjɑː) aligns with traditional Sanskrit pronunciation rules for long 'ī' (ई) in 'īśvara' and uses IAST īśvarapratyabhijñā, which is more accurate than candidate 0's short 'i' (ɪ) and candidate 1's unverified respelling."
+  },
   "Jada": {
     "pick": 1,
     "respelling": "Juh-duh",
@@ -2766,6 +2772,12 @@
     "iast": "māheśvārya",
     "reason": "Candidate 1's IPA and respelling better reflect traditional Sanskrit pronunciation with open vowels (/ɑː/) and long 'ā' in 'ārya', aligning more closely with Vedic pronunciation rules than candidate 0's schwa (/ə/) and shorter vowels."
   },
+  "Maheshwara": {
+    "pick": 0,
+    "respelling": "Muh-haysh-vuh-ruh",
+    "iast": "maheśvara",
+    "reason": "Candidate 0's IPA (məˈheːʃvəɹə) aligns with traditional Sanskrit pronunciation rules for 'maheśvara,' whereas candidate 1's 'īśvara' (məhɑːˈiːʃvəɹə) introduces an unnecessary long 'a' not present in the original word."
+  },
   "Mahimna": {
     "pick": 0,
     "respelling": "Muh-him-naa",
@@ -2915,6 +2927,12 @@
     "respelling": "Munt-ruh",
     "iast": "mantra",
     "reason": "Candidate 1's respelling 'Munt-ruh' aligns with the traditional short 'a' sound in the first syllable of 'mantra' as per authoritative sources and linguistic rules, making it closer to Vedic pronunciation."
+  },
+  "Mantravirya": {
+    "pick": 0,
+    "respelling": "Munt-ruh-vir-yuh",
+    "iast": "mantravirya",
+    "reason": "Candidate 0's respelling aligns with the IAST and IPA transcription, which are more standardized for Sanskrit pronunciation, whereas Candidate 1 lacks IAST and relies solely on input without phonetic evidence."
   },
   "Marga": {
     "pick": 0,
@@ -4308,6 +4326,12 @@
     "iast": "sāṅkhya",
     "reason": "Candidate 2's respelling 'Saank-yuh' aligns with traditional Sanskrit pronunciation rules, using the correct initial 's' sound and long 'a' vowel as per IAST sāṅkhya, which is more consistent with Hindu/Vedic tradition than the 'ś' sound in candidate 0."
   },
+  "Sankocha": {
+    "pick": 0,
+    "respelling": "Sun-ko-chuh",
+    "iast": "saṅkoca",
+    "reason": "Candidate 0's IPA (səŋˈkoːtʃə) aligns with the expected Vedic Sanskrit pronunciation of 'saṅkoca' (with a velar nasal 'ŋ'), making 'Sun-ko-chuh' the most accurate respelling despite lower confidence."
+  },
   "Sannidhi": {
     "pick": 1,
     "respelling": "Sum-ni-di",
@@ -4433,6 +4457,12 @@
     "respelling": "Shuh-baa-ree",
     "iast": "śabārī",
     "reason": "Candidate 1's respelling 'Shuh-baa-ree' with long vowels and stress on the second syllable aligns better with traditional Sanskrit pronunciation rules for proper nouns and feminine endings."
+  },
+  "Shailaputri": {
+    "pick": 0,
+    "respelling": "Shy-luh-poo-tri",
+    "iast": "śailaputri",
+    "reason": "Candidate 0's IPA (ʃaɪləˈpʊtɹɪ) aligns with traditional Sanskrit pronunciation rules for 'śailaputri', even though its respelling is simplified compared to the more precise 'poot-ree' implied by the IPA."
   },
   "Shakta": {
     "pick": 1,
@@ -4637,6 +4667,12 @@
     "respelling": "Shree-muh-tuh",
     "iast": "śrīmata",
     "reason": "Candidate 0's respelling 'Shree-muh-tuh' aligns with the traditional Sanskrit pronunciation of 'śrīmata' (with a short 'a' sound) rather than the '-tī' ending in candidate 1, which would correspond to a different grammatical form."
+  },
+  "Shrotra": {
+    "pick": 0,
+    "respelling": "Shro-truh",
+    "iast": "śrotra",
+    "reason": "Candidate 0's respelling 'Shro-truh' aligns with the IAST śrotra and IPA ˈʃɹoːtɹə, which accurately reflects the retroflex sounds and vowel length in traditional Sanskrit pronunciation, whereas candidate 1 lacks IAST/IPA and uses an unconventional respelling."
   },
   "Shrotriya": {
     "pick": 0,
