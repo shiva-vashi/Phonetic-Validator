@@ -1896,6 +1896,12 @@
     "iast": "indriya",
     "reason": "Candidate 0 aligns with traditional sources (Monier-Williams and rule-based Sanskrit pronunciation) and uses a short 'a' sound (IPA ˈɪndɹɪjə) consistent with classical Sanskrit phonology, whereas candidate 1's long 'a' (IPA ˈɪndɹɪjɑː) lacks support from authoritative sources."
   },
+  "Indushekhara": {
+    "pick": 0,
+    "respelling": "In-doo-shay-kuh-ruh",
+    "iast": "induśekhara",
+    "reason": "Candidate 0's respelling and IAST align with the given word 'Indushekhara' and includes a more detailed IPA that matches the expected pronunciation for a compound term with 'śekhara,' whereas candidate 1 corresponds to 'Indra,' a different word."
+  },
   "Ipsitartha": {
     "pick": 1,
     "respelling": "Eep-si-taar-tuh",
@@ -2651,6 +2657,12 @@
     "respelling": "Lin-guh-yut",
     "iast": "liṅgayat",
     "reason": "Candidate 0's IPA /ˈlɪŋɡəjət/ aligns with the concise 'yat' ending typical of Sanskrit terms, while candidate 1's elongated /jɑːtə/ seems less likely for this root."
+  },
+  "Lingodbhava": {
+    "pick": 0,
+    "respelling": "Lin-god-buh-vuh",
+    "iast": "liṅgodbhava",
+    "reason": "Candidate 0's respelling 'Lin-god-buh-vuh' aligns with IAST liṅgodbhava and IPA lɪŋˈɡoːdbəvə, which accurately reflects traditional Sanskrit pronunciation rules for the nasal 'liṅ' and 'odbhava' syllables, whereas candidate 1's 'Ling-gohd-buh-vuh' introduces an unnatural 'h' sound and lacks IAST/IPA validation."
   },
   "Loka": {
     "pick": 0,
@@ -4800,6 +4812,12 @@
     "iast": "somanātha",
     "reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules and authoritative sources (mw,llm) showing the correct long 'a' in 'nātha' (IPA ɑː) and proper stress pattern."
   },
+  "Somaskanda": {
+    "pick": 0,
+    "respelling": "So-mus-kun-duh",
+    "iast": "somaskanda",
+    "reason": "Candidate 0's respelling 'So-mus-kun-duh' aligns with the IPA 'soːməsˈkəndə' which reflects standard Sanskrit pronunciation rules for long vowels and retroflex consonants, whereas candidate 1's 'Soh-maas-kun-duh' introduces non-standard vowel lengths and lacks IAST/IPA support."
+  },
   "Spandakarika": {
     "pick": 0,
     "respelling": "Spun-duh-kaa-ri-kaa",
@@ -5321,6 +5339,12 @@
     "respelling": "Oo-muh",
     "iast": "ūma",
     "reason": "Candidate 0's IPA ˈuːmə aligns with traditional Sanskrit pronunciation of 'ū' (long 'u') and short 'a', supported by authoritative sources MW and Apte."
+  },
+  "Umamaheshwara": {
+    "pick": 1,
+    "respelling": "Oo-maa-muh-haysh-vuh-ruh",
+    "iast": "ūmāmaheśvara",
+    "reason": "Candidate 1's IAST 'ūmāmaheśvara' and IPA 'uːmɑːməˈheːʃvəɹə' align with standard Sanskrit transliteration rules for 'Uma' as 'ūmā' (long 'a'), whereas candidate 0's 'umama' incorrectly splits 'Uma' into two syllables."
   },
   "Umapati": {
     "pick": 0,
@@ -5903,6 +5927,12 @@
     "respelling": "Vyo-muh",
     "iast": "vyoma",
     "reason": "Candidate 0 aligns with authoritative sources (mw, rule) and correctly represents the original IAST 'vyoma' without unnecessary nasalization, matching traditional Hindu/Vedic pronunciation."
+  },
+  "Vyomakesha": {
+    "pick": 0,
+    "respelling": "Vyo-muh-kay-shuh",
+    "iast": "vyomakeśa",
+    "reason": "Candidate 0 provides IAST and IPA with consistent Sanskrit phonetic rules, while candidate 1 lacks IAST and has a respelling inconsistent with standard Sanskrit pronunciation conventions."
   },
   "Yaga": {
     "pick": 0,

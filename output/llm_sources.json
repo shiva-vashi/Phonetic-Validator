@@ -1404,6 +1404,10 @@
     "iast": "indu",
     "reason": "The term 'Indu' is already correctly transliterated in IAST without additional diacritics for short vowels."
   },
+  "Indushekhara": {
+    "iast": "indra",
+    "reason": "Indushekhara is likely a misspelling or variant of 'Indra', a well-known Vedic deity."
+  },
   "Ipsitartha": {
     "iast": "īpsitārtha",
     "reason": "It is a compound of \"īpsita\" (desired) and \"ārtha\" (purpose/meaning) with correct long vowels and diacritics."
@@ -2660,6 +2664,10 @@
     "iast": "paraśiva",
     "reason": "The correct IAST spelling in Kashmir Shaivism texts uses ś (śa) for the 'sh' sound, not 'sh'."
   },
+  "Parameshwara": {
+    "iast": "parameśvara",
+    "reason": "The term 'Parameshwara' is correctly spelled with a long 'e' (ē) and the 'ś' character in Sanskrit."
+  },
   "Parapara": {
     "iast": "parā",
     "reason": "The correct term related to the trika triad is 'parā' (परा), not 'parapara'."
@@ -3604,6 +3612,10 @@
     "iast": "somanātha",
     "reason": "It is the standard Sanskrit spelling for the Jyotirlinga temple dedicated to Lord Shiva."
   },
+  "Somaskanda": {
+    "iast": "somaskanda",
+    "reason": "It refers to a form of Shiva associated with Soma (the moon) and Skanda (Kartikeya), hence the combination of the two names."
+  },
   "Spanda": {
     "iast": "spanda",
     "reason": "Spanda is the Sanskrit term for the cosmic vibration or energy (śakti) of Śiva, derived from the root 'spand' meaning to vibrate or pulsate."
@@ -3916,6 +3928,10 @@
     "iast": "trinetra",
     "reason": "Trinetra (त्रिनेत्र) is a Sanskrit term meaning 'three-eyed,' referring to a form of Shiva with three eyes, and follows standard IAST romanization without additional diacritics."
   },
+  "Tripurantaka": {
+    "iast": "tripurāntaka",
+    "reason": "The correct IAST spelling for the Hindu deity Shiva's form 'Tripurantaka' (destroyer of the three cities) includes the long 'ā' in 'tripurā' and proper diacritics."
+  },
   "Tripurasundari": {
     "iast": "tripurāsundarī",
     "reason": "The correct IAST spelling includes long vowels (ā, ī) and proper diacritics for the Sanskrit name of the goddess."
@@ -3983,6 +3999,10 @@
   "Uma": {
     "iast": "umā",
     "reason": "The correct IAST spelling of Uma, associated with Parvati in Shiva mythology, includes a long 'a' (ā) diacritic."
+  },
+  "Umamaheshwara": {
+    "iast": "ūmāmaheśvara",
+    "reason": "Combines 'Ūmā' (Uma) and 'Mahēśvara' (Maheshwara) with correct diacritics for long vowels and ś sound."
   },
   "Umapati": {
     "iast": "ūmapati",
@@ -4423,6 +4443,10 @@
   "Vyoma": {
     "iast": "vyoṁa",
     "reason": "The original word has a long 'o' and a bindu on the 'm', correctly represented in IAST."
+  },
+  "Vyomakesha": {
+    "iast": "",
+    "rejected": "vyo̱makaśa"
   },
   "Yaga": {
     "iast": "yāga",
