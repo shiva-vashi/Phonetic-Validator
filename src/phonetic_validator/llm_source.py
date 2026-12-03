@@ -24,6 +24,8 @@ Keep spaces between words. If it is an English plural or adjective of a Sanskrit
 Respond with ONLY a JSON object: {"iast": "<spelling>", "reason": "<one short sentence>"}"""
 
 IAST_ONLY = re.compile(r"^[a-zāīūṛṝḷḹṃṁḥśṣṭḍṇñṅ ]+$")
+# Near-IAST letters the model sometimes uses: e and o are always long in Sanskrit, so ē/ō are just e/o.
+CLEANUP = str.maketrans({"ē": "e", "ō": "o", "ṁ": "ṃ"})
 
 
 class LlmSource:
@@ -36,8 +38,8 @@ class LlmSource:
 
     def suggest(self, word: str, section: str) -> dict | None:
         """{"iast", "reason"} for the word, from the cache or a new LLM call (saved immediately)."""
-        if word in self.cache:
-            return self.cache[word]
+        if word in self.cache:  # a rejected answer is cached too (iast ""), so it isn't re-asked every run
+            return self.cache[word] if self.cache[word].get("iast") else None
         client = self._connect()
         if client is None:
             return None
@@ -49,13 +51,15 @@ class LlmSource:
         except Exception as e:
             log.warning("LLM source failed for %s: %s", word, e)
             return None
-        iast = str((data or {}).get("iast", "")).strip().lower()
-        if not IAST_ONLY.match(iast):
-            log.warning("LLM source: rejected answer for %s: %r", word, iast)
-            return None
-        self.cache[word] = {"iast": iast, "reason": str(data.get("reason", ""))}
+        raw = str((data or {}).get("iast", "")).strip().lower()
+        iast = re.sub(r"\s+", " ", raw.translate(CLEANUP).replace("-", ""))
+        if IAST_ONLY.match(iast):
+            self.cache[word] = {"iast": iast, "reason": str(data.get("reason", ""))}
+        else:
+            log.warning("LLM source: rejected answer for %s: %r", word, raw)
+            self.cache[word] = {"iast": "", "rejected": raw}
         save_cache(self.path, self.cache, NOTE)
-        return self.cache[word]
+        return self.cache[word] if self.cache[word]["iast"] else None
 
     def _connect(self) -> Ollama | None:
         if self._client is None and not self._unavailable:

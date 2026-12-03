@@ -812,6 +812,10 @@
     "iast": "candana",
     "reason": "Chandana is the correct IAST spelling for the Sanskrit word for sandalwood, which is 'चन्दन' in Devanagari."
   },
+  "Chandogya": {
+    "iast": "chāndogya",
+    "reason": "It is the standard IAST spelling of the Chandogya Upanishad, a major Vedic text."
+  },
   "Chandra": {
     "iast": "candra",
     "reason": "Chandra is the Sanskrit term for the moon, correctly spelled with retroflex consonants and nasal diacritics."
@@ -2244,6 +2248,10 @@
     "iast": "muṣika",
     "reason": "It is the correct Sanskrit term for the mouse, Ganesha's vehicle, with proper diacritics."
   },
+  "Nachiketa": {
+    "iast": "nachiketa",
+    "reason": "It is the standard transliteration of the Sanskrit name नचिकेत, associated with the story in the Katha Upanishad."
+  },
   "Nada": {
     "iast": "nāda",
     "reason": "nāda is the standard Sanskrit term for 'sound' or 'music', commonly used in practices like Nada Yoga."
@@ -2487,6 +2495,10 @@
   "Palaka": {
     "iast": "palāka",
     "reason": "The correct IAST spelling includes the long 'ā' and proper consonant clustering."
+  },
+  "Pancha Kosha": {
+    "iast": "pañca koṣa",
+    "reason": "Kosha is the English adaptation of the Sanskrit कोष, which is written with a long 'o' and 'ṣ' in IAST."
   },
   "Panchabrahma": {
     "iast": "pañcabrahma",
@@ -3223,6 +3235,10 @@
   "Shankara": {
     "iast": "śaṅkāra",
     "reason": "It is the standard IAST spelling for the philosopher associated with Shiva, though more commonly linked to Advaita Vedanta."
+  },
+  "Shankaracharya": {
+    "iast": "śaṅkaraācārya",
+    "reason": "The name combines Śaṅkara (Sanskrit for 'resplendent') with ācārya (teacher/master), with diacritics and hyphenation standard in IAST."
   },
   "Shanmukha": {
     "iast": "ṣaṇmukha",

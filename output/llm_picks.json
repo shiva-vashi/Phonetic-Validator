@@ -1668,6 +1668,12 @@
     "iast": "govindaṁ",
     "reason": "Candidate 1's respelling 'duṁ' with nasalized 'ṁ' better reflects the traditional Vedic pronunciation of the final syllable in 'govindam' compared to the non-nasalized 'dum' in candidate 0."
   },
+  "Granthas": {
+    "pick": 0,
+    "respelling": "Grun-tus",
+    "iast": "granthas",
+    "reason": "Candidate 0's respelling 'Grun-tus' aligns with the IPA ˈɡɹəntəs and authoritative sources, whereas candidate 1's 'Grun-tuz' lacks IAST/IPA and relies only on input with lower confidence."
+  },
   "Grihastha": {
     "pick": 1,
     "respelling": "Gri-hus-tuh",
@@ -2976,6 +2982,12 @@
     "iast": "muṣika",
     "reason": "Both candidates share the same respelling, but candidate 1 has higher confidence (medium) and uses the IAST muṣika, which aligns with traditional retroflex consonant usage in Sanskrit."
   },
+  "Nachiketa": {
+    "pick": 0,
+    "respelling": "Nuh-chi-kay-tuh",
+    "iast": "naciketa",
+    "reason": "Candidate 0's IPA /nətʃɪˈkeːtə/ accurately reflects the Sanskrit 'ch' as a single retroflex affricate without an extraneous 'h', aligning better with traditional pronunciation rules."
+  },
   "Nada": {
     "pick": 0,
     "respelling": "Naa-duh",
@@ -3756,6 +3768,12 @@
     "iast": "puṇya",
     "reason": "Candidate 1's IPA ˈpʊnjə aligns with Vedic pronunciation rules for short 'a' vowels and is supported by multiple authoritative sources (mw, apte, llm), making it the most reliable choice."
   },
+  "Purana": {
+    "pick": 0,
+    "respelling": "Poo-raa-nuh",
+    "iast": "purāṇa",
+    "reason": "Candidate 0's respelling 'Poo-raa-nuh' with IAST 'purāṇa' and IPA 'pʊˈɹɑːnə' aligns with traditional Sanskrit pronunciation rules, where the long 'ā' is distinctly rendered as 'raa' rather than 'ruh' or 'ruh', supported by authoritative sources like learned scholars, MW, and Apté."
+  },
   "Puranas": {
     "pick": 1,
     "respelling": "Poo-raa-nus",
@@ -4289,6 +4307,12 @@
     "respelling": "Shun-kaa-ruh",
     "iast": "śaṅkāra",
     "reason": "Candidate 1's IPA (ʃəŋˈkɑːɹə) with long 'ā' in 'kāra' aligns better with traditional Sanskrit phonetics for 'śaṅkāra' than candidate 0's short 'a' (ˈʃəŋkəɹə)."
+  },
+  "Shankaracharya": {
+    "pick": 1,
+    "respelling": "Shun-kuh-ruh-aa-chaar-yuh",
+    "iast": "śaṅkaraācārya",
+    "reason": "Candidate 1's IPA with long 'ā' vowels (ɑː) aligns better with traditional Sanskrit pronunciation rules for 'Shankaracharya' (śaṅkaraācārya) compared to candidate 0's shorter vowels."
   },
   "Shanmukha": {
     "pick": 0,
