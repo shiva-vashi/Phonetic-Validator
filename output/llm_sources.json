@@ -828,6 +828,10 @@
     "iast": "candana",
     "reason": "Chandana is the correct IAST spelling for the Sanskrit word for sandalwood, which is 'चन्दन' in Devanagari."
   },
+  "Chandi": {
+    "iast": "cāṇḍī",
+    "reason": "Cāṇḍī is the standard Sanskrit spelling for the goddess Chandi (Durga's fierce form) with correct diacritics."
+  },
   "Chandogya": {
     "iast": "chāndogya",
     "reason": "It is the standard IAST spelling of the Chandogya Upanishad, a major Vedic text."
@@ -1748,6 +1752,10 @@
     "iast": "kāya",
     "reason": "The term 'kāya' (काय) is the standard Sanskrit word for 'body' or 'form', commonly used in philosophical and religious contexts."
   },
+  "Kedarnath": {
+    "iast": "kedāranātha",
+    "reason": "Kedarnath is the correct transliteration with long vowels and proper diacritics."
+  },
   "Kena": {
     "iast": "kena",
     "reason": "The Kena Upanishad is a major Vedic text, and 'kena' is its standard Sanskrit name with short 'a' vowel."
@@ -2199,6 +2207,10 @@
   "Meru": {
     "iast": "meru",
     "reason": "Meru is the standard Sanskrit term for the cosmic mountain in Hindu cosmology, spelled without diacritics in IAST."
+  },
+  "Mesha": {
+    "iast": "meṣa",
+    "reason": "Mēṣa is the Sanskrit term for Aries, one of the twelve zodiac signs (rāśi)."
   },
   "Mishra": {
     "iast": "miśra",
@@ -2972,6 +2984,10 @@
     "iast": "ṛta",
     "reason": "ṛta is the correct IAST spelling for the Sanskrit term meaning 'truth' or 'cosmic order,' central to Vedic rituals."
   },
+  "Rohini": {
+    "iast": "rohiṇī",
+    "reason": "Rohini is a nakshatra (star constellation) in Vedic astrology, and its correct IAST spelling includes the long 'o' (ō), long 'i' (ṝ), and nasal 'ṇ' as per Sanskrit phonetics."
+  },
   "Rudra": {
     "iast": "rudra",
     "reason": "Rudra is a Vedic deity's name spelled without diacritics in IAST."
@@ -3387,6 +3403,10 @@
   "Shivatandava": {
     "iast": "śivaṭaṇḍava",
     "reason": "Proper noun combining 'Śiva' and 'Ṭaṇḍava' (Shiva's cosmic dance) without sandhi in religious contexts."
+  },
+  "Shivoham": {
+    "iast": "",
+    "rejected": "śivo’ham"
   },
   "Shobhita": {
     "iast": "śobhita",
@@ -4124,6 +4144,10 @@
     "iast": "vidhyā",
     "reason": "In Vedanta, 'Vidhyā' denotes true knowledge, with the long 'ā' indicating a specific philosophical concept."
   },
+  "Vighnesha": {
+    "iast": "gaṇeśa",
+    "reason": "Vighnesha is not the standard Sanskrit spelling; Gaṇeśa is the correct IAST form of Ganesha."
+  },
   "Vighneshvara": {
     "iast": "vighnaśvara",
     "reason": "Correct transliteration with diacritics for the Sanskrit name of Ganesha, combining 'Vighna' (obstacle) and 'Īśvara' (lord), using ī and ś."
@@ -4239,6 +4263,10 @@
   "Vishvakarma": {
     "iast": "viśvakarma",
     "reason": "The name combines 'Viśva' (all) and 'karma' (work), with proper diacritics for long and short vowels."
+  },
+  "Vishvarupa": {
+    "iast": "viśvarūpa",
+    "reason": "Combines 'viśva' (all) and 'rūpa' (form), with correct IAST diacritics for ś and ṛ."
   },
   "Vishveshwara": {
     "iast": "viśveśvara",
