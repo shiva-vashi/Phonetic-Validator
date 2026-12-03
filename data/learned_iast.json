@@ -1583,6 +1583,41 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "bhojana": {
+    "iast": "bhojana",
+    "respelling": "Bo-juh-nuh",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "pronunciations.run1",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "bhojya": {
+    "iast": "bhojyā",
+    "respelling": "Boj-yaa",
+    "sources": [
+      "mw",
+      "apte",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "bhokta": {
+    "iast": "bhokta",
+    "respelling": "Bok-tuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "bholenath": {
     "iast": "bholenath",
     "respelling": "Bo-lay-nut",
@@ -1658,6 +1693,17 @@
       "llm"
     ],
     "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "bhumi": {
+    "iast": "bhūmī",
+    "respelling": "Boo-mee",
+    "sources": [
+      "mw",
+      "apte",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
   "bhupura": {
@@ -2568,6 +2614,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "dhatu": {
+    "iast": "dhātu",
+    "respelling": "Daa-too",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "dhrishtadyumna": {
     "iast": "dhriśtadyumna",
     "respelling": "Drish-tud-yoom-nuh",
@@ -2584,6 +2641,17 @@
     "respelling": "Dri-tuh-rusht-ruh",
     "sources": [
       "rule",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "dhruva": {
+    "iast": "dhruvā",
+    "respelling": "Droo-vaa",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
       "input"
     ],
     "picked_by": "llm",
@@ -2732,6 +2800,18 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "duhkha": {
+    "iast": "duḥkha",
+    "respelling": "Dooh-kuh",
+    "sources": [
+      "mw",
+      "apte",
+      "pronunciations.run1",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "dum": {
     "iast": "dum",
     "respelling": "Doom",
@@ -2799,6 +2879,18 @@
       "llm"
     ],
     "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "dvesha": {
+    "iast": "dveśa",
+    "respelling": "Dvay-shuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ekadanta": {
@@ -3625,6 +3717,17 @@
       "mw",
       "pronunciations.run1",
       "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "jati": {
+    "iast": "jāti",
+    "respelling": "Jaa-ti",
+    "sources": [
+      "mw",
+      "input",
+      "llm"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -4827,6 +4930,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "mada": {
+    "iast": "māda",
+    "respelling": "Maa-duh",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "madhava": {
     "iast": "mādhava",
     "respelling": "Maa-duh-vuh",
@@ -5361,6 +5475,17 @@
     "sources": [
       "mw",
       "apte",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "matsarya": {
+    "iast": "mātsarya",
+    "respelling": "Maat-sur-yuh",
+    "sources": [
+      "mw",
       "pronunciations.run1",
       "input"
     ],
@@ -6331,6 +6456,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "panchavayu": {
+    "iast": "pancavayu",
+    "respelling": "Pun-chuh-vuh-yoo",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "pancikarana": {
     "iast": "pañcīkaraṇa",
     "respelling": "Pun-chee-kuh-ruh-nuh",
@@ -6593,6 +6729,18 @@
       "input"
     ],
     "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "patanti": {
+    "iast": "patanti",
+    "respelling": "Puh-tun-ti",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pati": {
@@ -7808,6 +7956,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "saptadhatu": {
+    "iast": "saptadhātu",
+    "respelling": "Sup-tuh-daa-too",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "sarayu": {
     "iast": "sarayū",
     "respelling": "Suh-ruh-yoo",
@@ -7912,6 +8071,18 @@
     "respelling": "Saat-yuh-ki",
     "sources": [
       "mw",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "saukhya": {
+    "iast": "saukhya",
+    "respelling": "Sowk-yuh",
+    "sources": [
+      "mw",
+      "rule",
       "pronunciations.run1",
       "input"
     ],
@@ -9458,6 +9629,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "tirtha": {
+    "iast": "tīrtha",
+    "respelling": "Teer-tuh",
+    "sources": [
+      "mw",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "tirumantiram": {
     "iast": "tirumantiram",
     "respelling": "Ti-roo-mun-ti-rum",
@@ -10960,6 +11142,17 @@
       "apte",
       "pronunciations.run1",
       "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vyoma": {
+    "iast": "vyoma",
+    "respelling": "Vyo-muh",
+    "sources": [
+      "mw",
+      "rule",
+      "pronunciations.run1"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
