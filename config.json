@@ -8,7 +8,7 @@
   },
   "llm_picker": {
     "enabled": true,
-    "run_on": ["low", "medium"]
+    "run_on": ["low", "medium", "high"]
   },
   "pipeline": {
     "overwrite_min_confidence": "high",
@@ -23,7 +23,7 @@
       {"name": "apte", "type": "dictionary", "enabled": true, "label": "Apte (Practical Sanskrit-English)",
        "url": "https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/ap90/ap90.txt"},
       {"name": "llm", "type": "llm", "enabled": true, "label": "Local LLM (Ollama)",
-       "run_on": ["low", "medium"]},
+       "run_on": ["low", "medium", "high"]},
       {"name": "rule", "type": "rule", "enabled": true, "label": "Romanization rules (data/romanization_rules.json)"}
     ]
   }
