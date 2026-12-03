@@ -54,6 +54,12 @@
     "iast": "adhidāiva",
     "reason": "Candidate 1's IPA (ədɪˈdɑːɪvə) more accurately reflects the long 'ā' (ɑː) in Sanskrit, aligning with traditional pronunciation rules, despite the respelling's awkward split, whereas candidate 0's 'daɪ' misrepresents the 'āi' as a diphthong."
   },
+  "Adhinatha": {
+    "pick": 0,
+    "respelling": "Uh-di-naa-tuh",
+    "iast": "adhinātha",
+    "reason": "Candidate 0's IPA (ədɪˈnɑːtə) with stress on the third syllable aligns with traditional Sanskrit pronunciation rules and is supported by a high-confidence source (mw), whereas other candidates have less accurate stress patterns or less reliable sources."
+  },
   "Adhishthana": {
     "pick": 0,
     "respelling": "Uh-dish-tuh-nuh",
@@ -233,6 +239,12 @@
     "respelling": "Un-guh-duh",
     "iast": "aṅgada",
     "reason": "Candidate 1's IPA 'əŋɡədə' aligns with the short 'a' ending in aṅgada, which is the correct form for 'Angada' in Sanskrit, supported by more authoritative sources."
+  },
+  "Anghri": {
+    "pick": 0,
+    "respelling": "Ung-ri",
+    "iast": "aṅghri",
+    "reason": "Candidate 0's respelling 'Ung-ri' with IAST aṅghri aligns with traditional Sanskrit pronunciation rules and sources like Monier-Williams, whereas candidate 1's 'Aang-ri' with āṅghri introduces a long 'ā' not present in the original word."
   },
   "Anirvachaniya": {
     "pick": 1,
@@ -569,6 +581,12 @@
     "respelling": "Baa-jaa",
     "iast": "bhājā",
     "reason": "Candidate 0's IPA with long 'ā' vowels (ˈbɑːdʒɑː) aligns with traditional Sanskrit pronunciation rules for the root 'bhājā' (to divide), supported by authoritative sources like MW, despite the respelling 'Baa-jaa' being less intuitive for English speakers."
+  },
+  "Bhaje": {
+    "pick": 1,
+    "respelling": "Baa-jay",
+    "iast": "bhāje",
+    "reason": "Candidate 1's 'Baa-jay' with IPA ˈbɑːdʒeː better reflects the long 'ā' vowel in Sanskrit, which is critical in Vedic pronunciation, whereas 'Buh-jay' (candidate 0) misrepresents the vowel quality."
   },
   "Bhakti": {
     "pick": 1,
@@ -983,6 +1001,12 @@
     "respelling": "Day-vuh-duh-tuh",
     "iast": "devadatta",
     "reason": "Candidate 1's IPA (deːvəˈdəttə) aligns with Sanskrit pronunciation rules for short vowels in 'datta' and is supported by authoritative sources (MW and rule), making it the most accurate respelling."
+  },
+  "Devaraja": {
+    "pick": 0,
+    "respelling": "Day-vuh-raa-juh",
+    "iast": "devarāja",
+    "reason": "Candidate 0 correctly represents the long 'ā' in 'rāja' with stress on the third syllable, aligning with traditional Sanskrit pronunciation rules and authoritative sources."
   },
   "Devatas": {
     "pick": 1,
@@ -1818,6 +1842,12 @@
     "iast": "kripa",
     "reason": "Candidate 0's respelling 'Kri-puh' aligns with the standard English approximation of the short 'a' sound in the Vedic pronunciation of 'kripa', whereas candidate 1's 'Kri-paa' inaccurately extends the vowel to a long 'a' not present in the original word."
   },
+  "Kripakara": {
+    "pick": 1,
+    "respelling": "Kri-paa-kuh-ruh",
+    "iast": "kṛpākara",
+    "reason": "Candidate 1's respelling 'Kri-paa-kuh-ruh' with IPA /kɹɪˈpɑːkəɹə/ better reflects the long 'ā' vowel and retroflex 'ṛ' sound characteristic of Sanskrit, aligning more closely with traditional Vedic pronunciation rules despite lower source confidence."
+  },
   "Kritivasa": {
     "pick": 1,
     "respelling": "Kri-ti-vaa-saa",
@@ -2592,6 +2622,12 @@
     "iast": "pāṇi",
     "reason": "Candidate 1's respelling 'Paa-ni' with IPA /ˈpɑːnɪ/ aligns with traditional Sanskrit pronunciation rules for short 'i' vowel and is supported by more authoritative sources (mw, llm) with high confidence."
   },
+  "Pankaja": {
+    "pick": 0,
+    "respelling": "Pun-kuh-juh",
+    "iast": "paṅkaja",
+    "reason": "Candidate 0's IPA /ˈpəŋkədʒə/ with the nasal 'ŋ' sound aligns with the bindu (ṅ) in its IAST transliteration and is supported by high-confidence sources, making it more accurate for traditional Sanskrit pronunciation."
+  },
   "Para": {
     "pick": 0,
     "respelling": "Paa-raa",
@@ -2681,6 +2717,12 @@
     "respelling": "Puh-ti",
     "iast": "pati",
     "reason": "Candidate 2's respelling 'Puh-ti' with IPA ˈpətɪ aligns with traditional Sanskrit pronunciation of short vowels in 'pati' (पति), supported by high-confidence sources including MW and Rule."
+  },
+  "Pavana": {
+    "pick": 0,
+    "respelling": "Paa-vuh-nuh",
+    "iast": "pāvana",
+    "reason": "Candidate 0's respelling 'Paa-vuh-nuh' with a long 'a' (IPA ˈpɑːvənə) aligns with traditional Vedic pronunciation of the long 'ā' in 'pāvana,' whereas candidate 1's short 'a' (IPA ˈpəvənə) does not reflect the correct vowel length."
   },
   "Payu": {
     "pick": 0,
@@ -3258,6 +3300,12 @@
     "iast": "sāvitrī",
     "reason": "Candidate 0's respelling 'Saa-vi-tree' with long 'a' and long 'i' (IPA sɑːˈvɪtɹiː) aligns with traditional Sanskrit pronunciation rules and sources like MW/Apte, which prioritize the correct vowel lengths."
   },
+  "Sevyamana": {
+    "pick": 0,
+    "respelling": "Sayv-yuh-maa-nuh",
+    "iast": "sevyamāna",
+    "reason": "Candidate 0's IPA (seːvjəˈmɑːnə) correctly reflects the long 'ā' vowel in Sanskrit (IAST: sevyamāna) and aligns with high-confidence sources, whereas candidate 1's shorter 'a' (IPA: seːvˈjəmənə) lacks the proper long-vowel marking and has lower confidence."
+  },
   "Shabari": {
     "pick": 1,
     "respelling": "Shuh-baa-ree",
@@ -3371,6 +3419,12 @@
     "respelling": "Shuh-vuh-suh-nuh",
     "iast": "śavasana",
     "reason": "Candidate 0's IPA /ʃəˈvəsənə/ with short vowels aligns closer to traditional Sanskrit pronunciation rules for 'śavasana' compared to candidate 1's long-vowel IPA /ʃɑːˈvɑːsənə/."
+  },
+  "Shekhara": {
+    "pick": 1,
+    "respelling": "Shi-kaa-ruh",
+    "iast": "śikhāra",
+    "reason": "Candidate 1's IPA (ʃɪˈkhɑːɹə) with short 'i' and long 'ɑː' aligns better with traditional Sanskrit pronunciation rules for 'śikhāra' (peak) than candidate 0's longer 'eː' vowel."
   },
   "Shikhandi": {
     "pick": 1,
@@ -4404,6 +4458,12 @@
     "iast": "vṛtti",
     "reason": "Both candidates have identical respellings, but candidate 1 has higher confidence (medium) from an LLM source compared to candidate 0's low confidence from a rule-based system, making it more reliable for traditional pronunciation."
   },
+  "Vyala": {
+    "pick": 0,
+    "respelling": "Vyaa-luh",
+    "iast": "vyāla",
+    "reason": "Candidate 0 aligns with authoritative sources (mw, apte) and correctly reflects the long 'ā' in the first syllable (IPA /ˈvjɑːlə/), consistent with traditional Sanskrit pronunciation rules."
+  },
   "Vyana": {
     "pick": 0,
     "respelling": "Vyaa-nuh",
@@ -4446,6 +4506,12 @@
     "iast": "yajña",
     "reason": "Candidate 1's respelling 'Yuh-gyuh' with IPA ˈjəɡjə aligns with traditional Vedic pronunciation rules and sources, reflecting the short 'a' vowel in 'yaj' more accurately than candidate 0's long 'a'."
   },
+  "Yajnasutra": {
+    "pick": 0,
+    "respelling": "Yuh-gyuh-soo-truh",
+    "iast": "yajñasūtra",
+    "reason": "Candidate 0's IPA with long 'ū' in 'suːtra' aligns with traditional Sanskrit pronunciation rules and is supported by high-confidence sources, whereas candidate 1's short 'u' and low-confidence source make it less reliable."
+  },
   "Yajnavalkya": {
     "pick": 0,
     "respelling": "Yaa-gyuh-vulk-yuh",
@@ -4487,6 +4553,12 @@
     "respelling": "Yo-gi-nee",
     "iast": "yoginī",
     "reason": "Candidate 0 correctly reflects the long 'ī' vowel in Sanskrit with higher confidence and authoritative sources, aligning with traditional Vedic pronunciation."
+  },
+  "Yogivrinda": {
+    "pick": 1,
+    "respelling": "Yo-guh-vrin-duh",
+    "iast": "yogavṛnda",
+    "reason": "Candidate 1's IAST 'yogavṛnda' aligns with the correct Sanskrit spelling using the ṛ character, and its respelling 'Yo-guh-vrin-duh' better approximates the retroflex vowel sound of ṛ (even if imperfectly transcribed as ə/ɪ) compared to candidate 0's 'vrinda' which lacks the ṛ entirely."
   },
   "Yudhishthira": {
     "pick": 1,

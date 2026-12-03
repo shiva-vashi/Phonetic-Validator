@@ -898,5 +898,25 @@
     "candidates": [
       "Soon-duh-rur (rule,llm)"
     ]
+  },
+  "Indushekhara": {
+    "reason": "single_guess",
+    "generated": "In-doo-shay-kuh-ruh",
+    "original": "In-doo-shay-kuh-ruh",
+    "iast": "induśekhara",
+    "confidence": "low",
+    "candidates": [
+      "In-doo-shay-kuh-ruh (rule)"
+    ]
+  },
+  "Vrinda": {
+    "reason": "single_guess",
+    "generated": "Vrin-duh",
+    "original": "Vrin-duh",
+    "iast": "vrinda",
+    "confidence": "low",
+    "candidates": [
+      "Vrin-duh (rule)"
+    ]
   }
 }
