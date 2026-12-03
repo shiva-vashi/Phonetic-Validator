@@ -39122,5 +39122,136 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Phani": {
+    "status": "generated",
+    "respelling": "Paa-ni",
+    "iast": "phāṇi",
+    "ipa": "ˈpɑːnɪ",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with authoritative sources (MW, Apté) and accurately reflects the long 'ā' vowel and nasal 'ṇ' in traditional Vedic pronunciation.",
+    "original": "Puh-ni",
+    "all_candidates": [
+      {
+        "respelling": "Paa-ni",
+        "iast": "phāṇi",
+        "ipa": "ˈpɑːnɪ",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-nee",
+        "iast": "phaṇī",
+        "ipa": "ˈpəniː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Puh-ni",
+        "iast": "phaṇi",
+        "ipa": "ˈpənɪ",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-ni",
+        "iast": "phani",
+        "ipa": "ˈpənɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Veshtita": {
+    "status": "generated",
+    "respelling": "Vaysh-ti-tuh",
+    "iast": "veśtita",
+    "ipa": "ˈveːʃtɪtə",
+    "sources": [
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA (ˈveːʃtɪtə) accurately reflects the Sanskrit 'ś' sound as a voiceless postalveolar fricative, whereas candidate 1's 'sht' (ˈveːshtɪtə) incorrectly introduces an aspirated 'h' not present in traditional pronunciation.",
+    "all_candidates": [
+      {
+        "respelling": "Vaysh-ti-tuh",
+        "iast": "veśtita",
+        "ipa": "ˈveːʃtɪtə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Vaysh-ti-tuh",
+        "iast": "veshtita",
+        "ipa": "ˈveːshtɪtə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Kunkuma": {
+    "status": "generated",
+    "respelling": "Koon-koo-muh",
+    "iast": "kuṅkuma",
+    "ipa": "ˈkʊŋkʊmə",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "confidence": "high"
+  },
+  "Ashtadala": {
+    "status": "generated",
+    "respelling": "Ush-taa-duh-luh",
+    "iast": "aṣṭādala",
+    "ipa": "əʃˈtɑːdələ",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IAST 'aṣṭādala' with IPA 'əʃˈtɑːdələ' aligns with traditional Sanskrit pronunciation rules for 'aṣṭa' (eight) and long 'ā' vowel, despite IPA simplifications.",
+    "original": "Ush-tuh-duh-luh",
+    "all_candidates": [
+      {
+        "respelling": "Ush-tuh-duh-luh",
+        "iast": "aśtadala",
+        "ipa": "əʃˈtədələ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Ush-taa-duh-luh",
+        "iast": "aṣṭādala",
+        "ipa": "əʃˈtɑːdələ",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }

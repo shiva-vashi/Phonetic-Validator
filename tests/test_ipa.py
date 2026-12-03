@@ -75,3 +75,28 @@ if __name__ == "__main__":
     test_respelling()
     test_stress_monosyllable()
     print("All tests passed.")
+
+
+def test_folder_source_files(tmp_path):
+    import dataclasses
+    import json as _json
+    import phonetic_validator.resolver as r
+    from phonetic_validator.config import get_config
+
+    (tmp_path / "one.json").write_text(_json.dumps({"_note": "x", "Kala": "kāla", "Foo": "Foo-vuh"}),
+                                       encoding="utf-8")
+    (tmp_path / "copy.json").write_text(_json.dumps({"Rudra": "Roo-druh"}), encoding="utf-8")
+    (tmp_path / "bad.json").write_text("{", encoding="utf-8")
+    cfg = get_config()
+    old = cfg.resolver.sources
+    folder = dataclasses.replace(next(s for s in old if s.type == "folder"), name="t", path=str(tmp_path))
+    object.__setattr__(cfg.resolver, "sources", (folder,))
+    try:
+        r.drop_folder_copies_of({"Rudra": "Roo-druh"})
+        assert set(r._load_folder(folder)) == {"one"}
+        assert [(c.iast, c.sources) for c in r.resolve_all("Kala")] == [("kāla", ["one"])]
+        assert [(c.respelling, c.iast) for c in r.resolve_all("Foo")] == [("Foo-vuh", "")]
+        assert r.resolve_all("Nothing") == []
+    finally:
+        object.__setattr__(cfg.resolver, "sources", old)
+        r._folders.pop("t", None)

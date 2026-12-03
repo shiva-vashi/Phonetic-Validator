@@ -20,7 +20,7 @@ the LLM caches in seconds and the run carries on.
    └──────┬──────┘
    ┌──────▼──────────────────────────────────────────────────────┐
    │ 4. sources (config order)                                   │
-   │    known → learned → Monier-Williams → Apte → rules → input │
+   │    known → learned → MW → Apte → rules → sources/ → input   │
    └──────┬──────────────────────────────────────────────────────┘
    ┌──────▼──────┐   ──► output/llm_sources.json (saved after each call)
    │ 5. LLM      │
@@ -61,6 +61,7 @@ the LLM caches in seconds and the run carries on.
 | `apte` | dictionary | external (offline index) | Apte Practical Sanskrit-English headwords | high if 1 match, medium if several |
 | `llm` | llm | external (local Ollama) | The model's IAST for the word, using its section as context | medium |
 | `rule` | rule | internal | Letter-by-letter guess from `data/romanization_rules.json` | low |
+| `folder` | folder | internal | Every `*.json` in `data/sources/` (word → value, `_` keys ignored). **Each file is its own source**, named after the file (`b_list.json` → `b_list`), so two files agreeing counts as agreement. A file without the word is skipped. Values with IAST letters (ā, ś, ṇ…) are used as IAST; anything else as a respelling, matched by sound like `input`. A file identical to the input file, or that isn't valid JSON, is skipped with a warning. Drop a file in to add a source; list a file name in `exclude` to turn it off. | its `confidence` (default medium) |
 | `input` | input | internal | The word's current respelling in the input file (e.g. `By-ra-vaa`). If another candidate sounds the same (case, hyphens, `uh`/`a`/`aa`/`u` ignored), it joins that one as an agreeing source; otherwise it is its own candidate with no IAST, which the LLM picker can choose to keep the current value. Never saved to the learned list (no IAST). | its `confidence` (default medium) |
 
 Matching details:
@@ -121,6 +122,8 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
       {"name": "apte",    "type": "dictionary", "enabled": true, "url": ".../ap90/ap90.txt"},
       {"name": "llm",     "type": "llm",        "enabled": true, "run_on": ["low", "medium", "high"]},
       {"name": "rule",    "type": "rule",       "enabled": true},
+      {"name": "folder",  "type": "folder",     "enabled": true, "path": "data/sources",
+       "confidence": "medium", "exclude": []},
       {"name": "input",   "type": "input",      "enabled": true, "confidence": "medium"}
     ]
   }

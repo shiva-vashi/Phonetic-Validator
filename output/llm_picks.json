@@ -522,6 +522,12 @@
     "iast": "āśrama",
     "reason": "The respelling 'Aa-shruh-muh' with IAST āśrama and IPA ˈɑːʃɹəmə aligns with traditional Sanskrit pronunciation rules where the long 'ā' is represented by a double 'a' and a macron, making it more accurate than the short 'a' in candidate 0."
   },
+  "Ashtadala": {
+    "pick": 1,
+    "respelling": "Ush-taa-duh-luh",
+    "iast": "aṣṭādala",
+    "reason": "Candidate 1's IAST 'aṣṭādala' with IPA 'əʃˈtɑːdələ' aligns with traditional Sanskrit pronunciation rules for 'aṣṭa' (eight) and long 'ā' vowel, despite IPA simplifications."
+  },
   "Ashtakam": {
     "pick": 1,
     "respelling": "Ush-taa-kaam",
@@ -3480,6 +3486,12 @@
     "iast": "phālgunī",
     "reason": "Candidate 1 has the correct IAST 'phālgunī' with IPA ˈpɑːlɡʊniː, supported by high-confidence sources 'mw' and 'apte', aligning with traditional Vedic pronunciation."
   },
+  "Phani": {
+    "pick": 0,
+    "respelling": "Paa-ni",
+    "iast": "phāṇi",
+    "reason": "Candidate 0 aligns with authoritative sources (MW, Apté) and accurately reflects the long 'ā' vowel and nasal 'ṇ' in traditional Vedic pronunciation."
+  },
   "Phanipati": {
     "pick": 0,
     "respelling": "Puh-ni-puh-ti",
@@ -5297,6 +5309,12 @@
     "respelling": "Vayn-kuh-tay-shuh",
     "iast": "veṅkateśa",
     "reason": "Candidate 0's IAST (veṅkateśa) and IPA (veːŋkəˈteːʃə) correctly reflect the nasal 'ṅ' sound in Sanskrit, which is crucial for accurate pronunciation, despite the respelling being identical to candidate 1."
+  },
+  "Veshtita": {
+    "pick": 0,
+    "respelling": "Vaysh-ti-tuh",
+    "iast": "veśtita",
+    "reason": "Candidate 0's IPA (ˈveːʃtɪtə) accurately reflects the Sanskrit 'ś' sound as a voiceless postalveolar fricative, whereas candidate 1's 'sht' (ˈveːshtɪtə) incorrectly introduces an aspirated 'h' not present in traditional pronunciation."
   },
   "Vibhishana": {
     "pick": 1,

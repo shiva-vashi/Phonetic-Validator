@@ -15,8 +15,8 @@ from pathlib import Path
 
 from phonetic_validator.config import get_config
 from phonetic_validator.ollama_client import load_cache, save_cache
-from phonetic_validator.resolver import (CONFIDENCE_RANK, Candidate, add_candidate, best, learned_path,
-                                         resolve_all, settled_confidence)
+from phonetic_validator.resolver import (CONFIDENCE_RANK, Candidate, add_candidate, best,
+                                         drop_folder_copies_of, learned_path, resolve_all, settled_confidence)
 
 log = logging.getLogger(__name__)
 
@@ -87,6 +87,7 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True) 
             continue
         entries.append(Entry(key, value, section))
 
+    drop_folder_copies_of(data)
     manual = _load_manual_overrides()
     confirmed = _load_confirmed_sections()
     llm_src_cfg = next(iter(cfg.resolver.enabled("llm")), None) if use_llm else None

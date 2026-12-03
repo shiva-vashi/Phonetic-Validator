@@ -90,6 +90,7 @@ python main.py --word bhairava
 
 | File | Description |
 |------|-------------|
+| `data/sources/*.json` | Extra source lists, one source per file (word → IAST or respelling); just drop files in |
 | `data/known_iast.json` | Hand-checked IAST forms (the `known` source) |
 | `data/manual_overrides.json` | Respellings that are never regenerated |
 | `data/confirmed_sections.json` | Sections kept as-is from the original file |

@@ -78,6 +78,15 @@
         "label": "Romanization rules (data/romanization_rules.json)"
       },
       {
+        "name": "folder",
+        "type": "folder",
+        "enabled": true,
+        "path": "data/sources",
+        "confidence": "medium",
+        "exclude": [],
+        "label": "Every JSON file in data/sources (one source per file)"
+      },
+      {
         "name": "input",
         "type": "input",
         "enabled": true,

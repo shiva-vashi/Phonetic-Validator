@@ -392,6 +392,10 @@
     "iast": "āśrama",
     "reason": "The term 'āśrama' refers to the four stages of life in Hindu social order, correctly spelled with long 'ā' and 'ś'."
   },
+  "Ashtadala": {
+    "iast": "aṣṭādala",
+    "reason": "Ashtadala is derived from 'aṣṭa' (eight) and 'dala' (leaf/petal), commonly used in Hindu contexts like lingashtakam."
+  },
   "Ashtakam": {
     "iast": "aṣṭākām",
     "reason": "The correct IAST spelling for the hymn associated with Bhairava, incorporating the proper diacritics for 'ṣ' and long 'ā'."
@@ -1815,6 +1819,10 @@
   "Kundalini": {
     "iast": "kuṇḍalinī",
     "reason": "Standard transliteration of the Sanskrit term for spiritual energy with proper diacritics."
+  },
+  "Kunkuma": {
+    "iast": "kuṅkuma",
+    "reason": "Standard Sanskrit spelling with diacritics for the second 'k' and final 'm'."
   },
   "Kunti": {
     "iast": "kuntī",
@@ -3995,6 +4003,10 @@
   "Venkatesha": {
     "iast": "venkateśa",
     "reason": "Venkateśa is the correct IAST spelling for the Sanskrit name associated with Vishnu, with the retroflex ś and short a."
+  },
+  "Veshtita": {
+    "iast": "veshtita",
+    "reason": "It is the past passive participle of 'vesht' (to cover) in Sanskrit."
   },
   "Vibhishana": {
     "iast": "vibhīśaṇa",

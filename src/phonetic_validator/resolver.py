@@ -7,6 +7,7 @@ add_candidate(). A candidate proposed by several sources records all of them; ag
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import dataclass, field
 
@@ -15,6 +16,8 @@ from phonetic_validator.config import get_config
 from phonetic_validator.ipa import iast_to_ipa
 from phonetic_validator.respell import iast_to_respelling
 from phonetic_validator.slp1 import strip_diacritics
+
+log = logging.getLogger(__name__)
 
 CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2}
 BASE_CONFIDENCE = {"known": "high", "llm": "medium", "rule": "low"}
@@ -54,6 +57,54 @@ def _load_learned() -> dict[str, str]:
     return _learned
 
 
+IAST_LETTERS = re.compile("[āīūṛṝḷḹṃṁḥśṣṭḍṇñṅ]")
+# folder source name -> {file stem -> {word (lowercase) -> value}}; read once per run.
+_folders: dict[str, dict[str, dict[str, str]]] = {}
+
+
+def _load_folder(src) -> dict[str, dict[str, str]]:
+    """Every *.json in the folder source's path (except `exclude`), one source per file, named by its stem."""
+    if src.name not in _folders:
+        files: dict[str, dict[str, str]] = {}
+        path = get_config().root / src.path
+        for f in sorted(path.glob("*.json")) if path.is_dir() else []:
+            if f.name in src.exclude:
+                continue
+            try:
+                with open(f, encoding="utf-8") as fh:
+                    data = json.load(fh)
+            except (OSError, ValueError) as e:
+                log.warning("Skipping source file %s: %s", f, e)
+                continue
+            if isinstance(data, dict):
+                files[f.stem] = {k.lower().strip(): str(v) for k, v in data.items()
+                                 if not k.startswith("_") and isinstance(v, str) and v.strip()}
+        _folders[src.name] = files
+    return _folders[src.name]
+
+
+def drop_folder_copies_of(input_data: dict) -> None:
+    """Skip folder files that are just a copy of the input file, so the input never counts twice."""
+    words = {k.lower().strip(): str(v) for k, v in input_data.items() if not k.startswith("_")}
+    for src in get_config().resolver.enabled("folder"):
+        files = _load_folder(src)
+        for stem in [s for s, entries in files.items() if entries == words]:
+            log.warning("Source file %s.json is identical to the input file; skipped", stem)
+            del files[stem]
+
+
+def _folder(src, key: str) -> list[tuple[str, str, str]]:
+    """(file stem, value, english ending) for every file in the folder that has the word."""
+    lower = key.lower().strip()
+    found = []
+    for stem_name, entries in _load_folder(src).items():
+        for stem, ending in _stems(lower):
+            if stem in entries:
+                found.append((stem_name, entries[stem], ending))
+                break
+    return found
+
+
 @dataclass
 class Candidate:
     iast: str
@@ -87,6 +138,12 @@ def resolve_all(key: str, original: str = "") -> list[Candidate]:
             matches = _dictionary(src.name, key)
             for iast in matches:
                 add_candidate(candidates, key, iast, src.name, "high" if len(matches) == 1 else "medium")
+        elif src.type == "folder":
+            for name, value, ending in _folder(src, key):
+                if IAST_LETTERS.search(value):
+                    add_candidate(candidates, key, value + ending, name, src.confidence)
+                else:
+                    add_input_candidate(candidates, value, name, src.confidence)
         elif src.type == "rule":
             add_candidate(candidates, key, _rules_to_iast(key.lower()), src.name, "low")
     return candidates
