@@ -1252,6 +1252,10 @@
     "iast": "godāvartī",
     "reason": "Godāvartī is the correct Sanskrit name with diacritics for the Godavari river."
   },
+  "Gomati": {
+    "iast": "gomāti",
+    "reason": "The long 'a' is marked with a macron (ā) in IAST, and the rest of the letters are standard."
+  },
   "Gorakhnath": {
     "iast": "gorakhnāth",
     "reason": "Follows standard IAST rules with long vowels and consonants specific to Sanskrit names in the Shiva tradition."
@@ -3544,6 +3548,10 @@
     "iast": "śmṛti",
     "reason": "The 'r' is actually 'ṛ' (with a dot below) in Sanskrit, represented as ṛ in IAST."
   },
+  "Soma": {
+    "iast": "soma",
+    "reason": "The Vedic deity Soma is correctly spelled with a short 'a' in Sanskrit."
+  },
   "Somananda": {
     "iast": "somaṇanda",
     "reason": "The name is correctly transliterated with a retroflex nasal (ṇ) in Sanskrit texts associated with the Trika tradition."
@@ -4391,6 +4399,10 @@
   "Yamantaka": {
     "iast": "yamāntaka",
     "reason": "It is the standard IAST spelling for this form of Shiva, with long 'a' and no visarga in 'ntaka'."
+  },
+  "Yamaraja": {
+    "iast": "yamārāja",
+    "reason": "Standard Sanskrit form with long vowels and proper diacritics for Vedic deity Yamārāja."
   },
   "Yamuna": {
     "iast": "yamunā",

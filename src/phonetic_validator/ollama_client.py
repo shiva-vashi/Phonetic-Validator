@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import re
+import time
 from pathlib import Path
 
 from phonetic_validator.config import get_config
@@ -75,4 +76,13 @@ def save_cache(path: Path, entries: dict[str, dict], note: str) -> None:
     tmp = path.with_suffix(".json.tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"_note": note, **dict(sorted(entries.items()))}, f, indent=2, ensure_ascii=False)
-    os.replace(tmp, path)
+    # Windows refuses the replace while another program has the file open: retry, then keep it in memory
+    # (the whole cache is written again on the next save, so nothing is lost).
+    for _ in range(10):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.5)
+    logging.getLogger(__name__).warning("Could not update %s (open in another program?); "
+                                        "will try again on the next save", path)

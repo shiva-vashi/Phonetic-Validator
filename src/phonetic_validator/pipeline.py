@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -238,8 +239,16 @@ def _write_json(path: Path, data: dict) -> None:
     tmp = path.with_suffix(".json.tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    os.replace(tmp, path)  # a run stopped mid-write never leaves a half-written file
-    log.debug("Wrote %s", path)
+    # Replace in one step, so a stopped run never leaves a half-written file. On Windows the replace fails
+    # while another program (editor, preview, antivirus) has the file open: retry, then skip this write.
+    for attempt in range(10):
+        try:
+            os.replace(tmp, path)
+            log.debug("Wrote %s", path)
+            return
+        except PermissionError:
+            time.sleep(0.5)
+    log.warning("Could not update %s (open in another program?); will try again after the next word", path)
 
 
 def _write_outputs(result: PipelineResult, original: dict, output_dir: Path, overwrite_min: str) -> None:
