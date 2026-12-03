@@ -2280,6 +2280,10 @@
     "iast": "mrigaśīrā",
     "reason": "Mrigaśīrā is the correct IAST spelling for the nakshatra 'Mrigashira', with proper diacritics for the long 'ī' and 'ś' sound."
   },
+  "Mrityu": {
+    "iast": "mrityu",
+    "reason": "The word 'Mrityu' is already correctly transliterated in IAST with standard consonants and short vowels."
+  },
   "Mrityunjaya": {
     "iast": "mrityuñjaya",
     "reason": "Correct IAST spelling with diacritics for the epithet of Shiva."
@@ -4403,6 +4407,10 @@
   "Vivekachudamani": {
     "iast": "vivekacudāmaṇi",
     "reason": "Correct IAST spelling with diacritics for the Vedanta text 'Crest Jewel of Discrimination'."
+  },
+  "Vrinda": {
+    "iast": "vrinda",
+    "reason": "The original spelling uses short 'i' and regular 'r', requiring no additional diacritics."
   },
   "Vrishabha": {
     "iast": "vṛśabha",

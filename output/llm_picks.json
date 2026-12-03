@@ -3042,6 +3042,12 @@
     "iast": "mitra",
     "reason": "Candidate 1 aligns with traditional Sanskrit pronunciation rules and sources, using a short 'a' vowel (ə) rather than a long 'ā' (ɑː) as in candidate 0."
   },
+  "Mochaka": {
+    "pick": 0,
+    "respelling": "Mo-chuh-kuh",
+    "iast": "mocaka",
+    "reason": "Candidate 0's respelling 'Mo-chuh-kuh' aligns with IAST 'mocaka' and IPA /ˈmoːtʃəkə/, which accurately reflects the Sanskrit pronunciation rules for the long 'o' (/oː/) and affricate 'tʃ' sound, whereas candidate 1's 'Moh-chuh-kuh' introduces an unnecessary 'h' that lacks IAST/IPA support."
+  },
   "Modaka": {
     "pick": 0,
     "respelling": "Mo-duh-kuh",
@@ -4649,6 +4655,12 @@
     "respelling": "Shi-vo-hum",
     "iast": "śivoham",
     "reason": "Candidate 0's respelling 'Shi-vo-hum' aligns with the IPA ʃɪˈvoːhəm, which accurately reflects the long 'o' vowel and proper Sanskrit pronunciation rules, whereas candidate 1's 'voh' introduces an unnecessary 'h' sound not present in the IPA."
+  },
+  "Shobhita": {
+    "pick": 0,
+    "respelling": "Sho-bi-tuh",
+    "iast": "śobhita",
+    "reason": "Candidate 0's respelling 'Sho-bi-tuh' aligns with the IAST and IPA transcription, which accurately reflects Sanskrit pronunciation rules for 'śobhita' (with 'ś' as a voiceless postalveolar fricative and long 'o' vowel), whereas Candidate 1's 'Shoh-bi-tuh' introduces an unnecessary 'h' sound not present in traditional Sanskrit pronunciation."
   },
   "Shodashi": {
     "pick": 1,
