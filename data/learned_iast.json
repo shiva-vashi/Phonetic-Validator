@@ -892,6 +892,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "annada": {
+    "iast": "annāda",
+    "respelling": "Uh-naa-duh",
+    "sources": [
+      "mw",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "annamaya": {
     "iast": "annamaya",
     "respelling": "Uh-nuh-muh-yuh",
@@ -2937,6 +2947,16 @@
       "rule",
       "pronunciations.run1",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "chuda": {
+    "iast": "cuda",
+    "respelling": "Choo-duh",
+    "sources": [
+      "rule",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -5026,6 +5046,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "jnanada": {
+    "iast": "jñānada",
+    "respelling": "Gyaa-nuh-duh",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "jnanendriya": {
     "iast": "jñānendriya",
     "respelling": "Gyaa-naynd-ri-yuh",
@@ -6691,6 +6722,15 @@
       "llm"
     ],
     "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "maheshi": {
+    "iast": "maheśī",
+    "respelling": "Muh-hay-shee",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
   "maheshvarya": {
@@ -10864,6 +10904,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "shankari": {
+    "iast": "śaṅkari",
+    "respelling": "Shun-kuh-ri",
+    "sources": [
+      "rule",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "shanmukha": {
     "iast": "śanmukha",
     "respelling": "Shun-moo-kuh",
@@ -13382,6 +13432,19 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "varanasi": {
+    "iast": "vārāṇasī",
+    "respelling": "Vaa-raa-nuh-see",
+    "sources": [
+      "mw",
+      "apte",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "vardhana": {
     "iast": "vardhana",
     "respelling": "Vur-duh-nuh",
@@ -13992,6 +14055,15 @@
       "rule",
       "pronunciations.run1",
       "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vishalakshi": {
+    "iast": "viśalakṣi",
+    "respelling": "Vi-shuh-luh-kshi",
+    "sources": [
+      "rule"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
