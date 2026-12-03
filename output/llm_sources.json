@@ -440,6 +440,10 @@
     "iast": "bhāstrikā",
     "reason": "Correct Sanskrit spelling with long vowels and proper consonants for the pranayama technique."
   },
+  "Bhava": {
+    "iast": "bhava",
+    "reason": "Bhava is the correct IAST spelling for the Sanskrit term referring to Shiva's aspect as the source of existence."
+  },
   "Bhavani": {
     "iast": "bhāvānī",
     "reason": "Bhāvānī is the standard IAST spelling for the goddess in sahasranama texts, with long ā and ī diacritics."
@@ -948,6 +952,10 @@
     "iast": "har har mahādeva",
     "reason": "Correct IAST spelling with diacritics for 'Har Har Mahadev' as used in Sanskrit for Shiva."
   },
+  "Hara": {
+    "iast": "hāra",
+    "reason": "Hāra is a Sanskrit name for Shiva, with the long 'ā' vowel indicated by the macron."
+  },
   "Hari": {
     "iast": "hāri",
     "reason": "The long 'ā' vowel is indicated by the macron in IAST for the Sanskrit epithet of Vishnu."
@@ -1023,6 +1031,10 @@
   "Jagadananda": {
     "iast": "jagadānanda",
     "reason": "The term 'Jagadānanda' correctly represents the Sanskrit word with the long 'ā' in 'Jagad' (universe) and 'Ananda' (bliss), essential in Trika doctrine contexts."
+  },
+  "Jagadisha": {
+    "iast": "jagadīśa",
+    "reason": "Correct IAST spelling with long 'i' (ī) and 'ś' diacritic for 'śa' in the name of a Shiva form."
   },
   "Jagannatha": {
     "iast": "jagannātha",
@@ -1131,6 +1143,10 @@
   "Kaladi": {
     "iast": "kāladi",
     "reason": "The correct IAST spelling of the birthplace of Adi Shankara, with the long 'a' (ā) and proper diacritics."
+  },
+  "Kalantaka": {
+    "iast": "kālaṇtaka",
+    "reason": "Correct IAST spelling with long ā and nasal ṣaṇ in the Sanskrit name of this Shiva form."
   },
   "Kalaratri": {
     "iast": "kālarātri",
@@ -1299,6 +1315,10 @@
   "Kripa": {
     "iast": "kṛpā",
     "reason": "The term 'kṛpā' (grace) is correctly spelled with the ṛ and ā diacritics in Sanskrit texts like the Bhagavad Gita."
+  },
+  "Kritivasa": {
+    "iast": "kṛtivāsā",
+    "reason": "The correct IAST spelling uses long vowels and proper diacritics for the Sanskrit name associated with Shiva."
   },
   "Krittika": {
     "iast": "kṛttikā",
@@ -2296,6 +2316,10 @@
     "iast": "sārvaṅgaāsana",
     "reason": "It is the correct IAST spelling with diacritics for the Sanskrit term meaning 'all-limbs posture' (a yoga pose)."
   },
+  "Sarveshwara": {
+    "iast": "sarveśvara",
+    "reason": "Correct IAST spelling with long 'e' (ē) and 'ś' for 'sh' in 'Ishvara'."
+  },
   "Sat Chit Ananda": {
     "iast": "sat chit ānanda",
     "reason": "Each term is correctly transliterated with appropriate diacritics for long vowels and consonants."
@@ -2551,6 +2575,10 @@
   "Skandamata": {
     "iast": "skandamātā",
     "reason": "Correct IAST spelling with long 'ā' in 'mātā' as per Sanskrit phonetics and Navadurga tradition."
+  },
+  "Smarahara": {
+    "iast": "smarāhāra",
+    "reason": "The term uses long vowels (ā) and correct diacritics as per Sanskrit orthography for Shiva's epithet."
   },
   "Smriti": {
     "iast": "śmṛti",
@@ -2843,6 +2871,10 @@
   "Uddiyana": {
     "iast": "uḍḍiyāna",
     "reason": "The term 'Uddiyana' in Sanskrit is correctly spelled with double 'ḍ' and long 'ā' in 'iyana'."
+  },
+  "Ugra": {
+    "iast": "ugra",
+    "reason": "Ugra is correctly transliterated with short vowels and no additional diacritics required."
   },
   "Ujjayi": {
     "iast": "ujjāyi",
@@ -3215,6 +3247,10 @@
   "Yama": {
     "iast": "yama",
     "reason": "Yama is the standard Sanskrit name for the god of death, commonly used in Vedanta texts without diacritics."
+  },
+  "Yamantaka": {
+    "iast": "yamāntaka",
+    "reason": "It is the standard IAST spelling for this form of Shiva, with long 'a' and no visarga in 'ntaka'."
   },
   "Yamuna": {
     "iast": "yamunā",

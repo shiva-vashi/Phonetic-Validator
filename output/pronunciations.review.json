@@ -808,5 +808,35 @@
     "candidates": [
       "Shur-vuh (rule,llm)"
     ]
+  },
+  "Maheshwara": {
+    "reason": "single_guess",
+    "generated": "Muh-haysh-vuh-ruh",
+    "original": "Muh-haysh-vuh-ruh",
+    "iast": "maheśvara",
+    "confidence": "low",
+    "candidates": [
+      "Muh-haysh-vuh-ruh (rule)"
+    ]
+  },
+  "Parameshwara": {
+    "reason": "single_guess",
+    "generated": "Puh-ruh-maysh-vuh-ruh",
+    "original": "Puh-ruh-maysh-vuh-ruh",
+    "iast": "parameśvara",
+    "confidence": "low",
+    "candidates": [
+      "Puh-ruh-maysh-vuh-ruh (rule)"
+    ]
+  },
+  "Sarveshwara": {
+    "reason": "single_guess",
+    "generated": "Sur-vaysh-vuh-ruh",
+    "original": "Sur-vaysh-vuh-ruh",
+    "iast": "sarveśvara",
+    "confidence": "medium",
+    "candidates": [
+      "Sur-vaysh-vuh-ruh (rule,llm)"
+    ]
   }
 }
