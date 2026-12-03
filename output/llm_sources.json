@@ -932,6 +932,10 @@
     "iast": "daṇḍa",
     "reason": "The correct IAST spelling of 'Danda' includes the nasal 'ṇ' and the short 'a' vowel."
   },
+  "Daridra": {
+    "iast": "daridra",
+    "reason": "Standard transliteration of 'Daridra' into IAST with correct diacritics."
+  },
   "Darpa": {
     "iast": "darpā",
     "reason": "The correct IAST spelling of 'Darpa' includes the long 'a' diacritic (ā) as in 'darpā', representing the Sanskrit term for pride or arrogance."
@@ -1535,6 +1539,10 @@
   "Kalaratri": {
     "iast": "kālarātri",
     "reason": "Correct IAST spelling with long vowels and proper diacritics for the Navadurga deity."
+  },
+  "Kalatra": {
+    "iast": "kālatra",
+    "reason": "The original Sanskrit term uses a long 'ā' in the first syllable, which is correctly represented in IAST."
   },
   "Kali": {
     "iast": "kālī",
@@ -3040,6 +3048,10 @@
     "iast": "saṃskāra",
     "reason": "The correct IAST spelling includes nasal diacritic (ṁ) and long vowels (ā) as per Sanskrit phonology."
   },
+  "Samudbhava": {
+    "iast": "samudbhāva",
+    "reason": "The 'a' in 'bava' is long (ā) in Sanskrit, and the word is correctly spelled with diacritics."
+  },
   "Samvit": {
     "iast": "samvit",
     "reason": "The correct IAST spelling of the Sanskrit term for consciousness in Kashmir Shaivism is 'samvit'."
@@ -3528,6 +3540,10 @@
     "iast": "sūra",
     "reason": "The long 'u' vowel is indicated by the macron in IAST."
   },
+  "Suraguru": {
+    "iast": "suraguru",
+    "reason": "The provided romanization directly transliterates to IAST without additional diacritics unless specified."
+  },
   "Surarchita": {
     "iast": "surārchita",
     "reason": "Combines 'sura' (sur) and 'ārchita' (archita), with correct diacritics for long 'a' and consonants."
@@ -3535,6 +3551,10 @@
   "Surasura": {
     "iast": "sūrasūra",
     "reason": "The name is transliterated with long vowels and appropriate diacritics as per standard IAST conventions."
+  },
+  "Surupa": {
+    "iast": "śurūpa",
+    "reason": "Correct IAST spelling with diacritics for the Sanskrit term 'śurūpa' (meaning 'beautiful' or 'handsome'), as used in the context of 'st gurvashtakam'."
   },
   "Surya": {
     "iast": "sūrya",
@@ -4263,6 +4283,10 @@
   "Yantra": {
     "iast": "yaṃtra",
     "reason": "The term 'yantra' in Sanskrit uses the retroflex ṭ and nasalization ṃ for the 'n' sound."
+  },
+  "Yashas": {
+    "iast": "yāśas",
+    "reason": "Correct IAST spelling with long 'ā' and 'ś' for 's' in Sanskrit."
   },
   "Yauvana": {
     "iast": "yauvāna",

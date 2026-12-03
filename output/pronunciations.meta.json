@@ -39253,5 +39253,184 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Samudbhava": {
+    "status": "generated",
+    "respelling": "Suh-mood-buh-vuh",
+    "iast": "samudbhava",
+    "ipa": "səˈmʊdbəvə",
+    "sources": [
+      "mw",
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Suh-mood-buh-vuh' aligns with traditional Vedic pronunciation rules and authoritative sources (mw, rule), whereas candidate 1's 'Suh-mood-baa-vuh' reflects a non-traditional long 'a' vowel likely influenced by modern linguistic models (llm).",
+    "all_candidates": [
+      {
+        "respelling": "Suh-mood-buh-vuh",
+        "iast": "samudbhava",
+        "ipa": "səˈmʊdbəvə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Suh-mood-baa-vuh",
+        "iast": "samudbhāva",
+        "ipa": "səmʊdˈbɑːvə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Daridra": {
+    "status": "generated",
+    "respelling": "Duh-ri-druh",
+    "iast": "daridra",
+    "ipa": "dəˈɹɪdɹə",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1 aligns with authoritative sources (mw, apte, rule, llm) and has a higher confidence level, with IPA dəˈɹɪdɹə reflecting standard Sanskrit pronunciation for 'daridra'.",
+    "original": "Duh-rid-ruh",
+    "all_candidates": [
+      {
+        "respelling": "Daa-ri-druh",
+        "iast": "dāridra",
+        "ipa": "dɑːˈɹɪdɹə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Duh-ri-druh",
+        "iast": "daridra",
+        "ipa": "dəˈɹɪdɹə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Duh-ri-draa",
+        "iast": "daridrā",
+        "ipa": "dəˈɹɪdɹɑː",
+        "sources": [
+          "apte"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Suraguru": {
+    "status": "generated",
+    "respelling": "Soo-ruh-goo-roo",
+    "iast": "suraguru",
+    "ipa": "sʊˈɹəɡʊɹʊ",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "confidence": "high"
+  },
+  "Surupa": {
+    "status": "generated",
+    "respelling": "Soo-roo-paa",
+    "iast": "surūpā",
+    "ipa": "sʊˈɹuːpɑː",
+    "sources": [
+      "mw"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Soo-roo-paa' with IAST 'surūpā' and IPA 'sʊˈɹuːpɑː' aligns with traditional Sanskrit feminine noun endings (long 'ā') and is supported by authoritative sources (mw).",
+    "original": "Soo-roo-puh",
+    "all_candidates": [
+      {
+        "respelling": "Soo-roo-paa",
+        "iast": "surūpā",
+        "ipa": "sʊˈɹuːpɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Soo-roo-puh",
+        "iast": "surūpa",
+        "ipa": "sʊˈɹuːpə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Soo-roo-puh",
+        "iast": "surupa",
+        "ipa": "ˈsʊɹʊpə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Shoo-roo-puh",
+        "iast": "śurūpa",
+        "ipa": "ʃʊˈɹuːpə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Kalatra": {
+    "status": "generated",
+    "respelling": "Kaa-luh-truh",
+    "iast": "kālatra",
+    "ipa": "kɑːˈlətɹə",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Kaa-luh-truh' better approximates the long 'ā' vowel (IPA ɑː) in Sanskrit, which is crucial for traditional pronunciation, despite lower confidence.",
+    "original": "Kuh-lut-ruh",
+    "all_candidates": [
+      {
+        "respelling": "Kuh-luh-truh",
+        "iast": "kalatra",
+        "ipa": "kəˈlətɹə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kaa-luh-truh",
+        "iast": "kālatra",
+        "ipa": "kɑːˈlətɹə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }

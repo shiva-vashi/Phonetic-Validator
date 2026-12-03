@@ -1272,6 +1272,12 @@
     "iast": "daṇḍa",
     "reason": "Candidate 3's IPA ˈdəndə aligns with the high-confidence sources (MW and LLM) and reflects the short vowels typical in Sanskrit pronunciation for 'danda'."
   },
+  "Daridra": {
+    "pick": 1,
+    "respelling": "Duh-ri-druh",
+    "iast": "daridra",
+    "reason": "Candidate 1 aligns with authoritative sources (mw, apte, rule, llm) and has a higher confidence level, with IPA dəˈɹɪdɹə reflecting standard Sanskrit pronunciation for 'daridra'."
+  },
   "Darpa": {
     "pick": 0,
     "respelling": "Dur-puh",
@@ -2069,6 +2075,12 @@
     "respelling": "Kaa-luh-raa-tree",
     "iast": "kālarātrī",
     "reason": "Candidate 0's IPA and IAST align with the long 'ī' ending ('tree') commonly found in Sanskrit transliterations of 'Kalaratri' in traditional contexts, despite lower confidence, as the respelling better reflects the expected pronunciation."
+  },
+  "Kalatra": {
+    "pick": 1,
+    "respelling": "Kaa-luh-truh",
+    "iast": "kālatra",
+    "reason": "Candidate 1's respelling 'Kaa-luh-truh' better approximates the long 'ā' vowel (IPA ɑː) in Sanskrit, which is crucial for traditional pronunciation, despite lower confidence."
   },
   "Kali": {
     "pick": 0,
@@ -4074,6 +4086,12 @@
     "iast": "saṃskāra",
     "reason": "Candidate 0's respelling 'Sums-kaa-ruh' with IAST saṃskāra and IPA səmsˈkɑːɹə aligns with authoritative sources (mw,llm) and correctly reflects nasalization (ṃ) and long ā vowel (ā) in Sanskrit pronunciation, unlike candidate 1's less accurate IPA and lower-confidence source."
   },
+  "Samudbhava": {
+    "pick": 0,
+    "respelling": "Suh-mood-buh-vuh",
+    "iast": "samudbhava",
+    "reason": "Candidate 0's respelling 'Suh-mood-buh-vuh' aligns with traditional Vedic pronunciation rules and authoritative sources (mw, rule), whereas candidate 1's 'Suh-mood-baa-vuh' reflects a non-traditional long 'a' vowel likely influenced by modern linguistic models (llm)."
+  },
   "Sanatana": {
     "pick": 0,
     "respelling": "Suh-naa-tuh-nuh",
@@ -4655,6 +4673,12 @@
     "respelling": "Soo-raa-soo-ruh",
     "iast": "surāsura",
     "reason": "Candidate 0 aligns with the IAST 'surāsura' (with long 'ā') and the high-confidence source 'mw', accurately reflecting the traditional pronunciation with a long 'a' in the first syllable."
+  },
+  "Surupa": {
+    "pick": 0,
+    "respelling": "Soo-roo-paa",
+    "iast": "surūpā",
+    "reason": "Candidate 0's respelling 'Soo-roo-paa' with IAST 'surūpā' and IPA 'sʊˈɹuːpɑː' aligns with traditional Sanskrit feminine noun endings (long 'ā') and is supported by authoritative sources (mw)."
   },
   "Surya": {
     "pick": 1,

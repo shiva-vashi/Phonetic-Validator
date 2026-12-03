@@ -939,6 +939,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "ashtadala": {
+    "iast": "aṣṭādala",
+    "respelling": "Ush-taa-duh-luh",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "ashtakam": {
     "iast": "aṣṭākām",
     "respelling": "Ush-taa-kaam",
@@ -1610,6 +1619,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "bhushita": {
+    "iast": "bhuśita",
+    "respelling": "Boo-shi-tuh",
+    "sources": [
+      "rule"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "bhutabhavya": {
     "iast": "bhūtabhavya",
     "respelling": "Boo-tuh-buv-yuh",
@@ -2188,6 +2206,18 @@
     "respelling": "Dun-duh",
     "sources": [
       "mw",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "daridra": {
+    "iast": "daridra",
+    "respelling": "Duh-ri-druh",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
       "llm"
     ],
     "picked_by": "llm",
@@ -3658,6 +3688,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kalatra": {
+    "iast": "kālatra",
+    "respelling": "Kaa-luh-truh",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "kali": {
     "iast": "kālī",
     "respelling": "Kaa-lee",
@@ -4357,6 +4396,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kunkuma": {
+    "iast": "kuṅkuma",
+    "respelling": "Koon-koo-muh",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "kunti": {
     "iast": "kuntī",
     "respelling": "Koon-tee",
@@ -4626,6 +4676,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "mahamani": {
+    "iast": "mahāmaṇi",
+    "respelling": "Muh-haa-muh-ni",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "mahat": {
     "iast": "mahat",
     "respelling": "Muh-hut",
@@ -4860,6 +4919,15 @@
       "mw",
       "rule",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "mani": {
+    "iast": "māṇi",
+    "respelling": "Maa-ni",
+    "sources": [
+      "mw"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -6178,6 +6246,25 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "phani": {
+    "iast": "phāṇi",
+    "respelling": "Paa-ni",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "phanipati": {
+    "iast": "phaṇipati",
+    "respelling": "Puh-ni-puh-ti",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "phat": {
     "iast": "phaṭ",
     "respelling": "Put",
@@ -7210,6 +7297,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "samudbhava": {
+    "iast": "samudbhava",
+    "respelling": "Suh-mood-buh-vuh",
+    "sources": [
+      "mw",
+      "rule"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "sanatana": {
     "iast": "sanātana",
     "respelling": "Suh-naa-tuh-nuh",
@@ -8159,6 +8256,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "suraguru": {
+    "iast": "suraguru",
+    "respelling": "Soo-ruh-goo-roo",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "surarchita": {
     "iast": "surārchita",
     "respelling": "Soo-raar-chi-tuh",
@@ -8171,6 +8279,15 @@
   "surasura": {
     "iast": "surāsura",
     "respelling": "Soo-raa-soo-ruh",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "surupa": {
+    "iast": "surūpā",
+    "respelling": "Soo-roo-paa",
     "sources": [
       "mw"
     ],
@@ -9325,6 +9442,15 @@
   "venkatesha": {
     "iast": "veṅkateśa",
     "respelling": "Vayn-kuh-tay-shuh",
+    "sources": [
+      "rule"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "veshtita": {
+    "iast": "veśtita",
+    "respelling": "Vaysh-ti-tuh",
     "sources": [
       "rule"
     ],
