@@ -1,9 +1,0 @@
-{
-  "_note": "LLM picks for ambiguous entries. Delete a word to re-ask the LLM next run.",
-  "Mahadev": {
-    "pick": 1,
-    "respelling": "Muh-haa-day-vuh",
-    "iast": "mahādeva",
-    "reason": "Candidate 1's respelling 'Muh-haa-day-vuh' better reflects the long 'ā' vowel (IPA ɑː) and proper stress in 'mahādeva' compared to candidate 0's shorter vowels and less precise ending."
-  }
-}
