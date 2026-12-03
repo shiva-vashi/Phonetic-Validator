@@ -232,6 +232,10 @@
     "iast": "anātman",
     "reason": "Correct IAST spelling with long 'ā' and 'n' in 'ātman' as per Sanskrit orthography."
   },
+  "Anavamala": {
+    "iast": "ānavamāla",
+    "reason": "Correct IAST spelling for the Trika Shastra term 'Anavamala' (ānava + māla) with proper diacritics."
+  },
   "Anavopaya": {
     "iast": "anāvopāya",
     "reason": "Correct IAST spelling with long vowels and proper diacritics for the Kashmir Shaivism term."
@@ -2452,6 +2456,10 @@
     "iast": "neti neti",
     "reason": "The term 'Neti Neti' is correctly transliterated with short 'e' and 'i' vowels, requiring no diacritics."
   },
+  "Netra": {
+    "iast": "netra",
+    "reason": "The correct IAST spelling includes the long 'e' diacritic (ē) as in Sanskrit 'नेत्र'."
+  },
   "Nididhyasana": {
     "iast": "nididhyāsana",
     "reason": "It is the correct transliteration of the Sanskrit term for deep meditation in Vedanta philosophy."
@@ -2839,6 +2847,10 @@
   "Pratardana": {
     "iast": "pratardana",
     "reason": "Pratardana is the correct spelling in Sanskrit texts referring to a figure in the Upanishads, with no diacritics required."
+  },
+  "Pratibandha": {
+    "iast": "pratibandha",
+    "reason": "The term 'pratibandha' correctly refers to an obstacle in Sanskrit, with proper IAST diacritics for consonants and vowels."
   },
   "Pratibha": {
     "iast": "pratibhā",

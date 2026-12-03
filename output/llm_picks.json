@@ -306,6 +306,12 @@
     "iast": "anātma",
     "reason": "Candidate 0 aligns with authoritative source 'mw' and correctly reflects the long 'ā' vowel in IAST and IPA, which is standard in Vedic Sanskrit pronunciation for 'anātma'."
   },
+  "Anavamala": {
+    "pick": 0,
+    "respelling": "Uh-nuh-vuh-muh-luh",
+    "iast": "anavamala",
+    "reason": "Candidate 0's respelling aligns with traditional Sanskrit pronunciation rules where short vowels are used unless explicitly marked as long, and its sources ('rule,input') are more reliable than LLM-based guesses."
+  },
   "Anavopaya": {
     "pick": 1,
     "respelling": "Uh-naa-vo-paa-yuh",
@@ -3306,6 +3312,12 @@
     "iast": "nimeśa",
     "reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules (śa as /ʃə/), even though confidence is low, while candidate 1's ṣa (IPA /ʂə/) is less likely in Vedic tradition."
   },
+  "Nimitta": {
+    "pick": 1,
+    "respelling": "Ni-mit-tuh",
+    "iast": "",
+    "reason": "Candidate 1's respelling 'Ni-mit-tuh' aligns with the IAST 'nimitta' syllable structure (ni-mit-ta), which is more accurate for Sanskrit pronunciation than candidate 0's 'Ni-mi-tuh' despite fewer sources."
+  },
   "Niramaya": {
     "pick": 0,
     "respelling": "Ni-raa-muh-yuh",
@@ -3587,6 +3599,12 @@
     "respelling": "Puh-ree-vaa-ruh",
     "iast": "parīvāra",
     "reason": "Candidate 0's respelling 'Puh-ree-vaa-ruh' with long 'i' and 'a' vowels aligns with traditional Sanskrit pronunciation rules and authoritative sources (MW, Apte), whereas Candidate 1's shorter 'i' and Candidate 2's inconsistent vowel lengths deviate from standard phonetic patterns."
+  },
+  "Paroksha": {
+    "pick": 0,
+    "respelling": "Puh-ro-kshuh",
+    "iast": "parokṣa",
+    "reason": "Candidate 0's respelling 'Puh-ro-kshuh' aligns with the IAST 'parokṣa' and traditional Sanskrit pronunciation rules, which use a short 'a' in the first syllable and retroflex 'ṣa' approximated as 'kshuh'."
   },
   "Partha": {
     "pick": 0,
@@ -4997,6 +5015,12 @@
     "respelling": "Tun-muh-truh",
     "iast": "tanmatra",
     "reason": "Candidate 1's IPA /ə/ for the short 'a' in 'matra' aligns more closely with Vedic Sanskrit pronunciation traditions, where the vowel is typically short, whereas candidate 0's long /ɑː/ may reflect later dialectal or non-Vedic developments."
+  },
+  "Tantraloka": {
+    "pick": 0,
+    "respelling": "Tunt-ruh-lo-kuh",
+    "iast": "tantraloka",
+    "reason": "Candidate 0's respelling 'Tunt-ruh-lo-kuh' aligns with the IAST 'tantraloka' and IPA /təntɹəˈloːkə/, which, despite phonetic approximations, is more systematically derived from linguistic rules than the input-based candidate 1."
   },
   "Tantrasara": {
     "pick": 0,
