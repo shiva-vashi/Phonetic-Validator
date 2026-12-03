@@ -296,6 +296,10 @@
     "iast": "anugraha",
     "reason": "The word 'Anugraha' is correctly spelled with short vowels and regular consonants in IAST, as it appears in Sanskrit texts without additional diacritics."
   },
+  "Anuloma": {
+    "iast": "anuloma",
+    "reason": "The term 'Anuloma' in pranayama refers to the technique of breathing through one nostril, with the long 'ō' vowel correctly marked in IAST."
+  },
   "Anupaya": {
     "iast": "anupāya",
     "reason": "The original Sanskrit term uses a long 'ā' in the second syllable, which is represented in IAST with the macron."
@@ -2660,6 +2664,10 @@
     "iast": "parivāra",
     "reason": "The correct IAST spelling includes the long ā vowel and proper diacritics as used in Sanskrit texts like Bhajagovindam."
   },
+  "Paroksha": {
+    "iast": "pārokśa",
+    "reason": "Correct IAST spelling with long ā and ś diacritic."
+  },
   "Partha": {
     "iast": "parthā",
     "reason": "Parthā is the Sanskrit name for Arjuna in the Gita, with the long 'ā' diacritic."
@@ -2943,6 +2951,10 @@
   "Rahu": {
     "iast": "ṛahu",
     "reason": "The correct IAST spelling uses the ṛ character for the initial syllable."
+  },
+  "Rajarajeshwari": {
+    "iast": "rājārājeśvarī",
+    "reason": "The name follows standard Sanskrit diacritics with long vowels and proper consonant combinations for the deity in sahasranama."
   },
   "Rajas": {
     "iast": "rajas",
@@ -3400,6 +3412,10 @@
     "iast": "śiṣya",
     "reason": "The correct IAST spelling of 'Shishya' is 'śiṣya' with the appropriate diacritics for 'ś' and 'ṣ'."
   },
+  "Shivadrishti": {
+    "iast": "",
+    "rejected": "śivadr̥ṣṭi"
+  },
   "Shivaguru": {
     "iast": "śivaguru",
     "reason": "Correct diacritics for 'Shiva' (Śiva) and 'guru' (guru) in compound form."
@@ -3455,6 +3471,10 @@
   "Shrotra": {
     "iast": "śrotra",
     "reason": "śrotra is the standard Sanskrit term for 'ear', a sense organ in the tattva system."
+  },
+  "Shrotriya": {
+    "iast": "śrotrīya",
+    "reason": "The term is derived from 'śruti' (heard), with diacritics reflecting long vowels and aspirated consonants."
   },
   "Shruti": {
     "iast": "śrūti",
@@ -3807,6 +3827,10 @@
   "Tattvas": {
     "iast": "tattvas",
     "reason": "It is the English plural of the Sanskrit term 'tattva' (तत्त्व), with the 's' added as in English pluralization."
+  },
+  "Tejas": {
+    "iast": "tejas",
+    "reason": "The term 'tejas' is correctly transliterated in IAST without additional diacritics for standard usage in tattvas."
   },
   "Tevaram": {
     "iast": "tevāram",
@@ -4203,6 +4227,10 @@
   "Vikshepa": {
     "iast": "vikṣepa",
     "reason": "The 'ksh' is correctly represented as 'kṣ' in IAST with the ṣ diacritic."
+  },
+  "Viloma": {
+    "iast": "viloma",
+    "reason": "Viloma is a Sanskrit term for a pranayama technique where breath is taken in reverse order."
   },
   "Vimarsha": {
     "iast": "vimarśa",

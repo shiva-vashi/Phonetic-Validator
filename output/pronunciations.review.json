@@ -18,5 +18,15 @@
     "candidates": [
       "Vish-vuh-nut (rule,input)"
     ]
+  },
+  "Shivadrishti": {
+    "reason": "single_guess",
+    "generated": "Shi-vuh-drish-ti",
+    "original": "Shi-vuh-drish-ti",
+    "iast": "śivadriśti",
+    "confidence": "medium",
+    "candidates": [
+      "Shi-vuh-drish-ti (rule,input)"
+    ]
   }
 }

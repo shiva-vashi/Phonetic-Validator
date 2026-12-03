@@ -420,6 +420,12 @@
     "iast": "apara",
     "reason": "Candidate 2 matches the traditional short-vowel pronunciation (ˈəpəɹə) with authoritative sources (MW, Apté, rule) and correct IAST 'apara' for the given romanization."
   },
+  "Aparoksha": {
+    "pick": 0,
+    "respelling": "Uh-puh-ro-kshuh",
+    "iast": "aparokṣa",
+    "reason": "Candidate 0's respelling and IPA align with traditional Sanskrit phonetics for 'ksha' (as ʃə), whereas candidate 1's 'rohk-shuh' incorrectly splits the 'ksha' into 'kh' and 'sh' with an unnecessary 'h'."
+  },
   "Aparokshanubhuti": {
     "pick": 0,
     "respelling": "Uh-puh-ro-kshuh-noo-boo-ti",
@@ -3954,6 +3960,12 @@
     "iast": "rāhu",
     "reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules (long 'ā' in IAST rāhu) and is supported by a high-confidence source (mw), making 'Raa-hoo' the most accurate respelling for Vedic tradition."
   },
+  "Rajarajeshwari": {
+    "pick": 2,
+    "respelling": "Raa-jaa-raa-jaysh-vuh-ree",
+    "iast": "rājārājeśvarī",
+    "reason": "Candidate 2's IAST (rājārājeśvarī) and IPA (ɹɑːdʒɑːɹɑːˈdʒeːʃvəɹiː) align with Sanskrit phonology rules, including long vowels (ā, ē) and retroflex consonants, which are critical for accurate Vedic/Hindu tradition pronunciation."
+  },
   "Rajata": {
     "pick": 1,
     "respelling": "Raa-juh-tuh",
@@ -4524,6 +4536,12 @@
     "iast": "śavasana",
     "reason": "Candidate 0's IPA /ʃəˈvəsənə/ with short vowels aligns closer to traditional Sanskrit pronunciation rules for 'śavasana' compared to candidate 1's long-vowel IPA /ʃɑːˈvɑːsənə/."
   },
+  "Sheetali": {
+    "pick": 0,
+    "respelling": "Shee-tuh-li",
+    "iast": "śītali",
+    "reason": "Candidate 0's respelling 'Shee-tuh-li' aligns with the IPA ˈʃiːtəlɪ, which accurately reflects the short 'i' sound in the final syllable (as in 'li' vs. 'lee') and is supported by linguistic rules."
+  },
   "Shekhara": {
     "pick": 1,
     "respelling": "Shi-kaa-ruh",
@@ -4601,6 +4619,12 @@
     "respelling": "Shree-muh-tuh",
     "iast": "śrīmata",
     "reason": "Candidate 0's respelling 'Shree-muh-tuh' aligns with the traditional Sanskrit pronunciation of 'śrīmata' (with a short 'a' sound) rather than the '-tī' ending in candidate 1, which would correspond to a different grammatical form."
+  },
+  "Shrotriya": {
+    "pick": 0,
+    "respelling": "Shro-tri-yuh",
+    "iast": "śrotriya",
+    "reason": "Candidate 0's respelling 'Shro-tri-yuh' with IPA ˈʃɹoːtɹɪjə aligns with traditional Sanskrit pronunciation rules for 'śrotriya' (derived from 'śruti'), where the 'tri' syllable retains a short 'i' sound, unlike candidate 2's long 'ī' which may reflect a modern or non-traditional variant."
   },
   "Shruti": {
     "pick": 1,
@@ -5604,6 +5628,12 @@
     "iast": "vikrama",
     "reason": "Candidate 1 aligns with authoritative sources (mw, apte, rule) and traditional Sanskrit stress patterns, with IPA /ˈvɪkɹəmə/ reflecting first-syllable stress and short vowels consistent with Vedic pronunciation."
   },
+  "Viloma": {
+    "pick": 0,
+    "respelling": "Vi-lo-muh",
+    "iast": "viloma",
+    "reason": "Candidate 0's respelling 'Vi-lo-muh' aligns with the IAST transliteration and IPA (vɪˈloːmə) supported by authoritative sources, whereas candidate 1's 'Vi-loh-muh' lacks IAST/IPA and relies only on input with lower confidence."
+  },
   "Vinashaka": {
     "pick": 1,
     "respelling": "Vi-naa-shuh-kuh",
@@ -5873,6 +5903,12 @@
     "respelling": "Yow-vuh-nuh",
     "iast": "yauvana",
     "reason": "Candidate 0 aligns with traditional sources (MW, Apte, Rule) and follows Vedic Sanskrit stress patterns, whereas Candidate 1's IPA (jaʊˈvɑːnə) with stress on the second syllable contradicts classical Sanskrit phonology."
+  },
+  "Yogakshema": {
+    "pick": 0,
+    "respelling": "Yo-guh-kshay-muh",
+    "iast": "yogakṣema",
+    "reason": "Candidate 0's respelling 'Yo-guh-kshay-muh' aligns with the IAST and IPA standards, whereas candidate 1's 'Yoh-guh-kshay-muh' introduces an unnecessary 'oh' sound absent in Sanskrit phonology."
   },
   "Yogini": {
     "pick": 0,
