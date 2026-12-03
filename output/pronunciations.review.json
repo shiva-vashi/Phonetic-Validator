@@ -1081,5 +1081,15 @@
     "candidates": [
       "Shood-duh (rule,llm)"
     ]
+  },
+  "Lochana": {
+    "reason": "single_guess",
+    "generated": "Lo-chuh-nuh",
+    "original": "Loh-chuh-nuh",
+    "iast": "locana",
+    "confidence": "medium",
+    "candidates": [
+      "Lo-chuh-nuh (rule,llm)"
+    ]
   }
 }

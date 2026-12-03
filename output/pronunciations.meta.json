@@ -37797,5 +37797,238 @@
     ],
     "confidence": "high",
     "original": "Koom-bohd-buh-vuh"
+  },
+  "Munindra": {
+    "status": "generated",
+    "respelling": "Moo-neend-raa",
+    "iast": "munīndrā",
+    "ipa": "mʊˈniːndɹɑː",
+    "sources": [
+      "mw"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Moo-neend-raa' with a long 'a' (IPA /ɑː/) aligns with the IAST 'munīndrā' and the traditional emphasis on long vowels in Sanskrit, which is more likely to reflect the Vedic/Hindu pronunciation than the shorter 'a' in other candidates.",
+    "original": "Moo-neen-druh",
+    "all_candidates": [
+      {
+        "respelling": "Moo-neend-raa",
+        "iast": "munīndrā",
+        "ipa": "mʊˈniːndɹɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Moo-neend-ruh",
+        "iast": "munīndra",
+        "ipa": "mʊˈniːndɹə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Moo-nind-ruh",
+        "iast": "munindra",
+        "ipa": "mʊˈnɪndɹə",
+        "sources": [
+          "rule",
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Muni": {
+    "status": "generated",
+    "respelling": "Moo-ni",
+    "iast": "muni",
+    "ipa": "ˈmʊnɪ",
+    "sources": [
+      "mw",
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules and authoritative sources (Monier-Williams), correctly reflecting the short 'i' vowel in 'muni' (IPA ˈmʊnɪ) rather than the elongated 'iː' in candidate 1.",
+    "all_candidates": [
+      {
+        "respelling": "Moo-ni",
+        "iast": "muni",
+        "ipa": "ˈmʊnɪ",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Moo-nee",
+        "iast": "munī",
+        "ipa": "ˈmʊniː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Archita": {
+    "status": "generated",
+    "respelling": "Aar-chi-taa",
+    "iast": "ārchitā",
+    "ipa": "ˈɑːɹtʃhɪtɑː",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Aar-chi-taa' aligns with classical Sanskrit pronunciation rules, including long vowels (ā and ā) and retroflex consonants, which are more consistent with traditional Hindu/Vedic pronunciation than candidate 0's shorter vowels and lack of retroflexion.",
+    "original": "Ur-chi-tuh",
+    "all_candidates": [
+      {
+        "respelling": "Ur-chi-tuh",
+        "iast": "arcita",
+        "ipa": "ˈəɹtʃɪtə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Aar-chi-taa",
+        "iast": "ārchitā",
+        "ipa": "ˈɑːɹtʃhɪtɑː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Chandrarka": {
+    "status": "generated",
+    "respelling": "Chund-raar-kuh",
+    "iast": "candrārka",
+    "ipa": "tʃəndˈɹɑːɹkə",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IPA with a long 'a' (ɑː) aligns better with traditional Sanskrit pronunciation rules for open vowels, even though the IAST includes a macron, as the respelling 'Chund-raar-kuh' more accurately reflects the expected vowel length in Hindu/Vedic tradition.",
+    "original": "Chun-draar-kuh",
+    "all_candidates": [
+      {
+        "respelling": "Chund-rur-kuh",
+        "iast": "candrarka",
+        "ipa": "tʃəndˈɹəɹkə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Chund-raar-kuh",
+        "iast": "candrārka",
+        "ipa": "tʃəndˈɹɑːɹkə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Arka": {
+    "status": "generated",
+    "respelling": "Aar-kuh",
+    "iast": "ārka",
+    "ipa": "ˈɑːɹkə",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Aar-kuh' with IAST ārka and IPA ˈɑːɹkə aligns with traditional Sanskrit pronunciation rules, where 'ā' is a long 'a' sound, unlike candidate 1's 'Ur-kuh' which misrepresents the initial vowel.",
+    "original": "Ur-kuh",
+    "all_candidates": [
+      {
+        "respelling": "Aar-kuh",
+        "iast": "ārka",
+        "ipa": "ˈɑːɹkə",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Ur-kuh",
+        "iast": "arka",
+        "ipa": "ˈəɹkə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Lochana": {
+    "status": "generated",
+    "respelling": "Lo-chuh-nuh",
+    "iast": "locana",
+    "ipa": "ˈloːtʃənə",
+    "sources": [
+      "rule",
+      "llm"
+    ],
+    "confidence": "medium",
+    "original": "Loh-chuh-nuh"
+  },
+  "Jatadhara": {
+    "status": "generated",
+    "respelling": "Juh-taa-duh-ruh",
+    "iast": "jaṭādhara",
+    "ipa": "dʒəˈtɑːdəɹə",
+    "sources": [
+      "mw"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA (dʒəˈtɑːdəɹə) with long 'a' in the second syllable aligns with the IAST jaṭādhara's ṭā diacritic, supported by high-confidence source 'mw' (Monier-Williams), which is authoritative for Sanskrit pronunciation.",
+    "all_candidates": [
+      {
+        "respelling": "Juh-taa-duh-ruh",
+        "iast": "jaṭādhara",
+        "ipa": "dʒəˈtɑːdəɹə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Juh-tuh-duh-ruh",
+        "iast": "jatadhara",
+        "ipa": "dʒəˈtədəɹə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Juh-tuh-daa-ruh",
+        "iast": "jataḍhāra",
+        "ipa": "dʒətəˈdɑːɹə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }

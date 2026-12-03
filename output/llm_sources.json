@@ -336,6 +336,10 @@
     "iast": "ārchana",
     "reason": "ārchana is the standard Sanskrit term for worship or offering, commonly used in tantric rituals."
   },
+  "Archita": {
+    "iast": "ārchitā",
+    "reason": "Archita is the Sanskrit name of a goddess, correctly spelled with long 'a' and 'ā' diacritics."
+  },
   "Ardhanarishvara": {
     "iast": "ardhanārīśvara",
     "reason": "The term refers to the half-male and half-female form of Shiva, with correct diacritics for long vowels and consonant clusters."
@@ -351,6 +355,10 @@
   "Arjuna": {
     "iast": "ārjuna",
     "reason": "The name Arjuna is traditionally spelled with a long ā in Sanskrit texts."
+  },
+  "Arka": {
+    "iast": "ārka",
+    "reason": "Ārka is the Sanskrit term for the sun god, requiring the long 'ā' diacritic."
   },
   "Artha": {
     "iast": "artha",
@@ -803,6 +811,10 @@
   "Chandramouli": {
     "iast": "chandramūla",
     "reason": "The correct IAST spelling uses ṁ and ū for the root 'mūla' (source/root), common in Shiva's epithets."
+  },
+  "Chandrarka": {
+    "iast": "candrārka",
+    "reason": "The correct IAST spelling combines 'chandra' (moon) and 'arka' (sun) with a long 'ā' in the compound."
   },
   "Chapala": {
     "iast": "chapalā",
@@ -1396,6 +1408,14 @@
     "iast": "japa",
     "reason": "The term 'japa' refers to the practice of mantra repetition in Sanskrit, with short vowels requiring no diacritics."
   },
+  "Jata": {
+    "iast": "jatā",
+    "reason": "The correct IAST spelling for 'Jata' is 'jatā' with a long 'ā' diacritic, referring to a lock of hair or a tuft, commonly used in Vedic and Hindu contexts."
+  },
+  "Jatadhara": {
+    "iast": "jataḍhāra",
+    "reason": "The correct IAST uses \"ḍh\" for the \"dh\" sound and \"ā\" for the long \"a\" in \"dhāra\"."
+  },
   "Jatayu": {
     "iast": "jaṭāyu",
     "reason": "Correct Sanskrit spelling with retroflex 'ṭa' and long 'ā' as in the Ramayana character."
@@ -1836,6 +1856,10 @@
     "iast": "lobha",
     "reason": "The word 'lobha' is correctly spelled in IAST without diacritics as it contains short vowels and no special consonants."
   },
+  "Lochana": {
+    "iast": "locana",
+    "reason": "Lochana is the correct IAST spelling for the Sanskrit term meaning 'eye' or 'eyes', commonly used in Hindu/Vedic contexts."
+  },
   "Loka": {
     "iast": "loka",
     "reason": "loka is the standard Sanskrit term for 'cosmos' or 'universe' and is spelled without diacritics in its singular form."
@@ -2143,6 +2167,10 @@
   "Mundaka": {
     "iast": "mundākā",
     "reason": "The Mundaka Upanishad is correctly transliterated with long 'a' and 'ā' diacritics."
+  },
+  "Muni": {
+    "iast": "munī",
+    "reason": "The Sanskrit term 'munī' (मुनी) denotes a sage or ascetic, with the long 'ī' diacritic correctly representing the vowel length."
   },
   "Munindra": {
     "iast": "munindra",
