@@ -1,15 +1,12 @@
 """
-Phonetic Validator: validate and regenerate Sanskrit pronunciations as IPA for Kokoro TTS.
+Phonetic Validator: validate and regenerate Sanskrit pronunciations as respellings for Kokoro TTS.
 
-Usage:
-    python main.py <pronunciations.json>                        # validate all entries, write to output/
-    python main.py <pronunciations.json> -o <dir>               # write to a custom output directory
-    python main.py <pronunciations.json> -v                     # verbose logging
-    python main.py --word "shiva"                               # test a single word's IPA
-    python main.py --word "shankaracharya"                      # test resolver + IPA for any word
-    python main.py --build-mw                                   # download and build the MW dictionary index
-    python main.py --stats <pronunciations.json>                # show resolution stats without writing files
-    python main.py <pronunciations.json> --llm                    # use Ollama LLM to pick best candidate for ambiguous entries
+Usage (see docs/USAGE.md and docs/PIPELINE.md):
+    python main.py --build-dicts                    # download and index the dictionaries in config.json
+    python main.py <pronunciations.json>            # full pipeline, including the LLM steps, into output/
+    python main.py <pronunciations.json> --no-llm   # skip the LLM source and LLM picker
+    python main.py <pronunciations.json> --stats    # also print source and confidence breakdown
+    python main.py --word "shiva"                   # show every source's candidates for one word
 """
 import sys
 from pathlib import Path

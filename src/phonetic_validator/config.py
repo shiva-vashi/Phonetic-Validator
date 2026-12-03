@@ -15,9 +15,16 @@ LOCAL_CONFIG_FILE = "config.local.json"
 
 @dataclass(frozen=True)
 class LlmConfig:
+    """The Ollama connection shared by the LLM source and the LLM picker."""
     provider: str = "ollama"
     model: str = "qwen3:14b"
     timeout_seconds: float = 600
+
+
+@dataclass(frozen=True)
+class LlmPickerConfig:
+    enabled: bool = True
+    run_on: tuple[str, ...] = ("low", "medium")
 
 
 @dataclass(frozen=True)
@@ -27,9 +34,29 @@ class PipelineConfig:
 
 
 @dataclass(frozen=True)
+class SourceConfig:
+    name: str
+    type: str                  # "known", "dictionary", "llm", "rule"
+    enabled: bool = True
+    label: str = ""
+    url: str = ""              # dictionary: raw Cologne file
+    run_on: tuple[str, ...] = ("low", "medium")  # llm: ask only when the other sources' best is at these levels
+    model: str = ""            # llm: overrides llm.model for this step
+
+
+DEFAULT_SOURCES = (
+    SourceConfig("known", "known"),
+    SourceConfig("rule", "rule"),
+)
+
+
+@dataclass(frozen=True)
 class ResolverConfig:
-    sources: tuple[str, ...] = ("known", "mw", "rule")
+    sources: tuple[SourceConfig, ...] = DEFAULT_SOURCES
     english_stem_suffixes: tuple[str, ...] = ("s", "es", "ic")
+
+    def enabled(self, type_: str | None = None) -> list[SourceConfig]:
+        return [s for s in self.sources if s.enabled and (type_ is None or s.type == type_)]
 
 
 @dataclass(frozen=True)
@@ -37,6 +64,7 @@ class Config:
     output_dir: str = "output"
     data_dir: str = "data"
     llm: LlmConfig = field(default_factory=LlmConfig)
+    llm_picker: LlmPickerConfig = field(default_factory=LlmPickerConfig)
     pipeline: PipelineConfig = field(default_factory=PipelineConfig)
     resolver: ResolverConfig = field(default_factory=ResolverConfig)
     root: Path = ROOT
@@ -63,6 +91,7 @@ class Config:
             data_dir=merged.get("data_dir", "data"),
             llm=LlmConfig(**{k: v for k, v in merged.get("llm", {}).items()
                              if k in ("provider", "model", "timeout_seconds")}),
+            llm_picker=_make_picker(merged.get("llm_picker", {})),
             pipeline=_make_pipeline(merged.get("pipeline", {})),
             resolver=_make_resolver(merged.get("resolver", {})),
             root=root,
@@ -100,10 +129,29 @@ def _make_pipeline(data: dict) -> PipelineConfig:
     return PipelineConfig(**kwargs)
 
 
+def _make_picker(data: dict) -> LlmPickerConfig:
+    kwargs = {}
+    if "enabled" in data:
+        kwargs["enabled"] = bool(data["enabled"])
+    if "run_on" in data:
+        kwargs["run_on"] = tuple(data["run_on"])
+    return LlmPickerConfig(**kwargs)
+
+
+_SOURCE_FIELDS = set(SourceConfig.__dataclass_fields__)
+
+
+def _make_source(data: dict) -> SourceConfig:
+    kwargs = {k: v for k, v in data.items() if k in _SOURCE_FIELDS}
+    if "run_on" in kwargs:
+        kwargs["run_on"] = tuple(kwargs["run_on"])
+    return SourceConfig(**kwargs)
+
+
 def _make_resolver(data: dict) -> ResolverConfig:
     kwargs = {}
     if "sources" in data:
-        kwargs["sources"] = tuple(data["sources"])
+        kwargs["sources"] = tuple(_make_source(s) for s in data["sources"])
     if "english_stem_suffixes" in data:
         kwargs["english_stem_suffixes"] = tuple(data["english_stem_suffixes"])
     return ResolverConfig(**kwargs)

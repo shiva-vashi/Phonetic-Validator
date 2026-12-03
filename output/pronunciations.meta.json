@@ -1,0 +1,167 @@
+{
+  "Kala Bhairava": {
+    "status": "generated",
+    "respelling": "Kaa-luh By-ruh-vuh",
+    "iast": "kāla bhairava",
+    "ipa": "kɑːləˈbaɪɹəvə",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "confidence": "high",
+    "original": "Kaa-luh By-ra-vaa",
+    "all_candidates": [
+      {
+        "respelling": "Kaa-luh By-ruh-vuh",
+        "iast": "kāla bhairava",
+        "ipa": "kɑːləˈbaɪɹəvə",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kuh-luh By-ruh-vuh",
+        "iast": "kala bhairava",
+        "ipa": "kələˈbaɪɹəvə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Bhairava": {
+    "status": "generated",
+    "respelling": "By-ruh-vuh",
+    "iast": "bhairava",
+    "ipa": "ˈbaɪɹəvə",
+    "sources": [
+      "mw",
+      "apte",
+      "rule"
+    ],
+    "confidence": "high",
+    "original": "By-ra-vaa",
+    "all_candidates": [
+      {
+        "respelling": "By-ruh-vaa",
+        "iast": "bhairavā",
+        "ipa": "ˈbaɪɹəvɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "By-ruh-vuh",
+        "iast": "bhairava",
+        "ipa": "ˈbaɪɹəvə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Mahadev": {
+    "status": "generated",
+    "respelling": "Muh-haa-day-vuh",
+    "iast": "mahādeva",
+    "ipa": "məhɑːˈdeːvə",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Muh-haa-day-vuh' better reflects the long 'ā' vowel (IPA ɑː) and proper stress in 'mahādeva' compared to candidate 0's shorter vowels and less precise ending.",
+    "original": "Muh-haa-dayv",
+    "all_candidates": [
+      {
+        "respelling": "Muh-huh-dayv",
+        "iast": "mahadev",
+        "ipa": "ˈməhədeːv",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Muh-haa-day-vuh",
+        "iast": "mahādeva",
+        "ipa": "məhɑːˈdeːvə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Hanuman": {
+    "status": "generated",
+    "respelling": "Huh-noo-mun",
+    "iast": "hanuman",
+    "ipa": "ˈhənʊmən",
+    "sources": [
+      "mw",
+      "rule"
+    ],
+    "confidence": "high",
+    "original": "Huh-noo-maan"
+  },
+  "Parvati": {
+    "status": "generated",
+    "respelling": "Paar-vuh-tee",
+    "iast": "pārvatī",
+    "ipa": "ˈpɑːɹvətiː",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "confidence": "high",
+    "all_candidates": [
+      {
+        "respelling": "Paar-vuh-tee",
+        "iast": "pārvatī",
+        "ipa": "ˈpɑːɹvətiː",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Paar-vuh-ti",
+        "iast": "pārvati",
+        "ipa": "ˈpɑːɹvətɪ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Pur-vuh-tee",
+        "iast": "parvatī",
+        "ipa": "ˈpəɹvətiː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Pur-vuh-ti",
+        "iast": "parvati",
+        "ipa": "ˈpəɹvətɪ",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  }
+}

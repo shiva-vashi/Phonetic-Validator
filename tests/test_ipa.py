@@ -35,10 +35,10 @@ def test_no_double_consonants():
                 assert False, f"{iast} → {ipa}: triple consonant at pos {i}"
 
 
-def test_resolver_known_words():
-    r = resolve("Shiva")
-    assert r.iast == "śiva"
-    assert r.source == "known"
+def test_resolver_dictionaries_agree():
+    r = resolve("Rudra")
+    assert r.iast == "rudra"
+    assert "mw" in r.sources and "apte" in r.sources
     assert r.confidence == "high"
 
 
@@ -46,6 +46,18 @@ def test_resolver_rule_fallback():
     r = resolve("Somethingmadeup")
     assert r.source == "rule"
     assert r.confidence == "low"
+
+
+def test_resolver_keeps_word_breaks_and_plural():
+    assert resolve("Kala Bhairava").iast == "kāla bhairava"
+    assert resolve("Puranas").iast.endswith("s")
+
+
+def test_respelling():
+    from phonetic_validator.respell import iast_to_respelling
+    assert iast_to_respelling("bhairava") == "By-ruh-vuh"
+    assert iast_to_respelling("kāla bhairava") == "Kaa-luh By-ruh-vuh"
+    assert iast_to_respelling("sattva") == "Sut-vuh"
 
 
 def test_stress_monosyllable():
@@ -57,7 +69,9 @@ if __name__ == "__main__":
     test_basic_conversions()
     test_syllabification()
     test_no_double_consonants()
-    test_resolver_known_words()
+    test_resolver_dictionaries_agree()
     test_resolver_rule_fallback()
+    test_resolver_keeps_word_breaks_and_plural()
+    test_respelling()
     test_stress_monosyllable()
     print("All tests passed.")

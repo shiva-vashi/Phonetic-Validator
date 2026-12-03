@@ -17,9 +17,10 @@ htmlcov/
 
 logs/
 
-# Generated MW dictionary index (rebuild with: python -m phonetic_validator.mw_build)
-data/mw_index.json
+# Downloaded dictionaries and their indexes (rebuild with: python main.py --build-dicts)
+data/*_index.json
 data/mw.txt
+data/apte.txt
 
 # SQLite state store (BL-02)
 data/*.db
