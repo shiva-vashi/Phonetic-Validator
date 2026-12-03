@@ -378,6 +378,12 @@
     "iast": "aṅkūra",
     "reason": "Candidate 0's IPA (əŋˈkuːɹə) correctly reflects the long 'ū' vowel and velar nasal 'ṅ', aligning with traditional Sanskrit pronunciation rules, despite fewer sources compared to candidate 1."
   },
+  "Annada": {
+    "pick": 0,
+    "respelling": "Uh-naa-duh",
+    "iast": "annāda",
+    "reason": "Candidate 0's IPA (ənˈnɑːdə) and IAST (annāda) align with Vedic pronunciation rules, including the long ā in the second syllable and stress on the penultimate syllable, supported by the authoritative 'mw' source."
+  },
   "Annamaya": {
     "pick": 0,
     "respelling": "Uh-nuh-muh-yuh",
@@ -1782,6 +1788,12 @@
     "iast": "ghrāṇa",
     "reason": "Candidate 1 matches the authoritative sources (MW, Apte) with the correct vowel length (long 'a' in first syllable, short 'ə' in second) and proper 'gh' pronunciation, aligning with traditional Sanskrit phonology."
   },
+  "Girija": {
+    "pick": 0,
+    "respelling": "Gi-ri-jaa",
+    "iast": "girijā",
+    "reason": "Candidate 0's IPA /ɡɪɹɪdʒɑː/ with a long 'a' aligns better with Vedic tradition's emphasis on long vowels, supported by higher confidence and more sources."
+  },
   "Girisha": {
     "pick": 1,
     "respelling": "Gi-ree-shuh",
@@ -2219,6 +2231,12 @@
     "respelling": "Gyaa-nuh",
     "iast": "jñāna",
     "reason": "Candidate 1's IPA ˈɡjɑːnə with nasalized 'ə' in the second syllable aligns better with Sanskrit pronunciation rules for 'jñāna' than the long 'ɑː' in candidate 0 or the altered initial consonant in candidate 2."
+  },
+  "Jnanada": {
+    "pick": 0,
+    "respelling": "Gyaa-nuh-duh",
+    "iast": "jñānada",
+    "reason": "Candidate 0's respelling 'Gyaa-nuh-duh' with IPA ˈɡjɑːnədə aligns with the long 'ā' vowel in IAST jñānada, matching traditional Sanskrit pronunciation rules and high-confidence sources."
   },
   "Jnanendriya": {
     "pick": 0,
@@ -2747,6 +2765,12 @@
     "respelling": "Lug-nuh",
     "iast": "lagna",
     "reason": "Candidate 0 matches the given romanized word 'Lagna' with authoritative sources and IPA /ˈləɡnə/ aligning with standard Sanskrit pronunciation rules, whereas Candidate 1's IAST 'lajña' and IPA /ˈləɡjə/ represent a different word with less credible sourcing."
+  },
+  "Lahari": {
+    "pick": 0,
+    "respelling": "Luh-huh-ree",
+    "iast": "laharī",
+    "reason": "Candidate 0's respelling 'Luh-huh-ree' with IPA ˈləhəɹiː aligns with authoritative sources (mw, apte) and correctly reflects the long 'ī' ending in Vedic pronunciation, whereas candidate 1's shorter 'ɪ' and candidate 2's exaggerated vowel lengths are less consistent with traditional Sanskrit phonetics."
   },
   "Lakshana": {
     "pick": 1,
@@ -4776,6 +4800,12 @@
     "iast": "śaṅkaraācārya",
     "reason": "Candidate 1's IPA with long 'ā' vowels (ɑː) aligns better with traditional Sanskrit pronunciation rules for 'Shankaracharya' (śaṅkaraācārya) compared to candidate 0's shorter vowels."
   },
+  "Shankari": {
+    "pick": 0,
+    "respelling": "Shun-kuh-ri",
+    "iast": "śaṅkari",
+    "reason": "Candidate 0's IPA (ˈʃəŋkəɹɪ) aligns with traditional Sanskrit pronunciation rules for 'śaṅkari', matching the expected nasal 'a' and short 'i' ending, whereas other candidates either lack IAST/IPA support or use non-standard vowel lengths."
+  },
   "Shanmukha": {
     "pick": 0,
     "respelling": "Shun-moo-kuh",
@@ -6089,6 +6119,12 @@
     "respelling": "Vi-shuh-laa-kshuh",
     "iast": "viśalākṣa",
     "reason": "Candidate 1's respelling with a long 'aa' sound (Vi-shuh-laa-kshuh) aligns better with Sanskrit phonology rules for the 'ā' vowel, which is typically pronounced as a longer 'a' than the short 'a' in candidate 0."
+  },
+  "Vishalakshi": {
+    "pick": 2,
+    "respelling": "Vi-shaa-laa-kshee",
+    "iast": "viśālākṣī",
+    "reason": "Candidate 2's respelling and IPA align with Sanskrit's use of long vowels (ā) and the correct 'kṣ' pronunciation (ksh), as indicated by the IAST viśālākṣī, which is more consistent with traditional Sanskrit phonology than the shorter vowels in candidate 0."
   },
   "Vishesha": {
     "pick": 1,

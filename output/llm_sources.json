@@ -288,6 +288,10 @@
     "iast": "ankura",
     "reason": "The term 'Ankura' is already correctly romanized with standard IAST diacritics for Sanskrit, assuming no additional context requires modifications."
   },
+  "Annada": {
+    "iast": "ānnāda",
+    "reason": "The correct IAST spelling for 'Annada' includes the long 'a' (ā) and proper diacritics."
+  },
   "Annamaya": {
     "iast": "ānnamaya",
     "reason": "The first 'a' is long (ā) and requires a macron, while the rest of the letters are correctly transliterated."
@@ -1320,6 +1324,10 @@
     "iast": "grāṇa",
     "reason": "The correct IAST spelling for 'organ' in the context of tattva organs is 'grāṇa' with the long 'a' and nasal 'ṇ'."
   },
+  "Girija": {
+    "iast": "girijā",
+    "reason": "Girija is a Sanskrit name for Durga, requiring the long ā diacritic."
+  },
   "Girisha": {
     "iast": "girīśa",
     "reason": "Girīśa is a Sanskrit epithet of Shiva meaning 'Lord of the Mountain,' with correct diacritics for long 'i' (ī) and 'ś' sound."
@@ -1635,6 +1643,10 @@
   "Jnana": {
     "iast": "jñāna",
     "reason": "The anusvara (ṁ) and long ā are present in the original Devanagari script."
+  },
+  "Jnanada": {
+    "iast": "jnānāda",
+    "reason": "Transliteration of 'Jnanada' with long vowels and diacritics as per IAST conventions."
   },
   "Jnanendriya": {
     "iast": "jñānendriya",
@@ -1984,6 +1996,10 @@
     "iast": "kśatriya",
     "reason": "The correct IAST spelling uses 'ś' for the 'sh' sound and proper diacritics."
   },
+  "Kshaya": {
+    "iast": "kṣaya",
+    "reason": "The word 'Kshaya' is correctly transliterated as 'Kṣaya' in IAST with the retroflex 'ṣ' and short 'a' vowel."
+  },
   "Kshemaraja": {
     "iast": "kṣemarāja",
     "reason": "Correct IAST spelling with diacritics for 'ṣ' and 'ā' in 'Kṣema' and 'Rāja'."
@@ -2043,6 +2059,10 @@
   "Lagna": {
     "iast": "lagna",
     "reason": "Lagna is the standard Sanskrit term for 'conjunction' in astrology, used in texts like the Gurvāṣṭakam."
+  },
+  "Lahari": {
+    "iast": "lāhārī",
+    "reason": "Follows standard Sanskrit transliteration rules with long vowels and appropriate diacritics."
   },
   "Lakshana": {
     "iast": "lakṣaṇa",
@@ -3544,6 +3564,10 @@
     "iast": "śaṅkaraācārya",
     "reason": "The name combines Śaṅkara (Sanskrit for 'resplendent') with ācārya (teacher/master), with diacritics and hyphenation standard in IAST."
   },
+  "Shankari": {
+    "iast": "śāṅkārī",
+    "reason": "Correctly represents the Sanskrit name with appropriate diacritics for consonants and vowels."
+  },
   "Shanmukha": {
     "iast": "ṣaṇmukha",
     "reason": "The correct IAST spelling includes the retroflex ṣ and nasal ṣaṇ for 'six-faced' (षण्मुख), a form of Shiva."
@@ -4551,6 +4575,10 @@
   "Vishalaksha": {
     "iast": "viśalākṣa",
     "reason": "Correct diacritics for long 'a' and 'kṣa' conjunct in Sanskrit."
+  },
+  "Vishalakshi": {
+    "iast": "viśālākṣī",
+    "reason": "The correct IAST spelling of the Sanskrit name Vishalakshi, associated with Goddess Annapurna, includes long vowels (ā, ī) and the kṣ combination."
   },
   "Vishesha": {
     "iast": "viśeṣa",

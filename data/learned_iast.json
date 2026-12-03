@@ -835,6 +835,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "annada": {
+    "iast": "annāda",
+    "respelling": "Uh-naa-duh",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "annamaya": {
     "iast": "annamaya",
     "respelling": "Uh-nuh-muh-yuh",
@@ -3771,6 +3780,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "girija": {
+    "iast": "girijā",
+    "respelling": "Gi-ri-jaa",
+    "sources": [
+      "mw",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "girisha": {
     "iast": "girīśa",
     "respelling": "Gi-ree-shuh",
@@ -4681,6 +4701,16 @@
       "mw",
       "input",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "jnanada": {
+    "iast": "jñānada",
+    "respelling": "Gyaa-nuh-duh",
+    "sources": [
+      "mw",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -5685,6 +5715,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kshaya": {
+    "iast": "kṣaya",
+    "respelling": "Kshuh-yuh",
+    "sources": [
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "kshemaraja": {
     "iast": "kṣemarāja",
     "respelling": "Kshay-muh-raa-juh",
@@ -5858,6 +5899,17 @@
       "apte",
       "input",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "lahari": {
+    "iast": "laharī",
+    "respelling": "Luh-huh-ree",
+    "sources": [
+      "mw",
+      "apte",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -10187,6 +10239,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "shankari": {
+    "iast": "śaṅkari",
+    "respelling": "Shun-kuh-ri",
+    "sources": [
+      "rule"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "shanmukha": {
     "iast": "śanmukha",
     "respelling": "Shun-moo-kuh",
@@ -13048,6 +13109,15 @@
     "sources": [
       "learned",
       "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vishalakshi": {
+    "iast": "viśālākṣī",
+    "respelling": "Vi-shaa-laa-kshee",
+    "sources": [
       "llm"
     ],
     "picked_by": "llm",
