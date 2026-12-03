@@ -2,3 +2,4 @@ oo
 ti
 Shi
 "Pramatha": "Pruh-muh-tuh",
+  "Vivekachudamani": "Vi-vay-kuh-choo-daa-muh-ni",

@@ -128,6 +128,10 @@
     "iast": "āghora",
     "reason": "The term refers to Shiva's fierce aspect, with correct long 'a' and 'gh' consonant in IAST."
   },
+  "Aghori": {
+    "iast": "",
+    "rejected": "agho_ri"
+  },
   "Agni": {
     "iast": "āgni",
     "reason": "Agni is the correct Vedic spelling with long 'ā' and short 'i' vowels."
@@ -139,6 +143,10 @@
   "Aham": {
     "iast": "aham",
     "reason": "The correct IAST spelling of 'I' in Sanskrit is 'aham' with short vowels and no diacritics."
+  },
+  "Aham Brahmasmi": {
+    "iast": "ahaṃ brahmāsmi",
+    "reason": "Correct IAST includes long vowels and proper sandhi rules."
   },
   "Ahamkara": {
     "iast": "ahaṁkāra",
@@ -468,6 +476,10 @@
     "iast": "avidyā",
     "reason": "The correct IAST spelling includes the long ā diacritic on the final syllable, as 'avidyā' is the Sanskrit term for 'ignorance' in Vedanta philosophy."
   },
+  "Ayam Atma Brahma": {
+    "iast": "ayam ātman brahman",
+    "reason": "In Vedanta, the correct term is 'brahman' (ultimate reality), not 'Brahma' (the deity)."
+  },
   "Bagalamukhi": {
     "iast": "bāgalāmukhi",
     "reason": "Traditional Sanskrit spelling of the deity with long vowels and correct diacritics."
@@ -623,6 +635,10 @@
   "Bhokta": {
     "iast": "bhokta",
     "reason": "Bhokta is the correct IAST spelling in the Nirvanashatkam, referring to the enjoyer or experiencer."
+  },
+  "Bholenath": {
+    "iast": "bholenāth",
+    "reason": "Bholenath is a common name for Shiva, with IAST diacritics reflecting standard Sanskrit vowel lengths and consonants."
   },
   "Bhrama": {
     "iast": "varṇa",
@@ -1224,6 +1240,10 @@
     "iast": "godāvartī",
     "reason": "Godāvartī is the correct Sanskrit name with diacritics for the Godavari river."
   },
+  "Gorakhnath": {
+    "iast": "gorakhnāth",
+    "reason": "Follows standard IAST rules with long vowels and consonants specific to Sanskrit names in the Shiva tradition."
+  },
   "Govinda": {
     "iast": "govinda",
     "reason": "Govinda is the standard IAST spelling for the Sanskrit name of Krishna, commonly used in the Bhagavad Gita."
@@ -1324,6 +1344,10 @@
     "iast": "ḥṝṁ",
     "reason": "It is the standard spelling of the bija mantra 'Hrim' in Sanskrit, including the visarga, long 'r', and nasal."
   },
+  "Hrishikesha": {
+    "iast": "hṛśākeśa",
+    "reason": "It is the standard Sanskrit spelling of the name of Krishna in the Bhagavad Gita."
+  },
   "Hum": {
     "iast": "hūṁ",
     "reason": "हूं is the correct IAST spelling of the bija mantra representing the crown chakra."
@@ -1399,6 +1423,10 @@
   "Jagatpati": {
     "iast": "jāgatpati",
     "reason": "The correct IAST spelling includes the long 'ā' in 'jagat' and proper diacritics."
+  },
+  "Jagrat": {
+    "iast": "jāgṛta",
+    "reason": "The term 'jāgṛta' refers to the awake state in Vedanta philosophy, requiring the long 'ā' and the ṛ diacritic."
   },
   "Jala": {
     "iast": "jala",
@@ -1499,6 +1527,10 @@
   "Jyeshtha": {
     "iast": "jyeśṭha",
     "reason": "The nakshatra 'Jyeshtha' is correctly transliterated with the IAST diacritics for the 'ś' and 'ṭh' sounds."
+  },
+  "Jyotirlinga": {
+    "iast": "jyotiliṅga",
+    "reason": "Combines 'jyōti' (light) and 'liṅga' (symbol), with proper diacritics for long vowels and nasal consonant."
   },
   "Kaala": {
     "iast": "kāla",
@@ -1696,6 +1728,10 @@
     "iast": "kauṇteya",
     "reason": "The term 'Kaunteya' is correctly transliterated with the ṣaṇḍa diacritic for the 'ṇ' sound in Sanskrit."
   },
+  "Kauravas": {
+    "iast": "kauravāḥ",
+    "reason": "The English plural 'Kauravas' corresponds to the Sanskrit plural 'Kauravāḥ' (descendants of Kuru) in the context of the Gita."
+  },
   "Kaushalya": {
     "iast": "kauśalyā",
     "reason": "The correct IAST spelling includes the diacritics for the long 'a' (ā) and the 'ś' character."
@@ -1715,6 +1751,10 @@
   "Kena": {
     "iast": "kena",
     "reason": "The Kena Upanishad is a major Vedic text, and 'kena' is its standard Sanskrit name with short 'a' vowel."
+  },
+  "Keshava": {
+    "iast": "keśava",
+    "reason": "It is a Vedic name of Vishnu with correct diacritics."
   },
   "Ketu": {
     "iast": "ketu",
@@ -1751,6 +1791,10 @@
   "Koti": {
     "iast": "koṭi",
     "reason": "The correct IAST spelling includes the ṭ diacritic for the 't' sound in Sanskrit."
+  },
+  "Kotwal": {
+    "iast": "kotwal",
+    "reason": "Kotwal is not a Sanskrit term but a loanword from Persian, meaning 'police chief'; it is not related to Bhairava or Sanskrit vocabulary."
   },
   "Kovida": {
     "iast": "kovida",
@@ -1964,6 +2008,10 @@
     "iast": "mahāmāṇi",
     "reason": "The word includes long vowels (ā) and the anusvara (ṁ) in 'māṇi', standard in Sanskrit orthography."
   },
+  "Mahamrityunjaya": {
+    "iast": "",
+    "rejected": "mahāmr̥tyuñjaya"
+  },
   "Mahat": {
     "iast": "māhat",
     "reason": "The term 'Mahat' (महत्) is a key concept in tattvas, referring to the 'Great Principle' in Samkhya philosophy, and is correctly spelled with a long ā and visarga in IAST."
@@ -2175,6 +2223,10 @@
   "Modaka": {
     "iast": "modāka",
     "reason": "The word 'Modaka' in Sanskrit is written with a long 'ā' after the 'd' and a short 'a' at the end, as per traditional orthography."
+  },
+  "Moha": {
+    "iast": "moha",
+    "reason": "moha is the standard Sanskrit term for delusion or infatuation, without additional diacritics."
   },
   "Moksha": {
     "iast": "mokṣa",
@@ -3503,6 +3555,10 @@
   "Srividya": {
     "iast": "śrīvidyā",
     "reason": "Correct diacritics for 'Sri' (Śrī) and 'vidya' (vidyā) are applied per IAST standards."
+  },
+  "Sthitaprajna": {
+    "iast": "sthitaprajña",
+    "reason": "Sthita (established) + prajña (wisdom) with correct diacritics and hyphen in compound."
   },
   "Sthiti": {
     "iast": "sthiti",
