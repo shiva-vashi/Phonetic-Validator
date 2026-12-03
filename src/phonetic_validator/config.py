@@ -44,13 +44,15 @@ class LearningConfig:
 @dataclass(frozen=True)
 class SourceConfig:
     name: str
-    type: str                  # "known", "learned", "dictionary", "llm", "rule", "input"
+    type: str                  # "known", "learned", "dictionary", "llm", "rule", "input", "folder"
     enabled: bool = True
     label: str = ""
     confidence: str = "medium"  # learned: confidence its answers count as
     url: str = ""              # dictionary: raw Cologne file
     run_on: tuple[str, ...] = ("low", "medium")  # llm: ask only when the other sources' best is at these levels
     model: str = ""            # llm: overrides llm.model for this step
+    path: str = ""             # folder: directory of word -> value JSON files (relative to the project root)
+    exclude: tuple[str, ...] = ()  # folder: file names to skip
 
 
 DEFAULT_SOURCES = (
@@ -157,6 +159,8 @@ def _make_source(data: dict) -> SourceConfig:
     kwargs = {k: v for k, v in data.items() if k in _SOURCE_FIELDS}
     if "run_on" in kwargs:
         kwargs["run_on"] = tuple(kwargs["run_on"])
+    if "exclude" in kwargs:
+        kwargs["exclude"] = tuple(kwargs["exclude"])
     return SourceConfig(**kwargs)
 
 

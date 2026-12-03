@@ -2095,6 +2095,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "dahana": {
+    "iast": "dāhana",
+    "respelling": "Daa-huh-nuh",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "dainya": {
     "iast": "dainya",
     "respelling": "Dyn-yuh",
@@ -3724,6 +3734,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kanaka": {
+    "iast": "kānaka",
+    "respelling": "Kaa-nuh-kuh",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "kanchuka": {
     "iast": "kāñcuka",
     "respelling": "Kaan-choo-kuh",
@@ -3889,6 +3909,15 @@
       "mw",
       "apte",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "karunakara": {
+    "iast": "karuṇākara",
+    "respelling": "Kuh-roo-naa-kuh-ruh",
+    "sources": [
+      "mw"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -7785,6 +7814,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "siddha": {
+    "iast": "siddhā",
+    "respelling": "Sid-daa",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "siddhanta": {
     "iast": "siddhānta",
     "respelling": "Sid-daan-tuh",
@@ -8061,6 +8100,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "sugandha": {
+    "iast": "sugandha",
+    "respelling": "Soo-gun-duh",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "sugriva": {
     "iast": "sugrīva",
     "respelling": "Soo-gree-vuh",
@@ -8114,6 +8164,15 @@
     "respelling": "Soo-raar-chi-tuh",
     "sources": [
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "surasura": {
+    "iast": "surāsura",
+    "respelling": "Soo-raa-soo-ruh",
+    "sources": [
+      "mw"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -9430,6 +9489,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "vinashana": {
+    "iast": "vināśana",
+    "respelling": "Vi-naa-shuh-nuh",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "vinayaka": {
     "iast": "vināyaka",
     "respelling": "Vi-naa-yuh-kuh",
@@ -9597,6 +9665,17 @@
       "mw"
     ],
     "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vivardhana": {
+    "iast": "vivardhana",
+    "respelling": "Vi-vur-duh-nuh",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vivarta": {
