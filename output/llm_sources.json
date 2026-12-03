@@ -3188,6 +3188,10 @@
     "iast": "ṛgveda",
     "reason": "Rigveda is the correct IAST spelling as used in Sanskrit texts, maintaining the original diacritics."
   },
+  "Ripu": {
+    "iast": "ripu",
+    "reason": "The term 'Ripu' is directly transliterated as 'Ripu' in Sanskrit, though it is not a standard term in classical texts; context may require further clarification."
+  },
   "Rita": {
     "iast": "ṛta",
     "reason": "ṛta is the correct IAST spelling for the Sanskrit term meaning 'truth' or 'cosmic order,' central to Vedic rituals."
@@ -4719,6 +4723,10 @@
   "Yogakshema": {
     "iast": "yogakṣema",
     "reason": "Correct IAST spelling with 'kṣ' for 'kshema' as per Sanskrit phonetics in the Gita."
+  },
+  "Yogananda": {
+    "iast": "yogānanda",
+    "reason": "The 'a' after 'ga' is long (ā) in Sanskrit, requiring a macron diacritic."
   },
   "Yogini": {
     "iast": "yoginī",

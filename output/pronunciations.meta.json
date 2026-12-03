@@ -47796,5 +47796,96 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Hemambara": {
+    "status": "generated",
+    "respelling": "Hay-maam-buh-ruh",
+    "iast": "hemāmbara",
+    "ipa": "heːˈmɑːmbəɹə",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Hay-maam-buh-ruh' with a long 'a' in 'maam' aligns more closely with the IAST 'hemāmbara' and IPA 'heːˈmɑːmbəɹə', which accurately reflects the long 'ā' vowel in Sanskrit pronunciation traditions.",
+    "all_candidates": [
+      {
+        "respelling": "Hay-mum-buh-ruh",
+        "iast": "hemambara",
+        "ipa": "heːˈməmbəɹə",
+        "sources": [
+          "rule",
+          "input"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Hay-maam-buh-ruh",
+        "iast": "hemāmbara",
+        "ipa": "heːˈmɑːmbəɹə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Yogananda": {
+    "status": "generated",
+    "respelling": "Yo-gaa-nun-duh",
+    "iast": "yogānanda",
+    "ipa": "joːɡɑːˈnəndə",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA /joːɡɑːˈnəndə/ with long 'ā' (ɑː) aligns with traditional Sanskrit vowel length distinctions, whereas candidate 1's /ə/ and candidate 2's non-standard respelling deviate from Vedic pronunciation norms.",
+    "original": "Yoh-gaa-nun-duh",
+    "all_candidates": [
+      {
+        "respelling": "Yo-gaa-nun-duh",
+        "iast": "yogānanda",
+        "ipa": "joːɡɑːˈnəndə",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Yo-guh-nun-duh",
+        "iast": "yogananda",
+        "ipa": "joːɡəˈnəndə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Yoh-gaa-nun-duh",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Ripu": {
+    "status": "generated",
+    "respelling": "Ri-poo",
+    "iast": "ripu",
+    "ipa": "ˈɹɪpʊ",
+    "sources": [
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "confidence": "high"
   }
 }

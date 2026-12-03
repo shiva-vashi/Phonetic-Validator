@@ -4052,6 +4052,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "hemambara": {
+    "iast": "hemāmbara",
+    "respelling": "Hay-maam-buh-ruh",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "heramba": {
     "iast": "heramba",
     "respelling": "Hay-rum-buh",
@@ -9170,6 +9179,18 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "ripu": {
+    "iast": "ripu",
+    "respelling": "Ri-poo",
+    "sources": [
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "rita": {
     "iast": "ṛta",
     "respelling": "Ri-tuh",
@@ -13506,6 +13527,16 @@
     "respelling": "Yo-guh-kshay-muh",
     "sources": [
       "rule",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "yogananda": {
+    "iast": "yogānanda",
+    "respelling": "Yo-gaa-nun-duh",
+    "sources": [
+      "mw",
       "llm"
     ],
     "picked_by": "llm",

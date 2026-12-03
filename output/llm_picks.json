@@ -1926,6 +1926,12 @@
     "iast": "hemā",
     "reason": "Candidate 0's respelling 'Hay-maa' with IPA ˈheːmɑː aligns with the long 'ā' vowel in Sanskrit, which is more accurate for the Vedic pronunciation than candidate 1's schwa-like 'Hay-muh'."
   },
+  "Hemambara": {
+    "pick": 1,
+    "respelling": "Hay-maam-buh-ruh",
+    "iast": "hemāmbara",
+    "reason": "Candidate 1's respelling 'Hay-maam-buh-ruh' with a long 'a' in 'maam' aligns more closely with the IAST 'hemāmbara' and IPA 'heːˈmɑːmbəɹə', which accurately reflects the long 'ā' vowel in Sanskrit pronunciation traditions."
+  },
   "Hiranya": {
     "pick": 0,
     "respelling": "Hi-run-yaa",
@@ -6293,6 +6299,12 @@
     "respelling": "Yo-guh-kshay-muh",
     "iast": "yogakṣema",
     "reason": "Candidate 0's respelling 'Yo-guh-kshay-muh' aligns with the IAST and IPA standards, whereas candidate 1's 'Yoh-guh-kshay-muh' introduces an unnecessary 'oh' sound absent in Sanskrit phonology."
+  },
+  "Yogananda": {
+    "pick": 0,
+    "respelling": "Yo-gaa-nun-duh",
+    "iast": "yogānanda",
+    "reason": "Candidate 0's IPA /joːɡɑːˈnəndə/ with long 'ā' (ɑː) aligns with traditional Sanskrit vowel length distinctions, whereas candidate 1's /ə/ and candidate 2's non-standard respelling deviate from Vedic pronunciation norms."
   },
   "Yogini": {
     "pick": 0,
