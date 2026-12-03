@@ -151,6 +151,7 @@ def _candidate_dict(c: Candidate) -> dict:
 
 
 def _collect(data: dict, entries: list[Entry]) -> PipelineResult:
+    """The input up to the first unfinished word: finished words with their notes and section headers."""
     review_levels = set(get_config().pipeline.review_confidences)
     result = PipelineResult()
     by_word = {e.word: e for e in entries}
@@ -159,6 +160,8 @@ def _collect(data: dict, entries: list[Entry]) -> PipelineResult:
             result.entries[key] = value
             continue
         e = by_word[key]
+        if e.status == "pending":
+            break
         result.stats["total"] += 1
         result.stats[e.status] += 1
         result.entries[key] = e.value
