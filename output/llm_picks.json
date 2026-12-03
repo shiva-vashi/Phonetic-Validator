@@ -882,11 +882,23 @@
     "iast": "bhiśma",
     "reason": "Candidate 0's respelling 'Bish-muh' with IPA ˈbɪʃmə aligns with traditional Vedic pronunciation rules for 'Bhishma,' including the 'muh' ending, despite the short 'i' sound, whereas Candidate 1's IPA omits the 'm' and 'a' critical to the word's structure."
   },
+  "Bhojana": {
+    "pick": 0,
+    "respelling": "Bo-juh-nuh",
+    "iast": "bhojana",
+    "reason": "Candidate 0's respelling 'Bo-juh-nuh' aligns with the IAST 'bhojana' and IPA 'ˈboːdʒənə', supported by authoritative sources like learned scholars, MW, and Apte, whereas candidate 1's 'Boh-juh-nuh' introduces an unnecessary 'h' not present in the IPA and lacks IAST validation."
+  },
   "Bhojya": {
     "pick": 0,
     "respelling": "Boj-yaa",
     "iast": "bhojyā",
     "reason": "Candidate 0's respelling 'Boj-yaa' with IPA ˈboːdʒjɑː aligns with the long 'ā' vowel (IAST: bhojyā) traditionally pronounced in Vedic/Hindu contexts, whereas candidate 1's 'Boj-yuh' (IPA ˈboːdʒjə) uses a short 'u' sound inconsistent with the expected long 'ā' ending."
+  },
+  "Bhokta": {
+    "pick": 0,
+    "respelling": "Bok-tuh",
+    "iast": "bhokta",
+    "reason": "Candidate 0's respelling 'Bok-tuh' aligns with the IPA ˈboːktə, which reflects standard Sanskrit pronunciation rules for 'bhokta' (long 'o' and short 'a' in the second syllable), whereas candidate 1's 'Bohk-taa' lacks IAST/IPA and introduces an unnecessary 'h' and long 'a'."
   },
   "Bholenath": {
     "pick": 2,
@@ -1511,6 +1523,12 @@
     "respelling": "Drik",
     "iast": "dṛk",
     "reason": "Candidate 1's IAST 'dṛk' with retroflex marking aligns better with traditional Sanskrit pronunciation rules, even though both candidates share the same IPA and respelling."
+  },
+  "Drishti": {
+    "pick": 0,
+    "respelling": "Drish-ti",
+    "iast": "driśti",
+    "reason": "Both candidates have identical respellings and IPA, but candidate 0's IAST (driśti) aligns with traditional Sanskrit transliteration conventions for 'drishti' in Hindu/Vedic contexts."
   },
   "Drishya": {
     "pick": 0,
@@ -2466,6 +2484,12 @@
     "iast": "kliṁ",
     "reason": "Candidate 1's IPA 'ˈklɪṁ' with nasal 'ṁ' aligns with Sanskrit's nasalization rules in Vedic pronunciation, whereas candidate 0's 'klɪm' lacks this critical nasal sound."
   },
+  "Kopa": {
+    "pick": 0,
+    "respelling": "Ko-puh",
+    "iast": "kopa",
+    "reason": "Candidate 0 aligns with IAST transliteration and IPA notation, and is supported by multiple authoritative sources, making it the most reliable option."
+  },
   "Kosha": {
     "pick": 0,
     "respelling": "Ko-shuh",
@@ -2483,6 +2507,12 @@
     "respelling": "Kot-wul",
     "iast": "kotwal",
     "reason": "Candidate 2's IAST 'kotwal' matches the given word and its IPA 'ˈkoːtwəl' aligns with traditional Sanskrit phonetics, despite the 'w' sound, which is commonly used in modern Hindi for Sanskrit 'v' in Vedic contexts."
+  },
+  "Kovida": {
+    "pick": 0,
+    "respelling": "Ko-vi-duh",
+    "iast": "kovida",
+    "reason": "Candidate 0 aligns with standard IAST transliteration and authoritative sources, while candidate 1 lacks IAST and relies solely on input with medium confidence."
   },
   "Krim": {
     "pick": 1,
@@ -2663,6 +2693,12 @@
     "respelling": "Lin-god-buh-vuh",
     "iast": "liṅgodbhava",
     "reason": "Candidate 0's respelling 'Lin-god-buh-vuh' aligns with IAST liṅgodbhava and IPA lɪŋˈɡoːdbəvə, which accurately reflects traditional Sanskrit pronunciation rules for the nasal 'liṅ' and 'odbhava' syllables, whereas candidate 1's 'Ling-gohd-buh-vuh' introduces an unnatural 'h' sound and lacks IAST/IPA validation."
+  },
+  "Lobha": {
+    "pick": 0,
+    "respelling": "Lo-buh",
+    "iast": "lobha",
+    "reason": "Candidate 0 aligns with standard IAST/IPA conventions and sources, while candidate 1 lacks IAST/IPA and relies solely on input with lower confidence."
   },
   "Loka": {
     "pick": 0,
@@ -4667,6 +4703,18 @@
     "respelling": "Sho-duh-shee",
     "iast": "śodaśī",
     "reason": "Candidate 1's respelling 'Sho-duh-shee' aligns with the IPA /ˈʃoːdəʃiː/ which reflects the long 'ī' vowel in IAST śodaśī, consistent with Sanskrit phonetic rules for vowel length."
+  },
+  "Shodhaka": {
+    "pick": 0,
+    "respelling": "Sho-duh-kuh",
+    "iast": "śodhaka",
+    "reason": "Candidate 0's respelling 'Sho-duh-kuh' aligns with the IAST and IPA transcription ˈʃoːdəkə, which accurately reflects the Sanskrit pronunciation rules for śodhaka."
+  },
+  "Shoka": {
+    "pick": 0,
+    "respelling": "Sho-kuh",
+    "iast": "śoka",
+    "reason": "Candidate 0 aligns with standard Sanskrit pronunciation rules and provides IAST/IPA evidence, whereas candidate 1 lacks linguistic transcription and relies solely on input without comparative analysis."
   },
   "Shraddha": {
     "pick": 1,

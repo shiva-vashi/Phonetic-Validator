@@ -620,6 +620,10 @@
     "iast": "bhāvānī",
     "reason": "Bhāvānī is the standard IAST spelling for the goddess in sahasranama texts, with long ā and ī diacritics."
   },
+  "Bheda": {
+    "iast": "bheda",
+    "reason": "Standard transliteration of 'bheda' (भेद) in Sanskrit without context-specific diacritics."
+  },
   "Bhikshatana": {
     "iast": "bhikṣātana",
     "reason": "It is the correct Sanskrit term for a specific form of Shiva, with proper diacritics for the long 'a' and 'ṣ' sound."
@@ -639,6 +643,10 @@
   "Bhojana": {
     "iast": "bhojana",
     "reason": "Bhojana is the standard Sanskrit term for 'food' or 'eating' with correct long vowels and consonants."
+  },
+  "Bhojya": {
+    "iast": "bhojya",
+    "reason": "The term 'Bhojya' is correctly transliterated with a long 'o' (ō) and regular 'y' as per standard IAST conventions."
   },
   "Bhokta": {
     "iast": "bhokta",
@@ -1115,6 +1123,10 @@
   "Drishti": {
     "iast": "dṛṣṭi",
     "reason": "It is the standard IAST transliteration of the Sanskrit word दृष्टि (vision/sight), with correct diacritics for ṛ, ṣ, and ṭ."
+  },
+  "Drishtipata": {
+    "iast": "",
+    "rejected": "dr̥ṣṭipata"
   },
   "Drishya": {
     "iast": "drishya",
@@ -1824,6 +1836,10 @@
     "iast": "kliṁ",
     "reason": "The bija mantra 'Klim' is correctly spelled with a long 'ī' and nasalized 'ṁ' in Sanskrit."
   },
+  "Kopa": {
+    "iast": "kopa",
+    "reason": "Kopa is the standard Sanskrit spelling for 'anger' or 'wrath' in texts like the Vedas and Upanishads."
+  },
   "Kosha": {
     "iast": "kośa",
     "reason": "The term 'Kosha' in Sanskrit is correctly transliterated with a long 'o' (ō) and the 'ś' character in IAST."
@@ -2163,6 +2179,10 @@
   "Manipura": {
     "iast": "maṇipūra",
     "reason": "It is the Sanskrit term for the navel chakra, with proper diacritics for long vowels and nasal consonant."
+  },
+  "Manohara": {
+    "iast": "mānohara",
+    "reason": "Correct IAST spelling with long vowels ā and ō as per Sanskrit phonology."
   },
   "Manojna": {
     "iast": "mānojna",
@@ -3883,6 +3903,10 @@
   "Tirodhana": {
     "iast": "tirodhāna",
     "reason": "The term 'Tirodhana' in Sanskrit has a long 'ā' in 'dhā' and a short 'a' at the end, requiring diacritics for accuracy."
+  },
+  "Tirtha": {
+    "iast": "tīrthā",
+    "reason": "The Sanskrit term 'tīrthā' (तीर्थ) includes a long 'ā' (ā) at the end, which is essential for its correct IAST representation."
   },
   "Tirumantiram": {
     "iast": "tirumāntiraṁ",

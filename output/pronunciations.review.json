@@ -28,5 +28,15 @@
     "candidates": [
       "Shi-vuh-drish-ti (rule,input)"
     ]
+  },
+  "Drishtipata": {
+    "reason": "single_guess",
+    "generated": "Drish-ti-puh-tuh",
+    "original": "Drish-ti-paa-tuh",
+    "iast": "driśtipata",
+    "confidence": "medium",
+    "candidates": [
+      "Drish-ti-puh-tuh (rule,input)"
+    ]
   }
 }
