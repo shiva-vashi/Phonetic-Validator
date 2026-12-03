@@ -79,6 +79,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "abja": {
+    "iast": "abjā",
+    "respelling": "Ub-jaa",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "adharma": {
     "iast": "adharma",
     "respelling": "Uh-dur-muh",
@@ -136,6 +146,17 @@
       "llm"
     ],
     "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "adhvara": {
+    "iast": "adhvara",
+    "respelling": "Ud-vuh-ruh",
+    "sources": [
+      "mw",
+      "apte",
+      "rule"
+    ],
+    "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
   "adhyaropa": {
@@ -1883,6 +1904,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "chandana": {
+    "iast": "chandana",
+    "respelling": "Chun-duh-nuh",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "chandogya": {
     "iast": "chāndogya",
     "respelling": "Chaan-dog-yuh",
@@ -1915,6 +1945,15 @@
     "respelling": "Chuh-puh-laa",
     "sources": [
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "charchita": {
+    "iast": "carcita",
+    "respelling": "Chur-chi-tuh",
+    "sources": [
+      "rule"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -4182,6 +4221,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kumbhodbhava": {
+    "iast": "kumbhodbhava",
+    "respelling": "Koom-bod-buh-vuh",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "kundalini": {
     "iast": "kuṇḍalinī",
     "respelling": "Koon-duh-li-nee",
@@ -4656,6 +4706,16 @@
     "respelling": "Mun-duh-nuh",
     "sources": [
       "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "mandara": {
+    "iast": "mandāra",
+    "respelling": "Mun-daa-ruh",
+    "sources": [
+      "mw",
+      "llm"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -5198,6 +5258,15 @@
     "respelling": "Naan-dee",
     "sources": [
       "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "nandishvara": {
+    "iast": "nandīśvara",
+    "respelling": "Nun-deesh-vuh-ruh",
+    "sources": [
+      "llm"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -6104,6 +6173,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "pramatha": {
+    "iast": "pramātha",
+    "respelling": "Pruh-maa-tuh",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "prameya": {
     "iast": "prameya",
     "respelling": "Pruh-may-yuh",
@@ -6439,6 +6517,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "pushpa": {
+    "iast": "puśpa",
+    "respelling": "Poosh-puh",
+    "sources": [
+      "rule"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "pushya": {
     "iast": "puṣya",
     "respelling": "Poosh-yuh",
@@ -6752,6 +6839,16 @@
     "respelling": "Saak-shee",
     "sources": [
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "salila": {
+    "iast": "salīla",
+    "respelling": "Suh-lee-luh",
+    "sources": [
+      "mw",
+      "apte"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -8662,6 +8759,16 @@
     "respelling": "Vaach-yaar-tuh",
     "sources": [
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vadana": {
+    "iast": "vadana",
+    "respelling": "Vuh-duh-nuh",
+    "sources": [
+      "mw",
+      "rule"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"

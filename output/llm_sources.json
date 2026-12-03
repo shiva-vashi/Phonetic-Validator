@@ -36,6 +36,10 @@
     "iast": "abhyāsa",
     "reason": "The correct IAST spelling includes a long ā after the y, as in Sanskrit the term is 'abhyāsa' with a visarga (ḥ) and long vowel."
   },
+  "Abja": {
+    "iast": "abja",
+    "reason": "The term 'Abja' is correctly spelled in IAST without additional diacritics in the context of panchakshara."
+  },
   "Achyuta": {
     "iast": "acyuta",
     "reason": "The Sanskrit term for 'unfailing' (a name of Vishnu) is written with 'y' and 'u' as separate syllables."
@@ -63,6 +67,10 @@
   "Adhiyajna": {
     "iast": "adhiyajña",
     "reason": "The term 'Adhiyajña' (अधियज्ञ) in Sanskrit uses the diacritic ṅ for the 'n' sound in 'yajña', which is correctly represented in IAST."
+  },
+  "Adhvara": {
+    "iast": "adhvārya",
+    "reason": "Correct term with long 'ā' and visarga, commonly associated with Vedic rituals."
   },
   "Adhyaropa": {
     "iast": "adhyāropa",
@@ -1748,6 +1756,10 @@
     "iast": "kumbhakarṇa",
     "reason": "The name Kumbhakarna in Sanskrit is correctly transliterated with ṛ and ṇ diacritics as per IAST standards."
   },
+  "Kumbhodbhava": {
+    "iast": "kumbhodbhava",
+    "reason": "Kumbhodbhava is the correct IAST spelling for the Sanskrit term referring to Shiva's emergence from a pot (kumbha), with proper diacritics."
+  },
   "Kundalini": {
     "iast": "kuṇḍalinī",
     "reason": "Standard transliteration of the Sanskrit term for spiritual energy with proper diacritics."
@@ -1952,6 +1964,10 @@
     "iast": "māṇḍana",
     "reason": "This is the standard transliteration of the name in Sanskrit texts related to Shankara's debates and biography."
   },
+  "Mandara": {
+    "iast": "mandāra",
+    "reason": "Mandāra is the correct IAST spelling with the long ā in the first syllable, as used in Sanskrit texts."
+  },
   "Mandodari": {
     "iast": "māndodārī",
     "reason": "The name follows Sanskrit phonology with long vowels and proper diacritics for 'ā' and 'ī'."
@@ -2127,6 +2143,10 @@
   "Mundaka": {
     "iast": "mundākā",
     "reason": "The Mundaka Upanishad is correctly transliterated with long 'a' and 'ā' diacritics."
+  },
+  "Munindra": {
+    "iast": "munindra",
+    "reason": "The name 'Munindra' is transliterated directly into IAST without additional diacritics, as it follows standard Sanskrit phonetic conventions."
   },
   "Murti": {
     "iast": "mūrti",
@@ -2572,6 +2592,10 @@
     "iast": "pramātā",
     "reason": "Pramātā is the correct term in Trika philosophy referring to the 'knower' or 'subject' (as opposed to pramāṇa, the means of knowledge)."
   },
+  "Pramatha": {
+    "iast": "pramāthā",
+    "reason": "The correct IAST spelling includes the long ā and short a vowels as per Sanskrit phonetics."
+  },
   "Prameya": {
     "iast": "prameya",
     "reason": "Prameya is the standard Sanskrit term in the trika doctrine referring to the object of knowledge, correctly spelled with diacritics."
@@ -2703,6 +2727,10 @@
   "Purushas": {
     "iast": "puruṣas",
     "reason": "It is the English plural of the Sanskrit term 'puruṣa' with appropriate diacritics."
+  },
+  "Pushpa": {
+    "iast": "pushpa",
+    "reason": "Pushpa is the standard Sanskrit term for 'flower' with no diacritics required in this context."
   },
   "Pushya": {
     "iast": "puṣya",
@@ -3707,6 +3735,10 @@
   "Vachyartha": {
     "iast": "vācyārtha",
     "reason": "The term is derived from 'vāc' (speech) and 'artha' (meaning), with correct diacritics for long vowels and nasalization."
+  },
+  "Vadana": {
+    "iast": "vādāna",
+    "reason": "The correct IAST spelling with long vowels and diacritics for 'Vadana' is Vādāna, reflecting its Sanskrit phonology."
   },
   "Vaidyanath": {
     "iast": "vaidyānāth",
