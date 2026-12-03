@@ -30271,5 +30271,408 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Virashaiva": {
+    "status": "generated",
+    "respelling": "Vee-ruh-shy-vuh",
+    "iast": "vīraśaiva",
+    "ipa": "viːɹəˈʃaɪvə",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Vee-ruh-shy-vuh' aligns with the IPA /viːɹəˈʃaɪvə/ which reflects the long 'ī' vowel in IAST vīraśaiva, more accurately representing traditional Sanskrit pronunciation compared to candidate 0's short 'i' (/vɪ/) and less precise respelling.",
+    "all_candidates": [
+      {
+        "respelling": "Vi-ruh-shy-vuh",
+        "iast": "viraśaiva",
+        "ipa": "vɪɹəˈʃaɪvə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Vee-ruh-shy-vuh",
+        "iast": "vīraśaiva",
+        "ipa": "viːɹəˈʃaɪvə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Lingayat": {
+    "status": "generated",
+    "respelling": "Lin-guh-yut",
+    "iast": "liṅgayat",
+    "ipa": "ˈlɪŋɡəjət",
+    "sources": [
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA /ˈlɪŋɡəjət/ aligns with the concise 'yat' ending typical of Sanskrit terms, while candidate 1's elongated /jɑːtə/ seems less likely for this root.",
+    "original": "Ling-gaa-yut",
+    "all_candidates": [
+      {
+        "respelling": "Lin-guh-yut",
+        "iast": "liṅgayat",
+        "ipa": "ˈlɪŋɡəjət",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Lin-guh-yaa-tuh",
+        "iast": "liṅgayāta",
+        "ipa": "lɪŋɡəˈjɑːtə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Basava": {
+    "status": "generated",
+    "respelling": "Buh-suh-vuh",
+    "iast": "basava",
+    "ipa": "ˈbəsəvə",
+    "sources": [
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Buh-suh-vuh' aligns with the short 'a' sound typical in Sanskrit, despite lower confidence, whereas candidate 1's long 'a' (ˈbɑːsəvə) may not match the Romanized form 'Basava' without diacritics.",
+    "all_candidates": [
+      {
+        "respelling": "Buh-suh-vuh",
+        "iast": "basava",
+        "ipa": "ˈbəsəvə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Baa-suh-vuh",
+        "iast": "bāsava",
+        "ipa": "ˈbɑːsəvə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Allama": {
+    "status": "generated",
+    "respelling": "Uh-luh-muh",
+    "iast": "allama",
+    "ipa": "ˈəlləmə",
+    "sources": [
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Uh-luh-muh' aligns with the IAST 'allama' and IPA ˈəlləmə, which matches the expected short-vowel pronunciation of Sanskrit 'a' in 'Allama', whereas candidate 1 refers to a different word (ācārya) with a distinct pronunciation.",
+    "original": "Ul-luh-muh",
+    "all_candidates": [
+      {
+        "respelling": "Uh-luh-muh",
+        "iast": "allama",
+        "ipa": "ˈəlləmə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Aa-chaar-yuh",
+        "iast": "ācārya",
+        "ipa": "ɑːˈtʃɑːɹjə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Pati": {
+    "status": "generated",
+    "respelling": "Puh-ti",
+    "iast": "pati",
+    "ipa": "ˈpətɪ",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 2's respelling 'Puh-ti' with IPA ˈpətɪ aligns with traditional Sanskrit pronunciation of short vowels in 'pati' (पति), supported by high-confidence sources including MW and Rule.",
+    "all_candidates": [
+      {
+        "respelling": "Paa-ti",
+        "iast": "pāti",
+        "ipa": "ˈpɑːtɪ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Paa-tee",
+        "iast": "pāṭī",
+        "ipa": "ˈpɑːtiː",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-ti",
+        "iast": "pati",
+        "ipa": "ˈpətɪ",
+        "sources": [
+          "mw",
+          "rule",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-tee",
+        "iast": "paṭī",
+        "ipa": "ˈpətiː",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-ti",
+        "iast": "paṭi",
+        "ipa": "ˈpətɪ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Pashu": {
+    "status": "generated",
+    "respelling": "Puh-shoo",
+    "iast": "paśu",
+    "ipa": "ˈpəʃʊ",
+    "sources": [
+      "rule",
+      "llm"
+    ],
+    "confidence": "medium"
+  },
+  "Pasha": {
+    "status": "generated",
+    "respelling": "Paa-shuh",
+    "iast": "pāśa",
+    "ipa": "ˈpɑːʃə",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Paa-shuh' with IPA /ˈpɑːʃə/ aligns with the long 'ā' vowel in Sanskrit's pāśa (पाश), which is the correct transliteration for 'noose' or 'rope' in Hindu/Vedic tradition, whereas candidate 0's short 'a' (/ˈpəʃə/) is less accurate for this word.",
+    "all_candidates": [
+      {
+        "respelling": "Puh-shuh",
+        "iast": "paśa",
+        "ipa": "ˈpəʃə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Paa-shuh",
+        "iast": "pāśa",
+        "ipa": "ˈpɑːʃə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Charya": {
+    "status": "generated",
+    "respelling": "Chaar-yuh",
+    "iast": "cārya",
+    "ipa": "ˈtʃɑːɹjə",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Chaar-yuh' with the long 'ā' (IPA ɑː) better reflects traditional Sanskrit pronunciation rules for the 'ā' vowel length compared to candidate 0's short 'a' (IPA ə).",
+    "original": "Chur-yaa",
+    "all_candidates": [
+      {
+        "respelling": "Chur-yuh",
+        "iast": "carya",
+        "ipa": "ˈtʃəɹjə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Chaar-yuh",
+        "iast": "cārya",
+        "ipa": "ˈtʃɑːɹjə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Sakala": {
+    "status": "generated",
+    "respelling": "Shaa-kuh-luh",
+    "iast": "śākala",
+    "ipa": "ˈʃɑːkələ",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Shaa-kuh-luh' with IAST śākala and IPA /ˈʃɑːkələ/ aligns with traditional Sanskrit pronunciation of ś (śa) as /ʃ/, supported by authoritative sources like MW and Apté.",
+    "original": "Suh-kuh-luh",
+    "all_candidates": [
+      {
+        "respelling": "Shaa-kuh-luh",
+        "iast": "śākala",
+        "ipa": "ˈʃɑːkələ",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Shuh-kuh-luh",
+        "iast": "śakala",
+        "ipa": "ˈʃəkələ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Saa-kuh-luh",
+        "iast": "sākala",
+        "ipa": "ˈsɑːkələ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Suh-kaa-luh",
+        "iast": "sakāla",
+        "ipa": "səˈkɑːlə",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Suh-kuh-luh",
+        "iast": "sakala",
+        "ipa": "ˈsəkələ",
+        "sources": [
+          "mw",
+          "apte",
+          "rule",
+          "llm"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Nishkala": {
+    "status": "generated",
+    "respelling": "Nish-kaa-luh",
+    "iast": "niśkāla",
+    "ipa": "nɪʃˈkɑːlə",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IPA (nɪʃˈkɑːlə) with a long 'a' sound in 'kāla' aligns better with Sanskrit phonology rules and the IAST macron, whereas candidate 0's short 'a' (kə) may misrepresent the vowel length in Vedic pronunciation.",
+    "original": "Nish-kuh-luh",
+    "all_candidates": [
+      {
+        "respelling": "Nish-kuh-luh",
+        "iast": "niśkala",
+        "ipa": "ˈnɪʃkələ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Nish-kaa-luh",
+        "iast": "niśkāla",
+        "ipa": "nɪʃˈkɑːlə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Chidambaram": {
+    "status": "generated",
+    "respelling": "Chi-daam-buh-rum",
+    "iast": "cidāmbaram",
+    "ipa": "tʃɪˈdɑːmbəɹəm",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IAST (cidāmbaram) with long 'ā' vowel matches traditional Sanskrit orthography rules for 'Chidambaram,' whereas candidate 0's short 'a' is less accurate for this sacred place name.",
+    "original": "Chi-dum-buh-rum",
+    "all_candidates": [
+      {
+        "respelling": "Chi-dum-buh-rum",
+        "iast": "cidambaram",
+        "ipa": "tʃɪˈdəmbəɹəm",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Chi-daam-buh-rum",
+        "iast": "cidāmbaram",
+        "ipa": "tʃɪˈdɑːmbəɹəm",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }

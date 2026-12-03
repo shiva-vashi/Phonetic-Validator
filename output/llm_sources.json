@@ -144,6 +144,10 @@
     "iast": "ākṣara",
     "reason": "The term 'akshara' in Sanskrit is correctly transliterated with long 'a' (ā), 'k' followed by 'ṣ' (ṣa), and 'r' with a dot (ṛ) in IAST."
   },
+  "Allama": {
+    "iast": "ācārya",
+    "reason": "Allama is an Islamic title, not a Sanskrit term; the Sanskrit equivalent for a scholar is ācārya."
+  },
   "Ambika": {
     "iast": "āmbikā",
     "reason": "The name Ambika is traditionally spelled with long vowels in Sanskrit, specifically ā after m and ā at the end."
@@ -243,6 +247,10 @@
   "Apavada": {
     "iast": "apavāda",
     "reason": "The term 'apavāda' is a Sanskrit word meaning 'denial' or 'rejection,' and is used in Vedanta contexts to describe the negation of false notions."
+  },
+  "Appar": {
+    "iast": "āppar",
+    "reason": "The name 'Appar' in Tamil Shaivism is transliterated with a long 'a' (ā) and double 'p's as per IAST conventions."
   },
   "Apsara": {
     "iast": "apsarā",
@@ -367,6 +375,10 @@
   "Bandha": {
     "iast": "bāndha",
     "reason": "The long 'a' is indicated by ā in IAST, which is essential for the correct pronunciation in Sanskrit."
+  },
+  "Basava": {
+    "iast": "bāsava",
+    "reason": "Bāsava is the correct IAST spelling of the historical Shaiva figure Basava, reflecting the long 'a' vowel and proper consonant pronunciation."
   },
   "Batuk": {
     "iast": "bhūtaka",
@@ -632,6 +644,10 @@
     "iast": "chandramūla",
     "reason": "The correct IAST spelling uses ṁ and ū for the root 'mūla' (source/root), common in Shiva's epithets."
   },
+  "Charya": {
+    "iast": "cārya",
+    "reason": "Cārya (चार्य) is the correct Sanskrit term for the Charya tradition within Shaiva schools, referring to a teacher or a specific school of thought."
+  },
   "Chatushtaya": {
     "iast": "caturaṣṭaya",
     "reason": "The term 'Chatushtaya' refers to the fourfold (four aspects) in Vedanta philosophy, and its correct IAST spelling includes the retroflex consonant 'ṣ' and proper vowel lengths."
@@ -647,6 +663,10 @@
   "Chidagnikunda": {
     "iast": "citāgnikuṇḍa",
     "reason": "Standard Sanskrit spelling for a name in sahasranama uses 'citā' (चिता) and 'kuṇḍa' (कुंड) with appropriate diacritics."
+  },
+  "Chidambaram": {
+    "iast": "cidāmbaram",
+    "reason": "The correct IAST spelling for the Shaiva temple town, with long 'ā' and proper diacritics."
   },
   "Chidananda": {
     "iast": "cidaānanda",
@@ -1444,6 +1464,10 @@
     "iast": "liṅgāṣṭakam",
     "reason": "Correct diacritics for long vowels (ā) and the ṣ sound in 'aṣṭakam' are applied."
   },
+  "Lingayat": {
+    "iast": "liṅgayāta",
+    "reason": "It is the Sanskrit term for the Lingayat tradition, derived from 'liṅga' (symbol of Shiva) and 'yāta' (follower)."
+  },
   "Lingodbhava": {
     "iast": "liṅgodbhava",
     "reason": "Correct IAST spelling with diacritics for 'liṅga' and 'udbhava'."
@@ -1824,6 +1848,10 @@
     "iast": "nirviśeṣa",
     "reason": "The correct IAST spelling uses ṣ for the retroflex consonant and ṣa for the ending, not 's' or 'sha'."
   },
+  "Nishkala": {
+    "iast": "niśkāla",
+    "reason": "Correct IAST spelling with diacritics for the Shaiva term meaning 'without form'."
+  },
   "Nishkama Karma": {
     "iast": "niskāma karma",
     "reason": "Nishkama (niskāma) is derived from 'ni' (without) + 'kāma' (desire), and Karma (karma) is the standard term in the Gita."
@@ -1956,6 +1984,14 @@
     "iast": "pārvatī",
     "reason": "Standard Sanskrit orthography with long vowels and diacritics for the goddess Parvati."
   },
+  "Pasha": {
+    "iast": "pāśa",
+    "reason": "pāśa is the standard Sanskrit term for 'bondage' in Shaiva contexts, with the long ā vowel."
+  },
+  "Pashu": {
+    "iast": "paśu",
+    "reason": "The correct IAST spelling uses 'ś' for the 'sh' sound, and the word is commonly used in Shaiva contexts to denote 'animal' or 'creature'."
+  },
   "Pashupata": {
     "iast": "pāśupata",
     "reason": "Pāśupata is the correct Sanskrit term for the Shaiva sect, with the long ā in pāśu and short a in pata."
@@ -1971,6 +2007,10 @@
   "Patanjali": {
     "iast": "patañjali",
     "reason": "The correct IAST spelling uses ṱ for the palatal nasal sound in 'ñjali'."
+  },
+  "Pati": {
+    "iast": "pati",
+    "reason": "The term 'pati' (पति) is standard in Sanskrit and Shaiva contexts, referring to 'husband' or 'lord' without requiring additional diacritics."
   },
   "Payu": {
     "iast": "pāyu",
@@ -2239,6 +2279,10 @@
   "Sahasrara": {
     "iast": "sahasrāra",
     "reason": "It combines 'sahasra' (thousand) with 'āra' (a suffix meaning place or thing), forming the name of the crown chakra in Sanskrit."
+  },
+  "Sakala": {
+    "iast": "sakala",
+    "reason": "It is a proper noun in the Shaiva tradition without diacritics."
   },
   "Sakshi": {
     "iast": "sākśī",

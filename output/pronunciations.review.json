@@ -878,5 +878,15 @@
     "candidates": [
       "Oo-muh-muh-haysh-vuh-ruh (rule)"
     ]
+  },
+  "Pashu": {
+    "reason": "single_guess",
+    "generated": "Puh-shoo",
+    "original": "Puh-shoo",
+    "iast": "paśu",
+    "confidence": "medium",
+    "candidates": [
+      "Puh-shoo (rule,llm)"
+    ]
   }
 }
