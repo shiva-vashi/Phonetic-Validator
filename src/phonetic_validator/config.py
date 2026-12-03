@@ -34,11 +34,20 @@ class PipelineConfig:
 
 
 @dataclass(frozen=True)
+class LearningConfig:
+    """Finished words at min_confidence are saved to data/<file>, read back by the "learned" source."""
+    enabled: bool = True
+    file: str = "learned_iast.json"
+    min_confidence: str = "high"
+
+
+@dataclass(frozen=True)
 class SourceConfig:
     name: str
-    type: str                  # "known", "dictionary", "llm", "rule"
+    type: str                  # "known", "learned", "dictionary", "llm", "rule"
     enabled: bool = True
     label: str = ""
+    confidence: str = "medium"  # learned: confidence its answers count as
     url: str = ""              # dictionary: raw Cologne file
     run_on: tuple[str, ...] = ("low", "medium")  # llm: ask only when the other sources' best is at these levels
     model: str = ""            # llm: overrides llm.model for this step
@@ -66,6 +75,7 @@ class Config:
     llm: LlmConfig = field(default_factory=LlmConfig)
     llm_picker: LlmPickerConfig = field(default_factory=LlmPickerConfig)
     pipeline: PipelineConfig = field(default_factory=PipelineConfig)
+    learning: LearningConfig = field(default_factory=LearningConfig)
     resolver: ResolverConfig = field(default_factory=ResolverConfig)
     root: Path = ROOT
 
@@ -93,6 +103,8 @@ class Config:
                              if k in ("provider", "model", "timeout_seconds")}),
             llm_picker=_make_picker(merged.get("llm_picker", {})),
             pipeline=_make_pipeline(merged.get("pipeline", {})),
+            learning=LearningConfig(**{k: v for k, v in merged.get("learning", {}).items()
+                                       if k in ("enabled", "file", "min_confidence")}),
             resolver=_make_resolver(merged.get("resolver", {})),
             root=root,
         )

@@ -4,32 +4,37 @@ The pipeline reads the channel's `pronunciations.json` (word → respelling, e.g
 asks several sources how each word is spelled in Sanskrit (IAST), turns every answer into a respelling the
 TTS voice reads as written, and writes the best one back in the same format.
 
+It works **word by word**: each word goes through every step below, then every output file is rewritten
+before the next word starts. The output files hold only finished words (with the notes and section headers
+before them) and grow one word at a time. Stopping and restarting loses nothing: finished words come back from
+the LLM caches in seconds and the run carries on.
+
 ```
  input pronunciations.json
-          │
-   ┌──────▼──────┐   in data/manual_overrides.json ──► keep, stop
+          │      ┌──────────────── for each word ────────────────┐
+   ┌──────▼──────┐   in data/manual_overrides.json ──► keep, skip to 8
    │ 2. manual   │
    └──────┬──────┘
-   ┌──────▼──────┐   section in data/confirmed_sections.json ──► keep, stop
+   ┌──────▼──────┐   section in data/confirmed_sections.json ──► keep, skip to 8
    │ 3. confirmed│
    └──────┬──────┘
-   ┌──────▼─────────────────────────────────────────────┐
-   │ 4. sources (config order)                          │
-   │    known list → Monier-Williams → Apte → rules     │
-   └──────┬─────────────────────────────────────────────┘
-   ┌──────▼──────┐   only if the sources didn't settle the word
-   │ 5. LLM      │   ──► output/llm_sources.json (saved after each call)
+   ┌──────▼──────────────────────────────────────────────────────┐
+   │ 4. sources (config order)                                   │
+   │    known → learned → Monier-Williams → Apte → rules         │
+   └──────┬──────────────────────────────────────────────────────┘
+   ┌──────▼──────┐   ──► output/llm_sources.json (saved after each call)
+   │ 5. LLM      │
    │    source   │
    └──────┬──────┘
    ┌──────▼──────┐   IAST → IPA + respelling; agreement raises confidence
    │ 6. score    │
    └──────┬──────┘
-   ┌──────▼──────┐   only uncertain words with 2+ candidates
+   ┌──────▼──────┐   words with 2+ candidates
    │ 7. LLM      │   ──► output/llm_picks.json (saved after each call)
    │    picker   │
    └──────┬──────┘
-   ┌──────▼──────┐
-   │ 8. write    │   ──► output/pronunciations.json, .validated, .meta, .review
+   ┌──────▼──────┐   ──► output/pronunciations.json, .validated, .meta, .review
+   │ 8. write    │   ──► data/learned_iast.json (if the word finished at high confidence)
    └─────────────┘
 ```
 
@@ -38,19 +43,20 @@ TTS voice reads as written, and writes the best one back in the same format.
 | # | Step | What happens | Controlled by |
 |---|------|--------------|---------------|
 | 1 | Read input | Load the file. Keys starting with `_` (notes, `_section_…` headers) are copied unchanged. | command line |
-| 2 | Manual overrides | Word is in `data/manual_overrides.json` → use that value, stop. | `data/manual_overrides.json` |
-| 3 | Confirmed sections | Word sits under a section listed in `data/confirmed_sections.json` → keep the original, stop. | `data/confirmed_sections.json` |
+| 2 | Manual overrides | Word is in `data/manual_overrides.json` → use that value. | `data/manual_overrides.json` |
+| 3 | Confirmed sections | Word sits under a section listed in `data/confirmed_sections.json` → keep the original. | `data/confirmed_sections.json` |
 | 4 | Sources | Each enabled source in `resolver.sources` proposes IAST spellings (details below). | `resolver.sources` |
-| 5 | LLM source | For words whose confidence after step 4 is in the LLM source's `run_on`, the local LLM is asked for the IAST. Its answer joins the candidates. | `resolver.sources[llm]` |
+| 5 | LLM source | If the word's confidence after step 4 is in the LLM source's `run_on`, the local LLM is asked for the IAST. Its answer joins the candidates. | `resolver.sources[llm]` |
 | 6 | Score | Each candidate gets IPA (`ipa.py`) and a respelling (`respell.py`). The best candidate is the most confident, then the one most sources agree on. | `data/respelling_mapping.json`, `data/ipa_mapping.json` |
-| 7 | LLM picker | For words still at a confidence in `llm_picker.run_on` with 2+ candidates, the LLM sees every candidate (respelling, IAST, IPA, agreeing sources) and picks one. The word becomes `high`. | `llm_picker` |
-| 8 | Write outputs | See [Output files](#output-files). | `output_dir`, `pipeline` |
+| 7 | LLM picker | If the word's confidence is in `llm_picker.run_on` and it has 2+ candidates, the LLM sees every candidate (respelling, IAST, IPA, agreeing sources) and picks one. The word becomes `high`. | `llm_picker` |
+| 8 | Write | Every output file is rewritten. A word that finished at `learning.min_confidence` or above is saved to `data/learned_iast.json`. | `output_dir`, `pipeline`, `learning` |
 
 ## Sources
 
 | Source | Type | Internal / external | What it gives | Confidence |
 |--------|------|---------------------|---------------|------------|
 | `known` | known | internal | Hand-checked IAST from `data/known_iast.json` | high |
+| `learned` | learned | internal | What earlier runs settled, from `data/learned_iast.json` | its `confidence` (default medium) |
 | `mw` | dictionary | external (offline index) | Monier-Williams headwords matching the spelling | high if 1 match, medium if several |
 | `apte` | dictionary | external (offline index) | Apte Practical Sanskrit-English headwords | high if 1 match, medium if several |
 | `llm` | llm | external (local Ollama) | The model's IAST for the word, using its section as context | medium |
@@ -68,39 +74,52 @@ Matching details:
 | Situation | Confidence |
 |-----------|------------|
 | From the known list | high |
-| Two or more sources (not counting `rule`) give the same IAST | high |
+| Two or more sources give the same IAST (`rule` and `learned` don't count, since they repeat other sources) | high |
 | A dictionary has exactly one match | high |
-| A dictionary has several matches, or only the LLM source answered | medium |
+| A dictionary has several matches, or only the LLM source or the learned list answered | medium |
 | Only the rules guessed | low |
 | The best candidate is tied with another equally strong one (e.g. both dictionaries list `pūraṇa` and `purāṇa`) | medium (a real tie, so the LLM steps decide) |
 | The LLM picker chose | high |
+
+## Learned list
+
+`data/learned_iast.json` collects every word a run settled at `learning.min_confidence` (default `high`),
+saved right after the word finishes, with its IAST, respelling, agreeing sources, whether the LLM picked it,
+and the date. The next run reads it back as the `learned` source.
+
+It is kept apart from `data/known_iast.json` on purpose: `known` is what **you** checked and always wins;
+`learned` is what the machine decided, counts only as `medium`, and never counts as agreement. Open it, delete
+or fix anything wrong, and move entries you've verified into `known_iast.json`.
 
 ## Output files
 
 | File | Contents |
 |------|----------|
 | `output/pronunciations.json` | **Destination file.** Same format as the input. Manual and `high` words get the new respelling; the rest keep their original value. |
-| `output/pronunciations.validated.json` | Every word with its new respelling, whatever the confidence. |
+| `output/pronunciations.validated.json` | Every finished word with its new respelling, whatever the confidence. |
 | `output/pronunciations.meta.json` | Per word: status, chosen respelling / IAST / IPA, agreeing sources, confidence, LLM reason, all candidates. |
-| `output/pronunciations.review.json` | Words still `low` / `medium` (per `pipeline.review_confidences`), with every candidate and its sources. |
+| `output/pronunciations.review.json` | Finished words still `low` / `medium` (per `pipeline.review_confidences`), with every candidate and its sources. |
 | `output/llm_sources.json` | Cache of the LLM source's answers. Delete a word to ask again. |
 | `output/llm_picks.json` | Cache of the LLM picker's choices. Delete a word to ask again. A pick is reused only while its IAST is still a candidate. |
+| `data/learned_iast.json` | The learned list (see above). |
 
 ## config.json
 
 ```json
 {
   "llm":        {"provider": "ollama", "model": "qwen3:14b", "timeout_seconds": 600},
-  "llm_picker": {"enabled": true, "run_on": ["low", "medium"]},
+  "llm_picker": {"enabled": true, "run_on": ["low", "medium", "high"]},
   "pipeline":   {"overwrite_min_confidence": "high", "review_confidences": ["low", "medium"]},
+  "learning":   {"enabled": true, "file": "learned_iast.json", "min_confidence": "high"},
   "resolver": {
     "english_stem_suffixes": ["s", "es", "ic"],
     "sources": [
-      {"name": "known", "type": "known",      "enabled": true},
-      {"name": "mw",    "type": "dictionary", "enabled": true, "url": ".../mw/mw.txt"},
-      {"name": "apte",  "type": "dictionary", "enabled": true, "url": ".../ap90/ap90.txt"},
-      {"name": "llm",   "type": "llm",        "enabled": true, "run_on": ["low", "medium"]},
-      {"name": "rule",  "type": "rule",       "enabled": true}
+      {"name": "known",   "type": "known",      "enabled": true},
+      {"name": "learned", "type": "learned",    "enabled": true, "confidence": "medium"},
+      {"name": "mw",      "type": "dictionary", "enabled": true, "url": ".../mw/mw.txt"},
+      {"name": "apte",    "type": "dictionary", "enabled": true, "url": ".../ap90/ap90.txt"},
+      {"name": "llm",     "type": "llm",        "enabled": true, "run_on": ["low", "medium", "high"]},
+      {"name": "rule",    "type": "rule",       "enabled": true}
     ]
   }
 }
@@ -111,12 +130,14 @@ Matching details:
 - **Add a dictionary:** add another `"type": "dictionary"` entry with a Cologne `url`
   (`https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/<code>/<code>.txt`), then run
   `python main.py --build-dicts`.
-- **LLM source on every word:** set its `run_on` to `["low", "medium", "high"]`. A different model for this
-  step only: add `"model": "<name>"` to the `llm` source entry.
-- **LLM picker on more words:** widen `llm_picker.run_on`; turn it off with `"enabled": false`.
+- **LLM steps on fewer words:** narrow `run_on` (e.g. `["low", "medium"]` skips words the dictionaries already
+  agree on, which is much faster). A different model for the source step only: add `"model": "<name>"` to the
+  `llm` source entry. Turn the picker off with `llm_picker.enabled: false`.
 - **Skip both LLM steps for one run:** `python main.py <file> --no-llm`.
+- **Stop learning:** `learning.enabled: false`. Stop *using* what was learned: disable the `learned` source.
 
 ## Timing
 
-qwen3:14b takes about 25 s per LLM call. Each LLM step only asks about uncertain words and never re-asks a
-cached word, so the first full run is the slow one; later runs reuse `llm_sources.json` and `llm_picks.json`.
+qwen3:14b takes about 25 s per LLM call, so with both LLM steps on every word a word takes up to about 50 s.
+Neither step re-asks a cached word, so the first full run is the slow one. The log prints one line per word:
+`[i/total] word -> respelling (confidence)`.

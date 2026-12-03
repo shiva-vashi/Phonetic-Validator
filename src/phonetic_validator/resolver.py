@@ -30,6 +30,28 @@ def _load_known_iast() -> dict[str, str]:
 
 KNOWN_IAST: dict[str, str] = _load_known_iast()
 
+# Sources that only repeat other sources' answers, so they never count as independent agreement.
+NOT_INDEPENDENT = frozenset({"rule", "learned"})
+_learned: dict[str, str] | None = None
+
+
+def learned_path():
+    cfg = get_config()
+    return cfg.data_path / cfg.learning.file
+
+
+def _load_learned() -> dict[str, str]:
+    """word (lowercase) -> IAST from data/learned_iast.json, as it was when the run started."""
+    global _learned
+    if _learned is None:
+        _learned = {}
+        path = learned_path()
+        if path.is_file():
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            _learned = {k: v["iast"] for k, v in data.items() if not k.startswith("_") and v.get("iast")}
+    return _learned
+
 
 @dataclass
 class Candidate:
@@ -51,6 +73,10 @@ def resolve_all(key: str) -> list[Candidate]:
         if src.type == "known":
             for iast in _known(key):
                 add_candidate(candidates, key, iast, src.name, "high")
+        elif src.type == "learned":
+            learned = _load_learned().get(key.lower().strip())
+            if learned:
+                add_candidate(candidates, key, learned, src.name, src.confidence)
         elif src.type == "dictionary":
             matches = _dictionary(src.name, key)
             for iast in matches:
@@ -103,7 +129,7 @@ def add_candidate(candidates: list[Candidate], key: str, iast: str, source: str,
 
 def _agreed_confidence(c: Candidate, new: str) -> str:
     level = max(CONFIDENCE_RANK[c.confidence], CONFIDENCE_RANK[new])
-    independent = [s for s in c.sources if s != "rule"]
+    independent = [s for s in c.sources if s not in NOT_INDEPENDENT]
     if len(independent) >= 2:
         level = CONFIDENCE_RANK["high"]
     return next(k for k, v in CONFIDENCE_RANK.items() if v == level)

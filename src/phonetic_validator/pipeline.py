@@ -10,10 +10,13 @@ import json
 import logging
 import os
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from phonetic_validator.config import get_config
-from phonetic_validator.resolver import Candidate, add_candidate, best, resolve_all, settled_confidence
+from phonetic_validator.ollama_client import load_cache, save_cache
+from phonetic_validator.resolver import (CONFIDENCE_RANK, Candidate, add_candidate, best, learned_path,
+                                         resolve_all, settled_confidence)
 
 log = logging.getLogger(__name__)
 
@@ -95,10 +98,18 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True) 
         from phonetic_validator.llm_picker import LlmPicker
         picker = LlmPicker(output_dir)
 
+    learning = cfg.learning
+    learned = load_cache(learned_path()) if learning.enabled else {}
+
     counts = {"llm_source": 0, "llm_picked": 0}
     result = PipelineResult()
     for i, e in enumerate(entries, 1):
         _process(e, manual, confirmed, llm_source, llm_src_cfg, picker, counts)
+        if learning.enabled and _should_learn(e, learning.min_confidence):
+            learned[e.word.lower()] = {"iast": e.chosen.iast, "respelling": e.chosen.respelling,
+                                       "sources": list(e.chosen.sources), "picked_by": e.picked_by,
+                                       "learned_on": date.today().isoformat()}
+            save_cache(learned_path(), learned, LEARNED_NOTE)
         result = _collect(data, entries)
         result.stats.update(counts)
         _write_outputs(result, data, output_dir, cfg.pipeline.overwrite_min_confidence)
@@ -107,6 +118,15 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True) 
 
     _log_stats(result.stats)
     return result
+
+
+LEARNED_NOTE = ("Words earlier runs settled at high confidence; read back as the 'learned' source. "
+                "Not hand-checked: delete or fix any entry; move verified ones to known_iast.json.")
+
+
+def _should_learn(e: Entry, min_confidence: str) -> bool:
+    return (e.status == "generated" and e.chosen is not None
+            and CONFIDENCE_RANK[e.confidence] >= CONFIDENCE_RANK[min_confidence])
 
 
 def _process(e: Entry, manual: dict[str, str], confirmed: frozenset[str], llm_source, llm_src_cfg,

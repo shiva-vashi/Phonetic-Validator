@@ -14,10 +14,17 @@
     "overwrite_min_confidence": "high",
     "review_confidences": ["low", "medium"]
   },
+  "learning": {
+    "enabled": true,
+    "file": "learned_iast.json",
+    "min_confidence": "high"
+  },
   "resolver": {
     "english_stem_suffixes": ["s", "es", "ic"],
     "sources": [
       {"name": "known", "type": "known", "enabled": true, "label": "Hand-checked list (data/known_iast.json)"},
+      {"name": "learned", "type": "learned", "enabled": true, "confidence": "medium",
+       "label": "Results of earlier runs (data/learned_iast.json)"},
       {"name": "mw", "type": "dictionary", "enabled": true, "label": "Monier-Williams",
        "url": "https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/mw/mw.txt"},
       {"name": "apte", "type": "dictionary", "enabled": true, "label": "Apte (Practical Sanskrit-English)",
