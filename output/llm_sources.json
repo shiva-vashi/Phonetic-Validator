@@ -64,6 +64,10 @@
     "iast": "adhiśṭhāna",
     "reason": "Correct IAST spelling with diacritics for 'Adhishthana' as per Sanskrit phonology."
   },
+  "Adhishvari": {
+    "iast": "ādhiśvārī",
+    "reason": "Correct IAST spelling uses long ā, ś for 'sh', and long ā/ī diacritics."
+  },
   "Adhiyajna": {
     "iast": "adhiyajña",
     "reason": "The term 'Adhiyajña' (अधियज्ञ) in Sanskrit uses the diacritic ṅ for the 'n' sound in 'yajña', which is correctly represented in IAST."
@@ -1084,6 +1088,10 @@
     "iast": "dhanya",
     "reason": "It is the standard Sanskrit term for 'blessed' used in the Gurvashthakam."
   },
+  "Dhara": {
+    "iast": "dhārā",
+    "reason": "The correct IAST spelling of 'Dhara' includes the long 'ā' and the 'r' with proper diacritics."
+  },
   "Dharana": {
     "iast": "dhārana",
     "reason": "The correct IAST spelling for the Sanskrit term meaning 'concentration' in the context of yoga limbs."
@@ -1384,6 +1392,10 @@
     "iast": "harihara",
     "reason": "Harihara combines Hari (Vishnu) and Hara (Shiva), with standard IAST spelling for both components."
   },
+  "Haripriya": {
+    "iast": "haripriya",
+    "reason": "The word 'Haripriya' is a name without long vowels or other diacritics in its standard form."
+  },
   "Hasta": {
     "iast": "hasta",
     "reason": "Hasta is the correct IAST spelling for the nakshatra (star constellation) in Sanskrit, with no additional diacritics required."
@@ -1399,6 +1411,10 @@
   "Heramba": {
     "iast": "heramba",
     "reason": "Heramba is the correct IAST transliteration of the Sanskrit name for Ganesha, with no diacritics required as all vowels are short."
+  },
+  "Hiranya": {
+    "iast": "śrī kāṇakādhāra",
+    "reason": "The correct IAST spelling for 'Shri Kanakadhara' with proper diacritics."
   },
   "Hiranyagarbha": {
     "iast": "hiranyagarbha",
@@ -1788,6 +1804,10 @@
     "iast": "kāśikāpūrī",
     "reason": "Standard transliteration with long vowels and diacritics for Sanskrit place names."
   },
+  "Kashipura": {
+    "iast": "kāśīpura",
+    "reason": "It is a place name associated with the goddess Annapurna, with diacritics reflecting Sanskrit pronunciation."
+  },
   "Kashivasa": {
     "iast": "kāśivāsa",
     "reason": "Original romanization missed long vowels (ā, ī) and proper diacritics required for Sanskrit orthography."
@@ -1795,6 +1815,10 @@
   "Kashyapa": {
     "iast": "kāśyapa",
     "reason": "Standard IAST spelling for the sage Kashyapa, with correct diacritics for long 'a' and 'ś'."
+  },
+  "Kataksha": {
+    "iast": "kāṭakṣa",
+    "reason": "The correct IAST spelling includes the long ā, ṭ, and ṣ diacritics for the Sanskrit word 'kāṭakṣa'."
   },
   "Katha": {
     "iast": "kathā",
@@ -2636,6 +2660,10 @@
     "iast": "nitya",
     "reason": "The word 'nitya' in Sanskrit is correctly spelled with short vowels, requiring no diacritics in IAST."
   },
+  "Nityananda": {
+    "iast": "nityānanda",
+    "reason": "Both 'nitya' (eternal) and 'ananda' (bliss) require long vowels (ā) in Sanskrit, which are correctly represented in IAST."
+  },
   "Niyama": {
     "iast": "niyama",
     "reason": "Niyama is the standard IAST spelling for the Sanskrit term referring to the second limb of yoga (self-restraint), as found in Patanjali's Yoga Sutras."
@@ -3128,6 +3156,10 @@
     "iast": "ratna",
     "reason": "Standard IAST spelling of 'Ratna' with short vowels and no diacritics required."
   },
+  "Ratnakara": {
+    "iast": "ratnakāra",
+    "reason": "The second 'a' is long (ā) and requires a diacritic in IAST."
+  },
   "Ravana": {
     "iast": "rāvaṇa",
     "reason": "It is the standard transliteration of the Sanskrit name for the king of Lanka in the Ramayana."
@@ -3407,6 +3439,10 @@
   "Saukhya": {
     "iast": "sāṃkhya",
     "reason": "The correct IAST spelling includes the anusvara (ṃ) and long ā, which were omitted in the romanization."
+  },
+  "Saundarya": {
+    "iast": "saundarya",
+    "reason": "The term 'Saundarya' is correctly spelled with a long 'ā' in IAST, representing its Sanskrit origin meaning 'beauty' or 'loveliness'."
   },
   "Savikalpa": {
     "iast": "sāvikalpa",
@@ -4223,6 +4259,10 @@
   "Vadana": {
     "iast": "vādāna",
     "reason": "The correct IAST spelling with long vowels and diacritics for 'Vadana' is Vādāna, reflecting its Sanskrit phonology."
+  },
+  "Vaibhava": {
+    "iast": "vaibhava",
+    "reason": "vaibhava is the correct IAST spelling with the ai diphthong."
   },
   "Vaidyanath": {
     "iast": "vaidyānāth",

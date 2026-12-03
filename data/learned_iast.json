@@ -3101,6 +3101,18 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "dhara": {
+    "iast": "dhārā",
+    "respelling": "Daa-raa",
+    "sources": [
+      "mw",
+      "apte",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "dharana": {
     "iast": "dhāraṇa",
     "respelling": "Daa-ruh-nuh",
@@ -3956,6 +3968,16 @@
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
+  "haripriya": {
+    "iast": "haripriyā",
+    "respelling": "Huh-ri-pri-yaa",
+    "sources": [
+      "mw",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "hasta": {
     "iast": "hastā",
     "respelling": "Hus-taa",
@@ -4001,6 +4023,16 @@
       "llm"
     ],
     "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "hiranya": {
+    "iast": "hiraṇyā",
+    "respelling": "Hi-run-yaa",
+    "sources": [
+      "mw",
+      "input"
+    ],
+    "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
   "hiranyagarbha": {
@@ -5135,6 +5167,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kashipura": {
+    "iast": "kāśīpura",
+    "respelling": "Kaa-shee-poo-ruh",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "kashivasa": {
     "iast": "kāśivāsa",
     "respelling": "Kaa-shi-vaa-suh",
@@ -5152,6 +5193,16 @@
       "learned",
       "input",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "kataksha": {
+    "iast": "katakṣa",
+    "respelling": "Kuh-tuh-kshuh",
+    "sources": [
+      "rule",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -7587,6 +7638,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "nityananda": {
+    "iast": "nityānanda",
+    "respelling": "Nit-yaa-nun-duh",
+    "sources": [
+      "mw",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "niyama": {
     "iast": "niyama",
     "respelling": "Ni-yuh-muh",
@@ -9020,6 +9082,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "ratnakara": {
+    "iast": "ratnākara",
+    "respelling": "Rut-naa-kuh-ruh",
+    "sources": [
+      "mw",
+      "apte",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "ravana": {
     "iast": "rāvaṇa",
     "respelling": "Raa-vuh-nuh",
@@ -9813,6 +9886,15 @@
       "mw",
       "rule",
       "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "saundarya": {
+    "iast": "śauṇḍarya",
+    "respelling": "Shown-dur-yuh",
+    "sources": [
+      "mw"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -12116,6 +12198,18 @@
       "input"
     ],
     "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vaibhava": {
+    "iast": "vaibhava",
+    "respelling": "Vy-buh-vuh",
+    "sources": [
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vaidyanath": {
