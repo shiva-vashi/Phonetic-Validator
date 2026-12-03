@@ -152,6 +152,10 @@
     "iast": "ākṣara",
     "reason": "The term 'ākṣara' is used in the Gita to denote indestructible or syllable, requiring long 'ā' and 'ś' diacritics."
   },
+  "Allama": {
+    "iast": "āllāmā",
+    "reason": "It is the Sanskrit transliteration of the name Allama Prabhu, a Shaiva saint and philosopher."
+  },
   "Ambika": {
     "iast": "āmbikā",
     "reason": "It is the standard IAST spelling for the goddess Ambika, with correct long vowels and diacritics."
@@ -675,6 +679,10 @@
   "Chandrashekhara": {
     "iast": "candraśikhāra",
     "reason": "The epithet 'Chandrashekhara' of Shiva is correctly spelled with 'ś' (śikhāra) and long vowels in IAST."
+  },
+  "Charya": {
+    "iast": "cāryā",
+    "reason": "Charya is the transliteration of Sanskrit 'cāryā', which refers to practices in Shaiva traditions."
   },
   "Chatushtaya": {
     "iast": "caturtaya",
@@ -2080,6 +2088,14 @@
     "iast": "pārvatī",
     "reason": "The correct IAST spelling includes long vowels (ā, ī) and proper consonant diacritics for the goddess Parvati."
   },
+  "Pasha": {
+    "iast": "paśa",
+    "reason": "The correct IAST spelling includes the diacritic ṣ (ś) for the 's' sound in Sanskrit."
+  },
+  "Pashu": {
+    "iast": "paśu",
+    "reason": "The Sanskrit term 'paśu' (पशु) is correctly transliterated with the 'ś' character for the 'sh' sound, commonly used in Shaiva contexts to denote 'animal' or 'soul'."
+  },
   "Pashupata": {
     "iast": "paśupata",
     "reason": "The term 'Pashupata' derives from पशु (pashu, animal) and पति (pati, lord), referring to the Shaiva tradition worshiping Shiva as the Lord of Animals."
@@ -2095,6 +2111,10 @@
   "Patanjali": {
     "iast": "patañjali",
     "reason": "The 'n' is nasalized, hence the 'ñ' diacritic in IAST."
+  },
+  "Pati": {
+    "iast": "pati",
+    "reason": "Pati is a standard Sanskrit term meaning 'husband' or 'lord,' used in Shaiva contexts without additional diacritics."
   },
   "Payu": {
     "iast": "payu",
@@ -2375,6 +2395,10 @@
   "Sahasrara": {
     "iast": "śaśārāra",
     "reason": "The term 'Sahasrara' is derived from Sanskrit 'śaśārāra' (thousand-petaled), with correct diacritics for retroflex 'ś' and long vowels."
+  },
+  "Sakala": {
+    "iast": "śakala",
+    "reason": "The initial 's' is actually a 'ś' (with a dot) in Sanskrit, and 'Śakala' is the correct form associated with Shaiva schools."
   },
   "Sakshi": {
     "iast": "sākśī",

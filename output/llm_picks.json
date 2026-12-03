@@ -198,6 +198,12 @@
     "iast": "akṣara",
     "reason": "Candidate 0's respelling 'Uh-kshuh-ruh' with IAST akṣara aligns with traditional Sanskrit pronunciation rules and sources, whereas candidate 1's 'Aa-kshuh-ruh' with ākṣara incorrectly uses a long 'a' not supported by authoritative transliteration or pronunciation data."
   },
+  "Allama": {
+    "pick": 0,
+    "respelling": "Uh-luh-muh",
+    "iast": "allama",
+    "reason": "Candidate 0's respelling 'Uh-luh-muh' with IPA ˈəlləmə aligns with Sanskrit's use of short vowels and schwa sounds in this context, supported by rule-based and pronunciation-source evidence."
+  },
   "Ambika": {
     "pick": 0,
     "respelling": "Um-bi-kaa",
@@ -527,6 +533,12 @@
     "respelling": "Baa-laa",
     "iast": "bālā",
     "reason": "Candidate 0's IPA ˈbɑːlɑː with long vowels matches Vedic Sanskrit pronunciation rules for the feminine noun 'bālā' (बाला), supported by multiple authoritative sources."
+  },
+  "Basava": {
+    "pick": 0,
+    "respelling": "Buh-suh-vuh",
+    "iast": "basava",
+    "reason": "Candidate 0 aligns with higher-confidence sources (rule, pronunciations.run1, input) and uses short vowels consistent with traditional Sanskrit romanization conventions for 'Basava' without diacritics."
   },
   "Batuk": {
     "pick": 0,
@@ -899,6 +911,12 @@
     "respelling": "Chund-ruh-shay-kuh-ruh",
     "iast": "candraśekhara",
     "reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules and multiple sources, featuring accurate IPA for 'śekhara' (tʃəndɹəˈʃeːkhəɹə) versus candidate 1's less conventional 'śikhāra' (tʃəndɹəʃɪˈkhɑːɹə)."
+  },
+  "Charya": {
+    "pick": 0,
+    "respelling": "Chur-yuh",
+    "iast": "carya",
+    "reason": "Candidate 0's IPA ˈtʃəɹjə with short vowels aligns with traditional Vedic Sanskrit pronunciation rules and multiple credible sources, whereas candidate 1's long vowels (ˈtʃɑːɹjɑː) and limited source support (llm) make it less accurate for Hindu/Vedic tradition."
   },
   "Chatushtaya": {
     "pick": 0,
@@ -2801,6 +2819,12 @@
     "respelling": "Paa-tun-juh-li",
     "iast": "pātañjali",
     "reason": "Candidate 0's respelling 'Paa-tun-juh-li' with long 'a' (IPA pɑː) aligns with Sanskrit's emphasis on the long 'ā' in 'pātañjali', whereas candidates 1/2 use a short 'e' sound (IPA pə) which deviates from traditional pronunciation."
+  },
+  "Pati": {
+    "pick": 2,
+    "respelling": "Puh-ti",
+    "iast": "pati",
+    "reason": "Candidate 2 (Puh-ti /ˈpətɪ) aligns with traditional Sanskrit pronunciation rules, where 'pati' (पति) has short vowels, supported by authoritative sources like Monier-Williams and rule-based systems."
   },
   "Payu": {
     "pick": 0,

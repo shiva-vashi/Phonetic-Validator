@@ -35890,5 +35890,216 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Basava": {
+    "status": "generated",
+    "respelling": "Buh-suh-vuh",
+    "iast": "basava",
+    "ipa": "ˈbəsəvə",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 aligns with higher-confidence sources (rule, pronunciations.run1, input) and uses short vowels consistent with traditional Sanskrit romanization conventions for 'Basava' without diacritics.",
+    "all_candidates": [
+      {
+        "respelling": "Buh-suh-vuh",
+        "iast": "basava",
+        "ipa": "ˈbəsəvə",
+        "sources": [
+          "rule",
+          "pronunciations.run1",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Baa-suh-vuh",
+        "iast": "bāsava",
+        "ipa": "ˈbɑːsəvə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Allama": {
+    "status": "generated",
+    "respelling": "Uh-luh-muh",
+    "iast": "allama",
+    "ipa": "ˈəlləmə",
+    "sources": [
+      "rule",
+      "pronunciations.run1"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Uh-luh-muh' with IPA ˈəlləmə aligns with Sanskrit's use of short vowels and schwa sounds in this context, supported by rule-based and pronunciation-source evidence.",
+    "original": "Ul-luh-muh",
+    "all_candidates": [
+      {
+        "respelling": "Uh-luh-muh",
+        "iast": "allama",
+        "ipa": "ˈəlləmə",
+        "sources": [
+          "rule",
+          "pronunciations.run1"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Ul-luh-muh",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Aa-laa-maa",
+        "iast": "āllāmā",
+        "ipa": "ɑːlˈlɑːmɑː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Pati": {
+    "status": "generated",
+    "respelling": "Puh-ti",
+    "iast": "pati",
+    "ipa": "ˈpətɪ",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 2 (Puh-ti /ˈpətɪ) aligns with traditional Sanskrit pronunciation rules, where 'pati' (पति) has short vowels, supported by authoritative sources like Monier-Williams and rule-based systems.",
+    "all_candidates": [
+      {
+        "respelling": "Paa-ti",
+        "iast": "pāti",
+        "ipa": "ˈpɑːtɪ",
+        "sources": [
+          "mw",
+          "pronunciations.run1",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Paa-tee",
+        "iast": "pāṭī",
+        "ipa": "ˈpɑːtiː",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-ti",
+        "iast": "pati",
+        "ipa": "ˈpətɪ",
+        "sources": [
+          "mw",
+          "rule",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-tee",
+        "iast": "paṭī",
+        "ipa": "ˈpətiː",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Puh-ti",
+        "iast": "paṭi",
+        "ipa": "ˈpətɪ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Pashu": {
+    "status": "generated",
+    "respelling": "Puh-shoo",
+    "iast": "paśu",
+    "ipa": "ˈpəʃʊ",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "confidence": "high"
+  },
+  "Pasha": {
+    "status": "generated",
+    "respelling": "Puh-shuh",
+    "iast": "paśa",
+    "ipa": "ˈpəʃə",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "confidence": "high",
+    "original": "Paa-shuh"
+  },
+  "Charya": {
+    "status": "generated",
+    "respelling": "Chur-yuh",
+    "iast": "carya",
+    "ipa": "ˈtʃəɹjə",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA ˈtʃəɹjə with short vowels aligns with traditional Vedic Sanskrit pronunciation rules and multiple credible sources, whereas candidate 1's long vowels (ˈtʃɑːɹjɑː) and limited source support (llm) make it less accurate for Hindu/Vedic tradition.",
+    "original": "Chur-yaa",
+    "all_candidates": [
+      {
+        "respelling": "Chur-yuh",
+        "iast": "carya",
+        "ipa": "ˈtʃəɹjə",
+        "sources": [
+          "rule",
+          "pronunciations.run1",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Chaar-yaa",
+        "iast": "cāryā",
+        "ipa": "ˈtʃɑːɹjɑː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }

@@ -424,6 +424,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "allama": {
+    "iast": "allama",
+    "respelling": "Uh-luh-muh",
+    "sources": [
+      "rule",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "ambika": {
     "iast": "ambikā",
     "respelling": "Um-bi-kaa",
@@ -1076,6 +1086,17 @@
       "llm"
     ],
     "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "basava": {
+    "iast": "basava",
+    "respelling": "Buh-suh-vuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
   "batuk": {
@@ -1834,6 +1855,17 @@
   "chandrashekhara": {
     "iast": "candraśekhara",
     "respelling": "Chund-ruh-shay-kuh-ruh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "charya": {
+    "iast": "carya",
+    "respelling": "Chur-yuh",
     "sources": [
       "rule",
       "pronunciations.run1",
@@ -5672,6 +5704,30 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "pasha": {
+    "iast": "paśa",
+    "respelling": "Puh-shuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "pashu": {
+    "iast": "paśu",
+    "respelling": "Puh-shoo",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "pashupata": {
     "iast": "paśupata",
     "respelling": "Puh-shoo-puh-tuh",
@@ -5713,6 +5769,17 @@
       "mw",
       "pronunciations.run1",
       "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "pati": {
+    "iast": "pati",
+    "respelling": "Puh-ti",
+    "sources": [
+      "mw",
+      "rule",
+      "llm"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
