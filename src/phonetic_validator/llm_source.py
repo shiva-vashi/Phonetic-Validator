@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 from phonetic_validator.config import SourceConfig
-from phonetic_validator.ollama_client import connect, load_cache, save_cache
+from phonetic_validator.ollama_client import Ollama, connect, load_cache, save_cache
 
 log = logging.getLogger(__name__)
 
@@ -26,31 +26,39 @@ Respond with ONLY a JSON object: {"iast": "<spelling>", "reason": "<one short se
 IAST_ONLY = re.compile(r"^[a-zāīūṛṝḷḹṃṁḥśṣṭḍṇñṅ ]+$")
 
 
-def suggest_batch(words: list[tuple[str, str]], source: SourceConfig, output_dir: Path) -> dict[str, dict]:
-    """IAST suggestions for (word, section) pairs: {word: {"iast", "reason"}}. Cached words are not re-asked."""
-    path = output_dir / CACHE_FILE
-    cache = load_cache(path)
-    todo = [(w, s) for w, s in words if w not in cache]
-    log.info("LLM source: %d cached, %d to ask", len(words) - len(todo), len(todo))
+class LlmSource:
+    def __init__(self, source: SourceConfig, output_dir: Path):
+        self.source = source
+        self.path = output_dir / CACHE_FILE
+        self.cache = load_cache(self.path)
+        self._client: Ollama | None = None
+        self._unavailable = False
 
-    if todo:
-        client = connect(source.model)
-        if client is not None:
-            for i, (word, section) in enumerate(todo, 1):
-                user = f"Word: {word}"
-                if section:
-                    user += f"\nTopic: {section.removeprefix('_section_').replace('_', ' ')}"
-                try:
-                    data = client.ask_json(SYSTEM_PROMPT, user)
-                except Exception as e:
-                    log.warning("LLM source failed for %s: %s", word, e)
-                    continue
-                iast = str((data or {}).get("iast", "")).strip().lower()
-                if not IAST_ONLY.match(iast):
-                    log.warning("LLM source: rejected answer for %s: %r", word, iast)
-                    continue
-                cache[word] = {"iast": iast, "reason": str(data.get("reason", ""))}
-                save_cache(path, cache, NOTE)
-                log.info("LLM source %d/%d: %s -> %s", i, len(todo), word, iast)
+    def suggest(self, word: str, section: str) -> dict | None:
+        """{"iast", "reason"} for the word, from the cache or a new LLM call (saved immediately)."""
+        if word in self.cache:
+            return self.cache[word]
+        client = self._connect()
+        if client is None:
+            return None
+        user = f"Word: {word}"
+        if section:
+            user += f"\nTopic: {section.removeprefix('_section_').replace('_', ' ')}"
+        try:
+            data = client.ask_json(SYSTEM_PROMPT, user)
+        except Exception as e:
+            log.warning("LLM source failed for %s: %s", word, e)
+            return None
+        iast = str((data or {}).get("iast", "")).strip().lower()
+        if not IAST_ONLY.match(iast):
+            log.warning("LLM source: rejected answer for %s: %r", word, iast)
+            return None
+        self.cache[word] = {"iast": iast, "reason": str(data.get("reason", ""))}
+        save_cache(self.path, self.cache, NOTE)
+        return self.cache[word]
 
-    return {w: cache[w] for w, _ in words if w in cache}
+    def _connect(self) -> Ollama | None:
+        if self._client is None and not self._unavailable:
+            self._client = connect(self.source.model)
+            self._unavailable = self._client is None
+        return self._client

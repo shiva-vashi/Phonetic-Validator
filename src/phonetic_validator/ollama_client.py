@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 from pathlib import Path
 
@@ -71,5 +72,7 @@ def load_cache(path: Path) -> dict[str, dict]:
 
 def save_cache(path: Path, entries: dict[str, dict], note: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    tmp = path.with_suffix(".json.tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"_note": note, **dict(sorted(entries.items()))}, f, indent=2, ensure_ascii=False)
+    os.replace(tmp, path)

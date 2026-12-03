@@ -7,7 +7,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from phonetic_validator.ollama_client import connect, load_cache, save_cache
+from phonetic_validator.ollama_client import Ollama, connect, load_cache, save_cache
 
 log = logging.getLogger(__name__)
 
@@ -31,48 +31,44 @@ def _build_user_msg(word: str, candidates: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def pick_batch(entries: list[tuple[str, list[dict]]], output_dir: Path) -> dict[str, dict]:
-    """Pick the best candidate per word: {word: {"pick", "respelling", "iast", "reason"}}.
+class LlmPicker:
+    def __init__(self, output_dir: Path):
+        self.path = output_dir / PICKS_FILE
+        self.cache = load_cache(self.path)
+        self._client: Ollama | None = None
+        self._unavailable = False
 
-    A cached pick is reused only if it still names one of the current candidates (matched by IAST).
-    """
-    path = output_dir / PICKS_FILE
-    cache = load_cache(path)
-    results: dict[str, dict] = {}
-    todo: list[tuple[str, list[dict]]] = []
+    def pick(self, word: str, candidates: list[dict]) -> dict | None:
+        """{"pick", "respelling", "iast", "reason"}, from the cache or a new LLM call (saved immediately).
 
-    for word, candidates in entries:
-        prev = cache.get(word)
-        idx = next((i for i, c in enumerate(candidates) if prev and c["iast"] == prev.get("iast")), None)
-        if idx is not None:
-            results[word] = {**prev, "pick": idx}
-        else:
-            todo.append((word, candidates))
+        A cached pick is reused only while its IAST is still one of the candidates.
+        """
+        prev = self.cache.get(word)
+        if prev:
+            idx = next((i for i, c in enumerate(candidates) if c["iast"] == prev.get("iast")), None)
+            if idx is not None:
+                return {**prev, "pick": idx}
 
-    log.info("LLM picker: %d cached, %d to ask", len(results), len(todo))
-    if not todo:
-        return results
-
-    client = connect()
-    if client is None:
-        return results
-
-    for i, (word, candidates) in enumerate(todo, 1):
+        client = self._connect()
+        if client is None:
+            return None
         try:
             data = client.ask_json(SYSTEM_PROMPT, _build_user_msg(word, candidates))
             idx = int((data or {}).get("pick", -1))
         except Exception as e:
             log.warning("LLM picker failed for %s: %s", word, e)
-            continue
+            return None
         if not 0 <= idx < len(candidates):
             log.warning("LLM picker: invalid pick for %s: %r", word, data)
-            continue
+            return None
         chosen = candidates[idx]
-        results[word] = cache[word] = {
-            "pick": idx, "respelling": chosen["respelling"], "iast": chosen["iast"],
-            "reason": str(data.get("reason", "")),
-        }
-        save_cache(path, cache, NOTE)
-        log.info("LLM picker %d/%d: %s -> %s", i, len(todo), word, chosen["respelling"])
+        self.cache[word] = {"pick": idx, "respelling": chosen["respelling"], "iast": chosen["iast"],
+                            "reason": str(data.get("reason", ""))}
+        save_cache(self.path, self.cache, NOTE)
+        return self.cache[word]
 
-    return results
+    def _connect(self) -> Ollama | None:
+        if self._client is None and not self._unavailable:
+            self._client = connect()
+            self._unavailable = self._client is None
+        return self._client
