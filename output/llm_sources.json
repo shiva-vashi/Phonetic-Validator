@@ -448,6 +448,10 @@
     "iast": "bhāvānī",
     "reason": "Bhāvānī is the standard IAST spelling for the goddess in sahasranama texts, with long ā and ī diacritics."
   },
+  "Bhikshatana": {
+    "iast": "bhikṣātana",
+    "reason": "It is the correct Sanskrit term for a specific form of Shiva, with proper diacritics for the long 'a' and 'ṣ' sound."
+  },
   "Bhima": {
     "iast": "bhīma",
     "reason": "Bhīma is the standard Sanskrit spelling of the name in texts like the Bhagavad Gita."
@@ -876,6 +880,10 @@
     "iast": "gaurī",
     "reason": "It is the correct IAST spelling of the Sanskrit name Gauri, a form of Parvati."
   },
+  "Gaurishankara": {
+    "iast": "gaurīśaṅkara",
+    "reason": "Correct IAST includes long vowels and nasal consonant for Shiva's form combining Gauri and Shankara."
+  },
   "Gautama": {
     "iast": "gautama",
     "reason": "It is the standard IAST spelling for the sage Gautama, commonly associated with the Buddha."
@@ -959,6 +967,10 @@
   "Hari": {
     "iast": "hāri",
     "reason": "The long 'ā' vowel is indicated by the macron in IAST for the Sanskrit epithet of Vishnu."
+  },
+  "Harihara": {
+    "iast": "harihara",
+    "reason": "Harihara combines Hari (Vishnu) and Hara (Shiva), with standard IAST spelling for both components."
   },
   "Hasta": {
     "iast": "hasta",
@@ -1196,6 +1208,10 @@
     "iast": "kāpālabhāti",
     "reason": "Kāpālabhāti is the standard IAST spelling for this pranayama technique, with long vowels and correct diacritics."
   },
+  "Kapalika": {
+    "iast": "kapālika",
+    "reason": "The term 'Kapālika' is derived from 'kapala' (skull) with the suffix '-ika', requiring a long 'ā' due to sandhi rules."
+  },
   "Kapardi": {
     "iast": "kapārḍi",
     "reason": "Kapārḍi is the correct IAST spelling with diacritics for the Sanskrit term used as an epithet of Shiva."
@@ -1404,6 +1420,10 @@
     "iast": "lakṣyārtha",
     "reason": "Standard IAST transliteration with correct diacritics for the Sanskrit term 'लक्ष्यार्थ' (lakṣyārtha), combining 'लक्ष्य' (lakṣya, aim) and 'अर्थ' (artha, meaning)."
   },
+  "Lakulisha": {
+    "iast": "lakulīśa",
+    "reason": "The correct IAST spelling includes the long 'ī' and 'ṣa' diacritics for the Sanskrit name of the Shaiva scholar."
+  },
   "Lalita": {
     "iast": "lalitā",
     "reason": "The name 'Lalita' in Sanskrit is correctly spelled with a long 'a' (ā) at the end, hence 'Lalitā'."
@@ -1423,6 +1443,10 @@
   "Lingashtakam": {
     "iast": "liṅgāṣṭakam",
     "reason": "Correct diacritics for long vowels (ā) and the ṣ sound in 'aṣṭakam' are applied."
+  },
+  "Lingodbhava": {
+    "iast": "liṅgodbhava",
+    "reason": "Correct IAST spelling with diacritics for 'liṅga' and 'udbhava'."
   },
   "Loka": {
     "iast": "loka",
@@ -1931,6 +1955,10 @@
   "Parvati": {
     "iast": "pārvatī",
     "reason": "Standard Sanskrit orthography with long vowels and diacritics for the goddess Parvati."
+  },
+  "Pashupata": {
+    "iast": "pāśupata",
+    "reason": "Pāśupata is the correct Sanskrit term for the Shaiva sect, with the long ā in pāśu and short a in pata."
   },
   "Pashupati": {
     "iast": "paśupati",
@@ -2820,6 +2848,10 @@
     "iast": "trimūrti",
     "reason": "Trimūrti is the standard Sanskrit term for the three aspects of the divine (Brahma, Vishnu, Shiva), used in Hinduism and tantra."
   },
+  "Trinetra": {
+    "iast": "trinetra",
+    "reason": "Trinetra (त्रिनेत्र) is a Sanskrit term meaning 'three-eyed,' referring to a form of Shiva with three eyes, and follows standard IAST romanization without additional diacritics."
+  },
   "Tripurasundari": {
     "iast": "tripurāsundarī",
     "reason": "The correct IAST spelling includes long vowels (ā, ī) and proper diacritics for the Sanskrit name of the goddess."
@@ -3132,6 +3164,10 @@
     "iast": "vīrāsana",
     "reason": "The term 'Virasana' in yoga refers to the Hero Pose, correctly spelled with long vowels 'ī' and 'ā' in IAST."
   },
+  "Virashaiva": {
+    "iast": "vīraśaiva",
+    "reason": "The term 'Vira' has a long 'i' (ī) and 'Shaiva' is correctly spelled with the ś symbol in IAST."
+  },
   "Virat": {
     "iast": "virāt",
     "reason": "Virāt is the correct Sanskrit term for the cosmic being, with the long 'ā' indicated by the macron."
@@ -3140,6 +3176,10 @@
     "iast": "vīrata",
     "reason": "The long 'i' is correctly denoted by 'ī' in IAST, and 'rata' follows standard Sanskrit consonant-vowel combination rules."
   },
+  "Virupaksha": {
+    "iast": "vi rū pakṣa",
+    "reason": "Standard transliteration of the name of Shiva, with correct diacritics for long vowels and aspirated consonants."
+  },
   "Visarga": {
     "iast": "viśarga",
     "reason": "The correct IAST spelling of 'visarga' includes the diacritic ṣ and ā, as it refers to the visarga sign in Sanskrit phonology."
@@ -3147,6 +3187,10 @@
   "Vishakha": {
     "iast": "viśākhā",
     "reason": "Standard IAST transliteration of the nakshatra name with proper diacritics for ś and long vowels."
+  },
+  "Vishalaksha": {
+    "iast": "viśalākṣa",
+    "reason": "Correct diacritics for long 'a' and 'kṣa' conjunct in Sanskrit."
   },
   "Vishesha": {
     "iast": "viśeṣa",

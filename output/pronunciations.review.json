@@ -838,5 +838,45 @@
     "candidates": [
       "Sur-vaysh-vuh-ruh (rule,llm)"
     ]
+  },
+  "Lingodbhava": {
+    "reason": "single_guess",
+    "generated": "Lin-god-buh-vuh",
+    "original": "Ling-gohd-buh-vuh",
+    "iast": "liṅgodbhava",
+    "confidence": "medium",
+    "candidates": [
+      "Lin-god-buh-vuh (rule,llm)"
+    ]
+  },
+  "Somaskanda": {
+    "reason": "single_guess",
+    "generated": "So-mus-kun-duh",
+    "original": "Soh-maas-kun-duh",
+    "iast": "somaskanda",
+    "confidence": "low",
+    "candidates": [
+      "So-mus-kun-duh (rule)"
+    ]
+  },
+  "Vyomakesha": {
+    "reason": "single_guess",
+    "generated": "Vyo-muh-kay-shuh",
+    "original": "Vyoh-muh-kay-shuh",
+    "iast": "vyomakeśa",
+    "confidence": "low",
+    "candidates": [
+      "Vyo-muh-kay-shuh (rule)"
+    ]
+  },
+  "Umamaheshwara": {
+    "reason": "single_guess",
+    "generated": "Oo-muh-muh-haysh-vuh-ruh",
+    "original": "Oo-maa-muh-haysh-vuh-ruh",
+    "iast": "umamaheśvara",
+    "confidence": "low",
+    "candidates": [
+      "Oo-muh-muh-haysh-vuh-ruh (rule)"
+    ]
   }
 }
