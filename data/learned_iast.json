@@ -1305,6 +1305,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "bhikshatana": {
+    "iast": "bhikṣatana",
+    "respelling": "Bi-kshuh-tuh-nuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "bhima": {
     "iast": "bhīmā",
     "respelling": "Bee-maa",
@@ -2526,6 +2537,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "gaurishankara": {
+    "iast": "gauriśaṅkara",
+    "respelling": "Gow-ri-shun-kuh-ruh",
+    "sources": [
+      "rule",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "gautama": {
     "iast": "gautama",
     "respelling": "Gow-tuh-muh",
@@ -2765,6 +2786,18 @@
     "respelling": "Haa-ree",
     "sources": [
       "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "harihara": {
+    "iast": "harihara",
+    "respelling": "Huh-ri-huh-ruh",
+    "sources": [
+      "mw",
+      "rule",
+      "pronunciations.run1",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -3301,6 +3334,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kalantaka": {
+    "iast": "kālāntaka",
+    "respelling": "Kaa-laan-tuh-kuh",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "kalaratri": {
     "iast": "kālarātrī",
     "respelling": "Kaa-luh-raa-tree",
@@ -3418,6 +3462,18 @@
     "sources": [
       "mw",
       "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "kapalika": {
+    "iast": "kāpālika",
+    "respelling": "Kaa-paa-li-kuh",
+    "sources": [
+      "mw",
+      "apte",
+      "pronunciations.run1",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -4075,6 +4131,26 @@
     "respelling": "Lin-gush-tuh-kaam",
     "sources": [
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "lingayat": {
+    "iast": "liṅgayat",
+    "respelling": "Lin-guh-yut",
+    "sources": [
+      "rule",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "lingodbhava": {
+    "iast": "liṅgodbhava",
+    "respelling": "Lin-god-buh-vuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -5594,6 +5670,18 @@
       "llm"
     ],
     "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "pashupata": {
+    "iast": "paśupata",
+    "respelling": "Puh-shoo-puh-tuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pashupati": {
@@ -7445,6 +7533,18 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "smarahara": {
+    "iast": "smarahara",
+    "respelling": "Smuh-ruh-huh-ruh",
+    "sources": [
+      "mw",
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "smriti": {
     "iast": "smriti",
     "respelling": "Smri-ti",
@@ -7481,6 +7581,17 @@
     "respelling": "So-muh-naa-tuh",
     "sources": [
       "mw",
+      "pronunciations.run1",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "somaskanda": {
+    "iast": "somaskanda",
+    "respelling": "So-mus-kun-duh",
+    "sources": [
+      "rule",
       "pronunciations.run1",
       "llm"
     ],
@@ -8195,6 +8306,28 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "trinetra": {
+    "iast": "trinetrā",
+    "respelling": "Tri-nay-traa",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "tripurantaka": {
+    "iast": "tripurāntaka",
+    "respelling": "Tri-poo-raan-tuh-kuh",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "tripurasundari": {
     "iast": "tripurasundarī",
     "respelling": "Tri-poo-ruh-soon-duh-ree",
@@ -8373,6 +8506,17 @@
     "sources": [
       "mw",
       "apte",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "umamaheshwara": {
+    "iast": "umamaheśvara",
+    "respelling": "Oo-muh-muh-haysh-vuh-ruh",
+    "sources": [
+      "rule",
       "pronunciations.run1",
       "input"
     ],
@@ -9109,6 +9253,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "virashaiva": {
+    "iast": "vīraśaiva",
+    "respelling": "Vee-ruh-shy-vuh",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "virat": {
     "iast": "virāṭ",
     "respelling": "Vi-raat",
@@ -9132,6 +9285,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "virupaksha": {
+    "iast": "virupakṣa",
+    "respelling": "Vi-roo-puh-kshuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "visarga": {
     "iast": "viśarga",
     "respelling": "Vi-shur-guh",
@@ -9144,6 +9308,17 @@
   "vishakha": {
     "iast": "viśakha",
     "respelling": "Vi-shuh-kuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vishalaksha": {
+    "iast": "viśalakṣa",
+    "respelling": "Vi-shuh-luh-kshuh",
     "sources": [
       "rule",
       "pronunciations.run1",
@@ -9387,6 +9562,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "vyomakesha": {
+    "iast": "vyomakeśa",
+    "respelling": "Vyo-muh-kay-shuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "yaga": {
     "iast": "yāga",
     "respelling": "Yaa-guh",
@@ -9453,6 +9638,17 @@
       "pronunciations.run1",
       "input",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "yamantaka": {
+    "iast": "yamāntaka",
+    "respelling": "Yuh-maan-tuh-kuh",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
