@@ -25,6 +25,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--stats", action="store_true", help="Show source and confidence breakdown")
     parser.add_argument("--no-llm", action="store_true",
                         help="Skip both LLM steps (LLM source and LLM picker) for this run")
+    parser.add_argument("--learn", action="store_true",
+                        help="Add high-confidence words from output/pronunciations.meta.json to "
+                             "data/learned_iast.json (no LLM calls), then exit")
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(levelname)s: %(message)s")
@@ -32,6 +35,13 @@ def main(argv: list[str] | None = None) -> None:
     if args.build_dicts:
         from phonetic_validator.dictionary import build_all
         build_all()
+        return
+
+    if args.learn:
+        from phonetic_validator.pipeline import learn_from_output
+        from phonetic_validator.resolver import learned_path
+        added = learn_from_output(args.output_dir)
+        print(f"Added {added} words to {learned_path()}")
         return
 
     if args.word:

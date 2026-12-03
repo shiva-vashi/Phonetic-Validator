@@ -42,6 +42,15 @@ Custom output directory:
 python main.py pronunciations.json -o my_output/
 ```
 
+## Fill the Learned List Without Re-running
+
+Add every high-confidence word in `output/pronunciations.meta.json` to `data/learned_iast.json`
+(no LLM calls; safe to run while a pipeline run is still going, and again after it finishes):
+
+```
+python main.py --learn
+```
+
 ## Stats
 
 ```

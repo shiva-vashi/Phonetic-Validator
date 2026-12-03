@@ -124,6 +124,28 @@ LEARNED_NOTE = ("Words earlier runs settled at high confidence; read back as the
                 "Not hand-checked: delete or fix any entry; move verified ones to known_iast.json.")
 
 
+def learn_from_output(output_dir: Path | None = None) -> int:
+    """Add the high-confidence words in an existing pronunciations.meta.json to the learned list.
+    No LLM calls; for runs that finished (or are still going) without learning."""
+    cfg = get_config()
+    meta_path = (output_dir or cfg.output_path) / "pronunciations.meta.json"
+    with open(meta_path, encoding="utf-8") as f:
+        meta: dict = json.load(f)
+    learned = load_cache(learned_path())
+    added = 0
+    for word, m in meta.items():
+        conf = m.get("confidence")
+        if (m.get("status") == "generated" and m.get("iast") and conf in CONFIDENCE_RANK
+                and CONFIDENCE_RANK[conf] >= CONFIDENCE_RANK[cfg.learning.min_confidence]):
+            if word.lower() not in learned:
+                added += 1
+            learned[word.lower()] = {"iast": m["iast"], "respelling": m.get("respelling", ""),
+                                     "sources": m.get("sources", []), "picked_by": m.get("picked_by", ""),
+                                     "learned_on": date.today().isoformat()}
+    save_cache(learned_path(), learned, LEARNED_NOTE)
+    return added
+
+
 def _should_learn(e: Entry, min_confidence: str) -> bool:
     return (e.status == "generated" and e.chosen is not None
             and CONFIDENCE_RANK[e.confidence] >= CONFIDENCE_RANK[min_confidence])
