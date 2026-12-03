@@ -185,6 +185,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "adhishvari": {
+    "iast": "adhiśvari",
+    "respelling": "Uh-dish-vuh-ri",
+    "sources": [
+      "rule"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "adhiyajna": {
     "iast": "adhiyajña",
     "respelling": "Uh-di-yuh-gyuh",
@@ -848,6 +857,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "annapurneshvari": {
+    "iast": "annapūrṇāeśvarī",
+    "respelling": "Uh-nuh-poor-naa-aysh-vuh-ree",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "antahkarana": {
     "iast": "antaḥkaraṇa",
     "respelling": "Un-tuh-kuh-ruh-nuh",
@@ -1376,6 +1394,18 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "avalambana": {
+    "iast": "avalambana",
+    "respelling": "Uh-vuh-lum-buh-nuh",
+    "sources": [
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "avarana": {
     "iast": "āvaraṇa",
     "respelling": "Aa-vuh-ruh-nuh",
@@ -1813,6 +1843,16 @@
       "rule",
       "input",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "bhiksha": {
+    "iast": "bhikṣa",
+    "respelling": "Bi-kshuh",
+    "sources": [
+      "rule",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"

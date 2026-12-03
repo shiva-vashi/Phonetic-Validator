@@ -84,6 +84,12 @@
     "iast": "adhiśthana",
     "reason": "Candidate 0's respelling 'Uh-dish-tuh-nuh' with short 'a' in the third syllable aligns better with traditional Sanskrit pronunciation rules for 'sthana' (dental stop + short 'a'), whereas candidate 1's long 'a' and retroflex 'ṭh' may reflect non-traditional or modern variations."
   },
+  "Adhishvari": {
+    "pick": 0,
+    "respelling": "Uh-dish-vuh-ri",
+    "iast": "adhiśvari",
+    "reason": "Candidate 0's respelling 'Uh-dish-vuh-ri' aligns with the IAST and IPA (əˈdɪʃvəɹɪ) which reflects traditional Sanskrit pronunciation rules for 'adhiśvari', whereas other candidates either lack proper transliteration or use less accurate vowel lengths."
+  },
   "Adhvara": {
     "pick": 1,
     "respelling": "Ud-vuh-ruh",
@@ -383,6 +389,12 @@
     "respelling": "Uh-nuh-poor-naa",
     "iast": "annapūrṇā",
     "reason": "Candidate 0 correctly uses the feminine Sanskrit ending -ā (long 'a') with IAST annapūrṇā and IPA ənnəˈpuːɹnɑː, aligning with authoritative sources (mw, llm) and proper grammatical form for the goddess Annapurnā."
+  },
+  "Annapurneshvari": {
+    "pick": 2,
+    "respelling": "Uh-nuh-poor-naa-aysh-vuh-ree",
+    "iast": "annapūrṇāeśvarī",
+    "reason": "Candidate 2's IPA and IAST align with standard Sanskrit pronunciation rules for 'Annapurneshvari,' including accurate long vowels and consonant clusters, despite the respelling's slightly fragmented structure."
   },
   "Antahkarana": {
     "pick": 0,
@@ -863,6 +875,12 @@
     "respelling": "Bay-duh",
     "iast": "bheda",
     "reason": "Candidate 0 has more supporting sources (mw, rule) compared to candidate 1 (mw), suggesting stronger evidence for the respelling 'Bay-duh' aligning with traditional pronunciation."
+  },
+  "Bhiksha": {
+    "pick": 0,
+    "respelling": "Bi-kshuh",
+    "iast": "bhikṣa",
+    "reason": "The traditional Sanskrit pronunciation of 'Bhiksha' uses a short 'a' (as in IAST 'bhikṣa' and IPA ˈbɪkʃə), whereas the long 'ā' (IPA ˈbɪkʃɑː) is less common in this context according to traditional sources."
   },
   "Bhikshatana": {
     "pick": 0,

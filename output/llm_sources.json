@@ -296,6 +296,10 @@
     "iast": "annapūrṇā",
     "reason": "The name combines 'anna' (food) and 'pūrṇā' (full), with long vowels and proper diacritics as per Sanskrit orthography."
   },
+  "Annapurneshvari": {
+    "iast": "annapūrṇāeśvarī",
+    "reason": "Combines Annapurna (अन्नपूर्णा) with ēśvarī (ईश्वरी), using correct IAST diacritics for long vowels and ś sound."
+  },
   "Antahkarana": {
     "iast": "antaḥkaraṇa",
     "reason": "The term 'Antahkarana' refers to the internal organ in Vedanta philosophy, composed of 'antaḥ' (internal) and 'karaṇa' (organ), with proper diacritics for visarga (ḥ) and nasal (ṇ)."
@@ -480,6 +484,10 @@
     "iast": "āvāccheda",
     "reason": "The correct IAST spelling includes long vowels and proper consonant representation."
   },
+  "Avalambana": {
+    "iast": "avalambana",
+    "reason": "The term 'Avalambana' is already correctly transliterated in IAST with standard diacritics for Sanskrit."
+  },
   "Avarana": {
     "iast": "āvaraṇa",
     "reason": "Correct IAST spelling with long ā and nasal ṣa"
@@ -631,6 +639,10 @@
   "Bheda": {
     "iast": "bheda",
     "reason": "Standard transliteration of 'bheda' (भेद) in Sanskrit without context-specific diacritics."
+  },
+  "Bhiksha": {
+    "iast": "bhikṣā",
+    "reason": "The correct IAST spelling includes the diacritics for the Sanskrit term 'bhikṣā' (alms/food), with ḍa (ṣa) and long 'ā'."
   },
   "Bhikshatana": {
     "iast": "bhikṣātana",
@@ -1407,6 +1419,10 @@
   "Hema": {
     "iast": "hema",
     "reason": "The word 'Hema' is already correctly transliterated in IAST without additional diacritics."
+  },
+  "Hemambara": {
+    "iast": "hemāmbara",
+    "reason": "The long 'a' after 'Hema' is indicated by ā, and the rest follow standard consonant rules."
   },
   "Heramba": {
     "iast": "heramba",

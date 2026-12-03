@@ -47664,5 +47664,137 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Adhishvari": {
+    "status": "generated",
+    "respelling": "Uh-dish-vuh-ri",
+    "iast": "adhiśvari",
+    "ipa": "əˈdɪʃvəɹɪ",
+    "sources": [
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Uh-dish-vuh-ri' aligns with the IAST and IPA (əˈdɪʃvəɹɪ) which reflects traditional Sanskrit pronunciation rules for 'adhiśvari', whereas other candidates either lack proper transliteration or use less accurate vowel lengths.",
+    "original": "Uh-dee-shvuh-ree",
+    "all_candidates": [
+      {
+        "respelling": "Uh-dish-vuh-ri",
+        "iast": "adhiśvari",
+        "ipa": "əˈdɪʃvəɹɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Uh-dee-shvuh-ree",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Aa-dish-vaa-ree",
+        "iast": "ādhiśvārī",
+        "ipa": "ɑːdɪʃˈvɑːɹiː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Bhiksha": {
+    "status": "generated",
+    "respelling": "Bi-kshuh",
+    "iast": "bhikṣa",
+    "ipa": "ˈbɪkʃə",
+    "sources": [
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "The traditional Sanskrit pronunciation of 'Bhiksha' uses a short 'a' (as in IAST 'bhikṣa' and IPA ˈbɪkʃə), whereas the long 'ā' (IPA ˈbɪkʃɑː) is less common in this context according to traditional sources.",
+    "original": "Bik-shaa",
+    "all_candidates": [
+      {
+        "respelling": "Bi-kshuh",
+        "iast": "bhikṣa",
+        "ipa": "ˈbɪkʃə",
+        "sources": [
+          "rule",
+          "input"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Bi-kshaa",
+        "iast": "bhikṣā",
+        "ipa": "ˈbɪkʃɑː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Avalambana": {
+    "status": "generated",
+    "respelling": "Uh-vuh-lum-buh-nuh",
+    "iast": "avalambana",
+    "ipa": "əvəˈləmbənə",
+    "sources": [
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "confidence": "high"
+  },
+  "Annapurneshvari": {
+    "status": "generated",
+    "respelling": "Uh-nuh-poor-naa-aysh-vuh-ree",
+    "iast": "annapūrṇāeśvarī",
+    "ipa": "ənnəpuːɹnɑːˈeːʃvəɹiː",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 2's IPA and IAST align with standard Sanskrit pronunciation rules for 'Annapurneshvari,' including accurate long vowels and consonant clusters, despite the respelling's slightly fragmented structure.",
+    "original": "Un-nuh-poor-naysh-vuh-ree",
+    "all_candidates": [
+      {
+        "respelling": "Uh-nuh-poor-naysh-vuh-ri",
+        "iast": "aṇṇapurneśvari",
+        "ipa": "ənnəpʊɹˈneːʃvəɹɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Un-nuh-poor-naysh-vuh-ree",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Uh-nuh-poor-naa-aysh-vuh-ree",
+        "iast": "annapūrṇāeśvarī",
+        "ipa": "ənnəpuːɹnɑːˈeːʃvəɹiː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }
