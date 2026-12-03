@@ -38030,5 +38030,118 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Jata": {
+    "status": "generated",
+    "respelling": "Jaa-tuh",
+    "iast": "jāta",
+    "ipa": "ˈdʒɑːtə",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling 'Jaa-tuh' with IPA ˈdʒɑːtə aligns with authoritative sources (mw,apte) and traditional Sanskrit pronunciation rules, where the first syllable has a long 'a' and the second a short 'a'.",
+    "original": "Juh-taa",
+    "all_candidates": [
+      {
+        "respelling": "Jaa-taa",
+        "iast": "jātā",
+        "ipa": "ˈdʒɑːtɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Jaa-tuh",
+        "iast": "jāta",
+        "ipa": "ˈdʒɑːtə",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Juh-taa",
+        "iast": "jaṭā",
+        "ipa": "ˈdʒətɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Juh-tuh",
+        "iast": "jaṭa",
+        "ipa": "ˈdʒətə",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Juh-tuh",
+        "iast": "jata",
+        "ipa": "ˈdʒətə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Juh-taa",
+        "iast": "jatā",
+        "ipa": "ˈdʒətɑː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Pinaka": {
+    "status": "generated",
+    "respelling": "Pi-naa-kuh",
+    "iast": "pināka",
+    "ipa": "pɪˈnɑːkə",
+    "sources": [
+      "mw"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0 matches the high-confidence source 'mw' with the correct long 'ā' vowel in IAST and IPA, aligning with traditional Sanskrit pronunciation rules for 'Pinaka'.",
+    "all_candidates": [
+      {
+        "respelling": "Pi-naa-kuh",
+        "iast": "pināka",
+        "ipa": "pɪˈnɑːkə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Pi-nuh-kuh",
+        "iast": "pinaka",
+        "ipa": "ˈpɪnəkə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Pi-naa-kuh",
+        "iast": "piṇāka",
+        "ipa": "pɪˈnɑːkə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }

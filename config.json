@@ -8,11 +8,18 @@
   },
   "llm_picker": {
     "enabled": true,
-    "run_on": ["low", "medium", "high"]
+    "run_on": [
+      "low",
+      "medium",
+      "high"
+    ]
   },
   "pipeline": {
     "overwrite_min_confidence": "high",
-    "review_confidences": ["low", "medium"]
+    "review_confidences": [
+      "low",
+      "medium"
+    ]
   },
   "learning": {
     "enabled": true,
@@ -20,18 +27,63 @@
     "min_confidence": "high"
   },
   "resolver": {
-    "english_stem_suffixes": ["s", "es", "ic"],
+    "english_stem_suffixes": [
+      "s",
+      "es",
+      "ic"
+    ],
     "sources": [
-      {"name": "known", "type": "known", "enabled": true, "label": "Hand-checked list (data/known_iast.json)"},
-      {"name": "learned", "type": "learned", "enabled": true, "confidence": "medium",
-       "label": "Results of earlier runs (data/learned_iast.json)"},
-      {"name": "mw", "type": "dictionary", "enabled": true, "label": "Monier-Williams",
-       "url": "https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/mw/mw.txt"},
-      {"name": "apte", "type": "dictionary", "enabled": true, "label": "Apte (Practical Sanskrit-English)",
-       "url": "https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/ap90/ap90.txt"},
-      {"name": "llm", "type": "llm", "enabled": true, "label": "Local LLM (Ollama)",
-       "run_on": ["low", "medium", "high"]},
-      {"name": "rule", "type": "rule", "enabled": true, "label": "Romanization rules (data/romanization_rules.json)"}
+      {
+        "name": "known",
+        "type": "known",
+        "enabled": true,
+        "label": "Hand-checked list (data/known_iast.json)"
+      },
+      {
+        "name": "learned",
+        "type": "learned",
+        "enabled": true,
+        "confidence": "medium",
+        "label": "Results of earlier runs (data/learned_iast.json)"
+      },
+      {
+        "name": "mw",
+        "type": "dictionary",
+        "enabled": true,
+        "label": "Monier-Williams",
+        "url": "https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/mw/mw.txt"
+      },
+      {
+        "name": "apte",
+        "type": "dictionary",
+        "enabled": true,
+        "label": "Apte (Practical Sanskrit-English)",
+        "url": "https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/ap90/ap90.txt"
+      },
+      {
+        "name": "llm",
+        "type": "llm",
+        "enabled": true,
+        "label": "Local LLM (Ollama)",
+        "run_on": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      {
+        "name": "rule",
+        "type": "rule",
+        "enabled": true,
+        "label": "Romanization rules (data/romanization_rules.json)"
+      },
+      {
+        "name": "input",
+        "type": "input",
+        "enabled": true,
+        "confidence": "medium",
+        "label": "Current value in the input pronunciations.json"
+      }
     ]
   }
 }

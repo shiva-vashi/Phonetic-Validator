@@ -1896,6 +1896,12 @@
     "iast": "japa",
     "reason": "Candidate 2 aligns with the traditional Sanskrit pronunciation of 'japa' with short vowels, supported by multiple authoritative sources and consistent with standard transliteration rules."
   },
+  "Jata": {
+    "pick": 1,
+    "respelling": "Jaa-tuh",
+    "iast": "jāta",
+    "reason": "Candidate 1's respelling 'Jaa-tuh' with IPA ˈdʒɑːtə aligns with authoritative sources (mw,apte) and traditional Sanskrit pronunciation rules, where the first syllable has a long 'a' and the second a short 'a'."
+  },
   "Jatadhara": {
     "pick": 0,
     "respelling": "Juh-taa-duh-ruh",
@@ -3407,6 +3413,12 @@
     "respelling": "Put",
     "iast": "phaṭ",
     "reason": "Candidate 2 aligns with high-confidence sources (mw, apte, llm) and the IPA ˈpət, which reflects the short 'a' sound typical in Vedic pronunciation, despite the respelling 'Put' being a close English approximation."
+  },
+  "Pinaka": {
+    "pick": 0,
+    "respelling": "Pi-naa-kuh",
+    "iast": "pināka",
+    "reason": "Candidate 0 matches the high-confidence source 'mw' with the correct long 'ā' vowel in IAST and IPA, aligning with traditional Sanskrit pronunciation rules for 'Pinaka'."
   },
   "Pingala": {
     "pick": 0,

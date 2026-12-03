@@ -26,9 +26,20 @@ Respond with ONLY a JSON object: {"pick": <0-based index>, "reason": "<one sente
 def _build_user_msg(word: str, candidates: list[dict]) -> str:
     lines = [f"Word: {word}", "Candidates:"]
     for i, c in enumerate(candidates):
+        if not c["iast"]:  # the "input" source: the channel file's current value, a respelling only
+            lines.append(f"  {i}: respelling={c['respelling']}  (current value in the channel's file; no IAST)  "
+                         f"sources={','.join(c['sources'])}  confidence={c['confidence']}")
+            continue
         lines.append(f"  {i}: respelling={c['respelling']}  IAST={c['iast']}  IPA={c['ipa']}  "
                      f"sources={','.join(c['sources'])}  confidence={c['confidence']}")
     return "\n".join(lines)
+
+
+def _same(c: dict, prev: dict) -> bool:
+    """A cached pick still matches a candidate: same IAST, or same respelling for the IAST-less input one."""
+    if c["iast"] or prev.get("iast"):
+        return c["iast"] == prev.get("iast")
+    return c["respelling"] == prev.get("respelling")
 
 
 class LlmPicker:
@@ -41,11 +52,12 @@ class LlmPicker:
     def pick(self, word: str, candidates: list[dict]) -> dict | None:
         """{"pick", "respelling", "iast", "reason"}, from the cache or a new LLM call (saved immediately).
 
-        A cached pick is reused only while its IAST is still one of the candidates.
+        A cached pick is reused only while it is still one of the candidates (by IAST, or by respelling
+        for the IAST-less input candidate).
         """
         prev = self.cache.get(word)
         if prev:
-            idx = next((i for i, c in enumerate(candidates) if c["iast"] == prev.get("iast")), None)
+            idx = next((i for i, c in enumerate(candidates) if _same(c, prev)), None)
             if idx is not None:
                 return {**prev, "pick": idx}
 

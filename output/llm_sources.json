@@ -2564,6 +2564,10 @@
     "iast": "phaṭ",
     "reason": "Phat is the correct IAST spelling of the bija mantra in Sanskrit, with the retroflex consonant ṭ."
   },
+  "Pinaka": {
+    "iast": "piṇāka",
+    "reason": "Piṇāka is a Sanskrit epithet of Lord Shiva, requiring the nasal diacritic (ṇ) and long 'ā'."
+  },
   "Pingala": {
     "iast": "pīṅgala",
     "reason": "Traditional spelling with long vowels and nasal consonant diacritics."
@@ -2967,6 +2971,10 @@
   "Samvit": {
     "iast": "samvit",
     "reason": "The correct IAST spelling of the Sanskrit term for consciousness in Kashmir Shaivism is 'samvit'."
+  },
+  "Sanatana": {
+    "iast": "saṇātana",
+    "reason": "The correct IAST spelling of 'Sanatana' includes the nasal 'ṇ' and long 'ā' diacritics as per Sanskrit phonology."
   },
   "Sanatkumara": {
     "iast": "sanatkumāra",

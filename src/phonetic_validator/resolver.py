@@ -7,6 +7,7 @@ add_candidate(). A candidate proposed by several sources records all of them; ag
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 
 from phonetic_validator import dictionary
@@ -66,10 +67,15 @@ class Candidate:
         return self.sources[0] if self.sources else ""
 
 
-def resolve_all(key: str) -> list[Candidate]:
-    """Candidates from every enabled source except "llm"."""
+def resolve_all(key: str, original: str = "") -> list[Candidate]:
+    """Candidates from every enabled source except "llm". `original` is the word's current value in the
+    input file, used by the "input" source."""
     candidates: list[Candidate] = []
     for src in get_config().resolver.enabled():
+        if src.type == "input":
+            if original:
+                add_input_candidate(candidates, original, src.name, src.confidence)
+            continue
         if src.type == "known":
             for iast in _known(key):
                 add_candidate(candidates, key, iast, src.name, "high")
@@ -125,6 +131,28 @@ def add_candidate(candidates: list[Candidate], key: str, iast: str, source: str,
             return
     candidates.append(Candidate(iast=iast, ipa=iast_to_ipa(iast), respelling=iast_to_respelling(iast),
                                 sources=[source], confidence=confidence))
+
+
+def _loose(respelling: str) -> str:
+    """A respelling reduced to its sound for comparing: no case or hyphens, schwa and long-a spellings merged."""
+    s = re.sub(r"[^a-z]", "", respelling.lower())
+    s = re.sub(r"uh|aa|a|u", "a", s)
+    return s
+
+
+def add_input_candidate(candidates: list[Candidate], value: str, source: str, confidence: str) -> None:
+    """The input file's current respelling as a candidate. If another candidate sounds the same, the input
+    joins it as an agreeing source instead. The candidate has no IAST: a respelling can't be turned back."""
+    value = value.strip()
+    if not value:
+        return
+    for c in candidates:
+        if c.respelling and _loose(c.respelling) == _loose(value):
+            if source not in c.sources:
+                c.sources.append(source)
+            c.confidence = _agreed_confidence(c, confidence)
+            return
+    candidates.append(Candidate(iast="", ipa="", respelling=value, sources=[source], confidence=confidence))
 
 
 def _agreed_confidence(c: Candidate, new: str) -> str:

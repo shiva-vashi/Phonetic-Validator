@@ -147,7 +147,7 @@ def learn_from_output(output_dir: Path | None = None) -> int:
 
 
 def _should_learn(e: Entry, min_confidence: str) -> bool:
-    return (e.status == "generated" and e.chosen is not None
+    return (e.status == "generated" and e.chosen is not None and bool(e.chosen.iast)  # input pick: no IAST
             and CONFIDENCE_RANK[e.confidence] >= CONFIDENCE_RANK[min_confidence])
 
 
@@ -164,7 +164,7 @@ def _process(e: Entry, manual: dict[str, str], confirmed: frozenset[str], llm_so
 
     # 4. Sources.
     e.status = "generated"
-    e.candidates = resolve_all(e.word)
+    e.candidates = resolve_all(e.word, e.original)
 
     # 5. LLM source.
     if llm_source and settled_confidence(e.candidates) in llm_src_cfg.run_on:

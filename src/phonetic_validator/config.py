@@ -44,7 +44,7 @@ class LearningConfig:
 @dataclass(frozen=True)
 class SourceConfig:
     name: str
-    type: str                  # "known", "learned", "dictionary", "llm", "rule"
+    type: str                  # "known", "learned", "dictionary", "llm", "rule", "input"
     enabled: bool = True
     label: str = ""
     confidence: str = "medium"  # learned: confidence its answers count as
