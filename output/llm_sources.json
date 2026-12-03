@@ -1,0 +1,15 @@
+{
+  "_note": "LLM answers for the 'llm' source. Delete a word to ask again next run.",
+  "Kartikeya": {
+    "iast": "kārtikeya",
+    "reason": "Standard Sanskrit spelling with long vowels indicated by diacritics."
+  },
+  "Mahadev": {
+    "iast": "mahādeva",
+    "reason": "The correct Sanskrit term is 'Mahādeva', which includes the long 'ā' and the 'a' in 'deva'."
+  },
+  "Narada": {
+    "iast": "nārada",
+    "reason": "The correct IAST spelling of the Sanskrit name Narada includes a macron over the first 'a' (ā) as per traditional transliteration rules."
+  }
+}
