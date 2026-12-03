@@ -6296,6 +6296,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "maheshi": {
+    "iast": "maheśī",
+    "respelling": "Muh-hay-shee",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "maheshvarya": {
     "iast": "māheśvārya",
     "respelling": "Maa-haysh-vaar-yuh",
@@ -12540,6 +12549,18 @@
       "mw",
       "apte",
       "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "varanasi": {
+    "iast": "vārāṇasī",
+    "respelling": "Vaa-raa-nuh-see",
+    "sources": [
+      "mw",
+      "apte",
+      "input",
+      "llm"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"

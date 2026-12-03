@@ -2204,6 +2204,10 @@
     "iast": "mahāīśa",
     "reason": "Mahesha is a romanization of 'mahāīśa,' a name of Shiva with long vowels 'ā' and 'ī'."
   },
+  "Maheshi": {
+    "iast": "maheśī",
+    "reason": "The correct IAST spelling of 'Maheshi' includes the diacritic 'ē' for the long 'e' sound."
+  },
   "Maheshvarya": {
     "iast": "māheśvārya",
     "reason": "The term 'Maheshvarya' is correctly spelled with the long 'ā' and 'ṛ' diacritics in Sanskrit, reflecting its association with Shiva in the trika doctrine."
@@ -4379,6 +4383,10 @@
   "Varaha": {
     "iast": "varāha",
     "reason": "Varāha is the correct IAST spelling for the boar avatar of Viṣṇu in Sanskrit."
+  },
+  "Varanasi": {
+    "iast": "vārāṇasī",
+    "reason": "It is the standard IAST spelling of the Sanskrit name for the city, with correct long vowels and diacritics."
   },
   "Vardhana": {
     "iast": "vardhana",

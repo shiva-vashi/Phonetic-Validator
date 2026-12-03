@@ -2976,6 +2976,12 @@
     "iast": "maheśa",
     "reason": "Candidate 0's respelling 'Muh-hay-shuh' aligns more closely with the IPA məˈheːʃə for 'maheśa', which reflects the traditional Vedic pronunciation of 'Mahesha' with a long 'e' sound, whereas candidate 1's 'Muh-haa-ee-shuh' introduces unnecessary vowel elongations not present in the original word."
   },
+  "Maheshi": {
+    "pick": 2,
+    "respelling": "Muh-hay-shee",
+    "iast": "maheśī",
+    "reason": "Candidate 2's respelling 'Muh-hay-shee' aligns with the IPA /məˈheːʃiː/ which reflects a long 'i' vowel (ī) in Sanskrit, consistent with the IAST transliteration 'maheśī' and more accurate for Vedic pronunciation than the short 'i' in candidate 0."
+  },
   "Maheshvarya": {
     "pick": 1,
     "respelling": "Maa-haysh-vaar-yuh",
@@ -5849,6 +5855,12 @@
     "respelling": "Vaa-raa-huh",
     "iast": "vārāha",
     "reason": "Candidate 0's IAST (vārāha) and IPA (vɑːˈɹɑːhə) align with authoritative sources (mw, apte) and traditional Sanskrit pronunciation rules for standalone words, preserving the long 'ā' in the first syllable."
+  },
+  "Varanasi": {
+    "pick": 0,
+    "respelling": "Vaa-raa-nuh-see",
+    "iast": "vārāṇasī",
+    "reason": "Candidate 0's respelling 'Vaa-raa-nuh-see' with IAST 'vārāṇasī' and IPA /vɑːˈɹɑːnəsiː/ aligns with traditional Sanskrit pronunciation sources (MW, Apte) and maintains the long 'a' vowels in the first two syllables, which are critical for accurate Vedic/Hindu tradition pronunciation."
   },
   "Varna": {
     "pick": 2,
