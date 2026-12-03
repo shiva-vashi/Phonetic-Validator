@@ -148,6 +148,25 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "adideva": {
+    "iast": "ādideva",
+    "respelling": "Aa-di-day-vuh",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "adikarana": {
+    "iast": "ādikāraṇa",
+    "respelling": "Aa-di-kaa-ruh-nuh",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "aditi": {
     "iast": "aditi",
     "respelling": "Uh-di-ti",
@@ -1751,6 +1770,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "danda": {
+    "iast": "daṇḍa",
+    "respelling": "Dun-duh",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "dashanami": {
     "iast": "daśanāmī",
     "respelling": "Duh-shuh-naa-mee",
@@ -3290,6 +3319,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kaya": {
+    "iast": "kāya",
+    "respelling": "Kaa-yuh",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "kena": {
     "iast": "kena",
     "respelling": "Kay-nuh",
@@ -4521,6 +4560,16 @@
       "llm"
     ],
     "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "niramaya": {
+    "iast": "nirāmaya",
+    "respelling": "Ni-raa-muh-yuh",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
   "nirguna": {
@@ -6293,6 +6342,15 @@
     "respelling": "Shvay-taa-kay-too",
     "sources": [
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "shyama": {
+    "iast": "śyama",
+    "respelling": "Shyuh-muh",
+    "sources": [
+      "rule"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"

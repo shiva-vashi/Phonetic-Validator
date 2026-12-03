@@ -32015,5 +32015,117 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Kaya": {
+    "status": "generated",
+    "respelling": "Kaa-yuh",
+    "iast": "kāya",
+    "ipa": "ˈkɑːjə",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Kaa-yuh' with IAST 'kāya' and IPA ˈkɑːjə aligns with Vedic tradition's long 'ā' vowel and short 'a' in the second syllable, supported by more sources (mw, llm) than other candidates.",
+    "all_candidates": [
+      {
+        "respelling": "Kaa-yuh",
+        "iast": "kāya",
+        "ipa": "ˈkɑːjə",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kuh-yaa",
+        "iast": "kayā",
+        "ipa": "ˈkəjɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Kuh-yuh",
+        "iast": "kaya",
+        "ipa": "ˈkəjə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Adideva": {
+    "status": "generated",
+    "respelling": "Aa-di-day-vuh",
+    "iast": "ādideva",
+    "ipa": "ɑːdɪˈdeːvə",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Aa-di-day-vuh' with IAST ādideva and IPA ɑːdɪˈdeːvə aligns with Vedic tradition's long 'ā' pronunciation, supported by authoritative sources (mw, llm) and high confidence.",
+    "all_candidates": [
+      {
+        "respelling": "Aa-di-day-vuh",
+        "iast": "ādideva",
+        "ipa": "ɑːdɪˈdeːvə",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Uh-di-day-vuh",
+        "iast": "adideva",
+        "ipa": "ədɪˈdeːvə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Niramaya": {
+    "status": "generated",
+    "respelling": "Ni-raa-muh-yuh",
+    "iast": "nirāmaya",
+    "ipa": "nɪˈɹɑːməjə",
+    "sources": [
+      "mw",
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling with long 'a' (Ni-raa-muh-yuh) aligns with IAST nirāmaya's macron notation and high-confidence sources, reflecting accurate Vedic vowel lengthening.",
+    "all_candidates": [
+      {
+        "respelling": "Ni-raa-muh-yuh",
+        "iast": "nirāmaya",
+        "ipa": "nɪˈɹɑːməjə",
+        "sources": [
+          "mw",
+          "llm"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Ni-ruh-muh-yuh",
+        "iast": "niramaya",
+        "ipa": "nɪˈɹəməjə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
   }
 }

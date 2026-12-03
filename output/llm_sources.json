@@ -68,6 +68,10 @@
     "iast": "ādhyātma",
     "reason": "The term 'Adhyatma' refers to the spiritual or inner self (Atman) in Vedanta philosophy, with correct IAST diacritics for long vowels and sandhi."
   },
+  "Adideva": {
+    "iast": "ādideva",
+    "reason": "The correct IAST spelling uses long ā for 'ādi' and short 'i' in 'deva'."
+  },
   "Adikarana": {
     "iast": "adikāraṇa",
     "reason": "The correct IAST spelling of 'Adikarana' includes the long 'a' (ā) and the nasal 'ṇa' in 'kāraṇa', which is the standard Sanskrit term for 'cause' or 'reason'."
@@ -1920,6 +1924,10 @@
     "iast": "nimitta",
     "reason": "Nimitta is the correct IAST spelling meaning 'sign' or 'symbol' in Sanskrit."
   },
+  "Niramaya": {
+    "iast": "nirāmaya",
+    "reason": "The correct IAST spelling includes the long 'ā' vowel (ā) after 'r' and proper diacritics."
+  },
   "Nirguna": {
     "iast": "nirguṇa",
     "reason": "The term 'guna' (guṇa) requires a ṣa (ṇ) diacritic, and 'nir' is correctly transliterated without additional marks."
@@ -3335,6 +3343,10 @@
   "Vikasa": {
     "iast": "vikāsa",
     "reason": "The correct IAST spelling uses ā for the long 'a' vowel."
+  },
+  "Vikrama": {
+    "iast": "vikramā",
+    "reason": "The name 'Vikrama' in Sanskrit is written with a long 'a' (ā) at the end, as per standard IAST conventions."
   },
   "Vikshepa": {
     "iast": "vikṣepa",

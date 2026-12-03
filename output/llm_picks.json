@@ -84,6 +84,12 @@
     "iast": "adhyātma",
     "reason": "Candidate 0 aligns with authoritative sources (mw, apte) and correctly reflects the long 'ā' in the first syllable, which is standard in Vedic/Hindu tradition for 'adhyātma'."
   },
+  "Adideva": {
+    "pick": 0,
+    "respelling": "Aa-di-day-vuh",
+    "iast": "ādideva",
+    "reason": "Candidate 0's respelling 'Aa-di-day-vuh' with IAST ādideva and IPA ɑːdɪˈdeːvə aligns with Vedic tradition's long 'ā' pronunciation, supported by authoritative sources (mw, llm) and high confidence."
+  },
   "Adikarana": {
     "pick": 0,
     "respelling": "Aa-di-kaa-ruh-nuh",
@@ -1866,6 +1872,12 @@
     "iast": "kāverī",
     "reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules and authoritative sources (mw, apte, llm) showing a long 'a' and 'e' vowels, whereas candidate 1's short vowels and limited source credibility (rule) make it less accurate."
   },
+  "Kaya": {
+    "pick": 0,
+    "respelling": "Kaa-yuh",
+    "iast": "kāya",
+    "reason": "Candidate 0's respelling 'Kaa-yuh' with IAST 'kāya' and IPA ˈkɑːjə aligns with Vedic tradition's long 'ā' vowel and short 'a' in the second syllable, supported by more sources (mw, llm) than other candidates."
+  },
   "Kevala": {
     "pick": 1,
     "respelling": "Kay-vuh-laa",
@@ -2525,6 +2537,12 @@
     "respelling": "Ni-may-shuh",
     "iast": "nimeśa",
     "reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules (śa as /ʃə/), even though confidence is low, while candidate 1's ṣa (IPA /ʂə/) is less likely in Vedic tradition."
+  },
+  "Niramaya": {
+    "pick": 0,
+    "respelling": "Ni-raa-muh-yuh",
+    "iast": "nirāmaya",
+    "reason": "Candidate 0's respelling with long 'a' (Ni-raa-muh-yuh) aligns with IAST nirāmaya's macron notation and high-confidence sources, reflecting accurate Vedic vowel lengthening."
   },
   "Nirguna": {
     "pick": 0,
