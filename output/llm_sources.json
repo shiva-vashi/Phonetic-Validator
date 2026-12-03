@@ -672,6 +672,10 @@
     "iast": "bṛigu",
     "reason": "The correct IAST spelling uses ṛ for the second syllable and long vowels as in classical Sanskrit."
   },
+  "Bhringa": {
+    "iast": "bhṛṅga",
+    "reason": "Bhringa is the Sanskrit name of a sage, requiring the correct diacritics for long 'r' (ṛ) and nasal 'ṅ'."
+  },
   "Bhu": {
     "iast": "bhu",
     "reason": "Bhu is the correct IAST spelling for the Sanskrit term meaning 'earth' or 'world' in the context of Dakshinamurti."
@@ -687,6 +691,14 @@
   "Bhumi": {
     "iast": "bhūmi",
     "reason": "The correct IAST spelling of 'Bhumi' with diacritics is 'bhūmi', reflecting its Devanagari form 'भूमि'."
+  },
+  "Bhupa": {
+    "iast": "bhupā",
+    "reason": "The correct IAST spelling assumes the original term has a long 'ā' diacritic based on common Sanskrit transliteration conventions."
+  },
+  "Bhupala": {
+    "iast": "bhupāla",
+    "reason": "The 'a' in 'pala' is long, indicated by the macron (ā) in IAST."
   },
   "Bhupura": {
     "iast": "bhūpura",
@@ -880,6 +892,10 @@
     "iast": "chapalā",
     "reason": "Correct IAST spelling of 'Chapala' as used in Sanskrit texts like Bhajagovindam."
   },
+  "Charana": {
+    "iast": "cārana",
+    "reason": "The correct IAST spelling of 'Charana' in the context of 'st gurvashtakam' is 'cārana', with a long 'ā' and proper consonant representation."
+  },
   "Charchita": {
     "iast": "carchikā",
     "reason": "The correct IAST spelling of the deity associated with the panchakshara mantra is 'carchikā', not 'Charchita'."
@@ -1059,6 +1075,10 @@
   "Dhanurasana": {
     "iast": "dhanuraśana",
     "reason": "Dhanu (bow) + āsana (posture) combines to Dhanuraśana in IAST with correct diacritics."
+  },
+  "Dhanya": {
+    "iast": "dhanya",
+    "reason": "It is the standard Sanskrit term for 'blessed' used in the Gurvashthakam."
   },
   "Dharana": {
     "iast": "dhārana",
@@ -1900,6 +1920,10 @@
     "iast": "kriyā",
     "reason": "In the Trika doctrine, 'kriyā' refers to the principle of action or activity, one of the three fundamental principles (kriyā, spanda, and śakti)."
   },
+  "Kshama": {
+    "iast": "kṣama",
+    "reason": "The correct IAST spelling uses ṣ for the 'sh' sound in this context."
+  },
   "Kshara": {
     "iast": "kṣāra",
     "reason": "The term 'kṣāra' refers to the perishable or destructible in Sanskrit, as found in the Bhagavad Gita's technical terminology."
@@ -2347,6 +2371,10 @@
   "Mukti": {
     "iast": "mokṣa",
     "reason": "Mukti is not the standard Sanskrit term for liberation; the correct term is mokṣa."
+  },
+  "Mukula": {
+    "iast": "mukula",
+    "reason": "The spelling follows IAST conventions with short vowels and consonants as written."
   },
   "Mula": {
     "iast": "mūla",
@@ -2972,6 +3000,10 @@
     "iast": "pulaha",
     "reason": "It is the standard IAST spelling for the sage Pulaha, one of the seven Saptarishis."
   },
+  "Pulaka": {
+    "iast": "pulakā",
+    "reason": "The correct IAST spelling of 'Pulaka' includes the long 'ā' diacritic, as found in Sanskrit texts like the Upanishads and Puranas."
+  },
   "Pulastya": {
     "iast": "pulasthya",
     "reason": "The correct IAST spelling of the sage's name includes the 'h' before 'ya' as per traditional Sanskrit orthography."
@@ -3120,6 +3152,10 @@
     "iast": "sadbuddhī",
     "reason": "Sadbuddhi is the correct term with long 'i' in 'Buddhi' (ī) and short 'a' in 'Sad'."
   },
+  "Sadguru": {
+    "iast": "saḍguru",
+    "reason": "The correct IAST spelling uses ḍ for the 'd' in 'Sad' with a bindu diacritic."
+  },
   "Sadhaka": {
     "iast": "sādhaka",
     "reason": "The term 'sādhaka' refers to a practitioner of spiritual disciplines (sādhanā) in Sanskrit, with the long 'ā' and correct consonant diacritics."
@@ -3131,6 +3167,10 @@
   "Sadyojata": {
     "iast": "sādyojāta",
     "reason": "The term 'Sadyojata' has long vowels (ā and ā) and correct diacritics as per Sanskrit orthography for Shiva's five faces."
+  },
+  "Sagara": {
+    "iast": "sāgara",
+    "reason": "Sagara is correctly spelled with a long ā and standard consonants in Sanskrit."
   },
   "Saguna": {
     "iast": "saguna",
@@ -3552,6 +3592,10 @@
     "iast": "śrāvaṇa",
     "reason": "Correct IAST spelling for the Sanskrit term meaning 'listening' or 'hearing,' which is one of the five Upasanas (worship practices) in Vedanta."
   },
+  "Shri": {
+    "iast": "śrī",
+    "reason": "Shri is the romanization of śrī, which uses the ś and long ī diacritics in Sanskrit."
+  },
   "Shrim": {
     "iast": "śrīṁ",
     "reason": "Shrim is the bija mantra for Lakshmi, requiring the long ī and nasal ṁ in IAST."
@@ -3804,6 +3848,10 @@
     "iast": "svacchandā",
     "reason": "The correct IAST spelling of the Trika text uses a long 'ā' in the ending, as per traditional Sanskrit orthography."
   },
+  "Svadesha": {
+    "iast": "svadeśa",
+    "reason": "The correct IAST spelling uses ṣ for the 'ś' sound in 'desha' (देश), and diacritics are applied as per Sanskrit phonology."
+  },
   "Svadharma": {
     "iast": "svādharma",
     "reason": "The correct IAST spelling includes the long ā diacritic in 'svā' and proper consonant arrangement as found in the Bhagavad Gita."
@@ -3855,6 +3903,10 @@
   "Taittiriya": {
     "iast": "taittirīya",
     "reason": "The original Sanskrit term uses the long 'i' (ī) and the 'ya' ending, accurately represented in IAST with diacritics."
+  },
+  "Tamala": {
+    "iast": "tāmāla",
+    "reason": "The correct IAST spelling for the Sanskrit term referring to the Tamal tree (used in Kanakadhara Shatakam) includes the long 'ā' and proper diacritics."
   },
   "Tamas": {
     "iast": "tamaḥ",
@@ -4295,6 +4347,10 @@
   "Vichitra": {
     "iast": "vichitra",
     "reason": "The word is already correctly transliterated in IAST without additional diacritics."
+  },
+  "Videsha": {
+    "iast": "videśa",
+    "reason": "Videsha is a misromanization of vidēśa (विदेश), meaning 'foreign land' in Sanskrit."
   },
   "Vidura": {
     "iast": "vidūra",

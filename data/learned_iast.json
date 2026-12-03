@@ -1985,6 +1985,26 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "bhupa": {
+    "iast": "bhūpa",
+    "respelling": "Boo-puh",
+    "sources": [
+      "mw",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "bhupala": {
+    "iast": "bhūpāla",
+    "respelling": "Boo-paa-luh",
+    "sources": [
+      "mw",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "bhupura": {
     "iast": "bhūpura",
     "respelling": "Boo-poo-ruh",
@@ -2534,6 +2554,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "charana": {
+    "iast": "carana",
+    "respelling": "Chuh-ruh-nuh",
+    "sources": [
+      "rule",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "charchita": {
     "iast": "carcita",
     "respelling": "Chur-chi-tuh",
@@ -3045,6 +3075,17 @@
       "learned",
       "mw",
       "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "dhanya": {
+    "iast": "dhanya",
+    "respelling": "Dun-yuh",
+    "sources": [
+      "mw",
+      "apte",
+      "llm"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -5479,6 +5520,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kshama": {
+    "iast": "kṣama",
+    "respelling": "Kshuh-muh",
+    "sources": [
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "kshara": {
     "iast": "kṣara",
     "respelling": "Kshuh-ruh",
@@ -6761,6 +6813,18 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "mukula": {
+    "iast": "mukula",
+    "respelling": "Moo-koo-luh",
+    "sources": [
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "mula": {
     "iast": "mūlā",
     "respelling": "Moo-laa",
@@ -7602,6 +7666,17 @@
     "respelling": "Paa-doo-kuh",
     "sources": [
       "learned",
+      "mw",
+      "apte",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "padya": {
+    "iast": "pādya",
+    "respelling": "Paad-yuh",
+    "sources": [
       "mw",
       "apte",
       "input"
@@ -8577,6 +8652,16 @@
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
+  "pulaka": {
+    "iast": "pūlāka",
+    "respelling": "Poo-laa-kuh",
+    "sources": [
+      "mw",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "pulastya": {
     "iast": "pulastya",
     "respelling": "Poo-lust-yuh",
@@ -9006,6 +9091,17 @@
     "sources": [
       "learned",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "sadguru": {
+    "iast": "sadguru",
+    "respelling": "Sud-goo-roo",
+    "sources": [
+      "mw",
+      "rule",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -10201,6 +10297,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "shri": {
+    "iast": "śrī",
+    "respelling": "Shree",
+    "sources": [
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "shrim": {
     "iast": "śrīṁ",
     "respelling": "Shreeṁ",
@@ -10916,6 +11023,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "svadesha": {
+    "iast": "svadeśa",
+    "respelling": "Svuh-day-shuh",
+    "sources": [
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "svadharma": {
     "iast": "svadharma",
     "respelling": "Svuh-dur-muh",
@@ -11064,6 +11182,16 @@
       "mw",
       "apte",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "tamala": {
+    "iast": "tāmala",
+    "respelling": "Taa-muh-luh",
+    "sources": [
+      "mw",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -12347,6 +12475,17 @@
       "input"
     ],
     "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "videsha": {
+    "iast": "videśa",
+    "respelling": "Vi-day-shuh",
+    "sources": [
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vidura": {
