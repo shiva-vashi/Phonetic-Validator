@@ -2064,6 +2064,12 @@
     "iast": "jaṭāyu",
     "reason": "Candidate 0's respelling 'Juh-taa-yoo' with IAST jaṭāyu and IPA dʒəˈtɑːjʊ aligns with traditional Sanskrit pronunciation rules for long vowels (ā) and is supported by high-confidence sources (mw, llm)."
   },
+  "Jathara": {
+    "pick": 0,
+    "respelling": "Jaa-tuh-ruh",
+    "iast": "jāṭhara",
+    "reason": "Candidate 0 aligns with authoritative sources (mw, apte) and correctly represents the long 'a' vowel (ā) in IAST and IPA, which is consistent with traditional Sanskrit pronunciation rules."
+  },
   "Jati": {
     "pick": 0,
     "respelling": "Jaa-tee",
@@ -2591,6 +2597,12 @@
     "respelling": "Koom-buh-kur-nuh",
     "iast": "kumbhakarṇa",
     "reason": "Candidate 0 has higher confidence and more authoritative sources (mw, llm) compared to candidate 1's low-confidence 'rule' source, even though their respellings and IPAs are identical."
+  },
+  "Kumbhodbhava": {
+    "pick": 0,
+    "respelling": "Koom-bod-buh-vuh",
+    "iast": "kumbhodbhava",
+    "reason": "Candidate 0's respelling 'Koom-bod-buh-vuh' aligns with the IPA transcription kʊmˈboːdbəvə, which accurately reflects the long 'oo' sound in 'odbhava' (as per Sanskrit phonetics rules and sources like learned/mw)."
   },
   "Kundalini": {
     "pick": 0,
@@ -3791,6 +3803,12 @@
     "respelling": "Pruh-boo",
     "iast": "prabhū",
     "reason": "Candidate 0's IPA 'ˈpɹəbuː' with long 'ū' aligns with traditional Sanskrit pronunciation rules and authoritative sources (mw, apte), even though both candidates share the same respelling."
+  },
+  "Prabodha": {
+    "pick": 0,
+    "respelling": "Pruh-bo-duh",
+    "iast": "prabodha",
+    "reason": "Candidate 0's respelling 'Pruh-bo-duh' aligns with the IPA transcription pɹəˈboːdə and authoritative sources, accurately reflecting the Sanskrit pronunciation rules for 'prabodha' with a long 'o' vowel and no extraneous 'h' sound."
   },
   "Prajapati": {
     "pick": 2,
