@@ -2984,6 +2984,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "dhana": {
+    "iast": "dhāna",
+    "respelling": "Daa-nuh",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "dhanagama": {
     "iast": "dhanāgama",
     "respelling": "Duh-naa-guh-muh",
@@ -3407,6 +3416,18 @@
     "sources": [
       "learned",
       "mw",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "gadya": {
+    "iast": "gadya",
+    "respelling": "Gud-yuh",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
       "input"
     ],
     "picked_by": "llm",
@@ -5170,6 +5191,18 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kavitva": {
+    "iast": "kavitva",
+    "respelling": "Kuh-vit-vuh",
+    "sources": [
+      "mw",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "kaya": {
     "iast": "kāya",
     "respelling": "Kaa-yuh",
@@ -5629,6 +5662,18 @@
       "learned",
       "mw",
       "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "lagna": {
+    "iast": "lagna",
+    "respelling": "Lug-nuh",
+    "sources": [
+      "mw",
+      "apte",
+      "input",
+      "llm"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -7959,6 +8004,19 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "pautra": {
+    "iast": "pautra",
+    "respelling": "Pow-truh",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
   "pavana": {
     "iast": "pāvana",
     "respelling": "Paa-vuh-nuh",
@@ -9651,6 +9709,16 @@
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
+  "shadanga": {
+    "iast": "śadaṅga",
+    "respelling": "Shuh-dun-guh",
+    "sources": [
+      "rule",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "shailaputri": {
     "iast": "śailaputri",
     "respelling": "Shy-luh-poo-tri",
@@ -9857,6 +9925,16 @@
       "learned",
       "input",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "shastra": {
+    "iast": "śastra",
+    "respelling": "Shust-ruh",
+    "sources": [
+      "rule",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -11470,6 +11548,19 @@
       "llm"
     ],
     "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "tulya": {
+    "iast": "tulya",
+    "respelling": "Tool-yuh",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tungabhadra": {
