@@ -8,5 +8,15 @@
     "candidates": [
       "Muh-huh-mrit-yoon-juh-yuh (rule,input)"
     ]
+  },
+  "Vishwanath": {
+    "reason": "single_guess",
+    "generated": "Vish-vuh-nut",
+    "original": "Vish-vuh-naat",
+    "iast": "viśvanath",
+    "confidence": "medium",
+    "candidates": [
+      "Vish-vuh-nut (rule,input)"
+    ]
   }
 }

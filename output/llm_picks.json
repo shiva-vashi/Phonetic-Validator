@@ -1158,6 +1158,12 @@
     "iast": "candrārka",
     "reason": "Candidate 1's IPA with a long 'a' (ɑː) aligns better with traditional Sanskrit pronunciation rules for open vowels, even though the IAST includes a macron, as the respelling 'Chund-raar-kuh' more accurately reflects the expected vowel length in Hindu/Vedic tradition."
   },
+  "Chandrashekhara": {
+    "pick": 1,
+    "respelling": "Chund-ruh-shay-kaa-ruh",
+    "iast": "candraśekhāra",
+    "reason": "Candidate 1's respelling 'kaa-ruh' aligns with the long 'ā' in IAST candraśekhāra, which is more accurate for Sanskrit pronunciation rules compared to candidate 0's 'kuh-ruh'."
+  },
   "Chapala": {
     "pick": 1,
     "respelling": "Chuh-puh-laa",
@@ -1817,6 +1823,12 @@
     "respelling": "Hi-run-yuh-gur-buh",
     "iast": "hiraṇyagarbha",
     "reason": "Candidate 1's respelling and IPA align with traditional Sanskrit pronunciation rules for 'garbha' (short 'a' in final syllable) and is supported by a reputable source (mw)."
+  },
+  "Homa": {
+    "pick": 0,
+    "respelling": "Ho-muh",
+    "iast": "homa",
+    "reason": "Candidate 0 aligns with authoritative sources (learned, MW) and provides a phonetically accurate IPA (ˈhoːmə) reflecting traditional Sanskrit pronunciation, whereas Candidate 1 lacks IAST/IPA and relies solely on unspecified input."
   },
   "Hridaya": {
     "pick": 1,
@@ -2621,6 +2633,12 @@
     "respelling": "Lin-guh-yut",
     "iast": "liṅgayat",
     "reason": "Candidate 0's IPA /ˈlɪŋɡəjət/ aligns with the concise 'yat' ending typical of Sanskrit terms, while candidate 1's elongated /jɑːtə/ seems less likely for this root."
+  },
+  "Loka": {
+    "pick": 0,
+    "respelling": "Lo-kuh",
+    "iast": "loka",
+    "reason": "Candidate 0's respelling 'Lo-kuh' aligns with the IPA ˈloːkə (long 'o' and short 'a') and is supported by multiple authoritative sources (learned, MW, rule, llm) with high confidence, whereas candidate 1's 'Loh-kuh' lacks IPA/IAST and relies only on input with medium confidence."
   },
   "Lokasangraha": {
     "pick": 1,
@@ -5093,6 +5111,12 @@
     "respelling": "Tri-ko-naa-suh-nuh",
     "iast": "trikoṇāsana",
     "reason": "Candidate 1's IAST (trikoṇāsana) and IPA (tɹɪkoːˈnɑːsənə) correctly reflect the retroflex nasal 'ṇ' and longer 'ā' vowel, aligning with traditional Sanskrit pronunciation rules, despite the respelling approximation."
+  },
+  "Trilochana": {
+    "pick": 0,
+    "respelling": "Tri-lo-chuh-nuh",
+    "iast": "trilocana",
+    "reason": "Candidate 0's IPA [tɹɪˈloːtʃənə] aligns with standard Sanskrit pronunciation rules for 'trilocana,' whereas candidate 2's [tʃh] is likely an erroneous addition not present in authentic Sanskrit phonology."
   },
   "Trimbakeshwar": {
     "pick": 0,

@@ -688,6 +688,10 @@
     "iast": "bhūtabhavya",
     "reason": "The term 'Bhutabhavya' in sahasranama contexts is correctly spelled with long vowels 'ū' and 'ā' in IAST."
   },
+  "Bhutanatha": {
+    "iast": "bhūtānatha",
+    "reason": "Bhūtānatha is a recognized epithet of Shiva meaning 'Lord of Existence' in Sanskrit texts."
+  },
   "Bhutasangha": {
     "iast": "bhūtasamgha",
     "reason": "Correct IAST spelling with long 'ū' and bindu in 'samgha'."
@@ -851,6 +855,10 @@
   "Chandrarka": {
     "iast": "candrārka",
     "reason": "The correct IAST spelling combines 'chandra' (moon) and 'arka' (sun) with a long 'ā' in the compound."
+  },
+  "Chandrashekhara": {
+    "iast": "candraśekhāra",
+    "reason": "Standard Sanskrit spelling with correct diacritics for the moon-crowned epithet of Śiva."
   },
   "Chapala": {
     "iast": "chapalā",
@@ -3832,6 +3840,10 @@
     "iast": "trikoṇāsana",
     "reason": "The correct IAST spelling includes the diacritics for 'konā' (with ṣ and ā) and 'asana' (with ā)."
   },
+  "Trilochana": {
+    "iast": "trilochana",
+    "reason": "The term 'Trilōchana' refers to Shiva with three eyes, with the long 'ō' in 'lōchana' correctly marked in IAST."
+  },
   "Trimbakeshwar": {
     "iast": "trimbakeshvara",
     "reason": "It is the standard Sanskrit form of the name, with correct diacritics and ending."
@@ -4275,6 +4287,10 @@
   "Vishwamitra": {
     "iast": "viśvāmitra",
     "reason": "It is the standard IAST transliteration of the Sanskrit name for the sage"
+  },
+  "Vishwanath": {
+    "iast": "",
+    "rejected": "višvešvara"
   },
   "Vitrishna": {
     "iast": "viṭṛṣṇa",
