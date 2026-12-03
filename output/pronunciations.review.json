@@ -1,0 +1,13 @@
+{
+  "Hema": {
+    "reason": "ambiguous",
+    "generated": "Hay-maa",
+    "original": "Hay-muh",
+    "iast": "hemā",
+    "confidence": "medium",
+    "candidates": [
+      "Hay-maa (mw,pronunciations.run1,input)",
+      "Hay-muh (mw,rule,llm)"
+    ]
+  }
+}
