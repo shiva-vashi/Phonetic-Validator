@@ -18,6 +18,16 @@
   "closed_vowels": {
     "a": "u"
   },
+  "open_vowels": {
+    "_note": "Short i/ṛ ending a syllable inside a word: 'ti' alone can be read as 'tie'.",
+    "i": "ih",
+    "ṛ": "rih"
+  },
+  "final_vowels": {
+    "_note": "Short i/ṛ ending the word (Parvati -> Paar-vuh-tee).",
+    "i": "ee",
+    "ṛ": "ree"
+  },
   "word_initial_vowels": {
     "a": "uh",
     "ai": "ai",
@@ -25,14 +35,41 @@
     "ī": "ee"
   },
   "consonants": {
-    "k": "k", "kh": "k", "g": "g", "gh": "g", "ṅ": "n",
-    "c": "ch", "ch": "ch", "j": "j", "jh": "j", "ñ": "n",
-    "ṭ": "t", "ṭh": "t", "ḍ": "d", "ḍh": "d", "ṇ": "n",
-    "t": "t", "th": "t", "d": "d", "dh": "d", "n": "n",
-    "p": "p", "ph": "p", "b": "b", "bh": "b", "m": "m",
-    "y": "y", "r": "r", "l": "l", "v": "v",
-    "ś": "sh", "ṣ": "sh", "s": "s", "h": "h",
-    "ṃ": "m", "ḥ": "h"
+    "k": "k",
+    "kh": "k",
+    "g": "g",
+    "gh": "g",
+    "ṅ": "n",
+    "c": "ch",
+    "ch": "ch",
+    "j": "j",
+    "jh": "j",
+    "ñ": "n",
+    "ṭ": "t",
+    "ṭh": "t",
+    "ḍ": "d",
+    "ḍh": "d",
+    "ṇ": "n",
+    "t": "t",
+    "th": "t",
+    "d": "d",
+    "dh": "d",
+    "n": "n",
+    "p": "p",
+    "ph": "p",
+    "b": "b",
+    "bh": "b",
+    "m": "m",
+    "y": "y",
+    "r": "r",
+    "l": "l",
+    "v": "v",
+    "ś": "sh",
+    "ṣ": "sh",
+    "s": "s",
+    "h": "h",
+    "ṃ": "m",
+    "ḥ": "h"
   },
   "clusters": {
     "jñ": "gy",
