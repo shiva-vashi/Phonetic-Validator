@@ -780,6 +780,12 @@
     "iast": "bhāṣyas",
     "reason": "Candidate 1's respelling 'Baash-yus' with IPA ˈbɑːʃjəs better reflects the long 'ā' vowel and retroflex 'ṣ' sound in Sanskrit, aligning with standard transliteration conventions for 'bhāṣyas'."
   },
+  "Bhasita": {
+    "pick": 0,
+    "respelling": "Baa-shi-tuh",
+    "iast": "bhāṣita",
+    "reason": "Candidate 0's respelling 'Baa-shi-tuh' aligns with the IAST 'bhāṣita' and IPA ˈbɑːʃɪtə, which accurately reflects the long 'ā' and retroflex 'ṣ' sound (approximated as 'sh') in traditional Sanskrit pronunciation."
+  },
   "Bhasmanga": {
     "pick": 0,
     "respelling": "Bus-maan-guh",
@@ -1416,6 +1422,12 @@
     "iast": "divākara",
     "reason": "Candidate 0's respelling 'Di-vaa-kuh-ruh' with IPA /dɪˈvɑːkəɹə/ accurately reflects the long 'ā' vowel in Sanskrit, supported by authoritative sources (mw,llm) and high confidence."
   },
+  "Divya": {
+    "pick": 1,
+    "respelling": "Div-yuh",
+    "iast": "divya",
+    "reason": "Candidate 1's IPA ˈdɪvjə with short 'a' sound (ə) aligns better with traditional Sanskrit pronunciation of 'divya' (short 'a') compared to candidate 0's long 'ā' (ɑː) which may represent a different variant."
+  },
   "Draupadi": {
     "pick": 0,
     "respelling": "Drow-puh-dee",
@@ -1890,6 +1902,12 @@
     "iast": "jānārdana",
     "reason": "Candidate 0's respelling 'Jaa-naar-duh-nuh' with IAST 'jānārdana' and IPA 'dʒɑːˈnɑːɹdənə' most accurately reflects the long vowels (ā) in Vedic Sanskrit pronunciation, aligning with traditional sources."
   },
+  "Janmaja": {
+    "pick": 1,
+    "respelling": "Jun-maa-juh",
+    "iast": "janmāja",
+    "reason": "Candidate 1's respelling 'Jun-maa-juh' with the long 'aa' sound (IPA ɑː) aligns better with Sanskrit's traditional emphasis on long vowels in 'janmāja' (IAST), whereas candidate 0's short 'uh' (ə) misrepresents the vowel length."
+  },
   "Japa": {
     "pick": 2,
     "respelling": "Juh-puh",
@@ -2051,6 +2069,12 @@
     "respelling": "Kaa-muh",
     "iast": "kāma",
     "reason": "Candidate 1's respelling 'Kaa-muh' with IPA ˈkɑːmə aligns with traditional Sanskrit pronunciation rules where the first syllable has a long 'ā' and the second a short 'a', supported by authoritative sources (mw, llm)."
+  },
+  "Kamadahana": {
+    "pick": 0,
+    "respelling": "Kaa-muh-duh-huh-nuh",
+    "iast": "kāmadahana",
+    "reason": "Candidate 0's IPA (kɑːməˈdəhənə) with long 'a' in the first syllable and short vowels elsewhere aligns with traditional Sanskrit pronunciation rules and is supported by the authoritative source 'mw'."
   },
   "Kamakshi": {
     "pick": 1,
@@ -2880,6 +2904,12 @@
     "iast": "munīndrā",
     "reason": "Candidate 0's respelling 'Moo-neend-raa' with a long 'a' (IPA /ɑː/) aligns with the IAST 'munīndrā' and the traditional emphasis on long vowels in Sanskrit, which is more likely to reflect the Vedic/Hindu pronunciation than the shorter 'a' in other candidates."
   },
+  "Murari": {
+    "pick": 0,
+    "respelling": "Moo-raa-ri",
+    "iast": "murāri",
+    "reason": "Candidate 0's IPA (mʊˈɹɑːɹɪ) with long 'a' (ɑː) aligns with Sanskrit's traditional emphasis on long vowels in Vedic pronunciation, supported by authoritative sources (mw, apte, llm) compared to candidate 1's short 'e' (ə) and limited source (rule)."
+  },
   "Murti": {
     "pick": 0,
     "respelling": "Moor-ti",
@@ -3095,6 +3125,12 @@
     "respelling": "Nir-goo-nuh",
     "iast": "nirguṇa",
     "reason": "Candidate 0 has higher confidence and more authoritative sources (mw, llm) compared to candidate 1's single source (rule), making it more reliable for traditional pronunciation."
+  },
+  "Nirmala": {
+    "pick": 0,
+    "respelling": "Nir-muh-luh",
+    "iast": "nirmala",
+    "reason": "Candidate 0 aligns with traditional Sanskrit pronunciation rules and sources, using short vowels and stress pattern typical of Vedic tradition, whereas candidate 1's long vowels and different stress pattern lack strong traditional evidence."
   },
   "Nirvana": {
     "pick": 0,
@@ -3510,6 +3546,12 @@
     "iast": "prāṇa",
     "reason": "Candidate 0's respelling 'Praa-nuh' with IAST 'prāṇa' and IPA 'ˈpɹɑːnə' accurately reflects the long 'a' vowel and nasal 'n' sound in Vedic pronunciation, supported by authoritative sources."
   },
+  "Pranamami": {
+    "pick": 1,
+    "respelling": "Pruh-naa-maa-mi",
+    "iast": "praṇāmāmi",
+    "reason": "Candidate 1's respelling with long vowels ('naa-maa') better matches Sanskrit's phonological rules for 'praṇāmāmi', where long vowels are crucial, whereas candidate 0's short vowels ('nuh-muh') misrepresent the original pronunciation."
+  },
   "Pranamaya": {
     "pick": 0,
     "respelling": "Praa-nuh-muh-yuh",
@@ -3593,6 +3635,12 @@
     "respelling": "Prut-yaa-haa-ruh",
     "iast": "pratyāhāra",
     "reason": "Candidate 0 correctly reflects the long vowels (ā/ā) in IAST and IPA, aligning with traditional Sanskrit pronunciation rules and supported by authoritative sources (mw,llm)."
+  },
+  "Pravara": {
+    "pick": 0,
+    "respelling": "Praa-vaa-ruh",
+    "iast": "prāvāra",
+    "reason": "Candidate 0's respelling 'Praa-vaa-ruh' aligns with the IAST 'prāvāra' and IPA 'pɹɑːˈvɑːɹə', which accurately reflects the long vowels and stress pattern expected in Vedic/Hindu tradition."
   },
   "Prithvi": {
     "pick": 1,
@@ -3971,6 +4019,12 @@
     "respelling": "Sums-kaa-ruh",
     "iast": "saṃskāra",
     "reason": "Candidate 0's respelling 'Sums-kaa-ruh' with IAST saṃskāra and IPA səmsˈkɑːɹə aligns with authoritative sources (mw,llm) and correctly reflects nasalization (ṃ) and long ā vowel (ā) in Sanskrit pronunciation, unlike candidate 1's less accurate IPA and lower-confidence source."
+  },
+  "Sanatana": {
+    "pick": 0,
+    "respelling": "Suh-naa-tuh-nuh",
+    "iast": "sanātana",
+    "reason": "Candidate 0 aligns with authoritative sources (mw, apte) and correctly represents the long 'ā' vowel in Sanskrit pronunciation, as evidenced by the IPA səˈnɑːtənə, which matches traditional Vedic pronunciation rules."
   },
   "Sanatkumara": {
     "pick": 1,
@@ -4517,6 +4571,18 @@
     "respelling": "Soo-mi-traa",
     "iast": "sumitrā",
     "reason": "Candidate 0's IAST 'sumitrā' with long 'ā' (IPA sʊˈmɪtɹɑː) aligns with traditional Sanskrit pronunciation rules and is supported by the authoritative source 'mw', whereas candidate 2's incorrect IAST 'sūmitrā' (long 'ū') and candidate 1's short 'a' (IPA sʊˈmɪtɹə) deviate from standard transliteration practices."
+  },
+  "Sura": {
+    "pick": 2,
+    "respelling": "Soo-ruh",
+    "iast": "sūra",
+    "reason": "Candidate 2's 'Soo-ruh' with IAST 'sūra' aligns with traditional Sanskrit pronunciation using a 's' sound and long 'u' vowel, supported by authoritative sources."
+  },
+  "Surarchita": {
+    "pick": 1,
+    "respelling": "Soo-raar-chi-tuh",
+    "iast": "surārchita",
+    "reason": "Candidate 1's IPA with long 'a' (ɑː) aligns better with Sanskrit phonology rules for vowel length in 'surārchita' compared to candidate 0's short 'a' (ə)."
   },
   "Surya": {
     "pick": 1,
@@ -5255,6 +5321,12 @@
     "respelling": "Vi-kruh-muh",
     "iast": "vikrama",
     "reason": "Candidate 1 aligns with authoritative sources (mw, apte, rule) and traditional Sanskrit stress patterns, with IPA /ˈvɪkɹəmə/ reflecting first-syllable stress and short vowels consistent with Vedic pronunciation."
+  },
+  "Vinashaka": {
+    "pick": 1,
+    "respelling": "Vi-naa-shuh-kuh",
+    "iast": "vināśaka",
+    "reason": "Candidate 1's IPA /ɑː/ for the long 'ā' vowel in vināśaka aligns with Sanskrit phonetic rules for long vowels, whereas candidate 0's /ə/ represents a short vowel which is less likely in this context."
   },
   "Vinayaka": {
     "pick": 0,

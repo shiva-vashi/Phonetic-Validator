@@ -564,6 +564,10 @@
     "iast": "bhāṣyas",
     "reason": "Bhāṣya is the Sanskrit term for commentary, and its plural is formed by adding 's' with appropriate diacritics."
   },
+  "Bhasita": {
+    "iast": "bhasita",
+    "reason": "It is the past participle of 'bhas' (to speak) with short vowels."
+  },
   "Bhasma": {
     "iast": "bhasma",
     "reason": "Bhasma is the standard Sanskrit term for 'ashes,' and the provided romanization maps directly to this spelling in IAST."
@@ -876,6 +880,10 @@
     "iast": "cūḍāmāṇi",
     "reason": "It is the standard IAST spelling of the Sanskrit text 'Cudamani', a commentary on the Vedanta Sutras."
   },
+  "Dahana": {
+    "iast": "dahana",
+    "reason": "The provided romanization 'Dahana' directly maps to the IAST spelling without additional diacritics."
+  },
   "Dainya": {
     "iast": "dainya",
     "reason": "The correct IAST spelling for 'Dainya' is 'dainya' (दैन्य), referring to 'poverty' or 'humble' in Sanskrit."
@@ -1039,6 +1047,10 @@
   "Divakara": {
     "iast": "divākara",
     "reason": "The second syllable 'va' is long 'ā' in Sanskrit, requiring the ā diacritic."
+  },
+  "Divya": {
+    "iast": "divyā",
+    "reason": "The correct IAST spelling of 'Divya' includes a long 'i' (ī) and a long 'a' (ā) based on its Sanskrit roots."
   },
   "Draupadi": {
     "iast": "draupadī",
@@ -1404,6 +1416,10 @@
     "iast": "janma",
     "reason": "The term 'janma' is correctly transliterated without diacritics as it consists of standard consonants and short vowels in Sanskrit."
   },
+  "Janmaja": {
+    "iast": "janmāja",
+    "reason": "Combines 'janma' (birth) and 'aja' (unbegotten) with sandhi merging the two 'a's into a long ā."
+  },
   "Japa": {
     "iast": "japa",
     "reason": "The term 'japa' refers to the practice of mantra repetition in Sanskrit, with short vowels requiring no diacritics."
@@ -1523,6 +1539,10 @@
   "Kama": {
     "iast": "kāma",
     "reason": "The term 'kāma' (काम) refers to desire or sensual pleasure in Sanskrit, often discussed in contexts of social order and human objectives."
+  },
+  "Kamadahana": {
+    "iast": "kāmadāhana",
+    "reason": "The term 'Kāmadāhana' is correctly spelled with long vowels in Vedic Sanskrit, as found in texts like the 'st lingashtakam'."
   },
   "Kamakshi": {
     "iast": "kāmakṣī",
@@ -2176,6 +2196,10 @@
     "iast": "munindra",
     "reason": "The name 'Munindra' is transliterated directly into IAST without additional diacritics, as it follows standard Sanskrit phonetic conventions."
   },
+  "Murari": {
+    "iast": "murāri",
+    "reason": "Standard Sanskrit spelling with long 'ā' in second syllable."
+  },
   "Murti": {
     "iast": "mūrti",
     "reason": "The standard IAST spelling for the Sanskrit term meaning 'idol' or 'image' used in ritual contexts."
@@ -2335,6 +2359,10 @@
   "Nirguna": {
     "iast": "nirguṇa",
     "reason": "The term 'guna' (guṇa) requires a ṣa (ṇ) diacritic, and 'nir' is correctly transliterated without additional marks."
+  },
+  "Nirmala": {
+    "iast": "nirmālā",
+    "reason": "Standard Sanskrit spelling for 'pure' or 'spotless,' commonly used in religious contexts like the Lingashtakam."
   },
   "Nirvana": {
     "iast": "nirvāṇa",
@@ -2636,6 +2664,10 @@
     "iast": "prāṇa",
     "reason": "It is the correct Sanskrit term for 'life force' or 'vital energy,' commonly used in yoga and breath practices."
   },
+  "Pranamami": {
+    "iast": "praṇāmāmi",
+    "reason": "Correct IAST spelling includes long vowels (ā) and nasal consonant (ṁ) for accurate Sanskrit pronunciation."
+  },
   "Pranamaya": {
     "iast": "prāṇamaya",
     "reason": "The term 'prāṇamaya' correctly includes the long 'ā' and anusvara (ṇ) in 'prāṇa' with 'maya' as the suffix."
@@ -2695,6 +2727,10 @@
   "Pratyahara": {
     "iast": "pratyāhāra",
     "reason": "Pratyāhāra is the accurate Sanskrit term for the fifth limb of yoga, with long vowels indicated by the diacritics."
+  },
+  "Pravara": {
+    "iast": "pravāra",
+    "reason": "The 'a' is long (ā) and requires a macron in IAST, while the rest of the letters are standard."
   },
   "Prayanti": {
     "iast": "prayanti",
@@ -3444,6 +3480,14 @@
     "iast": "sundarar",
     "reason": "Sundarar is a proper noun in Tamil Shaiva tradition, transliterated without additional diacritics beyond standard consonants."
   },
+  "Sura": {
+    "iast": "sūra",
+    "reason": "The long 'u' vowel is indicated by the macron in IAST."
+  },
+  "Surarchita": {
+    "iast": "surārchita",
+    "reason": "Combines 'sura' (sur) and 'ārchita' (archita), with correct diacritics for long 'a' and consonants."
+  },
   "Surya": {
     "iast": "sūrya",
     "reason": "Sūrya is the standard Sanskrit term for 'sun' and is correctly spelled with a long 'ū' and 'r' with a visarga in IAST."
@@ -3975,6 +4019,10 @@
   "Vimarsha": {
     "iast": "vimarśa",
     "reason": "The term uses the Sanskrit letter 'ś' (with a dot below) instead of 'sha' for the correct phonetic representation in Kashmir Shaivism."
+  },
+  "Vinashaka": {
+    "iast": "vināśaka",
+    "reason": "The 'a' after 'n' is long (ā) in Sanskrit, requiring a macron in IAST."
   },
   "Vinayaka": {
     "iast": "vīnayaka",
