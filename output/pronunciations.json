@@ -1,0 +1,13 @@
+{
+  "_note": "Respellings for the shiva-vashi voiceover. A starting point: tune each by ear with py main.py --test-pronunciation \"<sentence>\" --channel shiva-vashi. Convention, by vowel length in the Sanskrit (not the English spelling)",
+  "_section_names": "Names of deities and sages",
+  "Kala Bhairava": "Kaa-luh By-ruh-vuh",
+  "Bhairava": "By-ruh-vuh",
+  "Mahadev": "Muh-haa-day-vuh",
+  "Hanuman": "Huh-noo-mun",
+  "Parvati": "Paar-vuh-tee",
+  "Rudra": "Roo-druh",
+  "Devi": "Day-vee",
+  "Kartikeya": "Kaar-ti-kay-yuh",
+  "Narada": "Naa-ruh-duh"
+}

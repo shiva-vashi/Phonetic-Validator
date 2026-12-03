@@ -1,0 +1,43 @@
+{
+  "_note": "LLM answers for the 'llm' source. Delete a word to ask again next run.",
+  "Arjuna": {
+    "iast": "ārjuna",
+    "reason": "The name Arjuna is traditionally spelled with a long ā in Sanskrit texts."
+  },
+  "Bhairava": {
+    "iast": "bhairāva",
+    "reason": "The 'a' after 'r' is long (ā) in Sanskrit, requiring the diacritic."
+  },
+  "Devi": {
+    "iast": "devī",
+    "reason": "The name 'Devi' is correctly transliterated with a long 'ī' vowel in Sanskrit."
+  },
+  "Hanuman": {
+    "iast": "haṃmāna",
+    "reason": "Standard transliteration of the name with proper diacritics for nasal and long vowels."
+  },
+  "Kala Bhairava": {
+    "iast": "kāla bhairava",
+    "reason": "Standard IAST spelling of the name with correct diacritics for 'a' and 'r' in Sanskrit."
+  },
+  "Kartikeya": {
+    "iast": "kārtikeya",
+    "reason": "Standard Sanskrit spelling with long ā and proper consonant clusters."
+  },
+  "Mahadev": {
+    "iast": "mahādeva",
+    "reason": "The correct IAST spelling includes the long ā diacritic after 'Mah' and the proper 'deva' ending for the name of Shiva."
+  },
+  "Narada": {
+    "iast": "nārada",
+    "reason": "It is the standard IAST transliteration of the Sanskrit name of the sage Nārada."
+  },
+  "Parvati": {
+    "iast": "pārvatī",
+    "reason": "Standard Sanskrit orthography with long vowels and diacritics for the goddess Parvati."
+  },
+  "Rudra": {
+    "iast": "rudra",
+    "reason": "Rudra is a Vedic deity's name spelled without diacritics in IAST."
+  }
+}
