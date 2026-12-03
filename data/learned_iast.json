@@ -600,6 +600,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "appar": {
+    "iast": "appar",
+    "respelling": "Uh-pur",
+    "sources": [
+      "rule"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "apsara": {
     "iast": "āpsara",
     "respelling": "Aap-suh-ruh",
@@ -1574,6 +1583,15 @@
   "chidagnikunda": {
     "iast": "citāgnikuṇḍa",
     "respelling": "Chi-taag-ni-koon-duh",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "chidambaram": {
+    "iast": "cidāmbaram",
+    "respelling": "Chi-daam-buh-rum",
     "sources": [
       "llm"
     ],
@@ -5533,6 +5551,15 @@
     "sources": [
       "mw",
       "apte"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "sambandar": {
+    "iast": "sambandar",
+    "respelling": "Sum-bun-dur",
+    "sources": [
+      "rule"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"

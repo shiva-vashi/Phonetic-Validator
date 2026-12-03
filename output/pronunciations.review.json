@@ -888,5 +888,15 @@
     "candidates": [
       "Puh-shoo (rule,llm)"
     ]
+  },
+  "Sundarar": {
+    "reason": "single_guess",
+    "generated": "Soon-duh-rur",
+    "original": "Soon-duh-rur",
+    "iast": "sundarar",
+    "confidence": "medium",
+    "candidates": [
+      "Soon-duh-rur (rule,llm)"
+    ]
   }
 }

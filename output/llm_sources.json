@@ -1276,6 +1276,10 @@
     "iast": "kāśī",
     "reason": "Kāśī is the traditional Sanskrit name for Varanasi, a major pilgrimage site associated with Shiva."
   },
+  "Kashikapuri": {
+    "iast": "kāśikāpūrī",
+    "reason": "Standard transliteration with long vowels and diacritics for Sanskrit place names."
+  },
   "Kashyapa": {
     "iast": "kāśyapa",
     "reason": "Standard IAST spelling for the sage Kashyapa, with correct diacritics for long 'a' and 'ś'."
@@ -1603,6 +1607,10 @@
   "Mangala": {
     "iast": "maṅgala",
     "reason": "Maṅgala is the Sanskrit name for the planet Mars, which is classified as a graha (planet) in Hindu/Vedic cosmology."
+  },
+  "Manikkavacakar": {
+    "iast": "maṇikkavācakar",
+    "reason": "Standard Sanskrit transliteration of the Tamil Shaiva saint's name with correct diacritics."
   },
   "Manipura": {
     "iast": "maṇipūra",
@@ -2324,6 +2332,10 @@
     "iast": "saṃayaḥ",
     "reason": "The term 'samaya' in Tantric contexts often includes a visarga (ḥ) for proper pronunciation and ritual significance."
   },
+  "Sambandar": {
+    "iast": "saṃbāndara",
+    "reason": "It follows the standard transliteration of the Tamil name into Sanskrit script with appropriate diacritics."
+  },
   "Samhara": {
     "iast": "samhāra",
     "reason": "The original Sanskrit term includes the visarga (ā) and the 'h' is part of the root."
@@ -2736,6 +2748,10 @@
     "iast": "sūmitrā",
     "reason": "The name Sumitra in Sanskrit uses long vowels 'ū' and 'ā' as per its etymology and usage in the Ramayana."
   },
+  "Sundarar": {
+    "iast": "sundarar",
+    "reason": "Sundarar is a proper noun in Tamil Shaiva tradition, transliterated without additional diacritics beyond standard consonants."
+  },
   "Surya": {
     "iast": "sūrya",
     "reason": "Sūrya is the standard Sanskrit term for 'sun' and is correctly spelled with a long 'ū' and 'r' with a visarga in IAST."
@@ -2860,9 +2876,25 @@
     "iast": "tattvas",
     "reason": "It is the English plural of the Sanskrit term 'tattva' (तत्त्व), with the 's' added as in English pluralization."
   },
+  "Tevaram": {
+    "iast": "tevāram",
+    "reason": "It is the Sanskrit transliteration of the Tamil term 'Tevaram' with appropriate diacritics."
+  },
   "Tirodhana": {
     "iast": "tirodhāna",
     "reason": "The term 'Tirodhana' in Sanskrit has a long 'ā' in 'dhā' and a short 'a' at the end, requiring diacritics for accuracy."
+  },
+  "Tirumantiram": {
+    "iast": "tirumāntiraṁ",
+    "reason": "It is the correct IAST transliteration of the Tamil Shaiva text 'Tirumantiram', with appropriate diacritics for long vowels and nasal consonant."
+  },
+  "Tirumular": {
+    "iast": "tirumūlar",
+    "reason": "It is the Sanskrit transliteration of the Tamil Shaiva saint's name with appropriate long vowels and consonants."
+  },
+  "Tiruvasagam": {
+    "iast": "śrīvāsagam",
+    "reason": "Tiru is commonly transliterated as śrī in Sanskrit, and vasagam is adapted as vāsagam with appropriate diacritics."
   },
   "Titiksha": {
     "iast": "titikṣā",

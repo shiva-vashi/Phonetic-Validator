@@ -30674,5 +30674,276 @@
         "confidence": "medium"
       }
     ]
+  },
+  "Appar": {
+    "status": "generated",
+    "respelling": "Uh-pur",
+    "iast": "appar",
+    "ipa": "ˈəppəɹ",
+    "sources": [
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's respelling 'Uh-pur' aligns with the schwa (/ə/) commonly used for short 'a' in Sanskrit, while candidate 1's long 'ā' (/ɑː/) may not match the original romanized form 'Appar' without a macron.",
+    "original": "Up-pur",
+    "all_candidates": [
+      {
+        "respelling": "Uh-pur",
+        "iast": "appar",
+        "ipa": "ˈəppəɹ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Aa-pur",
+        "iast": "āppar",
+        "ipa": "ˈɑːppəɹ",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Sambandar": {
+    "status": "generated",
+    "respelling": "Sum-bun-dur",
+    "iast": "sambandar",
+    "ipa": "səmˈbəndəɹ",
+    "sources": [
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IPA /səmˈbəndəɹ/ aligns more closely with traditional Sanskrit pronunciation rules for short vowels and consonant clusters, whereas candidate 1 introduces unnecessary long vowels and an extra syllable not present in the original IAST form.",
+    "all_candidates": [
+      {
+        "respelling": "Sum-bun-dur",
+        "iast": "sambandar",
+        "ipa": "səmˈbəndəɹ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Sum-baan-duh-ruh",
+        "iast": "saṃbāndara",
+        "ipa": "səmˈbɑːndəɹə",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Sundarar": {
+    "status": "generated",
+    "respelling": "Soon-duh-rur",
+    "iast": "sundarar",
+    "ipa": "ˈsʊndəɹəɹ",
+    "sources": [
+      "rule",
+      "llm"
+    ],
+    "confidence": "medium"
+  },
+  "Manikkavacakar": {
+    "status": "generated",
+    "respelling": "Muh-ni-kuh-vaa-chuh-kur",
+    "iast": "maṇikkavācakar",
+    "ipa": "mənɪkkəˈvɑːtʃəkəɹ",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling with a long 'aa' sound aligns better with Sanskrit's typical pronunciation of long vowels (as in 'vācakar') compared to candidate 0's short 'uh'.",
+    "original": "Maa-nik-kuh-vaa-chuh-kur",
+    "all_candidates": [
+      {
+        "respelling": "Muh-ni-kuh-vuh-chuh-kur",
+        "iast": "manikkavacakar",
+        "ipa": "mənɪkkəˈvətʃəkəɹ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Muh-ni-kuh-vaa-chuh-kur",
+        "iast": "maṇikkavācakar",
+        "ipa": "mənɪkkəˈvɑːtʃəkəɹ",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Tirumular": {
+    "status": "generated",
+    "respelling": "Ti-roo-moo-lur",
+    "iast": "tirumūlar",
+    "ipa": "tɪɹʊˈmuːləɹ",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IPA with the long 'ū' in the second syllable (tɪɹʊˈmuːləɹ) aligns more closely with traditional Sanskrit vowel length rules, even though the respelling is identical, as it reflects a more accurate pronunciation pattern.",
+    "all_candidates": [
+      {
+        "respelling": "Ti-roo-moo-lur",
+        "iast": "tirumular",
+        "ipa": "tɪˈɹʊmʊləɹ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Ti-roo-moo-lur",
+        "iast": "tirumūlar",
+        "ipa": "tɪɹʊˈmuːləɹ",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Tirumantiram": {
+    "status": "generated",
+    "respelling": "Ti-roo-maan-ti-ruṁ",
+    "iast": "tirumāntiraṁ",
+    "ipa": "tɪɹʊˈmɑːntɪɹəṁ",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IPA with nasalization (/əṁ/) and long 'a' (/ɑː/) better aligns with Sanskrit's traditional nasalization patterns and vowel lengthening in Vedic/Hindu pronunciation contexts.",
+    "original": "Ti-roo-mun-ti-rum",
+    "all_candidates": [
+      {
+        "respelling": "Ti-roo-mun-ti-rum",
+        "iast": "tirumantiram",
+        "ipa": "tɪɹʊˈməntɪɹəm",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Ti-roo-maan-ti-ruṁ",
+        "iast": "tirumāntiraṁ",
+        "ipa": "tɪɹʊˈmɑːntɪɹəṁ",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Tevaram": {
+    "status": "generated",
+    "respelling": "Tay-vaa-rum",
+    "iast": "tevāram",
+    "ipa": "teːˈvɑːɹəm",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's IPA (teːˈvɑːɹəm) with long 'aa' and stress on the second syllable aligns better with Sanskrit phonology rules for heavy syllables and vowel lengthening compared to candidate 0's shorter 'a' and initial stress.",
+    "all_candidates": [
+      {
+        "respelling": "Tay-vuh-rum",
+        "iast": "tevaram",
+        "ipa": "ˈteːvəɹəm",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Tay-vaa-rum",
+        "iast": "tevāram",
+        "ipa": "teːˈvɑːɹəm",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Tiruvasagam": {
+    "status": "generated",
+    "respelling": "Ti-roo-vuh-suh-gum",
+    "iast": "tiruvasagam",
+    "ipa": "tɪɹʊˈvəsəɡəm",
+    "sources": [
+      "rule"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 0's IAST 'tiruvasagam' and IPA /tɪɹʊˈvəsəɡəm/ align with the original word's romanization and traditional Sanskrit pronunciation rules, whereas candidate 1's IAST 'śrīvāsagam' and IPA /ʃɹiːˈvɑːsəɡəm/ represent a different word (Śrīvāsagam) with a distinct etymology and pronunciation.",
+    "original": "Ti-roo-vaa-suh-gum",
+    "all_candidates": [
+      {
+        "respelling": "Ti-roo-vuh-suh-gum",
+        "iast": "tiruvasagam",
+        "ipa": "tɪɹʊˈvəsəɡəm",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Shree-vaa-suh-gum",
+        "iast": "śrīvāsagam",
+        "ipa": "ʃɹiːˈvɑːsəɡəm",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Kashikapuri": {
+    "status": "generated",
+    "respelling": "Kaa-shi-kaa-poo-ree",
+    "iast": "kāśikāpūrī",
+    "ipa": "kɑːʃɪkɑːˈpuːɹiː",
+    "sources": [
+      "llm"
+    ],
+    "confidence": "high",
+    "picked_by": "llm",
+    "llm_reason": "Candidate 1's respelling with long vowels ('Kaa-shi-kaa-poo-ree') aligns more closely with traditional Sanskrit pronunciation rules emphasizing long vowels (ā, ī) in IAST, even though the source is an LLM.",
+    "all_candidates": [
+      {
+        "respelling": "Kuh-shi-kuh-poo-ri",
+        "iast": "kaśikapuri",
+        "ipa": "kəʃɪˈkəpʊɹɪ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Kaa-shi-kaa-poo-ree",
+        "iast": "kāśikāpūrī",
+        "ipa": "kɑːʃɪkɑːˈpuːɹiː",
+        "sources": [
+          "llm"
+        ],
+        "confidence": "medium"
+      }
+    ]
   }
 }

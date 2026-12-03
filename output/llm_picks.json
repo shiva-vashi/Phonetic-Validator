@@ -318,6 +318,12 @@
     "iast": "apavāda",
     "reason": "Candidate 0's respelling 'Uh-puh-vaa-duh' with IAST 'apavāda' and IPA əpəˈvɑːdə accurately reflects the long 'ā' in the third syllable, supported by authoritative sources (mw,llm) and high confidence, whereas candidate 1's shorter 'a' and lower confidence make it less reliable."
   },
+  "Appar": {
+    "pick": 0,
+    "respelling": "Uh-pur",
+    "iast": "appar",
+    "reason": "Candidate 0's respelling 'Uh-pur' aligns with the schwa (/ə/) commonly used for short 'a' in Sanskrit, while candidate 1's long 'ā' (/ɑː/) may not match the original romanized form 'Appar' without a macron."
+  },
   "Apsara": {
     "pick": 0,
     "respelling": "Aap-suh-ruh",
@@ -1722,6 +1728,12 @@
     "iast": "kāśī",
     "reason": "Candidate 1's respelling 'Kaa-shee' better reflects the long vowels (ā and ī) in Sanskrit pronunciation, as indicated by the IAST and IPA, aligning more closely with traditional Vedic articulation."
   },
+  "Kashikapuri": {
+    "pick": 1,
+    "respelling": "Kaa-shi-kaa-poo-ree",
+    "iast": "kāśikāpūrī",
+    "reason": "Candidate 1's respelling with long vowels ('Kaa-shi-kaa-poo-ree') aligns more closely with traditional Sanskrit pronunciation rules emphasizing long vowels (ā, ī) in IAST, even though the source is an LLM."
+  },
   "Kashyapa": {
     "pick": 1,
     "respelling": "Kaash-yuh-puh",
@@ -2147,6 +2159,12 @@
     "respelling": "Mun-guh-luh",
     "iast": "maṅgala",
     "reason": "Candidate 2's respelling 'Mun-guh-luh' aligns with the IPA ˈməŋɡələ, which reflects the short vowels and nasal consonant typical of Vedic Sanskrit pronunciation, supported by multiple credible sources."
+  },
+  "Manikkavacakar": {
+    "pick": 1,
+    "respelling": "Muh-ni-kuh-vaa-chuh-kur",
+    "iast": "maṇikkavācakar",
+    "reason": "Candidate 1's respelling with a long 'aa' sound aligns better with Sanskrit's typical pronunciation of long vowels (as in 'vācakar') compared to candidate 0's short 'uh'."
   },
   "Manipura": {
     "pick": 0,
@@ -3096,6 +3114,12 @@
     "iast": "samayā",
     "reason": "Candidate 4's respelling 'Suh-muh-yaa' with IPA ˈsəməjɑː aligns with high-confidence sources (mw, apte) and reflects the traditional Vedic pronunciation with a longer final 'a' and stress on the first syllable."
   },
+  "Sambandar": {
+    "pick": 0,
+    "respelling": "Sum-bun-dur",
+    "iast": "sambandar",
+    "reason": "Candidate 0's IPA /səmˈbəndəɹ/ aligns more closely with traditional Sanskrit pronunciation rules for short vowels and consonant clusters, whereas candidate 1 introduces unnecessary long vowels and an extra syllable not present in the original IAST form."
+  },
   "Samhara": {
     "pick": 1,
     "respelling": "Sum-haa-ruh",
@@ -3762,11 +3786,35 @@
     "iast": "tatpuruśa",
     "reason": "Candidate 0's IAST 'tatpuruśa' matches the expected Sanskrit term 'Tatpurusha,' while candidate 1's IAST 'tatsvārūpa' appears to represent a different word entirely."
   },
+  "Tevaram": {
+    "pick": 1,
+    "respelling": "Tay-vaa-rum",
+    "iast": "tevāram",
+    "reason": "Candidate 1's IPA (teːˈvɑːɹəm) with long 'aa' and stress on the second syllable aligns better with Sanskrit phonology rules for heavy syllables and vowel lengthening compared to candidate 0's shorter 'a' and initial stress."
+  },
   "Tirodhana": {
     "pick": 0,
     "respelling": "Ti-ro-daa-nuh",
     "iast": "tirodhāna",
     "reason": "Candidate 0 aligns with authoritative sources (mw,llm) and the IPA transcription shows longer vowel sounds ('oː' and 'ɑː') characteristic of Vedic Sanskrit pronunciation."
+  },
+  "Tirumantiram": {
+    "pick": 1,
+    "respelling": "Ti-roo-maan-ti-ruṁ",
+    "iast": "tirumāntiraṁ",
+    "reason": "Candidate 1's IPA with nasalization (/əṁ/) and long 'a' (/ɑː/) better aligns with Sanskrit's traditional nasalization patterns and vowel lengthening in Vedic/Hindu pronunciation contexts."
+  },
+  "Tirumular": {
+    "pick": 1,
+    "respelling": "Ti-roo-moo-lur",
+    "iast": "tirumūlar",
+    "reason": "Candidate 1's IPA with the long 'ū' in the second syllable (tɪɹʊˈmuːləɹ) aligns more closely with traditional Sanskrit vowel length rules, even though the respelling is identical, as it reflects a more accurate pronunciation pattern."
+  },
+  "Tiruvasagam": {
+    "pick": 0,
+    "respelling": "Ti-roo-vuh-suh-gum",
+    "iast": "tiruvasagam",
+    "reason": "Candidate 0's IAST 'tiruvasagam' and IPA /tɪɹʊˈvəsəɡəm/ align with the original word's romanization and traditional Sanskrit pronunciation rules, whereas candidate 1's IAST 'śrīvāsagam' and IPA /ʃɹiːˈvɑːsəɡəm/ represent a different word (Śrīvāsagam) with a distinct etymology and pronunciation."
   },
   "Titiksha": {
     "pick": 0,
