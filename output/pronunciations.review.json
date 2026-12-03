@@ -918,5 +918,25 @@
     "candidates": [
       "Vrin-duh (rule)"
     ]
+  },
+  "Aksha": {
+    "reason": "single_guess",
+    "generated": "Uh-kshuh",
+    "original": "Uk-shuh",
+    "iast": "akṣa",
+    "confidence": "medium",
+    "candidates": [
+      "Uh-kshuh (rule,llm)"
+    ]
+  },
+  "Shula": {
+    "reason": "single_guess",
+    "generated": "Shoo-luh",
+    "original": "Shoo-luh",
+    "iast": "śula",
+    "confidence": "medium",
+    "candidates": [
+      "Shoo-luh (rule,llm)"
+    ]
   }
 }
