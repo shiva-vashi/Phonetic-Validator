@@ -1504,6 +1504,10 @@
     "iast": "kāśikāpūrī",
     "reason": "Follows standard IAST transliteration with long vowels and visarga for 'Kashika' and 'Puri'."
   },
+  "Kashivasa": {
+    "iast": "kashivāsā",
+    "reason": "The correct IAST spelling includes long vowels and proper consonant diacritics for Sanskrit pronunciation."
+  },
   "Kashyapa": {
     "iast": "kāśyapa",
     "reason": "It is the standard IAST spelling for the sage Kashyapa, correctly representing the Sanskrit pronunciation with the necessary diacritics."
@@ -1579,6 +1583,10 @@
   "Kinnara": {
     "iast": "kinnara",
     "reason": "Kinnara is the standard transliteration of किन्नर, celestial beings in Hindu/Buddhist cosmology."
+  },
+  "Kirti": {
+    "iast": "kīrti",
+    "reason": "The correct IAST spelling of 'Kirti' includes the long 'i' (ī) and proper diacritics."
   },
   "Klim": {
     "iast": "klim",
@@ -2116,6 +2124,10 @@
     "iast": "navagraha",
     "reason": "Navagraha is the correct combination of 'nava' (nine) and 'graha' (celestial body) with no sandhi changes required."
   },
+  "Nayaka": {
+    "iast": "nāyaka",
+    "reason": "The correct IAST spelling of 'Nayaka' includes the long 'ā' diacritic on the first 'a'."
+  },
   "Nayanars": {
     "iast": "",
     "rejected": "nayanar�s"
@@ -2531,6 +2543,10 @@
   "Pundarikaksha": {
     "iast": "pundarikākṣa",
     "reason": "The name 'Pundarikaksha' from the Vishnu Sahasranama is correctly spelled with long 'ā' and 'kṣa' diacritics in IAST."
+  },
+  "Punya": {
+    "iast": "puṇya",
+    "reason": "The anusvara (ṇ) is required after the 'u' in correct IAST spelling."
   },
   "Purana": {
     "iast": "purāṇa",
@@ -3015,6 +3031,10 @@
   "Shodashi": {
     "iast": "śoḍaśī",
     "reason": "The correct IAST spelling uses Ṡ for 'Sh' sound, ḍ for 'd' with retroflexion, and long 'ī' vowel."
+  },
+  "Shodhaka": {
+    "iast": "śodhaka",
+    "reason": "The word 'Shodhaka' is correctly transliterated with the appropriate diacritics for 'ś' and standard consonants/vowels."
   },
   "Shraddha": {
     "iast": "śraddhā",
@@ -3791,6 +3811,10 @@
   "Vishakha": {
     "iast": "viśākhā",
     "reason": "Viśākhā is the correct IAST spelling for the nakshatra (constellation) Vishakha, with proper diacritics for long vowels and the ś sound."
+  },
+  "Vishala": {
+    "iast": "viśāla",
+    "reason": "The correct IAST spelling includes the ṣ and ā diacritics."
   },
   "Vishalaksha": {
     "iast": "viśālakṣa",

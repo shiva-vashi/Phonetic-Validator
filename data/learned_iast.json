@@ -4098,6 +4098,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "kashivasa": {
+    "iast": "kaśivasa",
+    "respelling": "Kuh-shi-vuh-suh",
+    "sources": [
+      "rule",
+      "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "kashyapa": {
     "iast": "kaśyapa",
     "respelling": "Kush-yuh-puh",
@@ -4312,6 +4322,18 @@
     "sources": [
       "apte",
       "pronunciations.run1",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "kirti": {
+    "iast": "kīrti",
+    "respelling": "Keer-ti",
+    "sources": [
+      "mw",
+      "pronunciations.run1",
+      "input",
       "llm"
     ],
     "picked_by": "llm",
@@ -5781,6 +5803,19 @@
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
+  "nayaka": {
+    "iast": "nāyaka",
+    "respelling": "Naa-yuh-kuh",
+    "sources": [
+      "mw",
+      "apte",
+      "pronunciations.run1",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "nayanars": {
     "iast": "nayanars",
     "respelling": "Nuh-yuh-nurs",
@@ -6962,6 +6997,17 @@
     "respelling": "Poon-duh-ri-kuh-kshuh",
     "sources": [
       "rule"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "punya": {
+    "iast": "puṇya",
+    "respelling": "Poon-yuh",
+    "sources": [
+      "mw",
+      "apte",
+      "llm"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -10466,6 +10512,17 @@
   "vishakha": {
     "iast": "viśakha",
     "respelling": "Vi-shuh-kuh",
+    "sources": [
+      "rule",
+      "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vishala": {
+    "iast": "viśala",
+    "respelling": "Vi-shuh-luh",
     "sources": [
       "rule",
       "pronunciations.run1",

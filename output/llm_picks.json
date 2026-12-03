@@ -2040,6 +2040,12 @@
     "iast": "kāśikāpūrī",
     "reason": "Candidate 2's IPA (kɑːʃɪkɑːˈpuːɹiː) aligns with Sanskrit's long-vowel pronunciation rules and IAST (kāśikāpūrī) matches traditional transliteration standards, making it more accurate than candidate 1's unverified respelling and candidate 0's short-vowel IPA."
   },
+  "Kashivasa": {
+    "pick": 0,
+    "respelling": "Kuh-shi-vuh-suh",
+    "iast": "kaśivasa",
+    "reason": "Candidate 0's respelling and IPA align with traditional Vedic pronunciation rules and sources, accurately reflecting the short vowels and stress pattern."
+  },
   "Kashyapa": {
     "pick": 0,
     "respelling": "Kush-yuh-puh",
@@ -2141,6 +2147,12 @@
     "respelling": "Ki-nuh-ruh",
     "iast": "kinnara",
     "reason": "Candidate 0 has the highest confidence and matches the IPA and IAST transliteration widely accepted in sources like 'apte' and 'pronunciations.run1', aligning with traditional Sanskrit pronunciation rules."
+  },
+  "Kirti": {
+    "pick": 0,
+    "respelling": "Keer-ti",
+    "iast": "kīrti",
+    "reason": "Candidate 0 reflects the long 'ī' vowel (IPA /iː/) in Sanskrit, consistent with traditional Vedic pronunciation and supported by multiple high-confidence sources."
   },
   "Klim": {
     "pick": 1,
@@ -2838,6 +2850,12 @@
     "iast": "naṭarāja",
     "reason": "Candidate 1's IPA /nətəˈɹɑːdʒə/ aligns with the long 'ā' vowel in Sanskrit 'naṭarāja', which is traditionally pronounced with a long 'ā' in the third syllable, despite fewer sources."
   },
+  "Nayaka": {
+    "pick": 0,
+    "respelling": "Naa-yuh-kuh",
+    "iast": "nāyaka",
+    "reason": "Candidate 0's respelling 'Naa-yuh-kuh' with long 'a' (IPA ˈnɑːjəkə) aligns with Sanskrit's emphasis on long vowels (ā in IAST) and is supported by more authoritative sources (mw, apte) compared to candidate 1's shorter vowel realization."
+  },
   "Neelakantha": {
     "pick": 0,
     "respelling": "Nee-luh-kun-tuh",
@@ -3371,6 +3389,12 @@
     "respelling": "Poon-duh-ri-kuh-kshuh",
     "iast": "pundarikakṣa",
     "reason": "Candidate 0's IPA (pʊndəˈɹɪkəkʃə) aligns with traditional Sanskrit stress patterns (penultimate syllable stress) and includes a valid IAST transliteration (pundarikakṣa), whereas Candidate 1 lacks IAST/IPA and Candidate 2's IPA (pʊndəɹɪˈkɑːkʃə) incorrectly stresses the final syllable."
+  },
+  "Punya": {
+    "pick": 1,
+    "respelling": "Poon-yuh",
+    "iast": "puṇya",
+    "reason": "Candidate 1's IPA ˈpʊnjə aligns with traditional Sanskrit pronunciation rules and authoritative sources (MW, Apte) for the short 'a' vowel in 'punya', whereas candidate 0's long 'ā' (IPA ˈpʊnjɑː) may represent a different grammatical form."
   },
   "Purana": {
     "pick": 1,
@@ -5033,6 +5057,12 @@
     "respelling": "Vi-shuh-kuh",
     "iast": "viśakha",
     "reason": "Candidate 0's respelling 'Vi-shuh-kuh' aligns with the IPA ˈvɪʃəkhə, which reflects traditional Sanskrit pronunciation with short vowels and stress on the first syllable, supported by multiple reliable sources."
+  },
+  "Vishala": {
+    "pick": 0,
+    "respelling": "Vi-shuh-luh",
+    "iast": "viśala",
+    "reason": "Candidate 0's respelling 'Vi-shuh-luh' with IPA ˈvɪʃələ aligns with traditional Sanskrit pronunciation rules and multiple sources, whereas candidate 1's 'Vi-shaa-luh' (vɪˈʃɑːlə) introduces a long 'ā' vowel not supported by the same level of evidence."
   },
   "Vishalaksha": {
     "pick": 0,
