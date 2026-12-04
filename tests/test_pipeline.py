@@ -15,10 +15,10 @@ from pathlib import Path
 from conftest import needs_dictionaries
 from phonetic_validator import bootstrap
 from phonetic_validator.bootstrap import learn_from_output, run
-from phonetic_validator.candidates import Candidate, as_dict
-from phonetic_validator.learning import LearnedList
-from phonetic_validator.outputs import OutputWriter, PipelineResult
-from phonetic_validator.steps import HIDDEN_FROM_PICKER, Entry
+from phonetic_validator.core.candidates import Candidate, as_dict
+from phonetic_validator.ops.learning import LearnedList
+from phonetic_validator.ops.outputs import OutputWriter, PipelineResult
+from phonetic_validator.ops.steps import HIDDEN_FROM_PICKER, Entry
 
 FIXTURES = Path(__file__).parent / "fixtures"
 OUTPUT_FILES = ["pronunciations.json", "pronunciations.validated.json", "pronunciations.meta.json",

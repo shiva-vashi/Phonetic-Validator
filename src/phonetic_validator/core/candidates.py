@@ -6,8 +6,8 @@ import re
 from dataclasses import dataclass, field
 
 from phonetic_validator.config import get_config
-from phonetic_validator.files import load_json
-from phonetic_validator.slp1 import strip_diacritics
+from phonetic_validator.phonetics.slp1 import strip_diacritics
+from phonetic_validator.utilities.files import load_json
 
 CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2}
 
@@ -108,7 +108,7 @@ def sound(respelling: str) -> str:
     """A respelling reduced to its sound for comparing, by the sound_alike rules in
     data/respelling_mapping.json (e.g. Roo-druh == roodra, but != Roo-draa)."""
     rules = sound_rules()
-    # A word-final short i is respelled "ee" (respell.py final_vowels), so a word-final "i" sounds the same.
+    # A word-final short i is respelled "ee" (phonetics/respell.py final_vowels), so a word-final "i" sounds the same.
     s = re.sub(r"(?<=[a-z])i(?=\s|$)", "ee", respelling.lower().strip())
     # Per syllable, so "ih"/"uh" never swallow the next syllable's h (Vi-haa-ruh != Vi-aa-ruh).
     return "".join(rules.pattern.sub(lambda m: rules.token[m.group(0)], letters(syl))

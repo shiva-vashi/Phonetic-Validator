@@ -47,7 +47,7 @@ the LLM caches in seconds and the run carries on.
 | 3 | Confirmed sections | Word sits under a section listed in `data/confirmed_sections.json` → keep the original. | `data/confirmed_sections.json` |
 | 4 | Sources | Each enabled source in `resolver.sources` proposes IAST spellings (details below). | `resolver.sources` |
 | 5 | LLM source | If the word's confidence after step 4 is in the LLM source's `run_on`, the local LLM is asked for the IAST. Its answer joins the candidates. | `resolver.sources[llm]` |
-| 6 | Score | Each candidate gets IPA (`ipa.py`) and a respelling (`respell.py`). The best candidate is the most confident, then the one most sources agree on. | `data/respelling_mapping.json`, `data/ipa_mapping.json` |
+| 6 | Score | Each candidate gets IPA (`phonetics/ipa.py`) and a respelling (`phonetics/respell.py`). The best candidate is the most confident, then the one most sources agree on. | `data/respelling_mapping.json`, `data/ipa_mapping.json` |
 | 7 | LLM picker | If the word's confidence is in `llm_picker.run_on` and its candidates differ in respelling, the LLM sees every candidate (respelling, IAST, IPA, agreeing sources, except `learned`, which is this tool's own earlier answer) and picks one. The pick raises the confidence by one level (low → medium → high). | `llm_picker` |
 | 8 | Write | Every output file is rewritten. A word that finished at `learning.min_confidence` or above is saved to `data/learned_iast.json`. | `output_dir`, `pipeline`, `learning` |
 
@@ -135,9 +135,10 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 - **Turn a source off:** set its `"enabled": false`.
 - **Order:** sources run in list order; on an exact tie the earlier source's candidate wins.
 - **Unknown type:** a `type` that isn't one of the types above stops the run with an error naming it.
-- **New source type (code):** write a class in `sources.py` that takes `(source config, config)` and has `name`
+- **New source type (code):** write a module in `sources/` with a class that takes `(source config, config)` and has `name`
   and `propose(key, original)`, returning `Proposal`s (an IAST form, or a respelling with `is_iast=False`), and
-  register it in `SOURCE_TYPES`. Merging, agreement and confidence stay in `resolver.py` and `candidates.py`.
+  register it in `sources/registry.py`. Merging, agreement and confidence stay in `ops/resolver.py` and
+  `core/candidates.py`.
 - **Add a dictionary:** add another `"type": "dictionary"` entry with a Cologne `url`
   (`https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/<code>/<code>.txt`), then run
   `python main.py --build-dicts`.
@@ -169,17 +170,35 @@ Leave a step's `think` out to use `llm.think`.
 
 ## Code layout
 
-| Module | Does |
-|---|---|
-| `bootstrap.py` | Builds everything from config.json: the only place that picks concrete classes (Ollama, source types). `run()` and `learn_from_output()` start here. |
-| `pipeline.py` | Reads the input and runs each word through the steps, saving the learned list and output files as it goes. |
-| `steps.py` | Steps 2–7 for one word (`WordSteps`), and `Entry`, a word's state. |
-| `sources.py` | One class per source type, and the `SOURCE_TYPES` registry. |
-| `resolver.py` | Merges the sources' answers for a word into candidates; finds English endings. |
-| `candidates.py` | Candidate rules: agreement, confidence, ranking, sound-alike matching. |
-| `llm_source.py`, `llm_picker.py` | The two LLM steps. They get a function that connects to the model, so tests pass a fake. |
-| `outputs.py` | Step 8: the output files. |
-| `learning.py` | The learned list. |
-| `protocols.py` | The interfaces: `Source`, `HeadwordSource`, `LanguageModel`. |
-| `ipa.py`, `respell.py`, `slp1.py`, `dictionary.py` | IAST to IPA, IAST to respelling, SLP1, Cologne dictionary indexes. Their tables are read from data/ on first use. |
-| `ollama_client.py`, `files.py`, `config.py`, `exceptions.py` | Ollama access and LLM cache files, JSON files, config.json, errors. |
+Folders follow the Youtube Automation project: each one holds one kind of code.
+
+```
+src/phonetic_validator/
+├── cli.py            command line
+├── bootstrap.py      builds everything from config.json; the only place that picks concrete classes
+├── config.py         config.json and config.local.json
+├── core/             interfaces, types and rules used across the project
+│   ├── protocols.py      interfaces: Source, HeadwordSource, LanguageModel
+│   ├── candidates.py     Candidate, agreement, confidence, ranking, sound-alike matching
+│   └── exceptions.py     LlmUnavailable, LlmError
+├── ops/              the pipeline
+│   ├── pipeline.py       reads the input, runs each word, saves as it goes
+│   ├── steps.py          steps 2–7 for one word (WordSteps), and Entry, a word's state
+│   ├── resolver.py       merges the sources' answers into candidates; English endings
+│   ├── picker.py         step 7, the LLM picker
+│   ├── outputs.py        step 8, the output files
+│   └── learning.py       the learned list
+├── sources/          one module per source type (step 4), plus the LLM source (step 5)
+│   ├── registry.py       which class handles each `type` in config.json
+│   ├── base.py           helpers shared by the sources
+│   ├── input.py, known.py, learned.py, dictionary.py, folder.py, rule.py
+│   └── llm.py            the LLM source and its IAST cleanup
+├── phonetics/        IAST conversions; tables read from data/ on first use
+│   ├── ipa.py            IAST → IPA
+│   ├── respell.py        IAST → English respelling
+│   └── slp1.py           SLP1 ↔ IAST (the Cologne dictionaries' encoding)
+├── services/         outside systems
+│   └── ollama_client.py  Ollama
+└── utilities/
+    └── files.py          JSON reading and atomic writing, the LLM cache files
+```

@@ -6,9 +6,8 @@ import os
 
 import pytest
 
-from phonetic_validator import files
-from phonetic_validator.files import load_json, read_json, write_json
-from phonetic_validator.ollama_client import load_cache, save_cache
+from phonetic_validator.utilities import files
+from phonetic_validator.utilities.files import load_cache, load_json, read_json, save_cache, write_json
 
 
 def test_write_json_is_utf8_indented_and_leaves_no_temp_file(tmp_path):

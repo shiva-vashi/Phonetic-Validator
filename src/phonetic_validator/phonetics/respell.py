@@ -8,8 +8,8 @@ import functools
 from dataclasses import dataclass
 
 from phonetic_validator.config import get_config
-from phonetic_validator.files import load_json
-from phonetic_validator.ipa import is_vowel, tokenize
+from phonetic_validator.phonetics.ipa import is_vowel, tokenize
+from phonetic_validator.utilities.files import load_json
 
 
 def without_notes(table: dict) -> dict:

@@ -1,14 +1,12 @@
-"""Ollama access shared by the LLM source and the LLM picker, plus their JSON cache files."""
+"""Ollama access shared by the LLM source and the LLM picker."""
 from __future__ import annotations
 
 import json
 import logging
 import re
-from pathlib import Path
 
 from phonetic_validator.config import get_config
-from phonetic_validator.exceptions import LlmError, LlmUnavailable
-from phonetic_validator.files import read_json, write_json
+from phonetic_validator.core.exceptions import LlmError, LlmUnavailable
 
 log = logging.getLogger(__name__)
 
@@ -73,17 +71,3 @@ def strip_thinking(text: str) -> str:
     elif "<think>" in lower:
         text = text[:lower.index("<think>")]
     return text.strip()
-
-
-def load_cache(path: Path) -> dict[str, dict]:
-    """A cache file's entries, without its `_note`; {} if it is missing or unreadable."""
-    data = read_json(path, default={})
-    if not isinstance(data, dict):
-        return {}
-    return {k: v for k, v in data.items() if not k.startswith("_")}
-
-
-def save_cache(path: Path, entries: dict[str, dict], note: str) -> None:
-    """Write a cache file sorted by word, with `note` first. If the file is locked by another program the
-    entries stay in memory and the next save writes them all."""
-    write_json(path, {"_note": note, **dict(sorted(entries.items()))})

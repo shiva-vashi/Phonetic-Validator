@@ -1,7 +1,7 @@
 """IAST -> IPA conversion."""
 from __future__ import annotations
 
-from phonetic_validator.ipa import syllabify, iast_to_ipa
+from phonetic_validator.phonetics.ipa import syllabify, iast_to_ipa
 
 
 def test_basic_conversions():

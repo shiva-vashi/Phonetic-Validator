@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from phonetic_validator.respell import iast_to_respelling
+from phonetic_validator.phonetics.respell import iast_to_respelling
 
 
 @pytest.mark.parametrize("iast, expected", [

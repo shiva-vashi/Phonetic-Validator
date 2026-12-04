@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from phonetic_validator.files import read_json
+from phonetic_validator.utilities.files import read_json
 
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -89,6 +89,10 @@ class Config:
     def data_path(self) -> Path:
         p = Path(self.data_dir)
         return p if p.is_absolute() else self.root / p
+
+    @property
+    def learned_path(self) -> Path:
+        return self.data_path / self.learning.file
 
     @property
     def input_path(self) -> Path | None:

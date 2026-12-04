@@ -5,9 +5,9 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from phonetic_validator.candidates import at_least
-from phonetic_validator.ollama_client import load_cache, save_cache
-from phonetic_validator.steps import Entry
+from phonetic_validator.core.candidates import at_least
+from phonetic_validator.ops.steps import Entry
+from phonetic_validator.utilities.files import load_cache, save_cache
 
 LEARNED_NOTE = ("Words earlier runs settled at high confidence; read back as the 'learned' source. "
                 "Not hand-checked: delete or fix any entry; move verified ones to known_iast.json.")

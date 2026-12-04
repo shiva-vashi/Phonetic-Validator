@@ -7,9 +7,9 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from phonetic_validator.exceptions import LlmError
-from phonetic_validator.ollama_client import load_cache, save_cache
-from phonetic_validator.protocols import LanguageModel, ModelFactory
+from phonetic_validator.core.exceptions import LlmError
+from phonetic_validator.core.protocols import LanguageModel, ModelFactory
+from phonetic_validator.utilities.files import load_cache, save_cache
 
 log = logging.getLogger(__name__)
 

@@ -5,17 +5,17 @@ from __future__ import annotations
 from pathlib import Path
 
 from phonetic_validator.config import Config, get_config
-from phonetic_validator.files import load_json, read_json
-from phonetic_validator.learning import LearnedList
-from phonetic_validator.llm_picker import LlmPicker
-from phonetic_validator.llm_source import LlmSource
-from phonetic_validator.ollama_client import connect
-from phonetic_validator.outputs import OutputWriter, PipelineResult
-from phonetic_validator.pipeline import Pipeline
-from phonetic_validator.protocols import ModelFactory
-from phonetic_validator.resolver import Resolver
-from phonetic_validator.sources import build_sources, learned_path
-from phonetic_validator.steps import LlmSourceStep, PickerStep, WordSteps
+from phonetic_validator.core.protocols import ModelFactory
+from phonetic_validator.ops.learning import LearnedList
+from phonetic_validator.ops.outputs import OutputWriter, PipelineResult
+from phonetic_validator.ops.picker import LlmPicker
+from phonetic_validator.ops.pipeline import Pipeline
+from phonetic_validator.ops.resolver import Resolver
+from phonetic_validator.ops.steps import LlmSourceStep, PickerStep, WordSteps
+from phonetic_validator.services.ollama_client import connect
+from phonetic_validator.sources.llm import LlmSource
+from phonetic_validator.sources.registry import build_sources
+from phonetic_validator.utilities.files import load_json, read_json
 
 
 def load_manual_overrides(cfg: Config) -> dict[str, str]:
@@ -46,7 +46,7 @@ def build_pipeline(cfg: Config, output_dir: Path | None = None, use_llm: bool = 
         picker = PickerStep(LlmPicker(output_dir, ollama_factory("", cfg.llm_picker.think)), cfg.llm_picker.run_on)
     steps = WordSteps(build_resolver(cfg), load_manual_overrides(cfg), load_confirmed_sections(cfg),
                       llm_source, picker)
-    learned = LearnedList(learned_path(cfg), cfg.learning.min_confidence, cfg.learning.enabled)
+    learned = LearnedList(cfg.learned_path, cfg.learning.min_confidence, cfg.learning.enabled)
     return Pipeline(steps, learned, OutputWriter(output_dir, cfg.pipeline.overwrite_min_confidence),
                     frozenset(cfg.pipeline.review_confidences), cfg.pipeline.write_interval_seconds)
 
@@ -61,7 +61,7 @@ def learn_from_output(output_dir: Path | None = None, cfg: Config | None = None)
     No LLM calls; for runs that finished (or are still going) without learning."""
     cfg = cfg or get_config()
     meta: dict = load_json((output_dir or cfg.output_path) / "pronunciations.meta.json")
-    learned = LearnedList(learned_path(cfg), cfg.learning.min_confidence)
+    learned = LearnedList(cfg.learned_path, cfg.learning.min_confidence)
     added = learned.learn_from_meta(meta)
     learned.dirty = True  # the file is always written, as before
     learned.save()

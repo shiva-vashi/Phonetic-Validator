@@ -13,9 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import dataclasses  # noqa: E402
 
 from phonetic_validator import config as config_module  # noqa: E402
-from phonetic_validator import dictionary  # noqa: E402
 from phonetic_validator.bootstrap import build_resolver  # noqa: E402
 from phonetic_validator.config import get_config  # noqa: E402
+from phonetic_validator.sources import dictionary  # noqa: E402
 
 
 @pytest.fixture(autouse=True)

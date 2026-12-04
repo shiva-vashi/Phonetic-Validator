@@ -1,11 +1,12 @@
-"""The source registry and the Source protocol (sources.py)."""
+"""The source registry and the Source protocol (sources/registry.py)."""
 from __future__ import annotations
 
 import pytest
 
 from phonetic_validator.config import SourceConfig, get_config
-from phonetic_validator.protocols import HeadwordSource, Proposal, Source
-from phonetic_validator.sources import SOURCE_TYPES, InputSource, SourceRegistry, build_sources
+from phonetic_validator.core.protocols import HeadwordSource, Proposal, Source
+from phonetic_validator.sources.input import InputSource
+from phonetic_validator.sources.registry import SOURCE_TYPES, SourceRegistry, build_sources
 
 
 def test_every_configured_type_is_registered_except_llm():

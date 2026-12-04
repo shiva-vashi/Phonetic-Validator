@@ -1,16 +1,17 @@
 """Merge the sources' answers for a word into candidates.
 
-The sources are in sources.py and the candidate rules (agreement, ranking, sound matching) in candidates.py.
-The "llm" source is slow, so the pipeline asks it separately (llm_source.py) and merges its answer with
+The sources are in sources/ and the candidate rules (agreement, ranking, sound matching) in core/candidates.py.
+The "llm" source is slow, so the pipeline asks it separately (sources/llm.py) and merges its answer with
 Resolver.add_candidate().
 """
 from __future__ import annotations
 
-from phonetic_validator.candidates import Candidate, add_respelling_candidate, agree, best, match_spaces
-from phonetic_validator.ipa import iast_to_ipa
-from phonetic_validator.protocols import HeadwordSource, Source
-from phonetic_validator.respell import iast_to_respelling, tables as respell_tables
-from phonetic_validator.sources import FolderSource, stems
+from phonetic_validator.core.candidates import Candidate, add_respelling_candidate, agree, best, match_spaces
+from phonetic_validator.core.protocols import HeadwordSource, Source
+from phonetic_validator.phonetics.ipa import iast_to_ipa
+from phonetic_validator.phonetics.respell import iast_to_respelling, tables as respell_tables
+from phonetic_validator.sources.base import stems
+from phonetic_validator.sources.folder import FolderSource
 
 
 class Resolver:

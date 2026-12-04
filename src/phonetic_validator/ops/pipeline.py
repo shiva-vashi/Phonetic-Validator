@@ -1,7 +1,7 @@
 """Main validation pipeline, word by word (see docs/PIPELINE.md). Built by bootstrap.py.
 
 Each word goes through: 2. manual overrides  3. confirmed sections  4. sources (known, dictionaries, rules)
-5. LLM source  6. score  7. LLM picker (steps.py)  8. every output file is rewritten (outputs.py), so output/
+5. LLM source  6. score  7. LLM picker (ops/steps.py)  8. every output file is rewritten (ops/outputs.py), so output/
 always shows every finished word. Words not reached yet keep their original value.
 """
 from __future__ import annotations
@@ -10,10 +10,10 @@ import logging
 import time
 from pathlib import Path
 
-from phonetic_validator.files import load_json
-from phonetic_validator.learning import LearnedList
-from phonetic_validator.outputs import OutputWriter, PipelineResult, collect
-from phonetic_validator.steps import Entry, WordSteps
+from phonetic_validator.ops.learning import LearnedList
+from phonetic_validator.ops.outputs import OutputWriter, PipelineResult, collect
+from phonetic_validator.ops.steps import Entry, WordSteps
+from phonetic_validator.utilities.files import load_json
 
 log = logging.getLogger(__name__)
 

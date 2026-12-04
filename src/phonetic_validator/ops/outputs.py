@@ -4,9 +4,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from phonetic_validator.candidates import as_dict, at_least
-from phonetic_validator.files import write_json
-from phonetic_validator.steps import Entry
+from phonetic_validator.core.candidates import as_dict, at_least
+from phonetic_validator.ops.steps import Entry
+from phonetic_validator.utilities.files import write_json
 
 
 @dataclass

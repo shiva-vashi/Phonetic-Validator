@@ -8,7 +8,7 @@ from __future__ import annotations
 import functools
 
 from phonetic_validator.config import get_config
-from phonetic_validator.files import load_json
+from phonetic_validator.utilities.files import load_json
 
 
 @functools.cache

@@ -16,7 +16,7 @@ class Proposal:
 
 @runtime_checkable
 class Source(Protocol):
-    """A candidate source (sources.py). It only answers; resolver.py merges the answers."""
+    """A candidate source (sources/). It only answers; ops/resolver.py merges the answers."""
     name: str
 
     def propose(self, key: str, original: str) -> list[Proposal]:

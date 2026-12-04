@@ -3,11 +3,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from phonetic_validator.candidates import Candidate, as_dict, best, one_level_up, settled_confidence
 from phonetic_validator.config import SourceConfig
-from phonetic_validator.llm_picker import LlmPicker
-from phonetic_validator.llm_source import LlmSource
-from phonetic_validator.resolver import Resolver
+from phonetic_validator.core.candidates import Candidate, as_dict, best, one_level_up, settled_confidence
+from phonetic_validator.ops.picker import LlmPicker
+from phonetic_validator.ops.resolver import Resolver
+from phonetic_validator.sources.llm import LlmSource
 
 # The picker doesn't see "learned": it is this tool's own earlier answer, and counting it as evidence lets
 # one wrong pick vote for itself in every later run.

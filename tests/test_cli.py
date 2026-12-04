@@ -6,8 +6,8 @@ import json
 import pytest
 
 from conftest import needs_dictionaries, use_config
-from phonetic_validator import dictionary
 from phonetic_validator.cli import main
+from phonetic_validator.sources import dictionary
 
 
 def test_word_shows_candidates(capsys):

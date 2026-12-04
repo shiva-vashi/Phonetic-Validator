@@ -1,4 +1,4 @@
-"""Candidates, agreement and confidence (candidates.py, resolver.py)."""
+"""Candidates, agreement and confidence (core/candidates.py, ops/resolver.py)."""
 from __future__ import annotations
 
 import dataclasses
@@ -9,7 +9,7 @@ import pytest
 from conftest import needs_dictionaries
 from conftest import use_config
 from phonetic_validator.bootstrap import build_resolver
-from phonetic_validator.candidates import (Candidate, add_respelling_candidate, best, one_level_up,
+from phonetic_validator.core.candidates import (Candidate, add_respelling_candidate, best, one_level_up,
                                            settled_confidence, sound)
 from phonetic_validator.config import get_config
 

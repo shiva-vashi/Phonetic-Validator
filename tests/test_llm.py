@@ -6,10 +6,11 @@ import sys
 import pytest
 
 from phonetic_validator.config import get_config
-from phonetic_validator.exceptions import LlmError
-from phonetic_validator.llm_picker import LlmPicker
-from phonetic_validator.llm_source import LlmSource, clean_iast, cleanup
-from phonetic_validator.ollama_client import parse_json_reply, save_cache, strip_thinking
+from phonetic_validator.core.exceptions import LlmError
+from phonetic_validator.ops.picker import LlmPicker
+from phonetic_validator.services.ollama_client import parse_json_reply, strip_thinking
+from phonetic_validator.sources.llm import LlmSource, clean_iast, cleanup
+from phonetic_validator.utilities.files import save_cache
 
 
 class FakeModel:
@@ -152,7 +153,7 @@ class FakeOllamaPackage:
 
 
 def test_ollama_client_asks_and_parses(monkeypatch):
-    from phonetic_validator.ollama_client import Ollama
+    from phonetic_validator.services.ollama_client import Ollama
     fake = FakeOllamaPackage(reply='<think>x</think>{"iast": "śiva"}')
     monkeypatch.setitem(sys.modules, "ollama", fake)
     client = Ollama(think=False)
@@ -161,14 +162,14 @@ def test_ollama_client_asks_and_parses(monkeypatch):
 
 
 def test_ollama_call_failure_is_an_llm_error(monkeypatch):
-    from phonetic_validator.ollama_client import Ollama
+    from phonetic_validator.services.ollama_client import Ollama
     monkeypatch.setitem(sys.modules, "ollama", FakeOllamaPackage(chat_error=TimeoutError("slow")))
     with pytest.raises(LlmError):
         Ollama().ask_json("sys", "user")
 
 
 def test_connect_returns_none_when_ollama_is_unusable(monkeypatch):
-    from phonetic_validator.ollama_client import connect
+    from phonetic_validator.services.ollama_client import connect
     monkeypatch.setitem(sys.modules, "ollama", FakeOllamaPackage(client_error=OSError("no server")))
     assert connect() is None
     monkeypatch.setitem(sys.modules, "ollama", None)          # import fails: package not installed

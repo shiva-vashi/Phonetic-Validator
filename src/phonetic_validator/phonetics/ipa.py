@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass
 
 from phonetic_validator.config import get_config
-from phonetic_validator.files import load_json
+from phonetic_validator.utilities.files import load_json
 
 
 @dataclass(frozen=True)

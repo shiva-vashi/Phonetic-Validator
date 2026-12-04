@@ -36,20 +36,19 @@ def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(levelname)s: %(message)s")
 
     if args.build_dicts:
-        from phonetic_validator.dictionary import build_all
+        from phonetic_validator.sources.dictionary import build_all
         build_all()
         return
 
     if args.learn:
         from phonetic_validator.bootstrap import learn_from_output
-        from phonetic_validator.sources import learned_path
         added = learn_from_output(args.output_dir)
-        print(f"Added {added} words to {learned_path(get_config())}")
+        print(f"Added {added} words to {get_config().learned_path}")
         return
 
     if args.word:
         from phonetic_validator.bootstrap import build_resolver
-        from phonetic_validator.candidates import best, settled_confidence
+        from phonetic_validator.core.candidates import best, settled_confidence
         candidates = build_resolver(get_config()).resolve_all(args.word)
         top = best(candidates)
         print(f"  Word: {args.word}")

@@ -1,4 +1,4 @@
-"""Cologne Sanskrit dictionary sources (Monier-Williams, Apte, ...).
+"""The "dictionary" source: Cologne Sanskrit dictionaries (Monier-Williams, Apte, ...).
 
 Each "dictionary" source in config.json has a `url` to its raw Cologne file. `build()` downloads it to
 data/<name>.txt and writes data/<name>_index.json: stripped-ASCII key -> list of IAST headwords.
@@ -12,9 +12,11 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-from phonetic_validator.config import SourceConfig, get_config
-from phonetic_validator.files import read_json
-from phonetic_validator.slp1 import slp1_to_iast, strip_diacritics
+from phonetic_validator.config import Config, SourceConfig, get_config
+from phonetic_validator.core.protocols import Proposal
+from phonetic_validator.phonetics.slp1 import slp1_to_iast, strip_diacritics
+from phonetic_validator.sources.base import stems
+from phonetic_validator.utilities.files import read_json
 
 log = logging.getLogger(__name__)
 
@@ -45,6 +47,35 @@ class DictionaryIndex:
                 log.warning("%s index not found at %s — run: python main.py --build-dicts", self.name, self.path)
                 self._entries = {}
         return self._entries.get(lookup_key(word), [])
+
+
+class DictionarySource:
+    """A Cologne dictionary index: one match is high confidence, several are medium."""
+
+    def __init__(self, src: SourceConfig, cfg: Config):
+        self.name = src.name
+        self.suffixes = cfg.resolver.english_stem_suffixes
+        self.index = DictionaryIndex(src.name, index_path(src.name, cfg.data_path))
+
+    def has_headword(self, word: str) -> bool:
+        return bool(self.index.lookup(word))
+
+    def propose(self, key: str, original: str) -> list[Proposal]:
+        matches = self.lookup(key.lower().strip())
+        confidence = "high" if len(matches) == 1 else "medium"
+        return [Proposal(iast, self.name, confidence) for iast in matches]
+
+    def lookup(self, lower: str) -> list[str]:
+        for stem, ending in stems(lower, self.suffixes):
+            found = self.index.lookup(stem)
+            if found:
+                return [iast + ending for iast in found]
+        words = lower.split()
+        if len(words) > 1:
+            per_word = [self.lookup(w) for w in words]
+            if all(per_word):
+                return [" ".join(pw[0] for pw in per_word)]
+        return []
 
 
 def build(source: SourceConfig, data_path: Path | None = None) -> None:

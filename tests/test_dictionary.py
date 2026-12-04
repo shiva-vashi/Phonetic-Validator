@@ -1,11 +1,11 @@
 """Cologne dictionary indexes, SLP1 transliteration and the IPA edge cases."""
 from __future__ import annotations
 
-from phonetic_validator import dictionary
 from phonetic_validator.config import SourceConfig, get_config
-from phonetic_validator.dictionary import DictionaryIndex, index_path
-from phonetic_validator.ipa import iast_to_ipa
-from phonetic_validator.slp1 import iast_to_slp1, slp1_to_iast, strip_diacritics
+from phonetic_validator.phonetics.ipa import iast_to_ipa
+from phonetic_validator.phonetics.slp1 import iast_to_slp1, slp1_to_iast, strip_diacritics
+from phonetic_validator.sources import dictionary
+from phonetic_validator.sources.dictionary import DictionaryIndex, index_path
 
 SAMPLE = """<L>1<pc>0001-a<k1>Siva<k2>Siva
 <L>2<pc>0001-b<k1>SivA<k2>SivA
