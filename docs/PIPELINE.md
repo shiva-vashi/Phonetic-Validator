@@ -4,9 +4,9 @@ The pipeline reads a `pronunciations.json` (`input_file` in `config.json`, defau
 asks several sources how each word is spelled in Sanskrit (IAST), turns every answer into a respelling the
 TTS voice reads as written, and writes the best one back in the same format.
 
-It works **word by word**: each word goes through every step below, then every output file is rewritten
-before the next word starts. The output files hold only finished words (with the notes and section headers
-before them) and grow one word at a time. Stopping and restarting loses nothing: finished words come back from
+It works **word by word**: each word goes through every step below before the next one starts. The output
+files are rewritten at most every `pipeline.write_interval_seconds` (and after the last word); they hold only
+finished words (with the notes and section headers before them) and grow as the run goes. Stopping and restarting loses nothing: finished words come back from
 the LLM caches in seconds and the run carries on.
 
 ```
@@ -46,10 +46,10 @@ the LLM caches in seconds and the run carries on.
 | 2 | Manual overrides | Word is in `data/manual_overrides.json` → use that value. | `data/manual_overrides.json` |
 | 3 | Confirmed sections | Word sits under a section listed in `data/confirmed_sections.json` → keep the original. | `data/confirmed_sections.json` |
 | 4 | Sources | Each enabled source in `resolver.sources` proposes IAST spellings (details below). | `resolver.sources` |
-| 5 | LLM source | If the word's confidence after step 4 is in the LLM source's `run_on`, the local LLM is asked for the IAST. Its answer joins the candidates. | `resolver.sources[llm]` |
+| 5 | LLM source | If the word's confidence after step 4 is in the LLM source's `run_on`, the local LLM is asked for the IAST. The answer is cleaned up (`data/iast_cleanup.json`); if it still isn't valid IAST the model is asked once more, and an answer rejected twice is cached as rejected and not asked again (until `iast_cleanup.json`'s `version` goes up). A valid answer joins the candidates at `medium`. | `resolver.sources[llm]`, `data/iast_cleanup.json` |
 | 6 | Score | Each candidate gets IPA (`phonetics/ipa.py`) and a respelling (`phonetics/respell.py`). The best candidate is the most confident, then the one most sources agree on. | `data/respelling_mapping.json`, `data/ipa_mapping.json` |
 | 7 | LLM picker | If the word's confidence is in `llm_picker.run_on` and its candidates differ in respelling, the LLM sees every candidate (respelling, IAST, IPA, agreeing sources, except `learned`, which is this tool's own earlier answer) and picks one. The pick raises the confidence by one level (low → medium → high). | `llm_picker` |
-| 8 | Write | Every output file is rewritten. A word that finished at `learning.min_confidence` or above is saved to `data/learned_iast.json`. | `output_dir`, `pipeline`, `learning` |
+| 8 | Write | A word that finished at `learning.min_confidence` or above (and has an IAST) is added to the learned list. The output files and `data/learned_iast.json` are rewritten at most every `pipeline.write_interval_seconds`, and after the last word. | `output_dir`, `pipeline`, `learning` |
 
 ## Sources
 
@@ -87,7 +87,9 @@ Matching details:
 
 `data/learned_iast.json` collects every word a run settled at `learning.min_confidence` (default `high`),
 saved right after the word finishes, with its IAST, respelling, agreeing sources, whether the LLM picked it,
-and the date. The next run reads it back as the `learned` source.
+and the date. It is written together with the output files (at most every `pipeline.write_interval_seconds`).
+Words whose chosen candidate has no IAST (the `input` value kept by the picker) are never learned. The next run
+reads it back as the `learned` source.
 
 It is kept apart from `data/known_iast.json` on purpose: `known` is what **you** checked and always wins;
 `learned` is what the machine decided, counts only as `medium`, and never counts as agreement. Open it, delete
@@ -100,7 +102,7 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 | `output/pronunciations.json` | **Destination file.** Same format as the input. Manual and `high` words get the new respelling; the rest keep their original value. |
 | `output/pronunciations.validated.json` | Every finished word with its new respelling, whatever the confidence. |
 | `output/pronunciations.meta.json` | Per word: status, chosen respelling / IAST / IPA, agreeing sources, confidence, LLM reason, all candidates. |
-| `output/pronunciations.review.json` | Finished words still `low` / `medium` (per `pipeline.review_confidences`), with every candidate and its sources. |
+| `output/pronunciations.review.json` | Generated words still `low` / `medium` (per `pipeline.review_confidences`), with every candidate and its sources. Manual and confirmed words never appear. Deleted when nothing needs review. |
 | `output/llm_sources.json` | Cache of the LLM source's answers. Delete a word to ask again. |
 | `output/llm_picks.json` | Cache of the LLM picker's choices. Delete a word to ask again. A pick is reused only while its IAST is still a candidate. |
 | `data/learned_iast.json` | The learned list (see above). |
@@ -125,7 +127,7 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
        "think": false},
       {"name": "rule",    "type": "rule",       "enabled": true},
       {"name": "folder",  "type": "folder",     "enabled": true, "path": "data/sources",
-       "confidence": "medium", "exclude": []},
+       "confidence": "medium", "exclude": ["pronunciations.run1.json"]},
       {"name": "input",   "type": "input",      "enabled": true, "confidence": "medium"}
     ]
   }
@@ -166,11 +168,13 @@ faster. Set it to `true` to compare; answers cached with one setting are not re-
 
 **Thinking per step:** `llm.think` is the default for both LLM steps. Override it for one step with `"think"`
 on the `llm` source entry (the LLM source) or in `llm_picker` (the picker), e.g. thinking on for the picker only.
-Leave a step's `think` out to use `llm.think`.
+Leave a step's `think` out to use `llm.think`. If `llm.think` itself is left out of `config.json`, the code
+default is `true`; likewise a missing `run_on` defaults to `["low", "medium"]` for both LLM steps, not the
+`["low", "medium", "high"]` shown above.
 
 ## Code layout
 
-Folders follow the Youtube Automation project: each one holds one kind of code.
+Layers, interfaces and data flow are in [ARCHITECTURE.md](ARCHITECTURE.md). Folders follow the Youtube Automation project: each one holds one kind of code.
 
 ```
 src/phonetic_validator/

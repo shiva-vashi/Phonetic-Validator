@@ -1,6 +1,7 @@
 # Phonetic Validator — Commands
 
-How the pipeline works, step by step: [PIPELINE.md](PIPELINE.md).
+How the pipeline works, step by step: [PIPELINE.md](PIPELINE.md). How the code fits together:
+[ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## First-time Setup
 
