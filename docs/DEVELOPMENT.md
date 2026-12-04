@@ -1,0 +1,42 @@
+# Phonetic Validator — Development
+
+How the code is organised and the rules it follows. The module list is in
+[PIPELINE.md](PIPELINE.md#code-layout). The rules follow the Youtube Automation project's.
+
+## Tests
+
+```powershell
+pip install -e ".[dev]"
+python -m pytest
+```
+
+- Every test runs against an empty learned list and empty sources folders (`tests/conftest.py`), so the live
+  `data/learned_iast.json` and `data/sources/` never change a result and are never written.
+- Tests that need the Monier-Williams and Apte indexes are skipped until `python main.py --build-dicts` has run.
+- No test calls Ollama: the LLM steps get a fake model, and the Ollama client is tested against a fake
+  `ollama` package.
+- **Golden check:** `tests/fixtures/input.json` is run without the LLM and every output file is compared with
+  `tests/fixtures/golden/`. After an intended output change (a new mapping rule, say), regenerate it and
+  review the diff before committing:
+
+  ```powershell
+  $env:UPDATE_GOLDEN = "1"; python -m pytest tests/test_pipeline.py; Remove-Item Env:UPDATE_GOLDEN
+  ```
+
+- Coverage: `pip install pytest-cov`, then `python -m pytest --cov=phonetic_validator --cov-report=term-missing`.
+
+## Code Rules
+
+| Rule | Why |
+|---|---|
+| `bootstrap.py` is the only place that picks concrete classes (Ollama, source types, output writer). Everything else gets what it needs passed in. | Parts can be swapped and tested with fakes. |
+| Depend on the interfaces in `protocols.py` (`Source`, `HeadwordSource`, `LanguageModel`), not on concrete classes. | Same. |
+| A new source type is a class in `sources.py`, registered in `SOURCE_TYPES`. Nothing else changes. | Adding a source never touches the resolver or the pipeline. |
+| A source only proposes answers. Merging, agreement and confidence live in `resolver.py` and `candidates.py`. | One place decides confidence. |
+| No data is read at import time. Mapping tables load on first use (`tables()` in `ipa.py`, `respell.py`, `slp1.py`). | Importing a module has no side effects, and tests control what is read. |
+| No `_`-prefixed functions or methods. Module constants and instance attributes may be private. | Everything can be tested directly. |
+| Tunable data (mappings, rules, cleanup tables) lives in `data/*.json`, not in code. | Tuned without editing code. |
+| One `log = logging.getLogger(__name__)` in each module that logs, with `%`-style arguments. `print()` only for a command's own output in `cli.py` (`--word`, the run summary, `--stats`, `--learn`). | Consistent logs. |
+| JSON files go through `files.py`: `load_json` for files the run needs (it raises), `read_json` for optional ones (a default and a warning), `write_json` for every output. The one exception is the dictionary index, written compactly by `dictionary.build`. | Clear failures for missing data, and one atomic write with the Windows file-lock retry. |
+| Library errors are turned into this project's own (`exceptions.py`) where the library is called. `except Exception` is allowed only there (`ollama_client.py`), and is always re-raised as `LlmUnavailable` or `LlmError`. | Callers handle two known errors, not every library's. |
+| A refactor must not change the output: the golden check passes unchanged. | Behaviour changes are deliberate and reviewed. |

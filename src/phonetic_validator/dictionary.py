@@ -52,7 +52,7 @@ def build(source: SourceConfig, data_path: Path | None = None) -> None:
     data_path = data_path or get_config().data_path
     raw = data_path / f"{source.name}.txt"
     if not raw.is_file():
-        print(f"[{source.name}] Downloading {source.label or source.name} ...")
+        log.info("[%s] Downloading %s ...", source.name, source.label or source.name)
         raw.parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(source.url, raw)
 
@@ -73,7 +73,7 @@ def build(source: SourceConfig, data_path: Path | None = None) -> None:
     out = index_path(source.name, data_path)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False)
-    print(f"[{source.name}] {len(headwords)} headwords, {len(index)} keys -> {out.name}")
+    log.info("[%s] %d headwords, %d keys -> %s", source.name, len(headwords), len(index), out.name)
 
 
 def build_all() -> None:

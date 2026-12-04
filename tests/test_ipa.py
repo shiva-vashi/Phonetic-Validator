@@ -1,7 +1,7 @@
 """IAST -> IPA conversion."""
 from __future__ import annotations
 
-from phonetic_validator.ipa import _syllabify, iast_to_ipa
+from phonetic_validator.ipa import syllabify, iast_to_ipa
 
 
 def test_basic_conversions():
@@ -15,9 +15,9 @@ def test_basic_conversions():
 
 
 def test_syllabification():
-    assert _syllabify("rudra") == ["rud", "ra"]
-    assert _syllabify("śiva") == ["śi", "va"]
-    assert _syllabify("abhinavagupta") == ["a", "bhi", "na", "va", "gup", "ta"]
+    assert syllabify("rudra") == ["rud", "ra"]
+    assert syllabify("śiva") == ["śi", "va"]
+    assert syllabify("abhinavagupta") == ["a", "bhi", "na", "va", "gup", "ta"]
 
 
 def test_no_triple_consonants():

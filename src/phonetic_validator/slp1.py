@@ -6,17 +6,16 @@ We need SLP1 → IAST to read the Monier-Williams headwords.
 from __future__ import annotations
 
 import functools
-import json
 
 from phonetic_validator.config import get_config
+from phonetic_validator.files import load_json
 
 
 @functools.cache
 def tables() -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
     """(SLP1 -> IAST, IAST -> SLP1, diacritic -> plain letter), from data/slp1_mapping.json on first use."""
     path = get_config().data_path / "slp1_mapping.json"
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+    data = load_json(path)
     slp1_to_iast = {k: v for k, v in data["slp1_to_iast"].items() if not k.startswith("_")}
     # Build reverse map; multi-char IAST values need explicit entries.
     iast_to_slp1: dict[str, str] = {v: k for k, v in slp1_to_iast.items()}

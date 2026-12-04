@@ -1,12 +1,11 @@
 """Project configuration loaded from config.json at the project root."""
 from __future__ import annotations
 
-import json
-import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
-log = logging.getLogger(__name__)
+from phonetic_validator.files import read_json
+
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 CONFIG_FILE = "config.json"
@@ -107,47 +106,40 @@ class Config:
     def load(cls, root: Path | None = None) -> Config:
         if root is None:
             root = ROOT
-        data = _read(root / CONFIG_FILE)
-        local = _read(root / LOCAL_CONFIG_FILE)
-        merged = _merge(data, local)
+        data = read_config_file(root / CONFIG_FILE)
+        local = read_config_file(root / LOCAL_CONFIG_FILE)
+        merged = merge(data, local)
         return cls(
             input_file=merged.get("input_file", ""),
             output_dir=merged.get("output_dir", "output"),
             data_dir=merged.get("data_dir", "data"),
             llm=LlmConfig(**{k: v for k, v in merged.get("llm", {}).items()
                              if k in ("provider", "model", "timeout_seconds", "think")}),
-            llm_picker=_make_picker(merged.get("llm_picker", {})),
-            pipeline=_make_pipeline(merged.get("pipeline", {})),
+            llm_picker=make_picker(merged.get("llm_picker", {})),
+            pipeline=make_pipeline(merged.get("pipeline", {})),
             learning=LearningConfig(**{k: v for k, v in merged.get("learning", {}).items()
                                        if k in ("enabled", "file", "min_confidence")}),
-            resolver=_make_resolver(merged.get("resolver", {})),
+            resolver=make_resolver(merged.get("resolver", {})),
             root=root,
         )
 
 
-def _read(path: Path) -> dict:
-    if not path.is_file():
-        return {}
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError) as e:
-        log.warning("Could not read %s: %s", path, e)
-        return {}
+def read_config_file(path: Path) -> dict:
+    data = read_json(path, {})
+    return data if isinstance(data, dict) else {}
 
 
-def _merge(base: dict, override: dict) -> dict:
+def merge(base: dict, override: dict) -> dict:
     merged = dict(base)
     for key, value in override.items():
         if isinstance(value, dict) and isinstance(merged.get(key), dict):
-            merged[key] = _merge(merged[key], value)
+            merged[key] = merge(merged[key], value)
         else:
             merged[key] = value
     return merged
 
 
-def _make_pipeline(data: dict) -> PipelineConfig:
+def make_pipeline(data: dict) -> PipelineConfig:
     kwargs = {}
     if "overwrite_min_confidence" in data:
         kwargs["overwrite_min_confidence"] = data["overwrite_min_confidence"]
@@ -158,7 +150,7 @@ def _make_pipeline(data: dict) -> PipelineConfig:
     return PipelineConfig(**kwargs)
 
 
-def _make_picker(data: dict) -> LlmPickerConfig:
+def make_picker(data: dict) -> LlmPickerConfig:
     kwargs = {}
     if "enabled" in data:
         kwargs["enabled"] = bool(data["enabled"])
@@ -172,7 +164,7 @@ def _make_picker(data: dict) -> LlmPickerConfig:
 _SOURCE_FIELDS = set(SourceConfig.__dataclass_fields__)
 
 
-def _make_source(data: dict) -> SourceConfig:
+def make_source(data: dict) -> SourceConfig:
     kwargs = {k: v for k, v in data.items() if k in _SOURCE_FIELDS}
     if "run_on" in kwargs:
         kwargs["run_on"] = tuple(kwargs["run_on"])
@@ -181,10 +173,10 @@ def _make_source(data: dict) -> SourceConfig:
     return SourceConfig(**kwargs)
 
 
-def _make_resolver(data: dict) -> ResolverConfig:
+def make_resolver(data: dict) -> ResolverConfig:
     kwargs = {}
     if "sources" in data:
-        kwargs["sources"] = tuple(_make_source(s) for s in data["sources"])
+        kwargs["sources"] = tuple(make_source(s) for s in data["sources"])
     if "english_stem_suffixes" in data:
         kwargs["english_stem_suffixes"] = tuple(data["english_stem_suffixes"])
     return ResolverConfig(**kwargs)

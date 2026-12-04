@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 import functools
-import json
 import re
 from dataclasses import dataclass, field
 
 from phonetic_validator.config import get_config
+from phonetic_validator.files import load_json
 from phonetic_validator.slp1 import strip_diacritics
 
 CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2}
@@ -86,8 +86,7 @@ class SoundRules:
 
 @functools.cache
 def sound_rules() -> SoundRules:
-    with open(get_config().data_path / "respelling_mapping.json", encoding="utf-8") as f:
-        rules = json.load(f).get("sound_alike", {})
+    rules = load_json(get_config().data_path / "respelling_mapping.json").get("sound_alike", {})
     token: dict[str, str] = {}
     for i, spelling in enumerate(rules.get("keep_distinct", [])):
         token[spelling] = chr(0xE000 + i)

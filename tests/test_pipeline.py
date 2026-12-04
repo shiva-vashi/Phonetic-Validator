@@ -12,8 +12,6 @@ import os
 import shutil
 from pathlib import Path
 
-import pytest
-
 from conftest import needs_dictionaries
 from phonetic_validator import bootstrap
 from phonetic_validator.bootstrap import learn_from_output, run

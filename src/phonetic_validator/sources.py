@@ -7,7 +7,6 @@ for its type. The "llm" type is not here: it is slow, so the pipeline asks it se
 """
 from __future__ import annotations
 
-import json
 import logging
 import re
 from pathlib import Path
@@ -15,7 +14,7 @@ from typing import Callable
 
 from phonetic_validator.config import Config, SourceConfig
 from phonetic_validator.dictionary import DictionaryIndex, index_path
-from phonetic_validator.files import read_json
+from phonetic_validator.files import load_json, read_json
 from phonetic_validator.protocols import Proposal, Source
 
 log = logging.getLogger(__name__)
@@ -127,8 +126,7 @@ class FolderSource:
             if f.name in src.exclude:
                 continue
             try:
-                with open(f, encoding="utf-8") as fh:
-                    data = json.load(fh)
+                data = load_json(f)
             except (OSError, ValueError) as e:
                 log.warning("Skipping source file %s: %s", f, e)
                 continue
@@ -162,8 +160,7 @@ class RuleSource:
 
     def __init__(self, src: SourceConfig, cfg: Config):
         self.name = src.name
-        with open(cfg.data_path / "romanization_rules.json", encoding="utf-8") as f:
-            self.rules = [(r[0], r[1]) for r in json.load(f)["rules"]]
+        self.rules = [(r[0], r[1]) for r in load_json(cfg.data_path / "romanization_rules.json")["rules"]]
 
     def propose(self, key: str, original: str) -> list[Proposal]:
         return [Proposal(self.to_iast(key.lower()), self.name, "low")]

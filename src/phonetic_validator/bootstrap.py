@@ -2,11 +2,10 @@
 concrete classes (Ollama, the source types, the output writer)."""
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from phonetic_validator.config import Config, get_config
-from phonetic_validator.files import read_json
+from phonetic_validator.files import load_json, read_json
 from phonetic_validator.learning import LearnedList
 from phonetic_validator.llm_picker import LlmPicker
 from phonetic_validator.llm_source import LlmSource
@@ -61,8 +60,7 @@ def learn_from_output(output_dir: Path | None = None, cfg: Config | None = None)
     """Add the high-confidence words in an existing pronunciations.meta.json to the learned list.
     No LLM calls; for runs that finished (or are still going) without learning."""
     cfg = cfg or get_config()
-    with open((output_dir or cfg.output_path) / "pronunciations.meta.json", encoding="utf-8") as f:
-        meta: dict = json.load(f)
+    meta: dict = load_json((output_dir or cfg.output_path) / "pronunciations.meta.json")
     learned = LearnedList(learned_path(cfg), cfg.learning.min_confidence)
     added = learned.learn_from_meta(meta)
     learned.dirty = True  # the file is always written, as before

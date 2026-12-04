@@ -5,7 +5,6 @@ Answers are saved to output/llm_sources.json after every call, so a stopped run 
 from __future__ import annotations
 
 import functools
-import json
 import logging
 import re
 import unicodedata
@@ -13,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from phonetic_validator.config import SourceConfig, get_config
+from phonetic_validator.files import load_json
 from phonetic_validator.exceptions import LlmError
 from phonetic_validator.ollama_client import load_cache, save_cache
 from phonetic_validator.protocols import LanguageModel, ModelFactory
@@ -48,8 +48,7 @@ def cleanup() -> Cleanup:
     path = get_config().data_path / "iast_cleanup.json"
     if not path.is_file():
         return Cleanup(1, [], {})
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+    data = load_json(path)
     sequences = [(unicodedata.normalize("NFC", k), v) for k, v in data.get("sequences", {}).items()
                  if not k.startswith("_")]
     chars = str.maketrans({k: v for k, v in data.get("characters", {}).items() if not k.startswith("_")})
@@ -84,9 +83,9 @@ class LlmSource:
         if prev:  # rejected under an older cleanup: the stored answer may be repairable now, for free
             iast = clean_iast(prev.get("rejected", ""))
             if IAST_ONLY.match(iast):
-                return self._save(word, {"iast": iast, "reason": "repaired: " + prev.get("rejected", "")})
+                return self.save(word, {"iast": iast, "reason": "repaired: " + prev.get("rejected", "")})
 
-        client = self._connect()
+        client = self.client()
         if client is None:
             return None
         user = f"Word: {word}"
@@ -102,20 +101,20 @@ class LlmSource:
             raw = str(data.get("iast", "")).strip()
             iast = clean_iast(raw)
             if IAST_ONLY.match(iast):
-                return self._save(word, {"iast": iast, "reason": str(data.get("reason", ""))})
+                return self.save(word, {"iast": iast, "reason": str(data.get("reason", ""))})
             hint = "It is in Devanagari script. " if DEVANAGARI.search(raw) else ""
             user += (f"\n\nYour previous answer {raw!r} is not valid IAST. {hint}"
                      "Give the IAST spelling in Latin letters with IAST diacritics only.")
         log.warning("LLM source: rejected answer for %s: %r", word, raw)
-        self._save(word, {"iast": "", "rejected": raw, "version": cleanup().version})
+        self.save(word, {"iast": "", "rejected": raw, "version": cleanup().version})
         return None
 
-    def _save(self, word: str, entry: dict) -> dict:
+    def save(self, word: str, entry: dict) -> dict:
         self.cache[word] = entry
         save_cache(self.path, self.cache, NOTE)
         return entry
 
-    def _connect(self) -> LanguageModel | None:
+    def client(self) -> LanguageModel | None:
         if self._client is None and not self._unavailable:
             self._client = self.connect()
             self._unavailable = self._client is None

@@ -6,11 +6,11 @@ Mapping tables are loaded from data/ipa_mapping.json so they can be tuned withou
 from __future__ import annotations
 
 import functools
-import json
 import re
 from dataclasses import dataclass
 
 from phonetic_validator.config import get_config
+from phonetic_validator.files import load_json
 
 
 @dataclass(frozen=True)
@@ -27,8 +27,7 @@ class IpaTables:
 @functools.cache
 def tables() -> IpaTables:
     """The IPA tables, read from data/ipa_mapping.json on first use."""
-    with open(get_config().data_path / "ipa_mapping.json", encoding="utf-8") as f:
-        data = json.load(f)
+    data = load_json(get_config().data_path / "ipa_mapping.json")
     vowels, consonants, groups = data["vowels"], data["consonants"], data["_anusvara_groups"]
     anusvara = {trigger: group["ipa"] for key, group in groups.items()
                 if not key.startswith("_") and key != "default" for trigger in group["triggers"]}
@@ -58,7 +57,7 @@ def iast_to_ipa(iast: str) -> str:
         tok = tokens[i]
 
         if tok == "ṃ":
-            next_cons = _next_consonant(tokens, i + 1)
+            next_cons = next_consonant(tokens, i + 1)
             ipa_parts.append(t.anusvara.get(next_cons, t.anusvara_default) if next_cons else t.anusvara_default)
             i += 1
             continue
@@ -85,7 +84,7 @@ def iast_to_ipa(iast: str) -> str:
         i += 1
 
     result = "".join(ipa_parts)
-    result = _add_stress(result, iast)
+    result = add_stress(result, iast)
     return result
 
 
@@ -105,14 +104,14 @@ def tokenize(iast: str) -> list[str]:
     return tokens
 
 
-def _next_consonant(tokens: list[str], start: int) -> str | None:
+def next_consonant(tokens: list[str], start: int) -> str | None:
     for i in range(start, len(tokens)):
         if tokens[i] in tables().consonants:
             return tokens[i]
     return None
 
 
-def _syllabify(iast: str) -> list[str]:
+def syllabify(iast: str) -> list[str]:
     """Rough syllable split for stress placement. Returns syllable strings.
 
     Rule: between two vowels, the last consonant starts the next syllable;
@@ -149,7 +148,7 @@ def _syllabify(iast: str) -> list[str]:
     return syllables
 
 
-def _is_heavy(syllable_tokens: list[str]) -> bool:
+def is_heavy(syllable_tokens: list[str]) -> bool:
     """A syllable is heavy if it has a long vowel or ends in a consonant."""
     t = tables()
     has_long_vowel = any(tok in t.long_vowels for tok in syllable_tokens)
@@ -165,12 +164,12 @@ def _is_heavy(syllable_tokens: list[str]) -> bool:
     return False
 
 
-def _add_stress(ipa: str, iast: str) -> str:
+def add_stress(ipa: str, iast: str) -> str:
     """Add primary stress mark using Sanskrit weight rule:
     heavy penultimate → stress penult, else stress antepenultimate.
     For 1-2 syllable words, stress falls on the first syllable.
     """
-    syllables = _syllabify(iast)
+    syllables = syllabify(iast)
     if len(syllables) <= 1:
         return "ˈ" + ipa if ipa else ipa
 
@@ -179,7 +178,7 @@ def _add_stress(ipa: str, iast: str) -> str:
         stress_idx = 0
     else:
         penult_tokens = tokenize(syllables[-2])
-        if _is_heavy(penult_tokens):
+        if is_heavy(penult_tokens):
             stress_idx = len(syllables) - 2
         else:
             stress_idx = max(0, len(syllables) - 3)
@@ -187,7 +186,7 @@ def _add_stress(ipa: str, iast: str) -> str:
     # Convert each syllable to IPA and insert stress mark.
     syl_ipas: list[str] = []
     for idx, syl in enumerate(syllables):
-        syl_ipa = _syllable_to_ipa(syl)
+        syl_ipa = syllable_to_ipa(syl)
         if idx == stress_idx:
             syl_ipa = "ˈ" + syl_ipa
         syl_ipas.append(syl_ipa)
@@ -195,7 +194,7 @@ def _add_stress(ipa: str, iast: str) -> str:
     return "".join(syl_ipas)
 
 
-def _syllable_to_ipa(syl: str) -> str:
+def syllable_to_ipa(syl: str) -> str:
     """Convert a single syllable's IAST to IPA (without stress)."""
     t = tables()
     tokens = tokenize(syl)

@@ -5,10 +5,10 @@ Mapping lives in data/respelling_mapping.json.
 from __future__ import annotations
 
 import functools
-import json
 from dataclasses import dataclass
 
 from phonetic_validator.config import get_config
+from phonetic_validator.files import load_json
 from phonetic_validator.ipa import is_vowel, tokenize
 
 
@@ -32,8 +32,7 @@ class RespellTables:
 @functools.cache
 def tables() -> RespellTables:
     """The respelling tables, read from data/respelling_mapping.json on first use."""
-    with open(get_config().data_path / "respelling_mapping.json", encoding="utf-8") as f:
-        m = json.load(f)
+    m = load_json(get_config().data_path / "respelling_mapping.json")
     return RespellTables(m["vowels"], m.get("closed_vowels", {}), m.get("word_initial_vowels", {}),
                          without_notes(m.get("open_vowels", {})), without_notes(m.get("final_vowels", {})),
                          {**m["consonants"], **m.get("clusters", {})}, frozenset(m.get("onset_liquids", ["r"])),
@@ -42,10 +41,10 @@ def tables() -> RespellTables:
 
 def iast_to_respelling(iast: str) -> str:
     """Respell an IAST phrase: syllables joined by '-', each word capitalized."""
-    return " ".join(_respell_word(w) for w in iast.lower().split())
+    return " ".join(respell_word(w) for w in iast.lower().split())
 
 
-def _syllables(tokens: list[str]) -> list[list[str]]:
+def syllables(tokens: list[str]) -> list[list[str]]:
     vowels = [i for i, t in enumerate(tokens) if is_vowel(t)]
     if len(vowels) <= 1:
         return [tokens]
@@ -60,19 +59,19 @@ def _syllables(tokens: list[str]) -> list[list[str]]:
     return [tokens[s:e] for s, e in zip(starts, starts[1:] + [len(tokens)])]
 
 
-def _respell_word(word: str) -> str:
+def respell_word(word: str) -> str:
     tokens: list[str] = []
     for t in tokenize(word):
         if not (tokens and t == tokens[-1] and not is_vowel(t)):  # sattva -> satva -> Sut-vuh
             tokens.append(t)
-    syls = _syllables(tokens)
-    out = [_respell_syllable(syl, word_initial=si == 0, word_final=si == len(syls) - 1)
+    syls = syllables(tokens)
+    out = [respell_syllable(syl, word_initial=si == 0, word_final=si == len(syls) - 1)
            for si, syl in enumerate(syls)]
     text = "-".join(p for p in out if p)
     return text[:1].upper() + text[1:]
 
 
-def _respell_syllable(tokens: list[str], word_initial: bool, word_final: bool = False) -> str:
+def respell_syllable(tokens: list[str], word_initial: bool, word_final: bool = False) -> str:
     t = tables()
     vowel_idx = next((i for i, tok in enumerate(tokens) if is_vowel(tok)), None)
     closed = vowel_idx is not None and any(not is_vowel(tok) for tok in tokens[vowel_idx + 1:])

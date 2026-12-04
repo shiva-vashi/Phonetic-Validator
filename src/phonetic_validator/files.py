@@ -14,8 +14,15 @@ REPLACE_ATTEMPTS = 10
 REPLACE_DELAY_SECONDS = 0.5
 
 
+def load_json(path: Path) -> Any:
+    """The parsed file, for files the run can't do without (mapping tables, the input file).
+    Raises OSError or ValueError if it is missing or not valid JSON."""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def read_json(path: Path, default: Any = None) -> Any:
-    """The parsed file, or `default` if it is missing or not valid JSON."""
+    """The parsed file, or `default` if it is missing or not valid JSON (with a warning). For optional files."""
     try:
         with open(path, encoding="utf-8") as f:
             return json.load(f)

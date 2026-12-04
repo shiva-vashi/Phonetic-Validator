@@ -4,8 +4,10 @@ from __future__ import annotations
 import json
 import os
 
+import pytest
+
 from phonetic_validator import files
-from phonetic_validator.files import read_json, write_json
+from phonetic_validator.files import load_json, read_json, write_json
 from phonetic_validator.ollama_client import load_cache, save_cache
 
 
@@ -57,3 +59,10 @@ def test_cache_round_trip_sorts_and_hides_the_note(tmp_path):
     assert list(data) == ["_note", "a", "b"]
     assert load_cache(path) == {"a": {"iast": "a"}, "b": {"iast": "b"}}
     assert load_cache(tmp_path / "missing.json") == {}
+
+
+def test_load_json_raises_for_required_files(tmp_path):
+    (tmp_path / "ok.json").write_text('{"a": 1}', encoding="utf-8")
+    assert load_json(tmp_path / "ok.json") == {"a": 1}
+    with pytest.raises(FileNotFoundError):
+        load_json(tmp_path / "missing.json")

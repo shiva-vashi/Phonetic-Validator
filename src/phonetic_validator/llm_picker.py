@@ -25,7 +25,7 @@ this word is actually pronounced in Hindu/Vedic tradition.
 Respond with ONLY a JSON object: {"pick": <0-based index>, "reason": "<one sentence>"}"""
 
 
-def _build_user_msg(word: str, candidates: list[dict]) -> str:
+def build_user_msg(word: str, candidates: list[dict]) -> str:
     lines = [f"Word: {word}", "Candidates:"]
     for i, c in enumerate(candidates):
         if not c["iast"]:  # the "input" source: the channel file's current value, a respelling only
@@ -37,7 +37,7 @@ def _build_user_msg(word: str, candidates: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def _same(c: dict, prev: dict) -> bool:
+def same_candidate(c: dict, prev: dict) -> bool:
     """A cached pick still matches a candidate: same IAST, or same respelling for the IAST-less input one."""
     if c["iast"] or prev.get("iast"):
         return c["iast"] == prev.get("iast")
@@ -60,15 +60,15 @@ class LlmPicker:
         """
         prev = self.cache.get(word)
         if prev:
-            idx = next((i for i, c in enumerate(candidates) if _same(c, prev)), None)
+            idx = next((i for i, c in enumerate(candidates) if same_candidate(c, prev)), None)
             if idx is not None:
                 return {**prev, "pick": idx}
 
-        client = self._connect()
+        client = self.client()
         if client is None:
             return None
         try:
-            data = client.ask_json(SYSTEM_PROMPT, _build_user_msg(word, candidates))
+            data = client.ask_json(SYSTEM_PROMPT, build_user_msg(word, candidates))
             idx = int((data or {}).get("pick", -1))
         except (LlmError, ValueError, TypeError) as e:  # call failed, or "pick" isn't a number
             log.warning("LLM picker failed for %s: %s", word, e)
@@ -82,7 +82,7 @@ class LlmPicker:
         save_cache(self.path, self.cache, NOTE)
         return self.cache[word]
 
-    def _connect(self) -> LanguageModel | None:
+    def client(self) -> LanguageModel | None:
         if self._client is None and not self._unavailable:
             self._client = self.connect()
             self._unavailable = self._client is None

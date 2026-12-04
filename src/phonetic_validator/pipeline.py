@@ -6,11 +6,11 @@ always shows every finished word. Words not reached yet keep their original valu
 """
 from __future__ import annotations
 
-import json
 import logging
 import time
 from pathlib import Path
 
+from phonetic_validator.files import load_json
 from phonetic_validator.learning import LearnedList
 from phonetic_validator.outputs import OutputWriter, PipelineResult, collect
 from phonetic_validator.steps import Entry, WordSteps
@@ -20,8 +20,7 @@ log = logging.getLogger(__name__)
 
 def read_input(input_path: Path) -> tuple[dict, list[Entry]]:
     """The input file, and its words in order with the section each is in."""
-    with open(input_path, encoding="utf-8") as f:
-        data: dict = json.load(f)
+    data: dict = load_json(input_path)
     entries: list[Entry] = []
     section = ""
     for key, value in data.items():
