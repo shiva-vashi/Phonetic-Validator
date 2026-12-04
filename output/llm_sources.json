@@ -521,8 +521,8 @@
     "reason": "Avidyā is the correct Sanskrit term for ignorance in Vedanta philosophy, with the long ā diacritic on the final syllable."
   },
   "Ayam Atma Brahma": {
-    "iast": "",
-    "rejected": "अयं आत्मा ब्रह्म"
+    "iast": "āyam ātma brahmā",
+    "reason": "The correct IAST spelling includes long vowels and proper diacritics for Sanskrit pronunciation."
   },
   "Ayaskanta": {
     "iast": "āyaskānta",
@@ -873,8 +873,8 @@
     "reason": "Standard IAST transliteration of the Sanskrit text name 'Brihadaranyaka' (a major Upanishad)."
   },
   "Brihaspati": {
-    "iast": "",
-    "rejected": "br̥haspati"
+    "iast": "bṛhaspati",
+    "reason": "repaired: br̥haspati"
   },
   "Buddhi": {
     "iast": "buddhi",
@@ -921,8 +921,8 @@
     "reason": "Standard IAST transliteration of the Chandogya Upanishad, a major Vedic text."
   },
   "Chandra": {
-    "iast": "",
-    "rejected": "चन्द्र"
+    "iast": "candra",
+    "reason": "Chandra is the correct IAST spelling for the Sanskrit word for moon, which is one of the graha (celestial bodies)."
   },
   "Chandraghanta": {
     "iast": "candraghanta",
@@ -969,8 +969,8 @@
     "reason": "The correct term in Sanskrit philosophy refers to the fourfold aspects of the Self (ātman) in Vedanta, with proper diacritics."
   },
   "Chetas": {
-    "iast": "",
-    "rejected": "चेतस्"
+    "iast": "cetasa",
+    "reason": "The correct IAST spelling of 'Chetas' in the context of Sanskrit is 'Cetasa' with the appropriate diacritics."
   },
   "Chhidra": {
     "iast": "cchidra",
@@ -985,8 +985,8 @@
     "reason": "Correct diacritics and spelling for the Advaita Vedanta term referring to the reflection of consciousness in the world."
   },
   "Chidagnikunda": {
-    "iast": "",
-    "rejected": "चिदग्नेय"
+    "iast": "cidāgnikuṇḍa",
+    "reason": "The correct IAST spelling includes the long 'a' (ā), the 'kuṇḍa' with the nasal diacritic (ṇ) and the correct use of 'i' and 'a' in 'cid'."
   },
   "Chidambaram": {
     "iast": "chidambaram",
@@ -1169,8 +1169,8 @@
     "reason": "The original Sanskrit uses 'ṛṣṭa' (with ṛ and ṣ) and 'dyumna' (with y), not 'hrishta'."
   },
   "Dhritarashtra": {
-    "iast": "",
-    "rejected": "dhr̥tarāṣṭra"
+    "iast": "dhṛtarāṣṭra",
+    "reason": "repaired: dhr̥tarāṣṭra"
   },
   "Dhruva": {
     "iast": "dhruva",
@@ -2137,8 +2137,8 @@
     "reason": "Standard IAST transliteration of the sacred site where the Bhagavad Gita was spoken, with correct diacritics for the 'ṣ' in 'kṣetra'."
   },
   "Kushmanda": {
-    "iast": "",
-    "rejected": "kušmạšā"
+    "iast": "kuṣmaṣā",
+    "reason": "repaired: kušmạšā"
   },
   "Kusuma": {
     "iast": "kuśuma",
@@ -2521,12 +2521,12 @@
     "reason": "The correct IAST spelling for the nakshatra 'Mrigashira' includes the proper diacritics for ṛ and ṣ."
   },
   "Mrityu": {
-    "iast": "",
-    "rejected": "mr̥tyu"
+    "iast": "mṛtyu",
+    "reason": "repaired: mr̥tyu"
   },
   "Mrityunjaya": {
-    "iast": "",
-    "rejected": "mr̥tyuñjaya"
+    "iast": "mṛtyuñjaya",
+    "reason": "repaired: mr̥tyuñjaya"
   },
   "Mudha": {
     "iast": "mudhā",
@@ -2601,8 +2601,8 @@
     "reason": "It is the standard transliteration for the Sanskrit word 'मुषिक' (mouse/rat), associated with Ganesha's vehicle."
   },
   "Nachiketa": {
-    "iast": "",
-    "rejected": "nāchikẹta"
+    "iast": "nāchiketa",
+    "reason": "repaired: nāchikẹta"
   },
   "Nada": {
     "iast": "nāda",
@@ -2709,8 +2709,8 @@
     "reason": "The correct IAST spelling of 'Nayaka' includes the long 'ā' diacritic on the first 'a'."
   },
   "Nayanars": {
-    "iast": "",
-    "rejected": "nayanar�s"
+    "iast": "nāyānārāḥ",
+    "reason": "Nayanars are a group of Hindu saints devoted to Shiva, and their correct IAST spelling is nāyānārāḥ."
   },
   "Neelakantha": {
     "iast": "nīlakaṇṭha",
@@ -2825,8 +2825,8 @@
     "reason": "It is the standard Sanskrit spelling used in tantric rituals, with the long 'ā' vowel."
   },
   "Om Namah Shivaya": {
-    "iast": "",
-    "rejected": "ओं नमः शिवाय"
+    "iast": "om namah siāvaya",
+    "reason": "The correct IAST spelling of 'Om Namah Shivaya' includes the long 'a' in 'Siāvaya' and proper diacritics."
   },
   "Omkara": {
     "iast": "oṃkāra",
@@ -2869,8 +2869,8 @@
     "reason": "Standard spelling of 'palaka' in Sanskrit uses short vowels."
   },
   "Pancha Kosha": {
-    "iast": "",
-    "rejected": "पञ्च कोष"
+    "iast": "pañca kośa",
+    "reason": "The correct IAST spelling of 'Pancha Kosha' with diacritics is 'pañca kośa'."
   },
   "Panchabrahma": {
     "iast": "pañcabrahma",
@@ -3661,8 +3661,8 @@
     "reason": "Correct IAST spelling with diacritic for 'ś' (curl) as used in Sanskrit and Vedanta philosophy."
   },
   "Shadanga": {
-    "iast": "",
-    "rejected": "षड़ंग"
+    "iast": "ṣaḍaṅga",
+    "reason": "The correct IAST spelling of 'Shadanga' with appropriate diacritics is Ṣaḍaṅga."
   },
   "Shaila": {
     "iast": "śaila",
@@ -3821,8 +3821,8 @@
     "reason": "The correct IAST spelling of 'Shishya' includes the diacritics for 'ś' and 'ṣ' as per Sanskrit phonology."
   },
   "Shivadrishti": {
-    "iast": "",
-    "rejected": "śivadr̥ṣṭi"
+    "iast": "śivadṛṣṭi",
+    "reason": "repaired: śivadr̥ṣṭi"
   },
   "Shivaguru": {
     "iast": "śivaguru",
@@ -3949,8 +3949,8 @@
     "reason": "Siddhidātrī is the correct IAST spelling for the Navadurga deity associated with granting siddhis (supernatural powers)."
   },
   "Siddhivinayaka": {
-    "iast": "",
-    "rejected": "siddhīvinaẏākā"
+    "iast": "siddhīvinayākā",
+    "reason": "repaired: siddhīvinaẏākā"
   },
   "Simha": {
     "iast": "siṃha",
@@ -4405,8 +4405,8 @@
     "reason": "The correct IAST spelling includes the long 'ā' and proper diacritics for the Sanskrit name associated with the Chandogya Upanishad."
   },
   "Uddiyana": {
-    "iast": "",
-    "rejected": "उद्धियान"
+    "iast": "uddiyāna",
+    "reason": "The correct IAST spelling includes the long 'a' diacritic (ā) for the second 'a' in the word."
   },
   "Ugra": {
     "iast": "ūgra",
@@ -4749,8 +4749,8 @@
     "reason": "The name 'Vipina' in Sanskrit texts is typically rendered with a long 'ā' diacritic on the final vowel."
   },
   "Virabhadra": {
-    "iast": "",
-    "rejected": "viṙabhadra"
+    "iast": "virabhadra",
+    "reason": "repaired: viṙabhadra"
   },
   "Virasana": {
     "iast": "vīrāsana",
