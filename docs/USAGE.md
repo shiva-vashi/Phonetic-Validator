@@ -111,8 +111,8 @@ python main.py --word bhairava
 
 ## Use From Another App (Python)
 
-Install this repo into the other app's environment (`pip install -e D:\Work\Orgs\shiva-vashi\Phonetic-Validator`),
-then:
+Install the package into the other app's environment with `python -m pip install phonetic-validator` (built
+into `D:\Work\cuustom pkgs`; how, and the environment variables it needs: [PACKAGING.md](PACKAGING.md)), then:
 
 ```python
 from phonetic_validator import lookup

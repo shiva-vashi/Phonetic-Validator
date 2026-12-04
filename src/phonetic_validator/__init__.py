@@ -1,4 +1,10 @@
 """Phonetic Validator. For other apps: `from phonetic_validator import lookup`."""
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("phonetic-validator")  # from pyproject.toml, as installed
+except PackageNotFoundError:  # a source checkout that was never pip-installed
+    __version__ = "0+unknown"
 
 
 def lookup(word: str, section: str = "", original: str = "") -> dict:

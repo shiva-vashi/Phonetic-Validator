@@ -1,13 +1,17 @@
 """Project configuration loaded from config.json at the project root."""
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from phonetic_validator.utilities.files import read_json
 
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+# The project folder (config.json, data/, output/, logs/). An installed package lives in site-packages, away
+# from that folder, so PHONETIC_VALIDATOR_HOME points at it; a source checkout finds it on its own.
+HOME_ENV = "PHONETIC_VALIDATOR_HOME"
+ROOT = Path(os.environ.get(HOME_ENV) or Path(__file__).resolve().parent.parent.parent)
 CONFIG_FILE = "config.json"
 LOCAL_CONFIG_FILE = "config.local.json"
 

@@ -1,0 +1,103 @@
+"""Bump the version, commit, tag and build the wheel into the custom packages folder.
+
+    python scripts/release.py patch      # 0.1.0 -> 0.1.1  (fixes)
+    python scripts/release.py minor      # 0.1.0 -> 0.2.0  (new features)
+    python scripts/release.py major      # 0.1.0 -> 1.0.0  (changes callers must adapt to)
+    python scripts/release.py patch --dry-run   # show what would happen, change nothing
+
+Steps: check the working tree is clean, raise `version` in pyproject.toml, run the tests, commit
+"Release vX.Y.Z", tag vX.Y.Z, build the wheel into the packages folder. Nothing is pushed.
+The folder is --out, else the PIP_FIND_LINKS folder, else D:\\Work\\cuustom pkgs.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+PYPROJECT = ROOT / "pyproject.toml"
+DEFAULT_OUT = Path(r"D:\Work\cuustom pkgs")
+VERSION_LINE = re.compile(r'^version\s*=\s*"(\d+)\.(\d+)\.(\d+)"', re.MULTILINE)
+
+
+def current_version(text: str) -> str:
+    m = VERSION_LINE.search(text)
+    if not m:
+        raise SystemExit('pyproject.toml has no version = "X.Y.Z" line')
+    return ".".join(m.groups())
+
+
+def bumped(version: str, part: str) -> str:
+    major, minor, patch = (int(n) for n in version.split("."))
+    if part == "major":
+        return f"{major + 1}.0.0"
+    if part == "minor":
+        return f"{major}.{minor + 1}.0"
+    return f"{major}.{minor}.{patch + 1}"
+
+
+def with_version(text: str, version: str) -> str:
+    return VERSION_LINE.sub(f'version = "{version}"', text, count=1)
+
+
+def packages_folder(out: str | None) -> Path:
+    if out:
+        return Path(out)
+    link = os.environ.get("PIP_FIND_LINKS", "")
+    if link.startswith("file:"):
+        path = unquote(urlparse(link).path).lstrip("/")
+        return Path(path)
+    return Path(link) if link else DEFAULT_OUT
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def step(dry_run: bool, title: str, cmd: list[str]) -> None:
+    print(f"- {title}: {' '.join(cmd)}")
+    if not dry_run:
+        subprocess.run(cmd, cwd=ROOT, check=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Bump the version, commit, tag and build the wheel.")
+    parser.add_argument("part", choices=["major", "minor", "patch"])
+    parser.add_argument("--out", help="Folder for the wheel (default: the PIP_FIND_LINKS folder)")
+    parser.add_argument("--dry-run", action="store_true", help="Show the steps, change nothing")
+    parser.add_argument("--skip-tests", action="store_true")
+    args = parser.parse_args(argv)
+
+    if git("status", "--porcelain"):
+        raise SystemExit("The working tree has uncommitted changes: commit or stash them first.")
+    text = PYPROJECT.read_text(encoding="utf-8")
+    old = current_version(text)
+    new = bumped(old, args.part)
+    tag = f"v{new}"
+    if git("tag", "--list", tag):
+        raise SystemExit(f"Tag {tag} already exists.")
+    out = packages_folder(args.out)
+    print(f"Release {old} -> {new}, wheel to {out}{' (dry run)' if args.dry_run else ''}")
+
+    print(f"- pyproject.toml: version = \"{new}\"")
+    if not args.dry_run:
+        PYPROJECT.write_text(with_version(text, new), encoding="utf-8")
+    try:
+        if not args.skip_tests:
+            step(args.dry_run, "tests", [sys.executable, "-m", "pytest", "-q"])
+    except subprocess.CalledProcessError:
+        PYPROJECT.write_text(text, encoding="utf-8")
+        raise SystemExit("Tests failed: version left at " + old)
+    step(args.dry_run, "commit", ["git", "commit", "-m", f"Release {tag}", "--", "pyproject.toml"])
+    step(args.dry_run, "tag", ["git", "tag", "-a", tag, "-m", f"Release {tag}"])
+    step(args.dry_run, "build", [sys.executable, "-m", "build", "--wheel", "--outdir", str(out)])
+    print(f"Done. Other apps: python -m pip install --upgrade phonetic-validator  (now {new})")
+
+
+if __name__ == "__main__":
+    main()
