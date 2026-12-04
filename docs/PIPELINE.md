@@ -1,6 +1,6 @@
 # Phonetic Validator — Pipeline
 
-The pipeline reads the channel's `pronunciations.json` (word → respelling, e.g. `"Bhairava": "By-ra-vaa"`),
+The pipeline reads a `pronunciations.json` (`input_file` in `config.json`, default `wordFiles/pronunciations.json`) (word → respelling, e.g. `"Bhairava": "By-ra-vaa"`),
 asks several sources how each word is spelled in Sanskrit (IAST), turns every answer into a respelling the
 TTS voice reads as written, and writes the best one back in the same format.
 

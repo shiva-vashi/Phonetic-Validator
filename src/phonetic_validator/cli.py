@@ -15,7 +15,8 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description="Validate and regenerate Sanskrit pronunciations as respellings for Kokoro TTS",
     )
-    parser.add_argument("input", nargs="?", type=Path, default=None, help="Path to pronunciations.json")
+    parser.add_argument("input", nargs="?", type=Path, default=None,
+                        help="Path to pronunciations.json (default: input_file in config.json)")
     parser.add_argument("-o", "--output-dir", type=Path, default=None, help="Output directory (default: output/)")
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose logging")
     parser.add_argument("--word", type=str, default=None,
@@ -58,7 +59,10 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.input is None:
-        parser.error("the following argument is required: input (path to pronunciations.json)")
+        from phonetic_validator.config import get_config
+        args.input = get_config().input_path
+    if args.input is None:
+        parser.error("no input: pass a path to pronunciations.json or set input_file in config.json")
     if not args.input.is_file():
         print(f"Error: {args.input} not found", file=sys.stderr)
         sys.exit(1)

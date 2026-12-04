@@ -87,6 +87,8 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True) 
                 section = key
             continue
         entries.append(Entry(key, value, section))
+    log.info("Input: %s (%d words, %d sections)", Path(input_path).resolve(), len(entries),
+             sum(k.startswith("_section_") for k in data))
 
     drop_folder_copies_of(data)
     manual = _load_manual_overrides()

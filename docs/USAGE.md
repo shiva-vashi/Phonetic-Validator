@@ -21,25 +21,31 @@ ollama pull qwen3:14b
 Full pipeline (sources, LLM source, LLM picker), output to `output/`:
 
 ```
-python main.py "D:\Work\Orgs\shiva-vashi\Youtube Automation\channels\shiva-vashi\pronunciations.json"
+python main.py
+```
+
+The input is `input_file` in `config.json` (default `wordFiles/pronunciations.json`). To use another file, pass its path:
+
+```
+python main.py "D:\Work\other\pronunciations.json"
 ```
 
 Skip both LLM steps (fast, dictionaries and rules only):
 
 ```
-python main.py pronunciations.json --no-llm
+python main.py --no-llm
 ```
 
 Verbose logging (shows each LLM answer as it arrives):
 
 ```
-python main.py pronunciations.json -v
+python main.py -v
 ```
 
 Custom output directory:
 
 ```
-python main.py pronunciations.json -o my_output/
+python main.py -o my_output/
 ```
 
 ## Run in the Background
@@ -48,7 +54,7 @@ The validator is a plain Python program: it needs Python and Ollama (running, tr
 Start it from your own PowerShell window. To keep it running after the window closes, run it hidden with a log:
 
 ```powershell
-Start-Process python -ArgumentList '-u','main.py','"D:\Work\Orgs\shiva-vashi\Youtube Automation\channels\shiva-vashi\pronunciations.json"' -RedirectStandardError logs\full_run.log -WindowStyle Hidden
+Start-Process python -ArgumentList '-u','main.py' -RedirectStandardError logs\full_run.log -WindowStyle Hidden
 ```
 
 Watch progress (Ctrl+C stops watching, not the run):
@@ -81,7 +87,7 @@ python main.py --learn
 ## Stats
 
 ```
-python main.py pronunciations.json --stats
+python main.py --stats
 ```
 
 Prints the counts, then a breakdown by agreeing sources (e.g. `mw+apte`) and by confidence.
@@ -136,7 +142,7 @@ The full reference, including how to switch sources on/off and add dictionaries,
 ## Workflow
 
 1. `python main.py --build-dicts` (first time only)
-2. `python main.py pronunciations.json --stats`
+2. `python main.py --stats`
 3. Check `output/pronunciations.review.json`
 4. Add corrections to `data/known_iast.json` or `data/manual_overrides.json`
 5. Re-run (LLM answers are cached, so re-runs are fast)

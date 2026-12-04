@@ -76,6 +76,7 @@ class ResolverConfig:
 
 @dataclass(frozen=True)
 class Config:
+    input_file: str = ""      # default input when none is given on the command line
     output_dir: str = "output"
     data_dir: str = "data"
     llm: LlmConfig = field(default_factory=LlmConfig)
@@ -91,6 +92,13 @@ class Config:
         return p if p.is_absolute() else self.root / p
 
     @property
+    def input_path(self) -> Path | None:
+        if not self.input_file:
+            return None
+        p = Path(self.input_file)
+        return p if p.is_absolute() else self.root / p
+
+    @property
     def output_path(self) -> Path:
         p = Path(self.output_dir)
         return p if p.is_absolute() else self.root / p
@@ -103,6 +111,7 @@ class Config:
         local = _read(root / LOCAL_CONFIG_FILE)
         merged = _merge(data, local)
         return cls(
+            input_file=merged.get("input_file", ""),
             output_dir=merged.get("output_dir", "output"),
             data_dir=merged.get("data_dir", "data"),
             llm=LlmConfig(**{k: v for k, v in merged.get("llm", {}).items()
