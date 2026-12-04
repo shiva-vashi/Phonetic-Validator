@@ -16,15 +16,16 @@ THINK_BLOCK = re.compile(r"<think>.*?</think>", re.IGNORECASE | re.DOTALL)
 
 
 class Ollama:
-    def __init__(self, model: str = ""):
+    def __init__(self, model: str = "", think: bool | None = None):
         import ollama
         cfg = get_config().llm
         self.model = model or cfg.model
+        self.think = cfg.think if think is None else think
         self._client = ollama.Client(timeout=cfg.timeout_seconds)
 
     def ask_json(self, system: str, user: str) -> dict | None:
         """Send one chat turn; return the JSON object in the reply, or None."""
-        response = self._client.chat(model=self.model, messages=[
+        response = self._client.chat(model=self.model, think=self.think, messages=[
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ])
@@ -39,9 +40,9 @@ class Ollama:
         return data if isinstance(data, dict) else None
 
 
-def connect(model: str = "") -> Ollama | None:
+def connect(model: str = "", think: bool | None = None) -> Ollama | None:
     try:
-        return Ollama(model)
+        return Ollama(model, think)
     except ImportError:
         log.warning("ollama package not installed (pip install ollama), skipping LLM steps")
     except Exception as e:

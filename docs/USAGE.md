@@ -42,6 +42,33 @@ Custom output directory:
 python main.py pronunciations.json -o my_output/
 ```
 
+## Run in the Background
+
+The validator is a plain Python program: it needs Python and Ollama (running, tray icon visible), not Claude.
+Start it from your own PowerShell window. To keep it running after the window closes, run it hidden with a log:
+
+```powershell
+Start-Process python -ArgumentList '-u','main.py','"D:\Work\Orgs\shiva-vashi\Youtube Automation\channels\shiva-vashi\pronunciations.json"' -RedirectStandardError logs\full_run.log -WindowStyle Hidden
+```
+
+Watch progress (Ctrl+C stops watching, not the run):
+
+```powershell
+Get-Content logs\full_run.log -Tail 5 -Wait
+```
+
+Check it's running, and that only one run is going:
+
+```powershell
+Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -like '*main.py*' } | Select ProcessId, CreationDate
+```
+
+Stop it (nothing is lost; a restart reuses every cached LLM answer):
+
+```powershell
+Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -like '*main.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }
+```
+
 ## Fill the Learned List Without Re-running
 
 Add every high-confidence word in `output/pronunciations.meta.json` to `data/learned_iast.json`

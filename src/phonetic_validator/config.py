@@ -19,18 +19,21 @@ class LlmConfig:
     provider: str = "ollama"
     model: str = "qwen3:14b"
     timeout_seconds: float = 600
+    think: bool = True  # reasoning models (qwen3): False skips the thinking step, ~10x faster per call
 
 
 @dataclass(frozen=True)
 class LlmPickerConfig:
     enabled: bool = True
     run_on: tuple[str, ...] = ("low", "medium")
+    think: bool | None = None  # None: use llm.think
 
 
 @dataclass(frozen=True)
 class PipelineConfig:
     overwrite_min_confidence: str = "high"
     review_confidences: tuple[str, ...] = ("low", "medium")
+    write_interval_seconds: float = 2  # output files are rewritten at most this often (and after the last word)
 
 
 @dataclass(frozen=True)
@@ -51,6 +54,7 @@ class SourceConfig:
     url: str = ""              # dictionary: raw Cologne file
     run_on: tuple[str, ...] = ("low", "medium")  # llm: ask only when the other sources' best is at these levels
     model: str = ""            # llm: overrides llm.model for this step
+    think: bool | None = None  # llm: overrides llm.think for this step (None: use llm.think)
     path: str = ""             # folder: directory of word -> value JSON files (relative to the project root)
     exclude: tuple[str, ...] = ()  # folder: file names to skip
 
@@ -102,7 +106,7 @@ class Config:
             output_dir=merged.get("output_dir", "output"),
             data_dir=merged.get("data_dir", "data"),
             llm=LlmConfig(**{k: v for k, v in merged.get("llm", {}).items()
-                             if k in ("provider", "model", "timeout_seconds")}),
+                             if k in ("provider", "model", "timeout_seconds", "think")}),
             llm_picker=_make_picker(merged.get("llm_picker", {})),
             pipeline=_make_pipeline(merged.get("pipeline", {})),
             learning=LearningConfig(**{k: v for k, v in merged.get("learning", {}).items()
@@ -140,6 +144,8 @@ def _make_pipeline(data: dict) -> PipelineConfig:
         kwargs["overwrite_min_confidence"] = data["overwrite_min_confidence"]
     if "review_confidences" in data:
         kwargs["review_confidences"] = tuple(data["review_confidences"])
+    if "write_interval_seconds" in data:
+        kwargs["write_interval_seconds"] = float(data["write_interval_seconds"])
     return PipelineConfig(**kwargs)
 
 
@@ -149,6 +155,8 @@ def _make_picker(data: dict) -> LlmPickerConfig:
         kwargs["enabled"] = bool(data["enabled"])
     if "run_on" in data:
         kwargs["run_on"] = tuple(data["run_on"])
+    if data.get("think") is not None:
+        kwargs["think"] = bool(data["think"])
     return LlmPickerConfig(**kwargs)
 
 

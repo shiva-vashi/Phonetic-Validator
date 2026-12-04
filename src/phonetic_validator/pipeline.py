@@ -105,16 +105,25 @@ def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True) 
 
     counts = {"llm_source": 0, "llm_picked": 0}
     result = PipelineResult()
+    # Files are rewritten at most every write_interval_seconds: rewriting all of them after every cached word
+    # made a run without LLM calls take minutes instead of about a second. LLM answers are saved separately,
+    # right after each call, so a stopped run still loses nothing.
+    last_write, learned_dirty = 0.0, False
     for i, e in enumerate(entries, 1):
         _process(e, manual, confirmed, llm_source, llm_src_cfg, picker, counts)
         if learning.enabled and _should_learn(e, learning.min_confidence):
             learned[e.word.lower()] = {"iast": e.chosen.iast, "respelling": e.chosen.respelling,
                                        "sources": list(e.chosen.sources), "picked_by": e.picked_by,
                                        "learned_on": date.today().isoformat()}
-            save_cache(learned_path(), learned, LEARNED_NOTE)
-        result = _collect(data, entries)
-        result.stats.update(counts)
-        _write_outputs(result, data, output_dir, cfg.pipeline.overwrite_min_confidence)
+            learned_dirty = True
+        if i == len(entries) or time.monotonic() - last_write >= cfg.pipeline.write_interval_seconds:
+            if learned_dirty:
+                save_cache(learned_path(), learned, LEARNED_NOTE)
+                learned_dirty = False
+            result = _collect(data, entries)
+            result.stats.update(counts)
+            _write_outputs(result, data, output_dir, cfg.pipeline.overwrite_min_confidence)
+            last_write = time.monotonic()
         detail = f"{e.value} ({e.confidence or e.status}{', llm pick' if e.picked_by else ''})"
         log.info("[%d/%d] %s -> %s", i, len(entries), e.word, detail)
 
@@ -179,19 +188,33 @@ def _process(e: Entry, manual: dict[str, str], confirmed: frozenset[str], llm_so
     e.chosen = best(e.candidates)
     e.confidence = settled_confidence(e.candidates)
 
-    # 7. LLM picker.
-    if picker and e.confidence in get_config().llm_picker.run_on and len(e.candidates) > 1:
-        pick = picker.pick(e.word, [_candidate_dict(c) for c in e.candidates])
+    # 7. LLM picker. Only when the candidates would actually be read differently, and the pick raises the
+    # sources' confidence by one level at most: a pick among rule guesses is not "high".
+    if (picker and e.confidence in get_config().llm_picker.run_on
+            and len({c.respelling for c in e.candidates}) > 1):
+        pick = picker.pick(e.word, [_candidate_dict(c, for_picker=True) for c in e.candidates])
         if pick:
             e.chosen = e.candidates[pick["pick"]]
-            e.confidence, e.picked_by = "high", "llm"
+            e.confidence = _one_level_up(e.confidence)
+            e.picked_by = "llm"
             e.llm_reason = pick.get("reason", "")
             counts["llm_picked"] += 1
 
 
-def _candidate_dict(c: Candidate) -> dict:
+def _one_level_up(confidence: str) -> str:
+    rank = min(CONFIDENCE_RANK[confidence] + 1, CONFIDENCE_RANK["high"])
+    return next(k for k, v in CONFIDENCE_RANK.items() if v == rank)
+
+
+def _candidate_dict(c: Candidate, for_picker: bool = False) -> dict:
+    # The picker doesn't see "learned": it is this tool's own earlier answer, and counting it as evidence
+    # lets one wrong pick vote for itself in every later run.
+    sources = [s for s in c.sources if not (for_picker and s in HIDDEN_FROM_PICKER)]
     return {"respelling": c.respelling, "iast": c.iast, "ipa": c.ipa,
-            "sources": list(c.sources), "confidence": c.confidence}
+            "sources": sources, "confidence": c.confidence}
+
+
+HIDDEN_FROM_PICKER = frozenset({"learned"})
 
 
 def _collect(data: dict, entries: list[Entry]) -> PipelineResult:
@@ -262,7 +285,9 @@ def _write_outputs(result: PipelineResult, original: dict, output_dir: Path, ove
     overwrite: dict[str, str] = {}
     for key, value in result.entries.items():
         meta = result.meta.get(key, {})
-        keep_new = key.startswith("_") or meta.get("status") == "manual" or meta.get("confidence") == overwrite_min
+        conf = meta.get("confidence")
+        keep_new = (key.startswith("_") or meta.get("status") == "manual"
+                    or (conf in CONFIDENCE_RANK and CONFIDENCE_RANK[conf] >= CONFIDENCE_RANK[overwrite_min]))
         overwrite[key] = value if keep_new else original.get(key, value)
     _write_json(output_dir / "pronunciations.json", overwrite)
 

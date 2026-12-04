@@ -4,11 +4,13 @@ Answers are saved to output/llm_sources.json after every call, so a stopped run 
 """
 from __future__ import annotations
 
+import json
 import logging
 import re
+import unicodedata
 from pathlib import Path
 
-from phonetic_validator.config import SourceConfig
+from phonetic_validator.config import SourceConfig, get_config
 from phonetic_validator.ollama_client import Ollama, connect, load_cache, save_cache
 
 log = logging.getLogger(__name__)
@@ -18,14 +20,38 @@ NOTE = "LLM answers for the 'llm' source. Delete a word to ask again next run."
 SYSTEM_PROMPT = """\
 You are a Sanskrit scholar. Given a loosely romanized Sanskrit (or Hindu/Vedic) word or name, \
 give its correct IAST spelling as used in Sanskrit, with all diacritics (ā ī ū ṛ ṃ ḥ ś ṣ ṭ ḍ ṇ ñ ṅ). \
+Use Latin letters only, never Devanagari, and write the vocalic r as ṛ (not r̥). \
 Keep spaces between words. If it is an English plural or adjective of a Sanskrit word \
 (e.g. Puranas, Vedantic), give the IAST of the Sanskrit word followed by the English ending.
 
 Respond with ONLY a JSON object: {"iast": "<spelling>", "reason": "<one short sentence>"}"""
 
 IAST_ONLY = re.compile(r"^[a-zāīūṛṝḷḹṃṁḥśṣṭḍṇñṅ ]+$")
-# Near-IAST letters the model sometimes uses: e and o are always long in Sanskrit, so ē/ō are just e/o.
-CLEANUP = str.maketrans({"ē": "e", "ō": "o", "ṁ": "ṃ"})
+DEVANAGARI = re.compile("[ऀ-ॿ]")
+
+
+def _load_cleanup() -> tuple[int, list[tuple[str, str]], dict]:
+    """Repairs for near-IAST answers, from data/iast_cleanup.json (see its _note)."""
+    path = get_config().data_path / "iast_cleanup.json"
+    if not path.is_file():
+        return 1, [], {}
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    sequences = [(unicodedata.normalize("NFC", k), v) for k, v in data.get("sequences", {}).items()
+                 if not k.startswith("_")]
+    chars = str.maketrans({k: v for k, v in data.get("characters", {}).items() if not k.startswith("_")})
+    return int(data.get("version", 1)), sequences, chars
+
+
+CLEANUP_VERSION, _SEQUENCES, _CHARACTERS = _load_cleanup()
+
+
+def clean_iast(raw: str) -> str:
+    """The model's answer in plain IAST, as far as it can be repaired."""
+    s = unicodedata.normalize("NFC", raw.strip().lower())
+    for seq, rep in _SEQUENCES:
+        s = s.replace(seq, rep)
+    return re.sub(r"\s+", " ", s.translate(_CHARACTERS)).strip()
 
 
 class LlmSource:
@@ -38,31 +64,47 @@ class LlmSource:
 
     def suggest(self, word: str, section: str) -> dict | None:
         """{"iast", "reason"} for the word, from the cache or a new LLM call (saved immediately)."""
-        if word in self.cache:  # a rejected answer is cached too (iast ""), so it isn't re-asked every run
-            return self.cache[word] if self.cache[word].get("iast") else None
+        prev = self.cache.get(word)
+        if prev and prev.get("iast"):
+            return prev
+        if prev and prev.get("version", 1) >= CLEANUP_VERSION:
+            return None  # rejected under the current cleanup: not asked again every run
+        if prev:  # rejected under an older cleanup: the stored answer may be repairable now, for free
+            iast = clean_iast(prev.get("rejected", ""))
+            if IAST_ONLY.match(iast):
+                return self._save(word, {"iast": iast, "reason": "repaired: " + prev.get("rejected", "")})
+
         client = self._connect()
         if client is None:
             return None
         user = f"Word: {word}"
         if section:
             user += f"\nTopic: {section.removeprefix('_section_').replace('_', ' ')}"
-        try:
-            data = client.ask_json(SYSTEM_PROMPT, user)
-        except Exception as e:
-            log.warning("LLM source failed for %s: %s", word, e)
-            return None
-        raw = str((data or {}).get("iast", "")).strip().lower()
-        iast = re.sub(r"\s+", " ", raw.translate(CLEANUP).replace("-", ""))
-        if IAST_ONLY.match(iast):
-            self.cache[word] = {"iast": iast, "reason": str(data.get("reason", ""))}
-        else:
-            log.warning("LLM source: rejected answer for %s: %r", word, raw)
-            self.cache[word] = {"iast": "", "rejected": raw}
+        raw, data = "", {}
+        for attempt in range(2):  # one retry, telling the model what was wrong with its answer
+            try:
+                data = client.ask_json(SYSTEM_PROMPT, user) or {}
+            except Exception as e:
+                log.warning("LLM source failed for %s: %s", word, e)
+                return None
+            raw = str(data.get("iast", "")).strip()
+            iast = clean_iast(raw)
+            if IAST_ONLY.match(iast):
+                return self._save(word, {"iast": iast, "reason": str(data.get("reason", ""))})
+            hint = "It is in Devanagari script. " if DEVANAGARI.search(raw) else ""
+            user += (f"\n\nYour previous answer {raw!r} is not valid IAST. {hint}"
+                     "Give the IAST spelling in Latin letters with IAST diacritics only.")
+        log.warning("LLM source: rejected answer for %s: %r", word, raw)
+        self._save(word, {"iast": "", "rejected": raw, "version": CLEANUP_VERSION})
+        return None
+
+    def _save(self, word: str, entry: dict) -> dict:
+        self.cache[word] = entry
         save_cache(self.path, self.cache, NOTE)
-        return self.cache[word] if self.cache[word]["iast"] else None
+        return entry
 
     def _connect(self) -> Ollama | None:
         if self._client is None and not self._unavailable:
-            self._client = connect(self.source.model)
+            self._client = connect(self.source.model, self.source.think)
             self._unavailable = self._client is None
         return self._client

@@ -48,7 +48,7 @@ the LLM caches in seconds and the run carries on.
 | 4 | Sources | Each enabled source in `resolver.sources` proposes IAST spellings (details below). | `resolver.sources` |
 | 5 | LLM source | If the word's confidence after step 4 is in the LLM source's `run_on`, the local LLM is asked for the IAST. Its answer joins the candidates. | `resolver.sources[llm]` |
 | 6 | Score | Each candidate gets IPA (`ipa.py`) and a respelling (`respell.py`). The best candidate is the most confident, then the one most sources agree on. | `data/respelling_mapping.json`, `data/ipa_mapping.json` |
-| 7 | LLM picker | If the word's confidence is in `llm_picker.run_on` and it has 2+ candidates, the LLM sees every candidate (respelling, IAST, IPA, agreeing sources) and picks one. The word becomes `high`. | `llm_picker` |
+| 7 | LLM picker | If the word's confidence is in `llm_picker.run_on` and its candidates differ in respelling, the LLM sees every candidate (respelling, IAST, IPA, agreeing sources, except `learned`, which is this tool's own earlier answer) and picks one. The pick raises the confidence by one level (low → medium → high). | `llm_picker` |
 | 8 | Write | Every output file is rewritten. A word that finished at `learning.min_confidence` or above is saved to `data/learned_iast.json`. | `output_dir`, `pipeline`, `learning` |
 
 ## Sources
@@ -80,8 +80,8 @@ Matching details:
 | A dictionary has exactly one match | high |
 | A dictionary has several matches, or only the LLM source or the learned list answered | medium |
 | Only the rules guessed | low |
-| The best candidate is tied with another equally strong one (e.g. both dictionaries list `pūraṇa` and `purāṇa`) | medium (a real tie, so the LLM steps decide) |
-| The LLM picker chose | high |
+| The best candidate is tied with another equally strong one that reads differently (e.g. both dictionaries list `pūraṇa` and `purāṇa`) | medium (a real tie, so the LLM steps decide) |
+| The LLM picker chose | one level above the sources' confidence (so a pick among rule guesses is only `medium`) |
 
 ## Learned list
 
@@ -109,9 +109,10 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 
 ```json
 {
-  "llm":        {"provider": "ollama", "model": "qwen3:14b", "timeout_seconds": 600},
-  "llm_picker": {"enabled": true, "run_on": ["low", "medium", "high"]},
-  "pipeline":   {"overwrite_min_confidence": "high", "review_confidences": ["low", "medium"]},
+  "llm":        {"provider": "ollama", "model": "qwen3:14b", "timeout_seconds": 600, "think": false},
+  "llm_picker": {"enabled": true, "run_on": ["low", "medium", "high"], "think": false},
+  "pipeline":   {"overwrite_min_confidence": "high", "review_confidences": ["low", "medium"],
+                 "write_interval_seconds": 2},
   "learning":   {"enabled": true, "file": "learned_iast.json", "min_confidence": "high"},
   "resolver": {
     "english_stem_suffixes": ["s", "es", "ic"],
@@ -120,7 +121,8 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
       {"name": "learned", "type": "learned",    "enabled": true, "confidence": "medium"},
       {"name": "mw",      "type": "dictionary", "enabled": true, "url": ".../mw/mw.txt"},
       {"name": "apte",    "type": "dictionary", "enabled": true, "url": ".../ap90/ap90.txt"},
-      {"name": "llm",     "type": "llm",        "enabled": true, "run_on": ["low", "medium", "high"]},
+      {"name": "llm",     "type": "llm",        "enabled": true, "run_on": ["low", "medium", "high"],
+       "think": false},
       {"name": "rule",    "type": "rule",       "enabled": true},
       {"name": "folder",  "type": "folder",     "enabled": true, "path": "data/sources",
        "confidence": "medium", "exclude": []},
@@ -143,6 +145,20 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 
 ## Timing
 
-qwen3:14b takes about 25 s per LLM call, so with both LLM steps on every word a word takes up to about 50 s.
-Neither step re-asks a cached word, so the first full run is the slow one. The log prints one line per word:
-`[i/total] word -> respelling (confidence)`.
+| Part | Time |
+|------|------|
+| One LLM call, `llm.think: false` (default) | about 1–2 s |
+| One LLM call, `llm.think: true` (qwen3 reasons first) | about 10–25 s |
+| Everything else, all 1,247 words | under 1 s |
+
+A new word needs up to two LLM calls (source and picker). Neither step re-asks a cached word, so re-runs are
+fast. Output files are rewritten at most every `pipeline.write_interval_seconds` (and after the last word), so
+they lag the log by a couple of seconds at most; LLM answers are saved right after each call regardless.
+The log prints one line per word: `[i/total] word -> respelling (confidence)`.
+
+`think: false` was picked after a small check (3 words) where its answers were as good or better and ~14x
+faster. Set it to `true` to compare; answers cached with one setting are not re-asked with the other.
+
+**Thinking per step:** `llm.think` is the default for both LLM steps. Override it for one step with `"think"`
+on the `llm` source entry (the LLM source) or in `llm_picker` (the picker), e.g. thinking on for the picker only.
+Leave a step's `think` out to use `llm.think`.

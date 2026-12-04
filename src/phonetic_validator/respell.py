@@ -19,6 +19,8 @@ _MAP = _load()
 _VOW = _MAP["vowels"]
 _CLOSED = _MAP.get("closed_vowels", {})
 _INITIAL = _MAP.get("word_initial_vowels", {})
+_OPEN = {k: v for k, v in _MAP.get("open_vowels", {}).items() if not k.startswith("_")}
+_FINAL = {k: v for k, v in _MAP.get("final_vowels", {}).items() if not k.startswith("_")}
 _CONS = {**_MAP["consonants"], **_MAP.get("clusters", {})}
 _ONSET_LIQUIDS = frozenset(_MAP.get("onset_liquids", ["r"]))
 
@@ -48,12 +50,14 @@ def _respell_word(word: str) -> str:
     for t in _tokenize(word):
         if not (tokens and t == tokens[-1] and t not in VOWELS):  # sattva -> satva -> Sut-vuh
             tokens.append(t)
-    out = [_respell_syllable(syl, word_initial=si == 0) for si, syl in enumerate(_syllables(tokens))]
+    syls = _syllables(tokens)
+    out = [_respell_syllable(syl, word_initial=si == 0, word_final=si == len(syls) - 1)
+           for si, syl in enumerate(syls)]
     text = "-".join(p for p in out if p)
     return text[:1].upper() + text[1:]
 
 
-def _respell_syllable(tokens: list[str], word_initial: bool) -> str:
+def _respell_syllable(tokens: list[str], word_initial: bool, word_final: bool = False) -> str:
     vowel_idx = next((i for i, t in enumerate(tokens) if t in VOWELS), None)
     closed = vowel_idx is not None and any(t not in VOWELS for t in tokens[vowel_idx + 1:])
     parts: list[str] = []
@@ -63,6 +67,10 @@ def _respell_syllable(tokens: list[str], word_initial: bool) -> str:
                 parts.append(_CLOSED[tok])
             elif word_initial and i == 0 and tok in _INITIAL:
                 parts.append(_INITIAL[tok])
+            elif not closed and word_final and tok in _FINAL and not (word_initial and i == 0):
+                parts.append(_FINAL[tok])
+            elif not closed and not word_final and tok in _OPEN:
+                parts.append(_OPEN[tok])
             else:
                 parts.append(_VOW.get(tok, tok))
         else:

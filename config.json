@@ -4,7 +4,8 @@
   "llm": {
     "provider": "ollama",
     "model": "qwen3:14b",
-    "timeout_seconds": 600
+    "timeout_seconds": 600,
+    "think": false
   },
   "llm_picker": {
     "enabled": true,
@@ -12,14 +13,16 @@
       "low",
       "medium",
       "high"
-    ]
+    ],
+    "think": false
   },
   "pipeline": {
     "overwrite_min_confidence": "high",
     "review_confidences": [
       "low",
       "medium"
-    ]
+    ],
+    "write_interval_seconds": 2
   },
   "learning": {
     "enabled": true,
@@ -69,7 +72,8 @@
           "low",
           "medium",
           "high"
-        ]
+        ],
+        "think": false
       },
       {
         "name": "rule",
@@ -83,7 +87,9 @@
         "enabled": true,
         "path": "data/sources",
         "confidence": "medium",
-        "exclude": [],
+        "exclude": [
+          "pronunciations.run1.json"
+        ],
         "label": "Every JSON file in data/sources (one source per file)"
       },
       {

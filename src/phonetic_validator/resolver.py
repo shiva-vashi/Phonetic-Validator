@@ -170,7 +170,9 @@ def settled_confidence(candidates: list[Candidate]) -> str:
     top = best(candidates)
     if top is None:
         return "low"
-    if top.confidence == "high" and any(c is not top and _strength(c) == _strength(top) for c in candidates):
+    # Another candidate that reads the same (pārvatī / pārvati -> Paar-vuh-tee) is not a real tie.
+    if top.confidence == "high" and any(c is not top and _strength(c) == _strength(top)
+                                        and c.respelling != top.respelling for c in candidates):
         return "medium"
     return top.confidence
 
@@ -190,11 +192,40 @@ def add_candidate(candidates: list[Candidate], key: str, iast: str, source: str,
                                 sources=[source], confidence=confidence))
 
 
+def _load_sound_alike() -> tuple[re.Pattern, dict[str, str]]:
+    """One regex over every spelling in respelling_mapping.json's sound_alike rules, and what each becomes:
+    a keep_distinct spelling its own token, a same_sound spelling its group's token. Tokens are private-use
+    characters, so they never collide with real letters and never leave this module."""
+    path = get_config().data_path / "respelling_mapping.json"
+    with open(path, encoding="utf-8") as f:
+        rules = json.load(f).get("sound_alike", {})
+    token: dict[str, str] = {}
+    for i, spelling in enumerate(rules.get("keep_distinct", [])):
+        token[spelling] = chr(0xE000 + i)
+    groups = [g for name, g in rules.get("same_sound", {}).items() if not name.startswith("_")]
+    for i, group in enumerate(groups):
+        for spelling in group:
+            token.setdefault(spelling, chr(0xE100 + i))
+    # Longest spelling first, so "uh" is taken whole before "u", and "aa" before "a".
+    pattern = re.compile("|".join(re.escape(s) for s in sorted(token, key=len, reverse=True)) or "(?!)")
+    return pattern, token
+
+
+_SOUND_PATTERN, _SOUND_TOKEN = _load_sound_alike()
+
+
 def _loose(respelling: str) -> str:
-    """A respelling reduced to its sound for comparing: no case or hyphens, schwa and long-a spellings merged."""
-    s = re.sub(r"[^a-z]", "", respelling.lower())
-    s = re.sub(r"uh|aa|a|u", "a", s)
-    return s
+    """A respelling reduced to its sound for comparing, by the sound_alike rules in
+    data/respelling_mapping.json (e.g. Roo-druh == roodra, but != Roo-draa)."""
+    # A word-final short i is respelled "ee" (respell.py final_vowels), so a word-final "i" sounds the same.
+    s = re.sub(r"(?<=[a-z])i(?=\s|$)", "ee", respelling.lower().strip())
+    # Per syllable, so "ih"/"uh" never swallow the next syllable's h (Vi-haa-ruh != Vi-aa-ruh).
+    return "".join(_SOUND_PATTERN.sub(lambda m: _SOUND_TOKEN[m.group(0)], _exact(syl))
+                   for syl in re.split(r"[-\s]+", s))
+
+
+def _exact(respelling: str) -> str:
+    return re.sub(r"[^a-z]", "", respelling.lower())
 
 
 def add_input_candidate(candidates: list[Candidate], value: str, source: str, confidence: str) -> None:
@@ -203,12 +234,14 @@ def add_input_candidate(candidates: list[Candidate], value: str, source: str, co
     value = value.strip()
     if not value:
         return
-    for c in candidates:
-        if c.respelling and _loose(c.respelling) == _loose(value):
-            if source not in c.sources:
-                c.sources.append(source)
-            c.confidence = _agreed_confidence(c, confidence)
-            return
+    # An exact match (ignoring case and hyphens) wins over a sound-alike one.
+    match = (next((c for c in candidates if c.respelling and _exact(c.respelling) == _exact(value)), None)
+             or next((c for c in candidates if c.respelling and _loose(c.respelling) == _loose(value)), None))
+    if match:
+        if source not in match.sources:
+            match.sources.append(source)
+        match.confidence = _agreed_confidence(match, confidence)
+        return
     candidates.append(Candidate(iast="", ipa="", respelling=value, sources=[source], confidence=confidence))
 
 
