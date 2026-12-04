@@ -109,6 +109,30 @@ python main.py --word bhairava
   Confidence: high
 ```
 
+## Use From Another App (Python)
+
+Install this repo into the other app's environment (`pip install -e D:\Work\Orgs\shiva-vashi\Phonetic-Validator`),
+then:
+
+```python
+from phonetic_validator import lookup
+
+lookup("bhairava")
+# {'word': 'bhairava', 'respelling': 'By-ruh-vuh', 'iast': 'bhairava', 'ipa': 'ˈbaɪɹəvə',
+#  'confidence': 'high', 'status': 'generated', 'sources': ['learned', 'mw', 'apte', 'rule', 'llm'],
+#  'picked_by': 'llm'}
+```
+
+It runs the same steps as a pipeline run on that one word: manual overrides and confirmed sections win
+(`status` `manual` / `confirmed`, no IAST), then sources, LLM source, scoring and the LLM picker. Optional
+arguments: `section` (for confirmed sections) and `original` (a current respelling, used as the `input` source).
+
+- The first call loads the dictionaries (a second or two); later calls reuse them.
+- LLM answers come from `output/llm_*.json`; a word not cached there asks Ollama (slow) and is added to the cache.
+- Without the LLM, or with another config or cache folder:
+  `PhoneticLookup(use_llm=False, cfg=..., output_dir=...).lookup(word)` from `phonetic_validator.api`.
+- Nothing is learned, logged or written to `pronunciations*.json`.
+
 ## Output Files
 
 | File | Description |

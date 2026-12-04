@@ -38,7 +38,7 @@ Each folder holds one kind of code. Dependencies point downward only.
 
 | Layer | Folder | Role | May import |
 |---|---|---|---|
-| Entry | `cli.py`, `__main__.py` | Command line, printing a command's own output | bootstrap, ops |
+| Entry | `cli.py`, `__main__.py`, `api.py` | Command line, printing a command's own output; `lookup(word)` for other apps | bootstrap, ops |
 | Composition | `bootstrap.py`, `config.py` | Reads config, builds and wires objects | everything below |
 | Pipeline | `ops/` | The run: word loop, steps, merging, picker, learning, outputs | core, sources, phonetics, utilities |
 | Sources | `sources/` | Each answers "how is this word spelled in IAST?" | core, phonetics, utilities, config |

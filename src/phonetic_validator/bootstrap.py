@@ -38,6 +38,15 @@ def ollama_factory(model: str, think: bool | None) -> ModelFactory:
 
 def build_pipeline(cfg: Config, output_dir: Path | None = None, use_llm: bool = True) -> Pipeline:
     output_dir = output_dir or cfg.output_path
+    steps = build_word_steps(cfg, output_dir, use_llm)
+    learned = LearnedList(cfg.learned_path, cfg.learning.min_confidence, cfg.learning.enabled)
+    return Pipeline(steps, learned, OutputWriter(output_dir, cfg.pipeline.overwrite_min_confidence),
+                    frozenset(cfg.pipeline.review_confidences), cfg.pipeline.write_interval_seconds)
+
+
+def build_word_steps(cfg: Config, output_dir: Path | None = None, use_llm: bool = True) -> WordSteps:
+    """Steps 2-7 for one word, as the pipeline runs them. LLM answers are cached in `output_dir`."""
+    output_dir = output_dir or cfg.output_path
     llm_source = picker = None
     llm_cfg = next(iter(cfg.resolver.enabled("llm")), None) if use_llm else None
     if llm_cfg:
@@ -45,11 +54,8 @@ def build_pipeline(cfg: Config, output_dir: Path | None = None, use_llm: bool = 
                                    llm_cfg)
     if use_llm and cfg.llm_picker.enabled:
         picker = PickerStep(LlmPicker(output_dir, ollama_factory("", cfg.llm_picker.think)), cfg.llm_picker.run_on)
-    steps = WordSteps(build_resolver(cfg), load_manual_overrides(cfg), load_confirmed_sections(cfg),
-                      llm_source, picker)
-    learned = LearnedList(cfg.learned_path, cfg.learning.min_confidence, cfg.learning.enabled)
-    return Pipeline(steps, learned, OutputWriter(output_dir, cfg.pipeline.overwrite_min_confidence),
-                    frozenset(cfg.pipeline.review_confidences), cfg.pipeline.write_interval_seconds)
+    return WordSteps(build_resolver(cfg), load_manual_overrides(cfg), load_confirmed_sections(cfg),
+                     llm_source, picker)
 
 
 def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True,
