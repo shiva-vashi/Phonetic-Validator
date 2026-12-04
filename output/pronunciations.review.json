@@ -64,5 +64,676 @@
       "Shih-kun-dee (rule,input)",
       "Shih-kun-dee (llm)"
     ]
+  },
+  "Neelakantha": {
+    "reason": "ambiguous",
+    "generated": "Nee-luh-kun-tuh",
+    "original": "Nee-luh-kun-tuh",
+    "iast": "nīlakantha",
+    "confidence": "medium",
+    "candidates": [
+      "Nee-luh-kun-tuh (rule,input)",
+      "Nee-luh-kun-tuh (llm)"
+    ]
+  },
+  "Rudram": {
+    "reason": "ambiguous",
+    "generated": "Roo-drum",
+    "original": "Roo-drum",
+    "iast": "rudram",
+    "confidence": "medium",
+    "candidates": [
+      "Roo-drum (rule,input)",
+      "Roo-drum (llm)"
+    ]
+  },
+  "Sushupti": {
+    "reason": "ambiguous",
+    "generated": "Soo-shoop-tee",
+    "original": "Soo-shoop-ti",
+    "iast": "suśupti",
+    "confidence": "medium",
+    "candidates": [
+      "Soo-shoop-tee (rule,input)",
+      "Soo-shoop-tee (llm)"
+    ]
+  },
+  "Prakriti": {
+    "reason": "ambiguous",
+    "generated": "Pruh-krih-tee",
+    "original": "Pruh-kri-ti",
+    "iast": "prakriti",
+    "confidence": "medium",
+    "candidates": [
+      "Pruh-krih-tee (rule,input)",
+      "Pruh-krih-tee (llm)"
+    ]
+  },
+  "Purusha": {
+    "reason": "ambiguous",
+    "generated": "Poo-roo-shuh",
+    "original": "Poo-roo-shuh",
+    "iast": "puruśa",
+    "confidence": "medium",
+    "candidates": [
+      "Poo-roo-shuh (rule,input)",
+      "Poo-roo-shuh (llm)"
+    ]
+  },
+  "Ganesha": {
+    "reason": "ambiguous",
+    "generated": "Guh-nay-shuh",
+    "original": "Guh-nay-shuh",
+    "iast": "ganeśa",
+    "confidence": "medium",
+    "candidates": [
+      "Guh-nay-shuh (rule,input)",
+      "Guh-nay-shuh (llm)"
+    ]
+  },
+  "Mushika": {
+    "reason": "ambiguous",
+    "generated": "Moo-shih-kuh",
+    "original": "Moo-shi-kuh",
+    "iast": "muśika",
+    "confidence": "medium",
+    "candidates": [
+      "Moo-shih-kuh (rule,input)",
+      "Moo-shih-kuh (llm)"
+    ]
+  },
+  "Vishnu": {
+    "reason": "ambiguous",
+    "generated": "Vish-noo",
+    "original": "Vish-noo",
+    "iast": "viśnu",
+    "confidence": "medium",
+    "candidates": [
+      "Vish-noo (rule,input)",
+      "Vish-noo (llm)"
+    ]
+  },
+  "Vishvarupa": {
+    "reason": "ambiguous",
+    "generated": "Vish-vuh-roo-puh",
+    "original": "Vish-vuh-roo-puh",
+    "iast": "viśvarupa",
+    "confidence": "medium",
+    "candidates": [
+      "Vish-vuh-roo-puh (rule,input)",
+      "Vish-vuh-roo-puh (llm)"
+    ]
+  },
+  "Lakshmi": {
+    "reason": "ambiguous",
+    "generated": "Luksh-mee",
+    "original": "Luk-shmee",
+    "iast": "lakṣmi",
+    "confidence": "medium",
+    "candidates": [
+      "Luksh-mee (rule,input)",
+      "Luksh-mee (llm)"
+    ]
+  },
+  "Saraswati": {
+    "reason": "ambiguous",
+    "generated": "Suh-rus-vuh-tee",
+    "original": "Suh-rus-vuh-tee",
+    "iast": "sarasvati",
+    "confidence": "medium",
+    "candidates": [
+      "Suh-rus-vuh-tee (rule,input)",
+      "Suh-rus-vuh-tee (llm)"
+    ]
+  },
+  "Vaishnavi": {
+    "reason": "ambiguous",
+    "generated": "Vysh-nuh-vee",
+    "original": "Vysh-nuh-vee",
+    "iast": "vaiśnavi",
+    "confidence": "medium",
+    "candidates": [
+      "Vysh-nuh-vee (rule,input)",
+      "Vysh-nuh-vee (llm)"
+    ]
+  },
+  "Mesha": {
+    "reason": "ambiguous",
+    "generated": "May-shuh",
+    "original": "May-shuh",
+    "iast": "meśa",
+    "confidence": "medium",
+    "candidates": [
+      "May-shuh (rule,input)",
+      "May-shuh (llm)"
+    ]
+  },
+  "Vrishabha": {
+    "reason": "ambiguous",
+    "generated": "Vrih-shuh-buh",
+    "original": "Vri-shuh-buh",
+    "iast": "vriśabha",
+    "confidence": "medium",
+    "candidates": [
+      "Vrih-shuh-buh (rule,input)",
+      "Vrih-shuh-buh (llm)"
+    ]
+  },
+  "Brihaspati": {
+    "reason": "ambiguous",
+    "generated": "Brih-hus-puh-tee",
+    "original": "Bri-hus-puh-ti",
+    "iast": "brihaspati",
+    "confidence": "medium",
+    "candidates": [
+      "Brih-hus-puh-tee (rule,input)",
+      "Brih-hus-puh-tee (llm)"
+    ]
+  },
+  "Rita": {
+    "reason": "ambiguous",
+    "generated": "Rih-tuh",
+    "original": "Ri-tuh",
+    "iast": "rita",
+    "confidence": "medium",
+    "candidates": [
+      "Rih-tuh (rule,input)",
+      "Rih-tuh (llm)"
+    ]
+  },
+  "Kapardi": {
+    "reason": "ambiguous",
+    "generated": "Kuh-pur-dee",
+    "original": "Kuh-pur-dee",
+    "iast": "kapardi",
+    "confidence": "medium",
+    "candidates": [
+      "Kuh-pur-dee (rule,input)",
+      "Kuh-pur-dee (llm)"
+    ]
+  },
+  "Mrityunjaya": {
+    "reason": "ambiguous",
+    "generated": "Mrit-yoon-juh-yuh",
+    "original": "Mrit-yoon-juh-yuh",
+    "iast": "mrityunjaya",
+    "confidence": "medium",
+    "candidates": [
+      "Mrit-yoon-juh-yuh (rule,input)",
+      "Mrit-yoon-juh-yuh (llm)"
+    ]
+  },
+  "Lakshmana": {
+    "reason": "ambiguous",
+    "generated": "Luksh-muh-nuh",
+    "original": "Luk-shmuh-nuh",
+    "iast": "lakṣmana",
+    "confidence": "medium",
+    "candidates": [
+      "Luksh-muh-nuh (rule,input)",
+      "Luksh-muh-nuh (llm)"
+    ]
+  },
+  "Bhrigu": {
+    "reason": "ambiguous",
+    "generated": "Brih-goo",
+    "original": "Bri-goo",
+    "iast": "bhrigu",
+    "confidence": "medium",
+    "candidates": [
+      "Brih-goo (rule,input)",
+      "Brih-goo (llm)"
+    ]
+  },
+  "Prithvi": {
+    "reason": "ambiguous",
+    "generated": "Prit-vee",
+    "original": "Prit-vee",
+    "iast": "prithvi",
+    "confidence": "medium",
+    "candidates": [
+      "Prit-vee (rule,input)",
+      "Prit-vee (llm)"
+    ]
+  },
+  "Grihastha": {
+    "reason": "ambiguous",
+    "generated": "Grih-hus-tuh",
+    "original": "Gri-hus-tuh",
+    "iast": "grihastha",
+    "confidence": "medium",
+    "candidates": [
+      "Grih-hus-tuh (rule,input)",
+      "Grih-hus-tuh (llm)"
+    ]
+  },
+  "Vaishya": {
+    "reason": "ambiguous",
+    "generated": "Vysh-yuh",
+    "original": "Vysh-yuh",
+    "iast": "vaiśya",
+    "confidence": "medium",
+    "candidates": [
+      "Vysh-yuh (rule,input)",
+      "Vysh-yuh (llm)"
+    ]
+  },
+  "Shudra": {
+    "reason": "ambiguous",
+    "generated": "Shoo-druh",
+    "original": "Shoo-druh",
+    "iast": "śudra",
+    "confidence": "medium",
+    "candidates": [
+      "Shoo-druh (rule,input)",
+      "Shoo-druh (llm)"
+    ]
+  },
+  "Shivadrishti": {
+    "reason": "ambiguous",
+    "generated": "Shih-vuh-drish-tee",
+    "original": "Shi-vuh-drish-ti",
+    "iast": "śivadriśti",
+    "confidence": "medium",
+    "candidates": [
+      "Shih-vuh-drish-tee (rule,input)",
+      "Shih-vuh-drish-tee (llm)"
+    ]
+  },
+  "Nishprapancha": {
+    "reason": "ambiguous",
+    "generated": "Nishp-ruh-pun-chuh",
+    "original": "Nish-pruh-pun-chuh",
+    "iast": "niśprapanca",
+    "confidence": "medium",
+    "candidates": [
+      "Nishp-ruh-pun-chuh (rule,input)",
+      "Nishp-ruh-pun-chuh (llm)"
+    ]
+  },
+  "Vishesha": {
+    "reason": "ambiguous",
+    "generated": "Vih-shay-shuh",
+    "original": "Vi-shay-shuh",
+    "iast": "viśeśa",
+    "confidence": "medium",
+    "candidates": [
+      "Vih-shay-shuh (rule,input)",
+      "Vih-shay-shuh (llm)"
+    ]
+  },
+  "Drishya": {
+    "reason": "ambiguous",
+    "generated": "Drish-yuh",
+    "original": "Drish-yuh",
+    "iast": "driśya",
+    "confidence": "medium",
+    "candidates": [
+      "Drish-yuh (rule,input)",
+      "Drish-yuh (llm)"
+    ]
+  },
+  "Drik": {
+    "reason": "ambiguous",
+    "generated": "Drik",
+    "original": "Drik",
+    "iast": "drik",
+    "confidence": "medium",
+    "candidates": [
+      "Drik (rule,input)",
+      "Drik (llm)"
+    ]
+  },
+  "Samvit": {
+    "reason": "ambiguous",
+    "generated": "Sum-vit",
+    "original": "Sum-vit",
+    "iast": "samvit",
+    "confidence": "medium",
+    "candidates": [
+      "Sum-vit (rule,input)",
+      "Sum-vit (llm)"
+    ]
+  },
+  "Nrisimha": {
+    "reason": "ambiguous",
+    "generated": "Nrih-sim-huh",
+    "original": "Nri-sim-huh",
+    "iast": "nrisimha",
+    "confidence": "medium",
+    "candidates": [
+      "Nrih-sim-huh (rule,input)",
+      "Nrih-sim-huh (llm)"
+    ]
+  },
+  "Sukshma": {
+    "reason": "ambiguous",
+    "generated": "Sooksh-muh",
+    "original": "Sook-shmuh",
+    "iast": "sukṣma",
+    "confidence": "medium",
+    "candidates": [
+      "Sooksh-muh (rule,input)",
+      "Sooksh-muh (llm)"
+    ]
+  },
+  "Lakshana": {
+    "reason": "ambiguous",
+    "generated": "Luh-kshuh-nuh",
+    "original": "Luk-shuh-nuh",
+    "iast": "lakṣana",
+    "confidence": "medium",
+    "candidates": [
+      "Luh-kshuh-nuh (rule,input)",
+      "Luh-kshuh-nuh (llm)"
+    ]
+  },
+  "Lakshmanagupta": {
+    "reason": "ambiguous",
+    "generated": "Luksh-muh-nuh-goop-tuh",
+    "original": "Luk-shmuh-nuh-goop-tuh",
+    "iast": "lakṣmanagupta",
+    "confidence": "medium",
+    "candidates": [
+      "Luksh-muh-nuh-goop-tuh (rule,input)",
+      "Luksh-muh-nuh-goop-tuh (llm)"
+    ]
+  },
+  "Hridaya": {
+    "reason": "ambiguous",
+    "generated": "Hrih-duh-yuh",
+    "original": "Hri-duh-yuh",
+    "iast": "hridaya",
+    "confidence": "medium",
+    "candidates": [
+      "Hrih-duh-yuh (rule,input)",
+      "Hrih-duh-yuh (llm)"
+    ]
+  },
+  "Srishti": {
+    "reason": "ambiguous",
+    "generated": "Srish-tee",
+    "original": "Srish-ti",
+    "iast": "sriśti",
+    "confidence": "medium",
+    "candidates": [
+      "Srish-tee (rule,input)",
+      "Srish-tee (llm)"
+    ]
+  },
+  "Panchadashi": {
+    "reason": "ambiguous",
+    "generated": "Pun-chuh-duh-shee",
+    "original": "Pun-chuh-duh-shee",
+    "iast": "pancadaśi",
+    "confidence": "medium",
+    "candidates": [
+      "Pun-chuh-duh-shee (rule,input)",
+      "Pun-chuh-duh-shee (llm)"
+    ]
+  },
+  "Bhuvaneshwari": {
+    "reason": "ambiguous",
+    "generated": "Boo-vuh-naysh-vuh-ree",
+    "original": "Boo-vuh-nay-shvuh-ree",
+    "iast": "bhuvaneśvari",
+    "confidence": "medium",
+    "candidates": [
+      "Boo-vuh-naysh-vuh-ree (rule,input)",
+      "Boo-vuh-naysh-vuh-ree (llm)"
+    ]
+  },
+  "Shailaputri": {
+    "reason": "ambiguous",
+    "generated": "Shy-luh-poo-tree",
+    "original": "Shy-luh-poot-ree",
+    "iast": "śailaputri",
+    "confidence": "medium",
+    "candidates": [
+      "Shy-luh-poo-tree (rule,input)",
+      "Shy-luh-poo-tree (llm)"
+    ]
+  },
+  "Shishya": {
+    "reason": "ambiguous",
+    "generated": "Shish-yuh",
+    "original": "Shish-yuh",
+    "iast": "śiśya",
+    "confidence": "medium",
+    "candidates": [
+      "Shish-yuh (rule,input)",
+      "Shish-yuh (llm)"
+    ]
+  },
+  "Shatchakra": {
+    "reason": "ambiguous",
+    "generated": "Shut-chuh-kruh",
+    "original": "Shut-chuk-ruh",
+    "iast": "śatcakra",
+    "confidence": "medium",
+    "candidates": [
+      "Shut-chuh-kruh (rule,input)",
+      "Shut-chuh-kruh (llm)"
+    ]
+  },
+  "Dum": {
+    "reason": "ambiguous",
+    "generated": "Doom",
+    "original": "Doom",
+    "iast": "dum",
+    "confidence": "medium",
+    "candidates": [
+      "Doom (rule,input)",
+      "Doom (llm)"
+    ]
+  },
+  "Vashat": {
+    "reason": "ambiguous",
+    "generated": "Vuh-shut",
+    "original": "Vuh-shut",
+    "iast": "vaśat",
+    "confidence": "medium",
+    "candidates": [
+      "Vuh-shut (rule,input)",
+      "Vuh-shut (llm)"
+    ]
+  },
+  "Panchabrahma": {
+    "reason": "ambiguous",
+    "generated": "Pun-chuh-bruh-muh",
+    "original": "Pun-chuh-bruh-muh",
+    "iast": "pancabrahma",
+    "confidence": "medium",
+    "candidates": [
+      "Pun-chuh-bruh-muh (rule,input)",
+      "Pun-chuh-bruh-muh (llm)"
+    ]
+  },
+  "Chidambaram": {
+    "reason": "ambiguous",
+    "generated": "Chih-dum-buh-rum",
+    "original": "Chi-dum-buh-rum",
+    "iast": "cidambaram",
+    "confidence": "medium",
+    "candidates": [
+      "Chih-dum-buh-rum (rule,input)",
+      "Chih-dum-buh-rum (llm)"
+    ]
+  },
+  "Tirumantiram": {
+    "reason": "ambiguous",
+    "generated": "Tih-roo-mun-tih-rum",
+    "original": "Ti-roo-mun-ti-rum",
+    "iast": "tirumantiram",
+    "confidence": "medium",
+    "candidates": [
+      "Tih-roo-mun-tih-rum (rule,input)",
+      "Tih-roo-mun-tih-rum (llm)"
+    ]
+  },
+  "Shula": {
+    "reason": "ambiguous",
+    "generated": "Shoo-luh",
+    "original": "Shoo-luh",
+    "iast": "śula",
+    "confidence": "medium",
+    "candidates": [
+      "Shoo-luh (rule,input)",
+      "Shoo-luh (llm)"
+    ]
+  },
+  "Shesha": {
+    "reason": "ambiguous",
+    "generated": "Shay-shuh",
+    "original": "Shay-shuh",
+    "iast": "śeśa",
+    "confidence": "medium",
+    "candidates": [
+      "Shay-shuh (rule,input)",
+      "Shay-shuh (llm)"
+    ]
+  },
+  "Ishta": {
+    "reason": "ambiguous",
+    "generated": "Ish-tuh",
+    "original": "Ish-tuh",
+    "iast": "iśta",
+    "confidence": "medium",
+    "candidates": [
+      "Ish-tuh (rule,input)",
+      "Ish-tuh (llm)"
+    ]
+  },
+  "Mrityu": {
+    "reason": "ambiguous",
+    "generated": "Mrit-yoo",
+    "original": "Mrit-yoo",
+    "iast": "mrityu",
+    "confidence": "medium",
+    "candidates": [
+      "Mrit-yoo (rule,input)",
+      "Mrit-yoo (llm)"
+    ]
+  },
+  "Drishti": {
+    "reason": "ambiguous",
+    "generated": "Drish-tee",
+    "original": "Drish-ti",
+    "iast": "driśti",
+    "confidence": "medium",
+    "candidates": [
+      "Drish-tee (rule,input)",
+      "Drish-tee (llm)"
+    ]
+  },
+  "Sadbuddhi": {
+    "reason": "ambiguous",
+    "generated": "Sud-bood-dee",
+    "original": "Sud-bood-di",
+    "iast": "sadbuddhi",
+    "confidence": "medium",
+    "candidates": [
+      "Sud-bood-dee (rule,input)",
+      "Sud-bood-dee (llm)"
+    ]
+  },
+  "Pushpa": {
+    "reason": "ambiguous",
+    "generated": "Poosh-puh",
+    "original": "Poosh-puh",
+    "iast": "puśpa",
+    "confidence": "medium",
+    "candidates": [
+      "Poosh-puh (rule,input)",
+      "Poosh-puh (llm)"
+    ]
+  },
+  "Bhushita": {
+    "reason": "ambiguous",
+    "generated": "Boo-shih-tuh",
+    "original": "Boo-shi-tuh",
+    "iast": "bhuśita",
+    "confidence": "medium",
+    "candidates": [
+      "Boo-shih-tuh (rule,input)",
+      "Boo-shih-tuh (llm)"
+    ]
+  },
+  "Veshtita": {
+    "reason": "ambiguous",
+    "generated": "Vaysh-tih-tuh",
+    "original": "Vaysh-ti-tuh",
+    "iast": "veśtita",
+    "confidence": "medium",
+    "candidates": [
+      "Vaysh-tih-tuh (rule,input)",
+      "Vaysh-tih-tuh (llm)"
+    ]
+  },
+  "Ashtadala": {
+    "reason": "ambiguous",
+    "generated": "Ush-tuh-duh-luh",
+    "original": "Ush-tuh-duh-luh",
+    "iast": "aśtadala",
+    "confidence": "medium",
+    "candidates": [
+      "Ush-tuh-duh-luh (rule,input)",
+      "Ush-tuh-duh-luh (llm)"
+    ]
+  },
+  "Shadanga": {
+    "reason": "ambiguous",
+    "generated": "Shuh-dun-guh",
+    "original": "Shuh-dun-guh",
+    "iast": "śadaṅga",
+    "confidence": "medium",
+    "candidates": [
+      "Shuh-dun-guh (rule,input)",
+      "Shuh-dun-guh (llm)"
+    ]
+  },
+  "Charana": {
+    "reason": "ambiguous",
+    "generated": "Chuh-ruh-nuh",
+    "original": "Chuh-ruh-nuh",
+    "iast": "carana",
+    "confidence": "medium",
+    "candidates": [
+      "Chuh-ruh-nuh (rule,input)",
+      "Chuh-ruh-nuh (llm)"
+    ]
+  },
+  "Maheshi": {
+    "reason": "ambiguous",
+    "generated": "Muh-hay-shee",
+    "original": "Muh-hay-shee",
+    "iast": "maheśi",
+    "confidence": "medium",
+    "candidates": [
+      "Muh-hay-shee (rule,input)",
+      "Muh-hay-shee (llm)"
+    ]
+  },
+  "Bhujanga": {
+    "reason": "ambiguous",
+    "generated": "Boo-jun-guh",
+    "original": "Boo-jun-guh",
+    "iast": "bhujaṅga",
+    "confidence": "medium",
+    "candidates": [
+      "Boo-jun-guh (rule,input)",
+      "Boo-jun-guh (llm)"
+    ]
+  },
+  "Pancha": {
+    "reason": "ambiguous",
+    "generated": "Pun-chuh",
+    "original": "Pun-cha",
+    "iast": "panca",
+    "confidence": "medium",
+    "candidates": [
+      "Pun-chuh (rule,input)",
+      "Pun-chuh (llm)"
+    ]
   }
 }

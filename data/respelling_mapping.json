@@ -93,5 +93,10 @@
         "i"
       ]
     }
+  },
+  "english_endings": {
+    "_note": "How an English ending on a Sanskrit word is respelled (Tanmatras -> Tun-maa-truz, as in Vedas -> Vay-duz). Applied only when the dictionaries show the ending is English, so Sanskrit words ending in s (Tamas -> Tuh-mus) keep their s. Key: the ending (resolver.english_stem_suffixes); value: what replaces it at the end of the respelling.",
+    "s": "z",
+    "es": "ez"
   }
 }

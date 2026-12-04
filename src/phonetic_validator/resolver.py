@@ -6,6 +6,7 @@ add_candidate(). A candidate proposed by several sources records all of them; ag
 """
 from __future__ import annotations
 
+import functools
 import json
 import logging
 import re
@@ -188,8 +189,31 @@ def add_candidate(candidates: list[Candidate], key: str, iast: str, source: str,
                 c.sources.append(source)
             c.confidence = _agreed_confidence(c, confidence)
             return
-    candidates.append(Candidate(iast=iast, ipa=iast_to_ipa(iast), respelling=iast_to_respelling(iast),
+    candidates.append(Candidate(iast=iast, ipa=iast_to_ipa(iast),
+                                respelling=_voice_english_ending(key, iast, iast_to_respelling(iast)),
                                 sources=[source], confidence=confidence))
+
+
+@functools.lru_cache(maxsize=None)
+def english_ending(key: str) -> str:
+    """The English ending on a word ("s" in Tanmatras), or "" if the word is Sanskrit as written. Decided by the
+    known list and dictionaries: the whole word is looked up first, so Tamas (a headword) has none, while
+    Tanmatras (only its stem tanmātra is a headword) ends in an English "s"."""
+    lower = key.lower().strip()
+    for src in get_config().resolver.enabled():
+        for stem, ending in _stems(lower):
+            if (src.type == "known" and stem in KNOWN_IAST) or                     (src.type == "dictionary" and dictionary.lookup(src.name, stem)):
+                return ending
+    return ""
+
+
+def _voice_english_ending(key: str, iast: str, respelling: str) -> str:
+    """Respell an English ending the way English says it: Tun-maa-trus -> Tun-maa-truz (Vedas -> Vay-duz)."""
+    ending = english_ending(key)
+    to = _ENGLISH_ENDINGS.get(ending)
+    if to is None or not iast.endswith(ending) or not respelling.endswith(ending):
+        return respelling
+    return respelling[:len(respelling) - len(ending)] + to
 
 
 def _load_sound_alike() -> tuple[re.Pattern, dict[str, str]]:
@@ -212,6 +236,16 @@ def _load_sound_alike() -> tuple[re.Pattern, dict[str, str]]:
 
 
 _SOUND_PATTERN, _SOUND_TOKEN = _load_sound_alike()
+
+
+def _load_english_endings() -> dict[str, str]:
+    path = get_config().data_path / "respelling_mapping.json"
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f).get("english_endings", {})
+    return {k: v for k, v in data.items() if not k.startswith("_")}
+
+
+_ENGLISH_ENDINGS = _load_english_endings()
 
 
 def _loose(respelling: str) -> str:
