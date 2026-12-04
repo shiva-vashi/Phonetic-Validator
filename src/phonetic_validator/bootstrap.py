@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from phonetic_validator.config import Config, get_config
+from phonetic_validator.core.events import LogContext
 from phonetic_validator.core.protocols import ModelFactory
 from phonetic_validator.ops.learning import LearnedList
 from phonetic_validator.ops.outputs import OutputWriter, PipelineResult
@@ -52,8 +53,8 @@ def build_pipeline(cfg: Config, output_dir: Path | None = None, use_llm: bool = 
 
 
 def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True,
-        cfg: Config | None = None) -> PipelineResult:
-    return build_pipeline(cfg or get_config(), output_dir, use_llm).run(input_path)
+        cfg: Config | None = None, logctx: LogContext | None = None) -> PipelineResult:
+    return build_pipeline(cfg or get_config(), output_dir, use_llm).run(input_path, logctx)
 
 
 def learn_from_output(output_dir: Path | None = None, cfg: Config | None = None) -> int:

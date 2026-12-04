@@ -13,6 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from phonetic_validator.config import Config, SourceConfig, get_config
+from phonetic_validator.core.events import Category, LogContext, ensure
 from phonetic_validator.core.protocols import Proposal
 from phonetic_validator.phonetics.slp1 import slp1_to_iast, strip_diacritics
 from phonetic_validator.sources.base import stems
@@ -78,8 +79,9 @@ class DictionarySource:
         return []
 
 
-def build(source: SourceConfig, data_path: Path | None = None) -> None:
-    """Download (if missing) and index one dictionary source, in data_path (default: the config's data/)."""
+def build(source: SourceConfig, data_path: Path | None = None) -> int:
+    """Download (if missing) and index one dictionary source, in data_path (default: the config's data/).
+    Returns the number of headwords."""
     data_path = data_path or get_config().data_path
     raw = data_path / f"{source.name}.txt"
     if not raw.is_file():
@@ -105,8 +107,10 @@ def build(source: SourceConfig, data_path: Path | None = None) -> None:
     with open(out, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False)
     log.info("[%s] %d headwords, %d keys -> %s", source.name, len(headwords), len(index), out.name)
+    return len(headwords)
 
 
-def build_all() -> None:
+def build_all(logctx: LogContext | None = None) -> None:
     for source in get_config().resolver.enabled("dictionary"):
-        build(source)
+        with ensure(logctx).span(Category.METHOD, "dictionary.build", provider=source.name) as span:
+            span.event.metadata["headwords"] = build(source)

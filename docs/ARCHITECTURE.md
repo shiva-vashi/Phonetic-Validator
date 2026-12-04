@@ -106,6 +106,7 @@ Entry(word, original, section)
 | Extra sources | `data/sources/*.json` | you | One source per file |
 | Dictionaries | `data/<name>.txt`, `data/<name>_index.json` | `--build-dicts` | Generated, gitignored |
 | Machine memory | `data/learned_iast.json` | `LearnedList` | Counts as `medium`, never as agreement |
+| Logs | `logs/phonetic-validator.log`, `logs/phonetic-validator-events.jsonl` | `ops/run_log` | ECS events for Kibana ([LOGGING.md](LOGGING.md)) |
 | LLM caches | `output/llm_sources.json`, `output/llm_picks.json` | LLM steps, after every call | Makes reruns offline and fast |
 | Results | `output/pronunciations*.json` | `OutputWriter`, at most every `write_interval_seconds` | Hold only finished words |
 
@@ -118,6 +119,15 @@ stopped run never leaves a half-written file.
 - Ollama: `services/ollama_client` is the only place with `except Exception`, re-raised as `LlmUnavailable`
   (no server or model) or `LlmError` (a failed call). The LLM steps handle those two only.
 - Unknown source `type` in config: `SourceRegistry.create` raises `ValueError` before the run starts.
+- Anything uncaught: `ops/run_log.run_command` logs it once as a `run.command` event with its stack trace and
+  exits 2.
+
+## Logging
+
+`cli.py` wraps every command but `--word` in `ops/run_log.run_command`, which opens the log files and passes
+a root `LogContext` (from `core/events.py`, shared with YouTube Automation) down: `Pipeline.run` makes a batch,
+each word an item with a stable `trace.id`, and the LLM steps time each call through
+`services/ollama_client.timed_chat`. See [LOGGING.md](LOGGING.md).
 
 ## Extension points
 

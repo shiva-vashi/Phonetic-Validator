@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 
 from phonetic_validator.config import SourceConfig
 from phonetic_validator.core.candidates import Candidate, as_dict, best, one_level_up, settled_confidence
+from phonetic_validator.core.events import LogContext
 from phonetic_validator.ops.picker import LlmPicker
 from phonetic_validator.ops.resolver import Resolver
 from phonetic_validator.sources.llm import LlmSource
@@ -58,8 +59,8 @@ class WordSteps:
         self.picker = picker
         self.counts = {"llm_source": 0, "llm_picked": 0}
 
-    def process(self, e: Entry) -> None:
-        """Run one word through steps 2-7."""
+    def process(self, e: Entry, logctx: LogContext | None = None) -> None:
+        """Run one word through steps 2-7. `logctx` is the word's log context, passed to the LLM calls."""
         # 2-3. Manual overrides, confirmed sections.
         if e.word in self.manual:
             e.status, e.manual_value = "manual", self.manual[e.word]
@@ -75,7 +76,7 @@ class WordSteps:
         # 5. LLM source.
         llm = self.llm_source
         if llm and settled_confidence(e.candidates) in llm.config.run_on:
-            answer = llm.source.suggest(e.word, e.section)
+            answer = llm.source.suggest(e.word, e.section, logctx)
             if answer:
                 self.resolver.add_candidate(e.candidates, e.word, answer["iast"], llm.config.name, "medium")
                 self.counts["llm_source"] += 1
@@ -88,7 +89,7 @@ class WordSteps:
         # sources' confidence by one level at most: a pick among rule guesses is not "high".
         if (self.picker and e.confidence in self.picker.run_on
                 and len({c.respelling for c in e.candidates}) > 1):
-            pick = self.picker.picker.pick(e.word, [as_dict(c, HIDDEN_FROM_PICKER) for c in e.candidates])
+            pick = self.picker.picker.pick(e.word, [as_dict(c, HIDDEN_FROM_PICKER) for c in e.candidates], logctx)
             if pick:
                 e.chosen = e.candidates[pick["pick"]]
                 e.confidence = one_level_up(e.confidence)

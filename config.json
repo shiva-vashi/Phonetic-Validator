@@ -2,6 +2,8 @@
   "input_file": "wordFiles/pronunciations.json",
   "output_dir": "output",
   "data_dir": "data",
+  "log_dir": "logs",
+  "log_keep_days": 90,
   "llm": {
     "provider": "ollama",
     "model": "qwen3:14b",

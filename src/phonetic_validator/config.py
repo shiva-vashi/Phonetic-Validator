@@ -78,6 +78,8 @@ class Config:
     input_file: str = ""      # default input when none is given on the command line
     output_dir: str = "output"
     data_dir: str = "data"
+    log_dir: str = "logs"
+    log_keep_days: int = 90
     llm: LlmConfig = field(default_factory=LlmConfig)
     llm_picker: LlmPickerConfig = field(default_factory=LlmPickerConfig)
     pipeline: PipelineConfig = field(default_factory=PipelineConfig)
@@ -102,6 +104,11 @@ class Config:
         return p if p.is_absolute() else self.root / p
 
     @property
+    def log_path(self) -> Path:
+        p = Path(self.log_dir)
+        return p if p.is_absolute() else self.root / p
+
+    @property
     def output_path(self) -> Path:
         p = Path(self.output_dir)
         return p if p.is_absolute() else self.root / p
@@ -117,6 +124,8 @@ class Config:
             input_file=merged.get("input_file", ""),
             output_dir=merged.get("output_dir", "output"),
             data_dir=merged.get("data_dir", "data"),
+            log_dir=merged.get("log_dir", "logs"),
+            log_keep_days=int(merged.get("log_keep_days", 90)),
             llm=LlmConfig(**{k: v for k, v in merged.get("llm", {}).items()
                              if k in ("provider", "model", "timeout_seconds", "think")}),
             llm_picker=make_picker(merged.get("llm_picker", {})),

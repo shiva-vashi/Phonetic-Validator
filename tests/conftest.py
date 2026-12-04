@@ -20,7 +20,8 @@ from phonetic_validator.sources import dictionary  # noqa: E402
 
 @pytest.fixture(autouse=True)
 def isolated_data(tmp_path, monkeypatch):
-    """The config with an empty learned list (a temp file) and empty sources folders; returns the list's path."""
+    """The config with an empty learned list (a temp file), empty sources folders and a temp log folder; returns
+    the list's path."""
     learned = tmp_path / "learned_iast.json"
     empty = tmp_path / "empty_sources"
     empty.mkdir()
@@ -28,7 +29,7 @@ def isolated_data(tmp_path, monkeypatch):
     isolated = tuple(dataclasses.replace(s, path=str(empty)) if s.type == "folder" else s
                      for s in cfg.resolver.sources)
     monkeypatch.setattr(config_module, "_config", dataclasses.replace(
-        cfg, learning=dataclasses.replace(cfg.learning, file=str(learned)),
+        cfg, log_dir=str(tmp_path / "logs"), learning=dataclasses.replace(cfg.learning, file=str(learned)),
         resolver=dataclasses.replace(cfg.resolver, sources=isolated)))
     yield learned
 

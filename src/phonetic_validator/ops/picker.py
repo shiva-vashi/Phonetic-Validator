@@ -7,8 +7,10 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+from phonetic_validator.core.events import LogContext
 from phonetic_validator.core.exceptions import LlmError
 from phonetic_validator.core.protocols import LanguageModel, ModelFactory
+from phonetic_validator.services.ollama_client import timed_chat
 from phonetic_validator.utilities.files import load_cache, save_cache
 
 log = logging.getLogger(__name__)
@@ -52,7 +54,7 @@ class LlmPicker:
         self._client: LanguageModel | None = None
         self._unavailable = False
 
-    def pick(self, word: str, candidates: list[dict]) -> dict | None:
+    def pick(self, word: str, candidates: list[dict], logctx: LogContext | None = None) -> dict | None:
         """{"pick", "respelling", "iast", "reason"}, from the cache or a new LLM call (saved immediately).
 
         A cached pick is reused only while it is still one of the candidates (by IAST, or by respelling
@@ -67,8 +69,11 @@ class LlmPicker:
         client = self.client()
         if client is None:
             return None
+        user = build_user_msg(word, candidates)
         try:
-            data = client.ask_json(SYSTEM_PROMPT, build_user_msg(word, candidates))
+            with timed_chat(logctx, client, "iast_pick", user) as span:
+                data = client.ask_json(SYSTEM_PROMPT, user)
+                span.event.metadata["candidates"] = len(candidates)
             idx = int((data or {}).get("pick", -1))
         except (LlmError, ValueError, TypeError) as e:  # call failed, or "pick" isn't a number
             log.warning("LLM picker failed for %s: %s", word, e)

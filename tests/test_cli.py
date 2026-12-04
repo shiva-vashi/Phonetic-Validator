@@ -25,7 +25,7 @@ def test_learn_reports_the_count(tmp_path, capsys, isolated_data):
 
 def test_build_dicts(monkeypatch):
     called = []
-    monkeypatch.setattr(dictionary, "build_all", lambda: called.append(True))
+    monkeypatch.setattr(dictionary, "build_all", lambda logctx: called.append(True))
     main(["--build-dicts"])
     assert called == [True]
 

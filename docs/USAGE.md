@@ -120,6 +120,12 @@ python main.py --word bhairava
 | `output/llm_sources.json` | LLM source answers (saved after each call; delete a word to re-ask) |
 | `output/llm_picks.json` | LLM picker choices (saved after each call; delete a word to re-ask) |
 
+## Logs
+
+Every command except `--word` writes `logs/phonetic-validator.log` and `logs/phonetic-validator-events.jsonl`
+(ECS events for Kibana, same fields as YouTube Automation) and exits 0 (OK), 1 (an error was logged) or
+2 (crashed). Details and Filebeat setup: [LOGGING.md](LOGGING.md).
+
 ## Data Files
 
 | File | Description |

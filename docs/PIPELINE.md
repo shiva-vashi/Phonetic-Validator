@@ -161,7 +161,8 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 A new word needs up to two LLM calls (source and picker). Neither step re-asks a cached word, so re-runs are
 fast. Output files are rewritten at most every `pipeline.write_interval_seconds` (and after the last word), so
 they lag the log by a couple of seconds at most; LLM answers are saved right after each call regardless.
-The log prints one line per word: `[i/total] word -> respelling (confidence)`.
+The log prints one `item.result` line per word, ending in `[i/total] word -> respelling (confidence)`. Logs and
+the events shipped to Kibana: [LOGGING.md](LOGGING.md).
 
 `think: false` was picked after a small check (3 words) where its answers were as good or better and ~14x
 faster. Set it to `true` to compare; answers cached with one setting are not re-asked with the other.
@@ -183,6 +184,7 @@ src/phonetic_validator/
 ├── config.py         config.json and config.local.json
 ├── core/             interfaces, types and rules used across the project
 │   ├── protocols.py      interfaces: Source, HeadwordSource, LanguageModel
+│   ├── events.py         LogEvent / LogContext, the ECS log events (copied from YouTube Automation)
 │   ├── candidates.py     Candidate, agreement, confidence, ranking, sound-alike matching
 │   └── exceptions.py     LlmUnavailable, LlmError
 ├── ops/              the pipeline
@@ -191,7 +193,8 @@ src/phonetic_validator/
 │   ├── resolver.py       merges the sources' answers into candidates; English endings
 │   ├── picker.py         step 7, the LLM picker
 │   ├── outputs.py        step 8, the output files
-│   └── learning.py       the learned list
+│   ├── learning.py       the learned list
+│   └── run_log.py        log files, run.start / run.finish, exit codes
 ├── sources/          one module per source type (step 4), plus the LLM source (step 5)
 │   ├── registry.py       which class handles each `type` in config.json
 │   ├── base.py           helpers shared by the sources

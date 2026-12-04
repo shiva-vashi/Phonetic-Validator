@@ -4,9 +4,13 @@ from __future__ import annotations
 import json
 import logging
 import re
+from contextlib import contextmanager
+from typing import Iterator
 
 from phonetic_validator.config import get_config
+from phonetic_validator.core.events import Category, LlmInfo, LogContext, ensure
 from phonetic_validator.core.exceptions import LlmError, LlmUnavailable
+from phonetic_validator.core.protocols import LanguageModel
 
 log = logging.getLogger(__name__)
 
@@ -51,6 +55,17 @@ def parse_json_reply(content: str) -> dict | None:
     except ValueError:
         return None
     return data if isinstance(data, dict) else None
+
+
+@contextmanager
+def timed_chat(logctx: LogContext | None, client: LanguageModel, purpose: str, user: str,
+               attempt: int | None = None) -> Iterator[LogContext]:
+    """A span for one LLM call: an ollama.chat event (dataset llm) with its duration and outcome, like the
+    YouTube Automation project's. Fill span.event.metadata inside the block."""
+    with ensure(logctx).span(Category.LLM, "ollama.chat", provider="ollama", attempt=attempt,
+                             llm=LlmInfo(model=getattr(client, "model", ""), purpose=purpose)) as span:
+        span.event.metadata["prompt_chars"] = len(user)
+        yield span
 
 
 def connect(model: str = "", think: bool | None = None) -> Ollama | None:

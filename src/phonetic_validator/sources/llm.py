@@ -12,7 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from phonetic_validator.config import SourceConfig, get_config
+from phonetic_validator.core.events import LogContext
 from phonetic_validator.core.exceptions import LlmError
+from phonetic_validator.services.ollama_client import timed_chat
 from phonetic_validator.core.protocols import LanguageModel, ModelFactory
 from phonetic_validator.utilities.files import load_json
 from phonetic_validator.utilities.files import load_cache, save_cache
@@ -73,7 +75,7 @@ class LlmSource:
         self._client: LanguageModel | None = None
         self._unavailable = False
 
-    def suggest(self, word: str, section: str) -> dict | None:
+    def suggest(self, word: str, section: str, logctx: LogContext | None = None) -> dict | None:
         """{"iast", "reason"} for the word, from the cache or a new LLM call (saved immediately)."""
         prev = self.cache.get(word)
         if prev and prev.get("iast"):
@@ -94,7 +96,9 @@ class LlmSource:
         raw, data = "", {}
         for attempt in range(2):  # one retry, telling the model what was wrong with its answer
             try:
-                data = client.ask_json(SYSTEM_PROMPT, user) or {}
+                with timed_chat(logctx, client, "iast_source", user, attempt + 1) as span:
+                    data = client.ask_json(SYSTEM_PROMPT, user) or {}
+                    span.event.metadata["answered"] = bool(data)
             except LlmError as e:
                 log.warning("LLM source failed for %s: %s", word, e)
                 return None
