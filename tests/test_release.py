@@ -17,6 +17,15 @@ def test_bumped(part, expected):
     assert release.bumped("1.2.3", part) == expected
 
 
+@pytest.mark.parametrize("part, expected", [("patch", "1.0.1"), ("minor", "1.1.0"), ("major", "2.0.0")])
+def test_bumped_from_a_pre_release(part, expected):
+    assert release.bumped("1.0.1a", part) == expected
+
+
+def test_pre_release_version_line_is_read():
+    assert release.current_version('version = "1.0.1rc2"\n') == "1.0.1rc2"
+
+
 def test_version_line_is_read_and_replaced():
     text = '[project]\nname = "x"\nversion = "0.1.0"\n[tool.other]\nversion = "9.9.9"\n'
     assert release.current_version(text) == "0.1.0"

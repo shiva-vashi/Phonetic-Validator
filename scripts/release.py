@@ -22,18 +22,23 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = ROOT / "pyproject.toml"
 DEFAULT_OUT = Path(r"D:\Work\cuustom pkgs")
-VERSION_LINE = re.compile(r'^version\s*=\s*"(\d+)\.(\d+)\.(\d+)"', re.MULTILINE)
+VERSION_LINE = re.compile(r'^version\s*=\s*"(\d+\.\d+\.\d+(?:(?:a|b|rc)\d*)?)"', re.MULTILINE)
+VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)((?:a|b|rc)\d*)?")
 
 
 def current_version(text: str) -> str:
     m = VERSION_LINE.search(text)
     if not m:
         raise SystemExit('pyproject.toml has no version = "X.Y.Z" line')
-    return ".".join(m.groups())
+    return m.group(1)
 
 
 def bumped(version: str, part: str) -> str:
-    major, minor, patch = (int(n) for n in version.split("."))
+    """The next version. A patch release after a pre-release (1.0.1a) is that version's final (1.0.1)."""
+    m = VERSION.fullmatch(version)
+    major, minor, patch = (int(n) for n in m.groups()[:3])
+    if part == "patch" and m.group(4):
+        return f"{major}.{minor}.{patch}"
     if part == "major":
         return f"{major + 1}.0.0"
     if part == "minor":
