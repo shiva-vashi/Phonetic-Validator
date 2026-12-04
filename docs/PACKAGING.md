@@ -74,6 +74,34 @@ The `phonetic-validator` command is installed too (same options as `python main.
 The installed version is `phonetic_validator.__version__` (`0+unknown` in a source checkout that was never
 pip-installed).
 
+## License
+
+The project is MIT-licensed. How it was set up, step by step:
+
+1. **License text:** `LICENSE` at the project root holds the standard MIT text with the copyright line
+   `Copyright (c) 2026 Veerendra Hari`. Change the name there if the copyright should sit with someone else
+   (an organisation, say); the year is when the code was first published and doesn't need bumping.
+2. **Package metadata:** `pyproject.toml` has
+
+   ```toml
+   [project]
+   license = "MIT"               # SPDX expression, shown by pip show and on PyPI
+   license-files = ["LICENSE"]   # copied into the wheel
+   ```
+
+   and a `[build-system]` that asks for `setuptools>=77`, the first version that reads these two fields.
+3. **Check it:** after a build, the wheel holds `phonetic_validator-<version>.dist-info/licenses/LICENSE`, and
+   its `METADATA` has `License-Expression: MIT`. In an app that installed it:
+
+   ```powershell
+   python -m pip show phonetic-validator
+   ```
+
+   shows `License-Expression: MIT`.
+
+The data the tool downloads keeps its own terms: the Monier-Williams and Apte files come from the Cologne
+Digital Sanskrit Lexicon (`--build-dicts`); they are not in the package or the repo and MIT doesn't cover them.
+
 ## Versioning
 
 The version is `version = "X.Y.Z"` in `pyproject.toml`, and the only thing that changes it is

@@ -1,8 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]  # 77+ reads the license / license-files fields below
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "phonetic-validator"
 version = "0.1.0"
 description = "Validates and regenerates Sanskrit pronunciation lists as IPA for Kokoro TTS"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 
 [project.optional-dependencies]
