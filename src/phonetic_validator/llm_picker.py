@@ -8,6 +8,7 @@ import logging
 from pathlib import Path
 
 from phonetic_validator.config import get_config
+from phonetic_validator.exceptions import LlmError
 from phonetic_validator.ollama_client import Ollama, connect, load_cache, save_cache
 
 log = logging.getLogger(__name__)
@@ -68,7 +69,7 @@ class LlmPicker:
         try:
             data = client.ask_json(SYSTEM_PROMPT, _build_user_msg(word, candidates))
             idx = int((data or {}).get("pick", -1))
-        except Exception as e:
+        except (LlmError, ValueError, TypeError) as e:  # call failed, or "pick" isn't a number
             log.warning("LLM picker failed for %s: %s", word, e)
             return None
         if not 0 <= idx < len(candidates):

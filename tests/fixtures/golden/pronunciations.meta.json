@@ -1,0 +1,521 @@
+{
+  "Kala Bhairava": {
+    "status": "generated",
+    "respelling": "Kaa-luh By-ruh-vuh",
+    "iast": "kāla bhairava",
+    "ipa": "kɑːləˈbaɪɹəvə",
+    "sources": [
+      "mw",
+      "apte"
+    ],
+    "confidence": "high",
+    "original": "Kaa-luh By-ra-vaa",
+    "all_candidates": [
+      {
+        "respelling": "Kaa-luh By-ruh-vuh",
+        "iast": "kāla bhairava",
+        "ipa": "kɑːləˈbaɪɹəvə",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kuh-luh By-ruh-vuh",
+        "iast": "kala bhairava",
+        "ipa": "kələˈbaɪɹəvə",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Kaa-luh By-ra-vaa",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Bhairava": {
+    "status": "generated",
+    "respelling": "By-ruh-vuh",
+    "iast": "bhairava",
+    "ipa": "ˈbaɪɹəvə",
+    "sources": [
+      "mw",
+      "apte",
+      "rule"
+    ],
+    "confidence": "high",
+    "original": "By-ra-vaa",
+    "all_candidates": [
+      {
+        "respelling": "By-ruh-vaa",
+        "iast": "bhairavā",
+        "ipa": "ˈbaɪɹəvɑː",
+        "sources": [
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "By-ruh-vuh",
+        "iast": "bhairava",
+        "ipa": "ˈbaɪɹəvə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Mahadev": {
+    "status": "generated",
+    "respelling": "Muh-haa-dayv",
+    "iast": "",
+    "ipa": "",
+    "sources": [
+      "input"
+    ],
+    "confidence": "medium",
+    "all_candidates": [
+      {
+        "respelling": "Muh-huh-dayv",
+        "iast": "mahadev",
+        "ipa": "ˈməhədeːv",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Muh-haa-dayv",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Parvati": {
+    "status": "generated",
+    "respelling": "Paar-vuh-tee",
+    "iast": "pārvatī",
+    "ipa": "ˈpɑːɹvətiː",
+    "sources": [
+      "mw",
+      "apte",
+      "input"
+    ],
+    "confidence": "high",
+    "all_candidates": [
+      {
+        "respelling": "Paar-vuh-tee",
+        "iast": "pārvatī",
+        "ipa": "ˈpɑːɹvətiː",
+        "sources": [
+          "mw",
+          "apte",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Paar-vuh-tee",
+        "iast": "pārvati",
+        "ipa": "ˈpɑːɹvətɪ",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Pur-vuh-tee",
+        "iast": "parvatī",
+        "ipa": "ˈpəɹvətiː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Pur-vuh-tee",
+        "iast": "parvati",
+        "ipa": "ˈpəɹvətɪ",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Rudra": {
+    "status": "generated",
+    "respelling": "Roo-druh",
+    "iast": "rudra",
+    "ipa": "ˈɹʊdɹə",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "all_candidates": [
+      {
+        "respelling": "Roo-draa",
+        "iast": "rudrā",
+        "ipa": "ˈɹʊdɹɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Roo-druh",
+        "iast": "rudra",
+        "ipa": "ˈɹʊdɹə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule",
+          "input"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Arjuna": {
+    "status": "generated",
+    "respelling": "Ur-joo-nuh",
+    "iast": "arjuna",
+    "ipa": "ˈəɹdʒʊnə",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "original": "Ar-joo-nuh",
+    "all_candidates": [
+      {
+        "respelling": "Aar-joo-nuh",
+        "iast": "ārjuna",
+        "ipa": "ˈɑːɹdʒʊnə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Ur-joo-nuh",
+        "iast": "arjuna",
+        "ipa": "ˈəɹdʒʊnə",
+        "sources": [
+          "mw",
+          "apte",
+          "rule",
+          "input"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "Vedantic": {
+    "status": "generated",
+    "respelling": "Vay-daan-tik",
+    "iast": "",
+    "ipa": "",
+    "sources": [
+      "input"
+    ],
+    "confidence": "medium",
+    "all_candidates": [
+      {
+        "respelling": "Vay-dun-tich",
+        "iast": "vedantic",
+        "ipa": "veːˈdəntɪtʃ",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Vay-daan-tik",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Upanishads": {
+    "status": "generated",
+    "respelling": "Oo-puh-nih-shuds",
+    "iast": "upaniśads",
+    "ipa": "ʊˈpənɪʃəds",
+    "sources": [
+      "rule",
+      "input"
+    ],
+    "confidence": "medium",
+    "original": "Oo-puh-ni-shuds"
+  },
+  "Puranas": {
+    "status": "generated",
+    "respelling": "Poo-raa-nuz",
+    "iast": "purāṇas",
+    "ipa": "pʊˈɹɑːnəs",
+    "sources": [
+      "mw",
+      "apte",
+      "input"
+    ],
+    "confidence": "high",
+    "all_candidates": [
+      {
+        "respelling": "Poo-ruh-nuz",
+        "iast": "pūraṇas",
+        "ipa": "ˈpuːɹənəs",
+        "sources": [
+          "mw",
+          "apte"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Poo-raa-nuz",
+        "iast": "purāṇas",
+        "ipa": "pʊˈɹɑːnəs",
+        "sources": [
+          "mw",
+          "apte",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Poo-ruh-nuz",
+        "iast": "puraṇas",
+        "ipa": "ˈpʊɹənəs",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Poo-ruh-nuz",
+        "iast": "puranas",
+        "ipa": "ˈpʊɹənəs",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "Om Namah Shivaya": {
+    "status": "generated",
+    "respelling": "Om Nuh-muh Shi-vaa-yuh",
+    "iast": "",
+    "ipa": "",
+    "sources": [
+      "input"
+    ],
+    "confidence": "medium",
+    "all_candidates": [
+      {
+        "respelling": "Om Nuh-muh Shih-vuh-yuh",
+        "iast": "om namah śivaya",
+        "ipa": "oːmnəməhˈʃɪvəjə",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Om Nuh-muh Shi-vaa-yuh",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Tamas": {
+    "status": "generated",
+    "respelling": "Tuh-mus",
+    "iast": "tamas",
+    "ipa": "ˈtəməs",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "input"
+    ],
+    "confidence": "high"
+  },
+  "Kali": {
+    "status": "generated",
+    "respelling": "Kaa-lee",
+    "iast": "kālī",
+    "ipa": "ˈkɑːliː",
+    "sources": [
+      "mw",
+      "input"
+    ],
+    "confidence": "high",
+    "all_candidates": [
+      {
+        "respelling": "Kaa-lee",
+        "iast": "kālī",
+        "ipa": "ˈkɑːliː",
+        "sources": [
+          "mw",
+          "input"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Kuh-lee",
+        "iast": "kali",
+        "ipa": "ˈkəlɪ",
+        "sources": [
+          "mw",
+          "rule"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Pramatha": {
+    "status": "generated",
+    "respelling": "Pruh-muh-tuh",
+    "iast": "pramatha",
+    "ipa": "ˈpɹəmətə",
+    "sources": [
+      "mw",
+      "rule",
+      "input"
+    ],
+    "confidence": "high",
+    "all_candidates": [
+      {
+        "respelling": "Pruh-maa-tuh",
+        "iast": "pramātha",
+        "ipa": "pɹəˈmɑːtə",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Pruh-muh-taa",
+        "iast": "pramathā",
+        "ipa": "ˈpɹəmətɑː",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "respelling": "Pruh-muh-tuh",
+        "iast": "pramatha",
+        "ipa": "ˈpɹəmətə",
+        "sources": [
+          "mw",
+          "rule",
+          "input"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "tanmatras": {
+    "status": "generated",
+    "respelling": "Tun-maa-truz",
+    "iast": "tanmātras",
+    "ipa": "tənˈmɑːtɹəs",
+    "sources": [
+      "mw"
+    ],
+    "confidence": "high",
+    "original": "Tuh-n-Muh-Tuh-ruh-S",
+    "all_candidates": [
+      {
+        "respelling": "Tun-maa-truz",
+        "iast": "tanmātras",
+        "ipa": "tənˈmɑːtɹəs",
+        "sources": [
+          "mw"
+        ],
+        "confidence": "high"
+      },
+      {
+        "respelling": "Tun-muh-truz",
+        "iast": "tanmatras",
+        "ipa": "tənˈmətɹəs",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Tuh-n-Muh-Tuh-ruh-S",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "Somethingmadeup": {
+    "status": "generated",
+    "respelling": "Sum-thing",
+    "iast": "",
+    "ipa": "",
+    "sources": [
+      "input"
+    ],
+    "confidence": "medium",
+    "all_candidates": [
+      {
+        "respelling": "So-may-ting-muh-day-oop",
+        "iast": "somethiṅgmadeup",
+        "ipa": "soːmeːtɪŋɡməˈdeːʊp",
+        "sources": [
+          "rule"
+        ],
+        "confidence": "low"
+      },
+      {
+        "respelling": "Sum-thing",
+        "iast": "",
+        "ipa": "",
+        "sources": [
+          "input"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+"""JSON file reading and writing shared by every module: UTF-8, indent=2, ensure_ascii=False, atomic writes."""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import time
+from pathlib import Path
+from typing import Any
+
+log = logging.getLogger(__name__)
+
+REPLACE_ATTEMPTS = 10
+REPLACE_DELAY_SECONDS = 0.5
+
+
+def read_json(path: Path, default: Any = None) -> Any:
+    """The parsed file, or `default` if it is missing or not valid JSON."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+    except (OSError, ValueError) as e:
+        log.warning("Could not read %s: %s", path, e)
+        return default
+
+
+def write_json(path: Path, data: Any) -> bool:
+    """Write `data` atomically: to a temp file, then replace in one step, so a stopped run never leaves a
+    half-written file. On Windows the replace fails while another program (editor, preview, antivirus) has the
+    file open: retry for a few seconds, then give up with a warning. Returns whether the file was written."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    for attempt in range(REPLACE_ATTEMPTS):
+        try:
+            os.replace(tmp, path)
+            log.debug("Wrote %s", path)
+            return True
+        except PermissionError:
+            if attempt < REPLACE_ATTEMPTS - 1:
+                time.sleep(REPLACE_DELAY_SECONDS)
+    log.warning("Could not update %s (open in another program?); the next write will try again", path)
+    return False

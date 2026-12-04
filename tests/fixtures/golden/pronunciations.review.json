@@ -1,0 +1,56 @@
+{
+  "Mahadev": {
+    "reason": "ambiguous",
+    "generated": "Muh-haa-dayv",
+    "original": "Muh-haa-dayv",
+    "iast": "",
+    "confidence": "medium",
+    "candidates": [
+      "Muh-huh-dayv (rule)",
+      "Muh-haa-dayv (input)"
+    ]
+  },
+  "Vedantic": {
+    "reason": "ambiguous",
+    "generated": "Vay-daan-tik",
+    "original": "Vay-daan-tik",
+    "iast": "",
+    "confidence": "medium",
+    "candidates": [
+      "Vay-dun-tich (rule)",
+      "Vay-daan-tik (input)"
+    ]
+  },
+  "Upanishads": {
+    "reason": "single_guess",
+    "generated": "Oo-puh-nih-shuds",
+    "original": "Oo-puh-ni-shuds",
+    "iast": "upaniśads",
+    "confidence": "medium",
+    "candidates": [
+      "Oo-puh-nih-shuds (rule,input)"
+    ]
+  },
+  "Om Namah Shivaya": {
+    "reason": "ambiguous",
+    "generated": "Om Nuh-muh Shi-vaa-yuh",
+    "original": "Om Nuh-muh Shi-vaa-yuh",
+    "iast": "",
+    "confidence": "medium",
+    "candidates": [
+      "Om Nuh-muh Shih-vuh-yuh (rule)",
+      "Om Nuh-muh Shi-vaa-yuh (input)"
+    ]
+  },
+  "Somethingmadeup": {
+    "reason": "ambiguous",
+    "generated": "Sum-thing",
+    "original": "Sum-thing",
+    "iast": "",
+    "confidence": "medium",
+    "candidates": [
+      "So-may-ting-muh-day-oop (rule)",
+      "Sum-thing (input)"
+    ]
+  }
+}

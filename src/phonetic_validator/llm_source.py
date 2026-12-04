@@ -11,6 +11,7 @@ import unicodedata
 from pathlib import Path
 
 from phonetic_validator.config import SourceConfig, get_config
+from phonetic_validator.exceptions import LlmError
 from phonetic_validator.ollama_client import Ollama, connect, load_cache, save_cache
 
 log = logging.getLogger(__name__)
@@ -84,7 +85,7 @@ class LlmSource:
         for attempt in range(2):  # one retry, telling the model what was wrong with its answer
             try:
                 data = client.ask_json(SYSTEM_PROMPT, user) or {}
-            except Exception as e:
+            except LlmError as e:
                 log.warning("LLM source failed for %s: %s", word, e)
                 return None
             raw = str(data.get("iast", "")).strip()
