@@ -1902,6 +1902,12 @@
     "iast": "hāsta",
     "reason": "Candidate 0's respelling 'Haas-tuh' aligns better with the IAST 'hāsta' and IPA 'ˈhɑːstə', which reflects the traditional Vedic pronunciation with a long 'a' sound."
   },
+  "Hatha": {
+    "pick": 1,
+    "respelling": "Huh-tuh",
+    "iast": "haṭha",
+    "reason": "Candidate 1 has the same respelling as candidate 0 but with higher confidence and includes the correct IAST and IPA, making it the most accurate representation of the pronunciation in tradition."
+  },
   "Havan": {
     "pick": 0,
     "respelling": "Huh-vun",
@@ -2214,6 +2220,12 @@
     "iast": "jñānendriya",
     "reason": "Candidate 0 has higher confidence and more sources agreeing on the pronunciation, making it more accurate for traditional Vedic pronunciation."
   },
+  "Jung": {
+    "pick": 0,
+    "respelling": "Joong",
+    "iast": "juṅg",
+    "reason": "Candidate 0 has the highest confidence and provides a consistent IPA and IAST that aligns with traditional Sanskrit pronunciation rules."
+  },
   "Jyeshtha": {
     "pick": 2,
     "respelling": "Jyaysh-taa",
@@ -2261,6 +2273,12 @@
     "respelling": "Kuh-luh-dee",
     "iast": "kaladi",
     "reason": "Candidate 0's respelling 'Kuh-luh-dee' and IPA 'ˈkələdɪ' aligns more closely with traditional Sanskrit pronunciation compared to the other options."
+  },
+  "Kalady": {
+    "pick": 0,
+    "respelling": "Kuh-ludy",
+    "iast": "kalady",
+    "reason": "Candidate 0 provides a concise and plausible respelling that aligns with the IAST and IPA, even though confidence is low, making it the most reasonable choice among the options."
   },
   "Kalakala": {
     "pick": 0,
@@ -3293,6 +3311,12 @@
     "respelling": "Moo-raa-ree",
     "iast": "murāri",
     "reason": "Candidate 0 aligns with high-confidence sources and its IPA reflects a more traditional pronunciation with a long 'a' sound in the second syllable, which is consistent with Vedic tradition."
+  },
+  "Nachathya": {
+    "pick": 0,
+    "respelling": "Nuh-chut-yuh",
+    "iast": "nacathya",
+    "reason": "Candidate 0 aligns with the given romanized word 'Nachathya' and provides a phonetic respelling that matches the expected pronunciation in the Vedic tradition."
   },
   "Nachiketa": {
     "pick": 0,
@@ -4650,6 +4674,12 @@
     "iast": "śaktipāta",
     "reason": "Candidate 2's respelling 'Shuk-tih-paa-tuh' aligns better with the IPA transcription ʃəktɪˈpɑːtə, which reflects a more accurate pronunciation based on the IAST and sources."
   },
+  "Shaktism": {
+    "pick": 0,
+    "respelling": "Shuk-tism",
+    "iast": "śaktism",
+    "reason": "Candidate 0 provides a respelling (Shuk-tism) that aligns with the IAST and IPA, which are more reliable sources for pronunciation in the Hindu/Vedic tradition."
+  },
   "Shaktopaya": {
     "pick": 0,
     "respelling": "Shuk-to-puh-yuh",
@@ -4740,6 +4770,12 @@
     "iast": "śatabhiśa",
     "reason": "Candidate 0 provides a more accurate IPA and IAST transliteration, aligning better with traditional Sanskrit pronunciation rules."
   },
+  "Shatapatha": {
+    "pick": 0,
+    "respelling": "Shuh-tuh-puh-tuh",
+    "iast": "śatapatha",
+    "reason": "Candidate 0 provides a phonetic respelling (Shuh-tuh-puh-tuh) that aligns with the IAST and IPA, making it the most accurate representation of the Sanskrit pronunciation."
+  },
   "Shatarudriya": {
     "pick": 0,
     "respelling": "Shuh-tuh-roo-drih-yuh",
@@ -4776,6 +4812,12 @@
     "iast": "śavāsana",
     "reason": "Candidate 2 has the most accurate IPA and IAST transliteration, aligning with standard Sanskrit pronunciation rules for long vowels."
   },
+  "Shee": {
+    "pick": 0,
+    "respelling": "Shee",
+    "iast": "śī",
+    "reason": "Candidate 0 provides a clear respelling 'Shee' that aligns with the IPA 'ˈʃiː', which is consistent with traditional Sanskrit pronunciation."
+  },
   "Sheetali": {
     "pick": 0,
     "respelling": "Shee-tuh-lee",
@@ -4787,6 +4829,18 @@
     "respelling": "Shay-kuh-ruh",
     "iast": "śekhara",
     "reason": "The respelling 'Shay-kuh-ruh' aligns more closely with the traditional Vedic pronunciation of 'śekhara' as indicated by the IAST and IPA, and is supported by multiple sources."
+  },
+  "Shi": {
+    "pick": 0,
+    "respelling": "Shee",
+    "iast": "śi",
+    "reason": "Candidate 0 provides a clear respelling ('Shee'), IAST transliteration (śi), and IPA (ˈʃɪ), which aligns with traditional Sanskrit pronunciation rules."
+  },
+  "Shih": {
+    "pick": 0,
+    "respelling": "Shih",
+    "iast": "śih",
+    "reason": "Candidate 0 provides a concise respelling 'Shih' that aligns with the IAST 'śih' and IPA 'ˈʃɪh', making it the most consistent with traditional Sanskrit pronunciation."
   },
   "Shirshasana": {
     "pick": 2,
@@ -4913,6 +4967,12 @@
     "respelling": "Shoon-yuh",
     "iast": "śūnya",
     "reason": "Candidate 2 provides the most accurate respelling 'Shoon-yuh' that aligns with the IPA 'ˈʃuːnjə' for the Sanskrit word śūnya, which is the correct transliteration and pronunciation according to linguistic sources."
+  },
+  "Shvetashvatara": {
+    "pick": 0,
+    "respelling": "Shvay-tush-vuh-tuh-ruh",
+    "iast": "śvetaśvatara",
+    "reason": "Candidate 0's respelling and IPA align more closely with traditional Sanskrit pronunciation rules for the word 'Shvetashvatara'."
   },
   "Shyama": {
     "pick": 2,
@@ -6210,6 +6270,12 @@
     "iast": "akhaṇḍa",
     "reason": "Candidate 0 has the highest confidence and provides a detailed IAST and IPA that aligns with traditional Sanskrit pronunciation rules."
   },
+  "aren": {
+    "pick": 0,
+    "respelling": "Uh-rayn",
+    "iast": "aren",
+    "reason": "Candidate 0 provides a respelling (Uh-rayn) that aligns with the IAST and IPA, making it the most consistent with traditional pronunciation."
+  },
   "bhakta": {
     "pick": 0,
     "respelling": "Baak-tuh",
@@ -6234,17 +6300,35 @@
     "iast": "idam",
     "reason": "Candidate 0 provides a consistent respelling, IAST, and IPA with high confidence from reliable sources, making it the most accurate representation of the pronunciation of 'idam' in the Hindu/Vedic tradition."
   },
+  "isn": {
+    "pick": 0,
+    "respelling": "Isn",
+    "iast": "isn",
+    "reason": "Candidate 0 provides a consistent respelling, IAST, and IPA, making it the most reliable option despite low confidence."
+  },
   "jivatman": {
     "pick": 0,
     "respelling": "Jee-vaat-mun",
     "iast": "jīvātman",
     "reason": "Candidate 0 has the highest confidence and aligns with established sources (mw,llm) and IPA that matches traditional Vedic pronunciation."
   },
+  "jnani": {
+    "pick": 0,
+    "respelling": "Gyuh-nee",
+    "iast": "jñani",
+    "reason": "Candidate 0's respelling 'Gyuh-nee' aligns most closely with the IPA ˈɡjənɪ, which reflects the traditional pronunciation of 'jnani' in Hindu/Vedic tradition."
+  },
   "kaliyan": {
     "pick": 0,
     "respelling": "Kuh-lih-yun",
     "iast": "kaliyan",
     "reason": "Candidate 0's respelling 'Kuh-lih-yun' aligns most closely with the IPA transcription ˈkəlɪjən, which reflects the expected Sanskrit pronunciation based on the IAST transliteration and traditional phonetic rules."
+  },
+  "khandha": {
+    "pick": 0,
+    "respelling": "Kun-duh",
+    "iast": "khandha",
+    "reason": "Candidate 0 provides a consistent respelling, IAST, and IPA with the word 'khandha' and is aligned with traditional pronunciation rules despite low confidence."
   },
   "khatvanga": {
     "pick": 0,
@@ -6275,6 +6359,24 @@
     "respelling": "Puh-ruh-maat-mun",
     "iast": "paramātman",
     "reason": "Candidate 0 has the highest confidence and aligns with established sources (mw,llm) and IPA that reflects the traditional pronunciation of 'paramatman' in Hindu/Vedic tradition."
+  },
+  "ree": {
+    "pick": 0,
+    "respelling": "Ree",
+    "iast": "rī",
+    "reason": "Candidate 0 has a respelling 'Ree' that aligns with the IPA ˈɹiː, which is closest to the traditional pronunciation of the Sanskrit word 'rī'."
+  },
+  "rih": {
+    "pick": 0,
+    "respelling": "Rih",
+    "iast": "rih",
+    "reason": "Candidate 0 has the highest confidence and aligns with established sources (mw, apte, rule) and IPA ˈɹɪh, which is most consistent with traditional pronunciation."
+  },
+  "ruh": {
+    "pick": 0,
+    "respelling": "Rooh",
+    "iast": "ruh",
+    "reason": "Candidate 0 has the highest confidence and provides a clear respelling and IPA that aligns with traditional pronunciation sources."
   },
   "sadhya": {
     "pick": 0,
@@ -6365,5 +6467,23 @@
     "respelling": "Vih-chuh-ruh",
     "iast": "vicara",
     "reason": "Candidate 0's respelling 'Vih-chuh-ruh' and IPA 'ˈvɪtʃəɹə' aligns more closely with traditional Sanskrit pronunciation rules for 'vichara' as per IAST 'vicara'."
+  },
+  "vuh": {
+    "pick": 0,
+    "respelling": "Vooh",
+    "iast": "vuh",
+    "reason": "Candidate 0 provides a consistent respelling (Vooh), IAST (vuh), and IPA (ˈvʊh) that aligns with standard Sanskrit pronunciation rules, making it the most reliable choice."
+  },
+  "vyuha": {
+    "pick": 0,
+    "respelling": "Vyoo-huh",
+    "iast": "vyūha",
+    "reason": "Candidate 0 has the highest confidence and provides a more accurate IPA representation consistent with traditional Sanskrit pronunciation."
+  },
+  "wasn": {
+    "pick": 0,
+    "respelling": "Vusn",
+    "iast": "vasn",
+    "reason": "Candidate 0 provides a consistent respelling (Vusn), IAST (vasn), and IPA (ˈvəsn) that aligns with traditional Sanskrit pronunciation rules, even though its confidence is low."
   }
 }
