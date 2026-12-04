@@ -5,11 +5,10 @@ import sys
 
 import pytest
 
-from phonetic_validator import llm_picker, llm_source
 from phonetic_validator.config import get_config
 from phonetic_validator.exceptions import LlmError
 from phonetic_validator.llm_picker import LlmPicker
-from phonetic_validator.llm_source import CLEANUP_VERSION, LlmSource, clean_iast
+from phonetic_validator.llm_source import LlmSource, clean_iast, cleanup
 from phonetic_validator.ollama_client import parse_json_reply, save_cache, strip_thinking
 
 
@@ -30,8 +29,7 @@ class FakeModel:
 
 def source_with(monkeypatch, tmp_path, *answers):
     model = FakeModel(*answers)
-    monkeypatch.setattr(llm_source, "connect", lambda *a, **k: model)
-    return LlmSource(get_config().resolver.enabled("llm")[0], tmp_path), model
+    return LlmSource(get_config().resolver.enabled("llm")[0], tmp_path, lambda: model), model
 
 
 # --- Reply parsing ----------------------------------------------------------------------------------------
@@ -68,7 +66,7 @@ def test_source_retries_once_with_a_hint_then_caches_the_rejection(monkeypatch, 
     src, model = source_with(monkeypatch, tmp_path, {"iast": "चन्द्र"}, {"iast": "चन्द्र"})
     assert src.suggest("Chandra", "") is None
     assert "Devanagari" in model.prompts[1]
-    assert src.cache["Chandra"] == {"iast": "", "rejected": "चन्द्र", "version": CLEANUP_VERSION}
+    assert src.cache["Chandra"] == {"iast": "", "rejected": "चन्द्र", "version": cleanup().version}
     assert src.suggest("Chandra", "") is None and len(model.prompts) == 2
 
 
@@ -88,9 +86,8 @@ def test_source_call_failure_is_not_cached(monkeypatch, tmp_path):
     assert src.suggest("Shiva", "") is None and "Shiva" not in src.cache
 
 
-def test_source_without_llm(monkeypatch, tmp_path):
-    monkeypatch.setattr(llm_source, "connect", lambda *a, **k: None)
-    assert LlmSource(get_config().resolver.enabled("llm")[0], tmp_path).suggest("Shiva", "") is None
+def test_source_without_llm(tmp_path):
+    assert LlmSource(get_config().resolver.enabled("llm")[0], tmp_path, lambda: None).suggest("Shiva", "") is None
 
 
 # --- LLM picker -------------------------------------------------------------------------------------------
@@ -103,8 +100,7 @@ CANDIDATES = [
 
 def picker_with(monkeypatch, tmp_path, *answers):
     model = FakeModel(*answers)
-    monkeypatch.setattr(llm_picker, "connect", lambda *a, **k: model)
-    return LlmPicker(tmp_path), model
+    return LlmPicker(tmp_path, lambda: model), model
 
 
 def test_picker_pick_is_cached_by_iast(monkeypatch, tmp_path):

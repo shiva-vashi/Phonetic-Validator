@@ -1,4 +1,4 @@
-"""The word-by-word pipeline: steps, output files, learning, and a golden end-to-end check.
+"""The word-by-word pipeline (bootstrap, pipeline, steps, outputs, learning) and a golden end-to-end check.
 
 Golden check: tests/fixtures/input.json is run without the LLM and every output file is compared with
 tests/fixtures/golden/. After an intended change to the output (a new mapping rule, say), regenerate it:
@@ -15,9 +15,12 @@ from pathlib import Path
 import pytest
 
 from conftest import needs_dictionaries
-from phonetic_validator import llm_picker, llm_source, pipeline
-from phonetic_validator.pipeline import Entry, learn_from_output, run
-from phonetic_validator.resolver import Candidate
+from phonetic_validator import bootstrap
+from phonetic_validator.bootstrap import learn_from_output, run
+from phonetic_validator.candidates import Candidate, as_dict
+from phonetic_validator.learning import LearnedList
+from phonetic_validator.outputs import OutputWriter, PipelineResult
+from phonetic_validator.steps import HIDDEN_FROM_PICKER, Entry
 
 FIXTURES = Path(__file__).parent / "fixtures"
 OUTPUT_FILES = ["pronunciations.json", "pronunciations.validated.json", "pronunciations.meta.json",
@@ -75,8 +78,7 @@ def test_run_with_llm_steps(tmp_path, monkeypatch, isolated_data):
     data = {"_note": "n", "_section_test": "", "Somethingmadeup": "Sum-thing"}
     (tmp_path / "in.json").write_text(json.dumps(data), encoding="utf-8")
     fake = FakeLlm({"Somethingmadeup": "samthing"})
-    monkeypatch.setattr(llm_source, "connect", lambda *a, **k: fake)
-    monkeypatch.setattr(llm_picker, "connect", lambda *a, **k: fake)
+    monkeypatch.setattr(bootstrap, "connect", lambda *a, **k: fake)
 
     result = run(tmp_path / "in.json", tmp_path / "out")
     meta = result.meta["Somethingmadeup"]
@@ -96,42 +98,37 @@ def test_run_with_llm_steps(tmp_path, monkeypatch, isolated_data):
 def test_manual_override_and_confirmed_section(tmp_path, monkeypatch):
     data = {"_section_ok": "", "Keep": "Keep-me", "_section_other": "", "Fixed": "x"}
     (tmp_path / "in.json").write_text(json.dumps(data), encoding="utf-8")
-    monkeypatch.setattr(pipeline, "_load_manual_overrides", lambda: {"Fixed": "Fix-t"})
-    monkeypatch.setattr(pipeline, "_load_confirmed_sections", lambda: frozenset({"_section_ok"}))
+    monkeypatch.setattr(bootstrap, "load_manual_overrides", lambda cfg: {"Fixed": "Fix-t"})
+    monkeypatch.setattr(bootstrap, "load_confirmed_sections", lambda cfg: frozenset({"_section_ok"}))
     result = run(tmp_path / "in.json", tmp_path / "out", use_llm=False)
     assert result.entries["Keep"] == "Keep-me" and result.meta["Keep"]["status"] == "confirmed"
     assert result.entries["Fixed"] == "Fix-t" and result.meta["Fixed"]["status"] == "manual"
 
 
-@pytest.mark.parametrize("before, after", [("low", "medium"), ("medium", "high"), ("high", "high")])
-def test_picker_raises_confidence_one_level(before, after):
-    assert pipeline._one_level_up(before) == after
-
-
 def test_picker_never_sees_learned_as_a_source():
     c = Candidate(iast="a", ipa="", respelling="A", sources=["learned", "mw"], confidence="high")
-    assert pipeline._candidate_dict(c, for_picker=True)["sources"] == ["mw"]
-    assert pipeline._candidate_dict(c)["sources"] == ["learned", "mw"]
+    assert as_dict(c, HIDDEN_FROM_PICKER)["sources"] == ["mw"]
+    assert as_dict(c)["sources"] == ["learned", "mw"]
 
 
-def test_should_learn_only_high_with_iast():
+def test_should_learn_only_high_with_iast(tmp_path):
+    learned = LearnedList(tmp_path / "learned.json", "high")
     with_iast = Candidate(iast="a", ipa="", respelling="A", sources=["mw"], confidence="high")
     no_iast = Candidate(iast="", ipa="", respelling="A", sources=["input"], confidence="high")
-    assert pipeline._should_learn(Entry("w", "v", "", status="generated", chosen=with_iast, confidence="high"), "high")
-    assert not pipeline._should_learn(Entry("w", "v", "", status="generated", chosen=no_iast, confidence="high"), "high")
-    assert not pipeline._should_learn(Entry("w", "v", "", status="generated", chosen=with_iast, confidence="medium"),
-                                      "high")
+    assert learned.should_learn(Entry("w", "v", "", status="generated", chosen=with_iast, confidence="high"))
+    assert not learned.should_learn(Entry("w", "v", "", status="generated", chosen=no_iast, confidence="high"))
+    assert not learned.should_learn(Entry("w", "v", "", status="generated", chosen=with_iast, confidence="medium"))
 
 
 def test_destination_file_keeps_original_below_the_overwrite_level(tmp_path):
-    result = pipeline.PipelineResult(
+    result = PipelineResult(
         entries={"_note": "n", "A": "New-a", "B": "New-b", "C": "Man"},
         meta={"A": {"status": "generated", "confidence": "high"}, "B": {"status": "generated", "confidence": "medium"},
               "C": {"status": "manual"}})
     original = {"_note": "n", "A": "old-a", "B": "old-b", "C": "old-c"}
-    pipeline._write_outputs(result, original, tmp_path, "medium")
+    OutputWriter(tmp_path, "medium").write(result, original)
     assert read(tmp_path / "pronunciations.json") == {"_note": "n", "A": "New-a", "B": "New-b", "C": "Man"}
-    pipeline._write_outputs(result, original, tmp_path, "high")
+    OutputWriter(tmp_path, "high").write(result, original)
     assert read(tmp_path / "pronunciations.json")["B"] == "old-b"
     assert not (tmp_path / "pronunciations.review.json").exists()
 

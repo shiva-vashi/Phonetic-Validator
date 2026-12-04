@@ -7,6 +7,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from phonetic_validator.config import get_config
+
 
 def main(argv: list[str] | None = None) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -39,15 +41,16 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.learn:
-        from phonetic_validator.pipeline import learn_from_output
-        from phonetic_validator.resolver import learned_path
+        from phonetic_validator.bootstrap import learn_from_output
+        from phonetic_validator.sources import learned_path
         added = learn_from_output(args.output_dir)
-        print(f"Added {added} words to {learned_path()}")
+        print(f"Added {added} words to {learned_path(get_config())}")
         return
 
     if args.word:
-        from phonetic_validator.resolver import best, resolve_all, settled_confidence
-        candidates = resolve_all(args.word)
+        from phonetic_validator.bootstrap import build_resolver
+        from phonetic_validator.candidates import best, settled_confidence
+        candidates = build_resolver(get_config()).resolve_all(args.word)
         top = best(candidates)
         print(f"  Word: {args.word}")
         print(f"  Candidates ({len(candidates)}):")
@@ -59,7 +62,6 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.input is None:
-        from phonetic_validator.config import get_config
         args.input = get_config().input_path
     if args.input is None:
         parser.error("no input: pass a path to pronunciations.json or set input_file in config.json")
@@ -67,7 +69,7 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Error: {args.input} not found", file=sys.stderr)
         sys.exit(1)
 
-    from phonetic_validator.pipeline import run
+    from phonetic_validator.bootstrap import run
     result = run(args.input, args.output_dir, use_llm=not args.no_llm)
 
     s = result.stats

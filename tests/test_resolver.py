@@ -1,4 +1,4 @@
-"""Candidates, agreement and confidence (resolver.py)."""
+"""Candidates, agreement and confidence (candidates.py, resolver.py)."""
 from __future__ import annotations
 
 import dataclasses
@@ -7,11 +7,11 @@ import json
 import pytest
 
 from conftest import needs_dictionaries
-from phonetic_validator import config as config_module
-from phonetic_validator import resolver
+from conftest import use_config
+from phonetic_validator.bootstrap import build_resolver
+from phonetic_validator.candidates import (Candidate, add_respelling_candidate, best, one_level_up,
+                                           settled_confidence, sound)
 from phonetic_validator.config import get_config
-from phonetic_validator.resolver import (Candidate, add_candidate, add_input_candidate, best, resolve,
-                                         resolve_all, settled_confidence)
 
 
 def cand(respelling, iast="x", sources=("mw",), confidence="medium"):
@@ -42,24 +42,24 @@ def test_settled_confidence_same_respelling_is_not_a_tie():
     assert settled_confidence([]) == "low"
 
 
-def test_add_candidate_merges_agreement_and_two_independent_sources_make_high():
+def test_add_candidate_merges_agreement_and_two_independent_sources_make_high(resolver):
     cands: list[Candidate] = []
-    add_candidate(cands, "Rudra", "rudra", "mw", "medium")
-    add_candidate(cands, "Rudra", "Rudra ", "apte", "medium")
+    resolver.add_candidate(cands, "Rudra", "rudra", "mw", "medium")
+    resolver.add_candidate(cands, "Rudra", "Rudra ", "apte", "medium")
     assert len(cands) == 1 and cands[0].sources == ["mw", "apte"] and cands[0].confidence == "high"
 
 
-def test_rule_and_learned_never_count_as_agreement():
+def test_rule_and_learned_never_count_as_agreement(resolver):
     cands: list[Candidate] = []
-    add_candidate(cands, "Rudra", "rudra", "rule", "low")
-    add_candidate(cands, "Rudra", "rudra", "learned", "medium")
-    add_candidate(cands, "Rudra", "rudra", "llm", "medium")
+    resolver.add_candidate(cands, "Rudra", "rudra", "rule", "low")
+    resolver.add_candidate(cands, "Rudra", "rudra", "learned", "medium")
+    resolver.add_candidate(cands, "Rudra", "rudra", "llm", "medium")
     assert cands[0].confidence == "medium"
 
 
-def test_add_candidate_puts_back_word_breaks():
+def test_add_candidate_puts_back_word_breaks(resolver):
     cands: list[Candidate] = []
-    add_candidate(cands, "Kala Bhairava", "kālabhairava", "llm", "medium")
+    resolver.add_candidate(cands, "Kala Bhairava", "kālabhairava", "llm", "medium")
     assert cands[0].iast == "kāla bhairava"
 
 
@@ -76,61 +76,60 @@ def test_add_candidate_puts_back_word_breaks():
     ("Kaa-luh By-ruh-vuh", "kaa-la by-ra-va", True),
 ])
 def test_loose(a, b, same):
-    assert (resolver._loose(a) == resolver._loose(b)) is same
+    assert (sound(a) == sound(b)) is same
 
 
 def test_input_joins_exact_match_before_sound_alike():
     near = cand("Roo-draa", iast="rudrā")
     exact = cand("Roo-druh", iast="rudra")
     cands = [near, exact]
-    add_input_candidate(cands, "roo-druh", "input", "medium")
+    add_respelling_candidate(cands, "roo-druh", "input", "medium")
     assert "input" in exact.sources and "input" not in near.sources
 
 
 def test_input_without_match_becomes_its_own_candidate():
     cands = [cand("Roo-druh", iast="rudra")]
-    add_input_candidate(cands, "Sum-thing", "input", "medium")
+    add_respelling_candidate(cands, "Sum-thing", "input", "medium")
     assert cands[-1].respelling == "Sum-thing" and cands[-1].iast == "" and cands[-1].sources == ["input"]
-    add_input_candidate(cands, "  ", "input", "medium")
+    add_respelling_candidate(cands, "  ", "input", "medium")
     assert len(cands) == 2
 
 
 # --- Sources ---------------------------------------------------------------------------------------------
 
-def test_rule_fallback_for_unknown_word():
-    r = resolve("Somethingmadeup")
+def test_rule_fallback_for_unknown_word(resolver):
+    r = resolver.resolve("Somethingmadeup")
     assert r.source == "rule" and r.confidence == "low"
 
 
 @needs_dictionaries
-def test_dictionaries_agree():
-    r = resolve("Rudra")
+def test_dictionaries_agree(resolver):
+    r = resolver.resolve("Rudra")
     assert r.iast == "rudra" and {"mw", "apte"} <= set(r.sources) and r.confidence == "high"
 
 
 @needs_dictionaries
-def test_word_breaks_and_english_plural():
-    assert resolve("Kala Bhairava").iast == "kāla bhairava"
-    assert resolve("Puranas").iast.endswith("s")
+def test_word_breaks_and_english_plural(resolver):
+    assert resolver.resolve("Kala Bhairava").iast == "kāla bhairava"
+    assert resolver.resolve("Puranas").iast.endswith("s")
 
 
 @needs_dictionaries
-def test_english_plural_ending_is_voiced_but_sanskrit_s_is_not():
+def test_english_plural_ending_is_voiced_but_sanskrit_s_is_not(resolver):
     assert resolver.english_ending("Tanmatras") == "s"
-    assert best(resolve_all("Tanmatras")).respelling.endswith("truz")
+    assert best(resolver.resolve_all("Tanmatras")).respelling.endswith("truz")
     assert resolver.english_ending("Tamas") == ""
-    assert best(resolve_all("Tamas")).respelling == "Tuh-mus"
+    assert best(resolver.resolve_all("Tamas")).respelling == "Tuh-mus"
 
 
-def test_input_source_uses_the_original_value():
-    cands = resolve_all("Somethingmadeup", "Sum-thing")
+def test_input_source_uses_the_original_value(resolver):
+    cands = resolver.resolve_all("Somethingmadeup", "Sum-thing")
     assert any(c.sources == ["input"] and c.respelling == "Sum-thing" for c in cands)
 
 
 def test_learned_source_counts_as_medium(isolated_data):
     isolated_data.write_text(json.dumps({"somethingmadeup": {"iast": "samthing"}}), encoding="utf-8")
-    resolver.reset_sources()
-    c = next(c for c in resolve_all("Somethingmadeup") if "learned" in c.sources)
+    c = next(c for c in build_resolver(get_config()).resolve_all("Somethingmadeup") if "learned" in c.sources)
     assert c.iast == "samthing" and c.confidence == "medium"
 
 
@@ -143,12 +142,17 @@ def test_folder_source_files(tmp_path, monkeypatch):
     cfg = get_config()
     folder = dataclasses.replace(next(s for s in cfg.resolver.sources if s.type == "folder"),
                                  name="t", path=str(tmp_path), exclude=("skipped.json",))
-    monkeypatch.setattr(config_module, "_config",
-                        dataclasses.replace(cfg, resolver=dataclasses.replace(cfg.resolver, sources=(folder,))))
+    use_config(monkeypatch, resolver=dataclasses.replace(cfg.resolver, sources=(folder,)))
 
+    resolver = build_resolver(get_config())
     resolver.drop_folder_copies_of({"Rudra": "Roo-druh"})
-    (source,) = resolver.active_sources()
+    (source,) = resolver.sources
     assert set(source.files) == {"one"}                           # copy, bad and excluded files skipped
-    assert [(c.iast, c.sources) for c in resolve_all("Kala")] == [("kāla", ["one"])]   # IAST value
-    assert [(c.respelling, c.iast) for c in resolve_all("Foo")] == [("Foo-vuh", "")]   # respelling value
-    assert resolve_all("Nothing") == []
+    assert [(c.iast, c.sources) for c in resolver.resolve_all("Kala")] == [("kāla", ["one"])]   # IAST value
+    assert [(c.respelling, c.iast) for c in resolver.resolve_all("Foo")] == [("Foo-vuh", "")]   # respelling
+    assert resolver.resolve_all("Nothing") == []
+
+
+@pytest.mark.parametrize("before, after", [("low", "medium"), ("medium", "high"), ("high", "high")])
+def test_one_level_up(before, after):
+    assert one_level_up(before) == after

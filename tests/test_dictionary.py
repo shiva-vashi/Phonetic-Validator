@@ -1,11 +1,9 @@
 """Cologne dictionary indexes, SLP1 transliteration and the IPA edge cases."""
 from __future__ import annotations
 
-import dataclasses
-
-from phonetic_validator import config as config_module
 from phonetic_validator import dictionary
 from phonetic_validator.config import SourceConfig, get_config
+from phonetic_validator.dictionary import DictionaryIndex, index_path
 from phonetic_validator.ipa import iast_to_ipa
 from phonetic_validator.slp1 import iast_to_slp1, slp1_to_iast, strip_diacritics
 
@@ -16,13 +14,7 @@ not an entry line
 """
 
 
-def use_data_dir(monkeypatch, path):
-    cfg = get_config()
-    monkeypatch.setattr(config_module, "_config", dataclasses.replace(cfg, data_dir=str(path)))
-
-
 def test_build_downloads_once_and_indexes_headwords(tmp_path, monkeypatch):
-    use_data_dir(monkeypatch, tmp_path)
     downloads = []
 
     def fake_download(url, dest):
@@ -31,14 +23,14 @@ def test_build_downloads_once_and_indexes_headwords(tmp_path, monkeypatch):
 
     monkeypatch.setattr(dictionary.urllib.request, "urlretrieve", fake_download)
     source = SourceConfig("tiny", "dictionary", url="https://example.invalid/tiny.txt")
-    dictionary.build(source)
-    dictionary.build(source)                     # the raw file is already there: no second download
+    dictionary.build(source, tmp_path)
+    dictionary.build(source, tmp_path)                   # the raw file is already there: no second download
     assert downloads == ["https://example.invalid/tiny.txt"]
 
-    monkeypatch.setattr(dictionary, "_indexes", {})
-    assert sorted(dictionary.lookup("tiny", "Siva")) == ["śiva", "śivā"]
-    assert dictionary.lookup("tiny", "krsna") == ["kṛṣṇa"]
-    assert dictionary.lookup("tiny", "nothing") == []
+    index = DictionaryIndex("tiny", index_path("tiny", tmp_path))
+    assert sorted(index.lookup("Siva")) == ["śiva", "śivā"]
+    assert index.lookup("krsna") == ["kṛṣṇa"]
+    assert index.lookup("nothing") == []
 
 
 def test_build_all_builds_enabled_dictionaries(monkeypatch):
@@ -48,10 +40,8 @@ def test_build_all_builds_enabled_dictionaries(monkeypatch):
     assert built == [s.name for s in get_config().resolver.enabled("dictionary")]
 
 
-def test_lookup_without_an_index_returns_nothing(tmp_path, monkeypatch):
-    use_data_dir(monkeypatch, tmp_path)
-    monkeypatch.setattr(dictionary, "_indexes", {})
-    assert dictionary.lookup("missing", "siva") == []
+def test_lookup_without_an_index_returns_nothing(tmp_path):
+    assert DictionaryIndex("missing", tmp_path / "missing_index.json").lookup("siva") == []
 
 
 def test_slp1_round_trip_and_strip():

@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from conftest import needs_dictionaries
+from conftest import needs_dictionaries, use_config
 from phonetic_validator import dictionary
 from phonetic_validator.cli import main
 
@@ -47,9 +47,7 @@ def test_missing_input_file_exits(tmp_path, capsys):
 
 
 def test_no_input_anywhere_is_an_error(monkeypatch):
-    import dataclasses
-    from phonetic_validator import config as config_module
-    monkeypatch.setattr(config_module, "_config", dataclasses.replace(config_module.get_config(), input_file=""))
+    use_config(monkeypatch, input_file="")
     with pytest.raises(SystemExit) as e:
         main(["--no-llm"])
     assert e.value.code == 2

@@ -4,15 +4,18 @@ Answers are saved to output/llm_sources.json after every call, so a stopped run 
 """
 from __future__ import annotations
 
+import functools
 import json
 import logging
 import re
 import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 
 from phonetic_validator.config import SourceConfig, get_config
 from phonetic_validator.exceptions import LlmError
-from phonetic_validator.ollama_client import Ollama, connect, load_cache, save_cache
+from phonetic_validator.ollama_client import load_cache, save_cache
+from phonetic_validator.protocols import LanguageModel, ModelFactory
 
 log = logging.getLogger(__name__)
 
@@ -31,36 +34,44 @@ IAST_ONLY = re.compile(r"^[a-zāīūṛṝḷḹṃṁḥśṣṭḍṇñṅ ]+$
 DEVANAGARI = re.compile("[ऀ-ॿ]")
 
 
-def _load_cleanup() -> tuple[int, list[tuple[str, str]], dict]:
-    """Repairs for near-IAST answers, from data/iast_cleanup.json (see its _note)."""
+@dataclass(frozen=True)
+class Cleanup:
+    """Repairs for near-IAST answers, from data/iast_cleanup.json (see its _note). Answers rejected under an
+    older `version` are tried again with the current repairs."""
+    version: int
+    sequences: list[tuple[str, str]]
+    characters: dict
+
+
+@functools.cache
+def cleanup() -> Cleanup:
     path = get_config().data_path / "iast_cleanup.json"
     if not path.is_file():
-        return 1, [], {}
+        return Cleanup(1, [], {})
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     sequences = [(unicodedata.normalize("NFC", k), v) for k, v in data.get("sequences", {}).items()
                  if not k.startswith("_")]
     chars = str.maketrans({k: v for k, v in data.get("characters", {}).items() if not k.startswith("_")})
-    return int(data.get("version", 1)), sequences, chars
-
-
-CLEANUP_VERSION, _SEQUENCES, _CHARACTERS = _load_cleanup()
+    return Cleanup(int(data.get("version", 1)), sequences, chars)
 
 
 def clean_iast(raw: str) -> str:
     """The model's answer in plain IAST, as far as it can be repaired."""
+    c = cleanup()
     s = unicodedata.normalize("NFC", raw.strip().lower())
-    for seq, rep in _SEQUENCES:
+    for seq, rep in c.sequences:
         s = s.replace(seq, rep)
-    return re.sub(r"\s+", " ", s.translate(_CHARACTERS)).strip()
+    return re.sub(r"\s+", " ", s.translate(c.characters)).strip()
 
 
 class LlmSource:
-    def __init__(self, source: SourceConfig, output_dir: Path):
+    def __init__(self, source: SourceConfig, output_dir: Path, connect: ModelFactory):
         self.source = source
         self.path = output_dir / CACHE_FILE
         self.cache = load_cache(self.path)
-        self._client: Ollama | None = None
+        self.connect = connect
+        self._client: LanguageModel | None = None
         self._unavailable = False
 
     def suggest(self, word: str, section: str) -> dict | None:
@@ -68,7 +79,7 @@ class LlmSource:
         prev = self.cache.get(word)
         if prev and prev.get("iast"):
             return prev
-        if prev and prev.get("version", 1) >= CLEANUP_VERSION:
+        if prev and prev.get("version", 1) >= cleanup().version:
             return None  # rejected under the current cleanup: not asked again every run
         if prev:  # rejected under an older cleanup: the stored answer may be repairable now, for free
             iast = clean_iast(prev.get("rejected", ""))
@@ -96,7 +107,7 @@ class LlmSource:
             user += (f"\n\nYour previous answer {raw!r} is not valid IAST. {hint}"
                      "Give the IAST spelling in Latin letters with IAST diacritics only.")
         log.warning("LLM source: rejected answer for %s: %r", word, raw)
-        self._save(word, {"iast": "", "rejected": raw, "version": CLEANUP_VERSION})
+        self._save(word, {"iast": "", "rejected": raw, "version": cleanup().version})
         return None
 
     def _save(self, word: str, entry: dict) -> dict:
@@ -104,8 +115,8 @@ class LlmSource:
         save_cache(self.path, self.cache, NOTE)
         return entry
 
-    def _connect(self) -> Ollama | None:
+    def _connect(self) -> LanguageModel | None:
         if self._client is None and not self._unavailable:
-            self._client = connect(self.source.model, self.source.think)
+            self._client = self.connect()
             self._unavailable = self._client is None
         return self._client

@@ -7,9 +7,9 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from phonetic_validator.config import get_config
 from phonetic_validator.exceptions import LlmError
-from phonetic_validator.ollama_client import Ollama, connect, load_cache, save_cache
+from phonetic_validator.ollama_client import load_cache, save_cache
+from phonetic_validator.protocols import LanguageModel, ModelFactory
 
 log = logging.getLogger(__name__)
 
@@ -45,10 +45,11 @@ def _same(c: dict, prev: dict) -> bool:
 
 
 class LlmPicker:
-    def __init__(self, output_dir: Path):
+    def __init__(self, output_dir: Path, connect: ModelFactory):
         self.path = output_dir / PICKS_FILE
         self.cache = load_cache(self.path)
-        self._client: Ollama | None = None
+        self.connect = connect
+        self._client: LanguageModel | None = None
         self._unavailable = False
 
     def pick(self, word: str, candidates: list[dict]) -> dict | None:
@@ -81,8 +82,8 @@ class LlmPicker:
         save_cache(self.path, self.cache, NOTE)
         return self.cache[word]
 
-    def _connect(self) -> Ollama | None:
+    def _connect(self) -> LanguageModel | None:
         if self._client is None and not self._unavailable:
-            self._client = connect(think=get_config().llm_picker.think)
+            self._client = self.connect()
             self._unavailable = self._client is None
         return self._client

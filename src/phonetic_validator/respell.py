@@ -4,25 +4,40 @@ Mapping lives in data/respelling_mapping.json.
 """
 from __future__ import annotations
 
+import functools
 import json
+from dataclasses import dataclass
 
 from phonetic_validator.config import get_config
-from phonetic_validator.ipa import VOWELS, _tokenize
+from phonetic_validator.ipa import is_vowel, tokenize
 
 
-def _load() -> dict:
+def without_notes(table: dict) -> dict:
+    return {k: v for k, v in table.items() if not k.startswith("_")}
+
+
+@dataclass(frozen=True)
+class RespellTables:
+    """data/respelling_mapping.json, ready to use."""
+    vowels: dict[str, str]
+    closed: dict[str, str]          # vowel in a closed syllable
+    initial: dict[str, str]         # vowel starting a word
+    open: dict[str, str]            # vowel ending a syllable inside a word
+    final: dict[str, str]           # vowel ending a word
+    consonants: dict[str, str]      # consonants and clusters
+    onset_liquids: frozenset[str]
+    english_endings: dict[str, str]  # English ending -> how English says it (s -> z)
+
+
+@functools.cache
+def tables() -> RespellTables:
+    """The respelling tables, read from data/respelling_mapping.json on first use."""
     with open(get_config().data_path / "respelling_mapping.json", encoding="utf-8") as f:
-        return json.load(f)
-
-
-_MAP = _load()
-_VOW = _MAP["vowels"]
-_CLOSED = _MAP.get("closed_vowels", {})
-_INITIAL = _MAP.get("word_initial_vowels", {})
-_OPEN = {k: v for k, v in _MAP.get("open_vowels", {}).items() if not k.startswith("_")}
-_FINAL = {k: v for k, v in _MAP.get("final_vowels", {}).items() if not k.startswith("_")}
-_CONS = {**_MAP["consonants"], **_MAP.get("clusters", {})}
-_ONSET_LIQUIDS = frozenset(_MAP.get("onset_liquids", ["r"]))
+        m = json.load(f)
+    return RespellTables(m["vowels"], m.get("closed_vowels", {}), m.get("word_initial_vowels", {}),
+                         without_notes(m.get("open_vowels", {})), without_notes(m.get("final_vowels", {})),
+                         {**m["consonants"], **m.get("clusters", {})}, frozenset(m.get("onset_liquids", ["r"])),
+                         without_notes(m.get("english_endings", {})))
 
 
 def iast_to_respelling(iast: str) -> str:
@@ -31,7 +46,7 @@ def iast_to_respelling(iast: str) -> str:
 
 
 def _syllables(tokens: list[str]) -> list[list[str]]:
-    vowels = [i for i, t in enumerate(tokens) if t in VOWELS]
+    vowels = [i for i, t in enumerate(tokens) if is_vowel(t)]
     if len(vowels) <= 1:
         return [tokens]
     starts = [0]
@@ -39,7 +54,7 @@ def _syllables(tokens: list[str]) -> list[list[str]]:
         cluster = v2 - v1 - 1
         start = v2 - 1 if cluster >= 1 else v2
         # stop + r stays together as the next onset (ru-dra -> Roo-druh)
-        if cluster >= 2 and tokens[v2 - 1] in _ONSET_LIQUIDS and cluster == 2:
+        if cluster >= 2 and tokens[v2 - 1] in tables().onset_liquids and cluster == 2:
             start = v2 - 2
         starts.append(start)
     return [tokens[s:e] for s, e in zip(starts, starts[1:] + [len(tokens)])]
@@ -47,8 +62,8 @@ def _syllables(tokens: list[str]) -> list[list[str]]:
 
 def _respell_word(word: str) -> str:
     tokens: list[str] = []
-    for t in _tokenize(word):
-        if not (tokens and t == tokens[-1] and t not in VOWELS):  # sattva -> satva -> Sut-vuh
+    for t in tokenize(word):
+        if not (tokens and t == tokens[-1] and not is_vowel(t)):  # sattva -> satva -> Sut-vuh
             tokens.append(t)
     syls = _syllables(tokens)
     out = [_respell_syllable(syl, word_initial=si == 0, word_final=si == len(syls) - 1)
@@ -58,21 +73,22 @@ def _respell_word(word: str) -> str:
 
 
 def _respell_syllable(tokens: list[str], word_initial: bool, word_final: bool = False) -> str:
-    vowel_idx = next((i for i, t in enumerate(tokens) if t in VOWELS), None)
-    closed = vowel_idx is not None and any(t not in VOWELS for t in tokens[vowel_idx + 1:])
+    t = tables()
+    vowel_idx = next((i for i, tok in enumerate(tokens) if is_vowel(tok)), None)
+    closed = vowel_idx is not None and any(not is_vowel(tok) for tok in tokens[vowel_idx + 1:])
     parts: list[str] = []
     for i, tok in enumerate(tokens):
-        if tok in VOWELS:
-            if closed and tok in _CLOSED:
-                parts.append(_CLOSED[tok])
-            elif word_initial and i == 0 and tok in _INITIAL:
-                parts.append(_INITIAL[tok])
-            elif not closed and word_final and tok in _FINAL and not (word_initial and i == 0):
-                parts.append(_FINAL[tok])
-            elif not closed and not word_final and tok in _OPEN:
-                parts.append(_OPEN[tok])
+        if is_vowel(tok):
+            if closed and tok in t.closed:
+                parts.append(t.closed[tok])
+            elif word_initial and i == 0 and tok in t.initial:
+                parts.append(t.initial[tok])
+            elif not closed and word_final and tok in t.final and not (word_initial and i == 0):
+                parts.append(t.final[tok])
+            elif not closed and not word_final and tok in t.open:
+                parts.append(t.open[tok])
             else:
-                parts.append(_VOW.get(tok, tok))
+                parts.append(t.vowels.get(tok, tok))
         else:
-            parts.append(_CONS.get(tok, tok))
+            parts.append(t.consonants.get(tok, tok))
     return "".join(parts)

@@ -135,9 +135,9 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 - **Turn a source off:** set its `"enabled": false`.
 - **Order:** sources run in list order; on an exact tie the earlier source's candidate wins.
 - **Unknown type:** a `type` that isn't one of the types above stops the run with an error naming it.
-- **New source type (code):** write a class in `sources.py` with `name` and `propose(key, original)`, returning
-  `Proposal`s (an IAST form, or a respelling with `is_iast=False`), and register it in `SOURCE_TYPES`. Merging,
-  agreement and confidence stay in `resolver.py`.
+- **New source type (code):** write a class in `sources.py` that takes `(source config, config)` and has `name`
+  and `propose(key, original)`, returning `Proposal`s (an IAST form, or a respelling with `is_iast=False`), and
+  register it in `SOURCE_TYPES`. Merging, agreement and confidence stay in `resolver.py` and `candidates.py`.
 - **Add a dictionary:** add another `"type": "dictionary"` entry with a Cologne `url`
   (`https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/<code>/<code>.txt`), then run
   `python main.py --build-dicts`.
@@ -166,3 +166,20 @@ faster. Set it to `true` to compare; answers cached with one setting are not re-
 **Thinking per step:** `llm.think` is the default for both LLM steps. Override it for one step with `"think"`
 on the `llm` source entry (the LLM source) or in `llm_picker` (the picker), e.g. thinking on for the picker only.
 Leave a step's `think` out to use `llm.think`.
+
+## Code layout
+
+| Module | Does |
+|---|---|
+| `bootstrap.py` | Builds everything from config.json: the only place that picks concrete classes (Ollama, source types). `run()` and `learn_from_output()` start here. |
+| `pipeline.py` | Reads the input and runs each word through the steps, saving the learned list and output files as it goes. |
+| `steps.py` | Steps 2–7 for one word (`WordSteps`), and `Entry`, a word's state. |
+| `sources.py` | One class per source type, and the `SOURCE_TYPES` registry. |
+| `resolver.py` | Merges the sources' answers for a word into candidates; finds English endings. |
+| `candidates.py` | Candidate rules: agreement, confidence, ranking, sound-alike matching. |
+| `llm_source.py`, `llm_picker.py` | The two LLM steps. They get a function that connects to the model, so tests pass a fake. |
+| `outputs.py` | Step 8: the output files. |
+| `learning.py` | The learned list. |
+| `protocols.py` | The interfaces: `Source`, `HeadwordSource`, `LanguageModel`. |
+| `ipa.py`, `respell.py`, `slp1.py`, `dictionary.py` | IAST to IPA, IAST to respelling, SLP1, Cologne dictionary indexes. Their tables are read from data/ on first use. |
+| `ollama_client.py`, `files.py`, `config.py`, `exceptions.py` | Ollama access and LLM cache files, JSON files, config.json, errors. |
