@@ -1489,6 +1489,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "atmanivedana": {
+    "iast": "ātmanivedana",
+    "respelling": "Aat-muh-ni-vay-duh-nuh",
+    "sources": [
+      "mw",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "atri": {
     "iast": "atri",
     "respelling": "Uh-tri",
@@ -3266,6 +3277,17 @@
       "llm"
     ],
     "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "dasya": {
+    "iast": "dāsya",
+    "respelling": "Daas-yuh",
+    "sources": [
+      "mw",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
   "dattatreya": {
@@ -6056,6 +6078,16 @@
       "apte",
       "pronunciations.run1",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "kirtana": {
+    "iast": "kīrtanā",
+    "respelling": "Keer-tuh-naa",
+    "sources": [
+      "mw",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -10342,6 +10374,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "sakhya": {
+    "iast": "śākhya",
+    "respelling": "Shaak-yuh",
+    "sources": [
+      "mw"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "sakshi": {
     "iast": "sākśī",
     "respelling": "Saak-shee",
@@ -10362,6 +10403,16 @@
       "mw",
       "rule",
       "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "salokya": {
+    "iast": "sālokya",
+    "respelling": "Saa-lok-yuh",
+    "sources": [
+      "mw",
       "llm"
     ],
     "picked_by": "llm",
@@ -10520,6 +10571,16 @@
       "learned",
       "mw",
       "pronunciations.run1",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "samipya": {
+    "iast": "sāmīpya",
+    "respelling": "Saa-meep-yuh",
+    "sources": [
+      "mw",
       "input"
     ],
     "picked_by": "llm",
@@ -10790,6 +10851,15 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "sarupya": {
+    "iast": "sarūpya",
+    "respelling": "Suh-roop-yuh",
+    "sources": [
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "sarvagya": {
     "iast": "sarvajña",
     "respelling": "Sur-vuh-gyuh",
@@ -10963,6 +11033,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "sayujya": {
+    "iast": "sāyujya",
+    "respelling": "Saa-yooj-yuh",
+    "sources": [
+      "mw",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "setu": {
     "iast": "setu",
     "respelling": "Say-too",
@@ -10973,6 +11053,17 @@
       "pronunciations.run1",
       "input",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "sevana": {
+    "iast": "sevana",
+    "respelling": "Say-vuh-nuh",
+    "sources": [
+      "mw",
+      "rule",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -11140,6 +11231,15 @@
       "learned",
       "rule",
       "pronunciations.run1"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "shambho": {
+    "iast": "śambho",
+    "respelling": "Shum-bo",
+    "sources": [
+      "rule"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"
@@ -11959,6 +12059,16 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "smarana": {
+    "iast": "smāraṇā",
+    "respelling": "Smaa-ruh-naa",
+    "sources": [
+      "mw",
+      "input"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "smriti": {
     "iast": "smriti",
     "respelling": "Smri-ti",
@@ -12182,6 +12292,19 @@
       "pronunciations.run1"
     ],
     "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "stuti": {
+    "iast": "stuti",
+    "respelling": "Stoo-ti",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "input",
+      "llm"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "subhadra": {
@@ -13061,6 +13184,17 @@
     "picked_by": "llm",
     "learned_on": "2026-12-03"
   },
+  "tripundra": {
+    "iast": "tripuṇḍra",
+    "respelling": "Tri-poond-ruh",
+    "sources": [
+      "mw",
+      "input",
+      "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
   "tripurantaka": {
     "iast": "tripurāntaka",
     "respelling": "Tri-poo-raan-tuh-kuh",
@@ -13740,6 +13874,16 @@
       "pronunciations.run1",
       "input",
       "llm"
+    ],
+    "picked_by": "llm",
+    "learned_on": "2026-12-03"
+  },
+  "vandana": {
+    "iast": "vāndana",
+    "respelling": "Vaan-duh-nuh",
+    "sources": [
+      "mw",
+      "input"
     ],
     "picked_by": "llm",
     "learned_on": "2026-12-03"

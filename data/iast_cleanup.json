@@ -1,0 +1,26 @@
+{
+  "_note": "Repairs for near-IAST answers from the LLM source, applied before checking the answer is IAST. Bump 'version' after any change: cached rejected answers from an older version are repaired again (free) and, if still not IAST, the LLM is asked once more.",
+  "version": 2,
+  "sequences": {
+    "_note": "Multi-character spellings, replaced first. ISO 15919 writes vocalic r/l with a ring below.",
+    "r̥̄": "ṝ",
+    "r̥": "ṛ",
+    "l̥̄": "ḹ",
+    "l̥": "ḷ"
+  },
+  "characters": {
+    "_note": "Single characters: e/o are always long in Sanskrit (ē/ō -> e/o); stray dots, look-alike letters; '' removes.",
+    "ē": "e",
+    "ō": "o",
+    "ṁ": "ṃ",
+    "ẹ": "e",
+    "ạ": "a",
+    "ṙ": "r",
+    "ẏ": "y",
+    "š": "ṣ",
+    "’": "",
+    "'": "",
+    "_": "",
+    "-": ""
+  }
+}

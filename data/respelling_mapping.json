@@ -74,5 +74,24 @@
   "clusters": {
     "jñ": "gy",
     "kṣ": "ksh"
+  },
+  "sound_alike": {
+    "_note": "How respellings are compared when the input file or a data/sources file gives a respelling (resolver._loose). Case, hyphens and spaces are always ignored. 'keep_distinct' spellings are never merged with anything (long vowels: long vs short is what the sources disagree on). Each 'same_sound' group lists spellings that count as one sound.",
+    "keep_distinct": [
+      "aa",
+      "oo",
+      "ee"
+    ],
+    "same_sound": {
+      "short a": [
+        "uh",
+        "u",
+        "a"
+      ],
+      "short i": [
+        "ih",
+        "i"
+      ]
+    }
   }
 }
