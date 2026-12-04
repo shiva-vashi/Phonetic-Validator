@@ -25,6 +25,28 @@ python -m pytest
 
 - Coverage: `pip install pytest-cov`, then `python -m pytest --cov=phonetic_validator --cov-report=term-missing`.
 
+## Stress test (real LLM)
+
+The tests never call Ollama, so a prompt or confidence change can pass them and still misjudge real words.
+`scripts/stress_lookup.py` runs the lookup API with the LLM on over the words in
+`tests/fixtures/stress_words.json`: Sanskrit with a known IAST, Indian names, loanwords, English, foreign
+words, gibberish and edge inputs. Add a word there (a reported mistake, say) to keep checking it; the file's
+`must_use` and `must_not_use` say which groups the report holds to what. Each pass starts with an
+empty LLM cache, and the report shows misses, wrongly used words, crashes, and words that differ between
+passes. Run it after changing `data/prompts/`, the confidence rules or origin handling:
+
+```powershell
+python scripts/stress_lookup.py
+```
+
+```powershell
+python scripts/stress_lookup.py --words Shivaratri Nataraja Spotify
+```
+
+`--min-confidence` sets what counts as used (default `medium`), `--passes` the number of fresh passes
+(default 2), `--words-file` another word list, `--out` where caches and the report go (default: a new temp
+folder). A full run takes a while.
+
 ## Code Rules
 
 | Rule | Why |

@@ -26,6 +26,7 @@ class Ollama:
         cfg = get_config().llm
         self.model = model or cfg.model
         self.think = cfg.think if think is None else think
+        self.options = {"temperature": cfg.temperature, "seed": cfg.seed}
         try:
             self._client = ollama.Client(timeout=cfg.timeout_seconds)
         except Exception as e:  # the library raises several types; all mean "can't connect"
@@ -35,7 +36,7 @@ class Ollama:
         """Send one chat turn; return the JSON object in the reply, or None if the reply has none.
         Raises LlmError if the call itself fails."""
         try:
-            response = self._client.chat(model=self.model, think=self.think, messages=[
+            response = self._client.chat(model=self.model, think=self.think, options=self.options, messages=[
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ])

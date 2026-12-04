@@ -23,6 +23,8 @@ class LlmConfig:
     model: str = "qwen3:14b"
     timeout_seconds: float = 600
     think: bool = True  # reasoning models (qwen3): False skips the thinking step, ~10x faster per call
+    temperature: float = 0  # 0 and a fixed seed: the same word gets the same answer on every run
+    seed: int = 42
 
 
 @dataclass(frozen=True)
@@ -131,7 +133,7 @@ class Config:
             log_dir=merged.get("log_dir", "logs"),
             log_keep_days=int(merged.get("log_keep_days", 90)),
             llm=LlmConfig(**{k: v for k, v in merged.get("llm", {}).items()
-                             if k in ("provider", "model", "timeout_seconds", "think")}),
+                             if k in ("provider", "model", "timeout_seconds", "think", "temperature", "seed")}),
             llm_picker=make_picker(merged.get("llm_picker", {})),
             pipeline=make_pipeline(merged.get("pipeline", {})),
             learning=LearningConfig(**{k: v for k, v in merged.get("learning", {}).items()

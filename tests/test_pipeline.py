@@ -19,7 +19,8 @@ from phonetic_validator.core.candidates import Candidate, as_dict
 from phonetic_validator.ops.learning import LearnedList
 from phonetic_validator.ops.outputs import OutputWriter, PipelineResult
 from phonetic_validator.config import SourceConfig
-from phonetic_validator.ops.steps import HIDDEN_FROM_PICKER, Entry, LlmSourceStep, PickerStep, WordSteps
+from phonetic_validator.ops.steps import (HIDDEN_FROM_PICKER, Entry, LlmSourceStep, PickerStep, WordSteps,
+                                          picker_choices)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 OUTPUT_FILES = ["pronunciations.json", "pronunciations.validated.json", "pronunciations.meta.json",
@@ -139,11 +140,33 @@ def word_steps(candidates, llm_answer=None, picker_run_on=None):
     return WordSteps(StubResolver(candidates), {}, frozenset(), llm, picker)
 
 
-def test_english_verdict_does_not_override_a_dictionary_match():
-    mw = Candidate(iast="mantra", ipa="", respelling="Mun-truh", sources=["mw"], confidence="medium")
-    e = Entry("Mantra", "", "")
-    word_steps([mw], {"iast": "", "origin": "english", "reason": "loanword"}).process(e)
-    assert e.status == "generated" and e.chosen is mw
+def test_english_verdict_skips_even_a_dictionary_match():
+    mw = Candidate(iast="samantha", ipa="", respelling="Suh-mun-tuh", sources=["mw"], confidence="high")
+    e = Entry("Samantha", "", "")
+    word_steps([mw], {"iast": "", "origin": "english", "reason": "an English name"}).process(e)
+    assert e.status == "skipped" and e.origin == "english"
+
+
+def test_picker_is_not_offered_a_rule_only_guess():
+    rule = Candidate(iast="rudrakṣa", ipa="", respelling="Roo-druh-kshuh", sources=["rule"], confidence="low")
+    llm = Candidate(iast="rudrākṣa", ipa="", respelling="Roo-draa-kshuh", sources=["llm"], confidence="medium")
+    e = Entry("Rudraksha", "", "")
+    word_steps([rule, llm], picker_run_on=("low", "medium", "high")).process(e)
+    assert e.picked_by == "" and e.chosen is llm and e.confidence == "medium"
+
+
+def test_only_rule_guesses_are_still_offered():
+    a = Candidate(iast="a", ipa="", respelling="A", sources=["rule"], confidence="low")
+    b = Candidate(iast="b", ipa="", respelling="B", sources=["rule"], confidence="low")
+    assert picker_choices([a, b]) == [a, b]
+
+
+def test_picked_candidate_keeps_its_own_confidence():
+    own = Candidate(iast="", ipa="", respelling="Own", sources=["input"], confidence="medium")
+    top = Candidate(iast="a", ipa="", respelling="A", sources=["mw", "apte"], confidence="high")
+    e = Entry("w", "", "")
+    word_steps([own, top], picker_run_on=("high",)).process(e)
+    assert e.picked_by == "llm" and e.chosen is own and e.confidence == "medium"
 
 
 def test_english_verdict_skips_a_rule_only_word():
@@ -153,9 +176,23 @@ def test_english_verdict_skips_a_rule_only_word():
     assert e.status == "skipped" and e.origin == "english" and e.llm_reason == "brand" and e.value == ""
 
 
+def test_possessive_is_looked_up_bare_and_kept_on_the_respelling():
+    c = Candidate(iast="śiva", ipa="", respelling="Shih-vuh", sources=["mw"], confidence="high")
+    llm = StubLlmSource({"iast": "śiva", "origin": "sanskrit"})
+    steps = word_steps([c])
+    steps.llm_source = LlmSourceStep(llm, SourceConfig("llm", "llm", run_on=("high",)))
+    seen = []
+    llm.suggest = lambda word, section, logctx=None: seen.append(word)
+    for word, expected in (("Shiva's", "Shih-vuh's"), ("SHIVA’S", "Shih-vuh’s"), ("Shiva", "Shih-vuh")):
+        e = Entry(word, "", "")
+        steps.process(e)
+        assert e.value == expected
+    assert seen == ["Shiva", "SHIVA", "Shiva"]
+
+
 def test_picker_never_lowers_high_confidence():
     top = Candidate(iast="a", ipa="", respelling="A", sources=["mw", "apte"], confidence="high")
-    other = Candidate(iast="b", ipa="", respelling="B", sources=["rule"], confidence="low")
+    other = Candidate(iast="b", ipa="", respelling="B", sources=["llm"], confidence="medium")
     e = Entry("w", "", "")
     word_steps([top, other], picker_run_on=("high",)).process(e)
     assert e.picked_by == "llm" and e.confidence == "high"

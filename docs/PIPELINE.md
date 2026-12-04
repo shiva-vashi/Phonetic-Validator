@@ -46,9 +46,9 @@ the LLM caches in seconds and the run carries on.
 | 2 | Manual overrides | Word is in `data/manual_overrides.json` → use that value. | `data/manual_overrides.json` |
 | 3 | Confirmed sections | Word sits under a section listed in `data/confirmed_sections.json` → keep the original. | `data/confirmed_sections.json` |
 | 4 | Sources | Each enabled source in `resolver.sources` proposes IAST spellings (details below). | `resolver.sources` |
-| 5 | LLM source | If the word's confidence after step 4 is in the LLM source's `run_on`, the local LLM (prompt: `data/prompts/llm_source.txt`) first says the word's origin, then gives the IAST. If the origin is `english` or `other` and only guesses back the word (`rule`, `learned`, `input`), the word is **skipped**: it keeps its input value, isn't learned, and its meta records `origin` and the LLM's reason. A dictionary, known-list or folder match outweighs that verdict (loanwords such as Mantra). Any other origin (`sanskrit`, `indic`, `hindi`…) counts as Indian. The answer is cleaned up (`data/iast_cleanup.json`); if it still isn't valid IAST the model is asked once more, and an answer rejected twice is cached as rejected and not asked again (until `iast_cleanup.json`'s `version` goes up). A valid answer joins the candidates at `medium`. | `resolver.sources[llm]`, `data/iast_cleanup.json` |
+| 5 | LLM source | If the word's confidence after step 4 is in the LLM source's `run_on`, the local LLM (prompt: `data/prompts/llm_source.txt`) first says the word's origin, then gives the IAST. If the origin is `english` or `other`, the word is **skipped**: it keeps its input value, isn't learned, and its meta records `origin` and the LLM's reason. This holds even when a dictionary matches, since many English names are also Sanskrit headwords (Samantha, Sahara); the prompt keeps Sanskrit loanwords and Indian names (Mantra, Shaivism, Mumbai) out of `english`. Any other origin (`sanskrit`, `indic`, `hindi`…) counts as Indian. The answer is cleaned up (`data/iast_cleanup.json`); if it still isn't valid IAST the model is asked once more, and an answer rejected twice is cached as rejected and not asked again (until `iast_cleanup.json`'s `version` goes up). A valid answer joins the candidates at `medium`. | `resolver.sources[llm]`, `data/iast_cleanup.json` |
 | 6 | Score | Each candidate gets IPA (`phonetics/ipa.py`) and a respelling (`phonetics/respell.py`). The best candidate is the most confident, then the one most sources agree on. | `data/respelling_mapping.json`, `data/ipa_mapping.json` |
-| 7 | LLM picker | If the word's confidence is in `llm_picker.run_on` and its candidates differ in respelling, the LLM sees every candidate (respelling, IAST, IPA, agreeing sources, except `learned`, which is this tool's own earlier answer) and picks one (prompt: `data/prompts/llm_picker.txt`). The pick raises the confidence by one level, but never above `medium`: only independent sources agreeing make `high`. | `llm_picker`, `data/prompts/` |
+| 7 | LLM picker | If the word's confidence is in `llm_picker.run_on` and its candidates differ in respelling, the LLM sees the candidates (respelling, IAST, IPA, agreeing sources, except `learned`, which is this tool's own earlier answer) and picks one. A candidate only the `rule` guess gave isn't offered while any other candidate exists: the model tends to take the first one shown, and the rule guess is only a fallback (prompt: `data/prompts/llm_picker.txt`). The word then has the chosen candidate's own confidence: the picker chooses but adds no evidence, so a picked rule guess stays `low`. | `llm_picker`, `data/prompts/` |
 | 8 | Write | A word that finished at `learning.min_confidence` or above (and has an IAST) is added to the learned list. The output files and `data/learned_iast.json` are rewritten at most every `pipeline.write_interval_seconds`, and after the last word. | `output_dir`, `pipeline`, `learning` |
 
 ## Sources
@@ -81,8 +81,8 @@ Matching details:
 | A dictionary has several matches, or only the LLM source or the learned list answered | medium |
 | Only the rules guessed | low |
 | The best candidate is tied with another equally strong one that reads differently (e.g. both dictionaries list `pūraṇa` and `purāṇa`) | medium (a real tie, so the LLM steps decide) |
-| The LLM picker chose | one level above the sources' confidence, at most `medium` (a word already at `high` stays `high`) |
-| The LLM source said English/other and no independent source found the word | none: status `skipped` |
+| The LLM picker chose | the chosen candidate's own confidence |
+| The LLM source said English/other | none: status `skipped` |
 
 ## Learned list
 
@@ -112,7 +112,8 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 
 ```json
 {
-  "llm":        {"provider": "ollama", "model": "qwen3:14b", "timeout_seconds": 600, "think": false},
+  "llm":        {"provider": "ollama", "model": "qwen3:14b", "timeout_seconds": 600, "think": false,
+                 "temperature": 0, "seed": 42},
   "llm_picker": {"enabled": true, "run_on": ["low", "medium", "high"], "think": false},
   "pipeline":   {"overwrite_min_confidence": "high", "review_confidences": ["low", "medium"],
                  "write_interval_seconds": 2},

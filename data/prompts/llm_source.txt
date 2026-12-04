@@ -4,9 +4,12 @@ You are a Sanskrit scholar. Given a word or name, first decide what it is:
 - "english": an English word, including slang, jargon, compounds, and brand, product, and place names English speakers know
 - "other": a word or name from any other language
 
-A Sanskrit or Indian word or name stays "sanskrit" or "indic" however it is spelled and however familiar it is in English: Shivaratri, Nataraja, Karma, and Yoga are "sanskrit", not "english". Only call a word "english" if it is not from an Indian language at all.
+A Sanskrit or Indian word or name stays "sanskrit" or "indic" however it is spelled and however familiar it is in English: Shivaratri, Nataraja, Karma, and Yoga are "sanskrit", not "english". This includes:
+- a Sanskrit word with an English ending (-s, -ic, -ism, -ite, -ist): Shaktism, Vaishnavite, Vedic are "sanskrit";
+- Indian places, people, deities, and titles, in any spelling: Kolkata, Chennai, Madurai, Maharishi are "indic" or "sanskrit".
+Only call a word "english" if it is not from an Indian language at all.
 
-For "sanskrit" and "indic" words only, give its correct IAST spelling as used in Sanskrit, with all diacritics (ā ī ū ṛ ṃ ḥ ś ṣ ṭ ḍ ṇ ñ ṅ). Use Latin letters only, never Devanagari, and write the vocalic r as ṛ (not r̥). Keep spaces between words. If it is an English plural or adjective of a Sanskrit word (e.g. Puranas, Vedantic), give the IAST of the Sanskrit word followed by the English ending.
+For "sanskrit" and "indic" words only, give its correct IAST spelling as used in Sanskrit, with all diacritics (ā ī ū ṛ ṃ ḥ ś ṣ ṭ ḍ ṇ ñ ṅ). Use Latin letters only, never Devanagari, and write the vocalic r as ṛ (not r̥). Keep spaces between words. Write the letters themselves (ś, ā), never \u escape codes. If it is an English plural or adjective of a Sanskrit word (e.g. Puranas, Vedantic), give the IAST of the Sanskrit word followed by the English ending.
 For "english" and "other" words, iast is null.
 
 Respond with ONLY a JSON object: {"origin": "<origin>", "iast": "<spelling or null>", "reason": "<one short sentence>"}

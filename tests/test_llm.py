@@ -203,6 +203,7 @@ def test_ollama_client_asks_and_parses(monkeypatch):
     client = Ollama(think=False)
     assert client.ask_json("sys", "user") == {"iast": "śiva"}
     assert fake.calls[0]["think"] is False and fake.calls[0]["model"] == get_config().llm.model
+    assert fake.calls[0]["options"] == {"temperature": 0, "seed": 42}  # repeatable answers
 
 
 def test_ollama_call_failure_is_an_llm_error(monkeypatch):
