@@ -18,7 +18,8 @@ from phonetic_validator.bootstrap import learn_from_output, run
 from phonetic_validator.core.candidates import Candidate, as_dict
 from phonetic_validator.ops.learning import LearnedList
 from phonetic_validator.ops.outputs import OutputWriter, PipelineResult
-from phonetic_validator.ops.steps import HIDDEN_FROM_PICKER, Entry
+from phonetic_validator.config import SourceConfig
+from phonetic_validator.ops.steps import HIDDEN_FROM_PICKER, Entry, LlmSourceStep, PickerStep, WordSteps
 
 FIXTURES = Path(__file__).parent / "fixtures"
 OUTPUT_FILES = ["pronunciations.json", "pronunciations.validated.json", "pronunciations.meta.json",
@@ -58,8 +59,9 @@ def test_output_keeps_input_order_notes_and_sections(tmp_path):
 class FakeLlm:
     """LLM source answers come from `iast`; the picker picks the candidate from the input file."""
 
-    def __init__(self, iast: dict[str, str]):
+    def __init__(self, iast: dict[str, str], origins: dict[str, str] | None = None):
         self.iast = iast
+        self.origins = origins or {}
         self.calls = 0
 
     def ask_json(self, system, user):
@@ -69,7 +71,9 @@ class FakeLlm:
             pick = next(i for i, ln in enumerate(lines) if "sources=input" in ln)
             return {"pick": pick, "reason": "the channel's own value"}
         word = user.splitlines()[0].removeprefix("Word: ")
-        return {"iast": self.iast.get(word, "zzz")}
+        origin = self.origins.get(word, "sanskrit")
+        iast = self.iast.get(word, "zzz") if origin in ("sanskrit", "indic") else None
+        return {"origin": origin, "iast": iast}
 
 
 def test_run_with_llm_steps(tmp_path, monkeypatch, isolated_data):
@@ -81,8 +85,8 @@ def test_run_with_llm_steps(tmp_path, monkeypatch, isolated_data):
     result = run(tmp_path / "in.json", tmp_path / "out")
     meta = result.meta["Somethingmadeup"]
     assert meta["picked_by"] == "llm" and result.stats["llm_source"] == 1 and result.stats["llm_picked"] == 1
-    # The fake picks the input candidate: medium one level up -> high, but it has no IAST to learn.
-    assert meta["confidence"] == "high" and meta["respelling"] == "Sum-thing"
+    # The picker caps confidence at medium: only independent source agreement makes high.
+    assert meta["confidence"] == "medium" and meta["respelling"] == "Sum-thing"
     assert not isolated_data.exists() or "somethingmadeup" not in read(isolated_data)
     assert (tmp_path / "out" / "llm_sources.json").exists() and (tmp_path / "out" / "llm_picks.json").exists()
 
@@ -91,7 +95,71 @@ def test_run_with_llm_steps(tmp_path, monkeypatch, isolated_data):
     assert fake.calls == calls      # second run answers everything from the caches
 
 
+def test_llm_source_skips_english_words(tmp_path, monkeypatch, isolated_data):
+    """The LLM source classifies English words and returns no suggestion for them."""
+    data = {"_note": "n", "_section_test": "", "Spotify": "Spot-ih-fy"}
+    (tmp_path / "in.json").write_text(json.dumps(data), encoding="utf-8")
+    fake = FakeLlm({}, origins={"Spotify": "english"})
+    monkeypatch.setattr(bootstrap, "connect", lambda *a, **k: fake)
+
+    result = run(tmp_path / "in.json", tmp_path / "out")
+    meta = result.meta["Spotify"]
+    # The LLM classified it as English: skipped, the input value is kept unchanged.
+    assert meta["status"] == "skipped" and result.stats["skipped"] == 1
+    assert result.entries["Spotify"] == "Spot-ih-fy" and result.stats["llm_picked"] == 0
+    assert meta["origin"] == "english"
+
+
 # --- Steps ------------------------------------------------------------------------------------------------
+
+class StubResolver:
+    def __init__(self, candidates):
+        self.candidates = candidates
+
+    def resolve_all(self, word, original=""):
+        return list(self.candidates)
+
+
+class StubLlmSource:
+    def __init__(self, answer):
+        self.answer = answer
+
+    def suggest(self, word, section, logctx=None):
+        return self.answer
+
+
+class StubPicker:
+    def pick(self, word, candidates, logctx=None):
+        return {"pick": 0, "reason": "r"}
+
+
+def word_steps(candidates, llm_answer=None, picker_run_on=None):
+    llm = LlmSourceStep(StubLlmSource(llm_answer), SourceConfig("llm", "llm", run_on=("low", "medium", "high")))
+    picker = PickerStep(StubPicker(), picker_run_on) if picker_run_on else None
+    return WordSteps(StubResolver(candidates), {}, frozenset(), llm, picker)
+
+
+def test_english_verdict_does_not_override_a_dictionary_match():
+    mw = Candidate(iast="mantra", ipa="", respelling="Mun-truh", sources=["mw"], confidence="medium")
+    e = Entry("Mantra", "", "")
+    word_steps([mw], {"iast": "", "origin": "english", "reason": "loanword"}).process(e)
+    assert e.status == "generated" and e.chosen is mw
+
+
+def test_english_verdict_skips_a_rule_only_word():
+    rule = Candidate(iast="spotiphy", ipa="", respelling="Spo-tipy", sources=["rule"], confidence="low")
+    e = Entry("Spotify", "", "")
+    word_steps([rule], {"iast": "", "origin": "english", "reason": "brand"}).process(e)
+    assert e.status == "skipped" and e.origin == "english" and e.llm_reason == "brand" and e.value == ""
+
+
+def test_picker_never_lowers_high_confidence():
+    top = Candidate(iast="a", ipa="", respelling="A", sources=["mw", "apte"], confidence="high")
+    other = Candidate(iast="b", ipa="", respelling="B", sources=["rule"], confidence="low")
+    e = Entry("w", "", "")
+    word_steps([top, other], picker_run_on=("high",)).process(e)
+    assert e.picked_by == "llm" and e.confidence == "high"
+
 
 def test_manual_override_and_confirmed_section(tmp_path, monkeypatch):
     data = {"_section_ok": "", "Keep": "Keep-me", "_section_other": "", "Fixed": "x"}

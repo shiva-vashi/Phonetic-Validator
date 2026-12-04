@@ -49,7 +49,7 @@ No template, data view or policy changes are needed: every field written is alre
 | `app.channel` | The input file name (`pronunciations.json`) |
 | `app.playlist` | The word's section (`_section_deities`), empty if none |
 | `app.topic` | The word |
-| `app.item_status` | `generated`, or `skipped` (manual override or confirmed section) |
+| `app.item_status` | `generated`, or `skipped` (manual override, confirmed section, or a word the LLM source called English/other) |
 
 ## Events
 

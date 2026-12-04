@@ -4,7 +4,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from phonetic_validator.config import SourceConfig
-from phonetic_validator.core.candidates import Candidate, as_dict, best, one_level_up, settled_confidence
+from phonetic_validator.core.candidates import (CONFIDENCE_RANK, NOT_INDEPENDENT, Candidate, as_dict, best,
+                                                one_level_up, settled_confidence)
 from phonetic_validator.core.events import LogContext
 from phonetic_validator.ops.picker import LlmPicker
 from phonetic_validator.ops.resolver import Resolver
@@ -14,18 +15,26 @@ from phonetic_validator.sources.llm import LlmSource
 # one wrong pick vote for itself in every later run.
 HIDDEN_FROM_PICKER = frozenset({"learned"})
 
+# Sources whose answer is only a guess or this tool's own earlier answer, not evidence the word is Sanskrit.
+GUESS_SOURCES = NOT_INDEPENDENT | {"input"}
+
+
+def has_independent_source(candidates: list[Candidate]) -> bool:
+    return any(s not in GUESS_SOURCES for c in candidates for s in c.sources)
+
 
 @dataclass
 class Entry:
     word: str
     original: str
     section: str
-    status: str = "pending"         # "manual", "confirmed", "generated", or "pending" (not reached yet)
+    status: str = "pending"         # "manual", "confirmed", "generated", "skipped", or "pending" (not reached yet)
     candidates: list[Candidate] = field(default_factory=list)
     chosen: Candidate | None = None
     confidence: str = ""
     picked_by: str = ""             # "llm" when the LLM picker chose
-    llm_reason: str = ""
+    llm_reason: str = ""            # the picker's reason, or the LLM source's reason for skipping
+    origin: str = ""                # "english" / "other" when the LLM source skipped the word
     manual_value: str = ""
 
     @property
@@ -73,26 +82,33 @@ class WordSteps:
         e.status = "generated"
         e.candidates = self.resolver.resolve_all(e.word, e.original)
 
-        # 5. LLM source.
+        # 5. LLM source (also classifies the word's origin; English/other words get no suggestion).
         llm = self.llm_source
         if llm and settled_confidence(e.candidates) in llm.config.run_on:
             answer = llm.source.suggest(e.word, e.section, logctx)
-            if answer:
+            if answer and answer.get("iast"):
                 self.resolver.add_candidate(e.candidates, e.word, answer["iast"], llm.config.name, "medium")
                 self.counts["llm_source"] += 1
+            elif answer and answer.get("origin") and not has_independent_source(e.candidates):
+                # English/other, and only guesses (rule, learned, the input value) say otherwise: leave it alone.
+                # A dictionary or folder match outweighs the LLM's verdict (loanwords: Mantra, Guru).
+                e.status, e.origin, e.llm_reason = "skipped", answer["origin"], answer.get("reason", "")
+                e.candidates = []
+                return
 
         # 6. Score.
         e.chosen = best(e.candidates)
         e.confidence = settled_confidence(e.candidates)
 
-        # 7. LLM picker. Only when the candidates would actually be read differently, and the pick raises the
-        # sources' confidence by one level at most: a pick among rule guesses is not "high".
+        # 7. LLM picker. Only when the candidates would actually be read differently. The pick raises
+        # confidence by one level, capped at medium: only independent source agreement makes "high".
         if (self.picker and e.confidence in self.picker.run_on
                 and len({c.respelling for c in e.candidates}) > 1):
             pick = self.picker.picker.pick(e.word, [as_dict(c, HIDDEN_FROM_PICKER) for c in e.candidates], logctx)
             if pick:
                 e.chosen = e.candidates[pick["pick"]]
-                e.confidence = one_level_up(e.confidence)
+                raised = min(one_level_up(e.confidence), "medium", key=CONFIDENCE_RANK.__getitem__)
+                e.confidence = max(e.confidence, raised, key=CONFIDENCE_RANK.__getitem__)
                 e.picked_by = "llm"
                 e.llm_reason = pick.get("reason", "")
                 self.counts["llm_picked"] += 1

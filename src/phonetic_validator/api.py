@@ -36,6 +36,7 @@ class PhoneticLookup:
             "status": e.status,
             "sources": list(c.sources) if c and e.status == "generated" else [],
             "picked_by": e.picked_by,
+            "origin": e.origin,
         }
 
 

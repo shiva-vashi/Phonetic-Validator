@@ -24,7 +24,7 @@ def test_manual_override_wins(tmp_path):
     finder.steps.manual = {"shiva": "SHEE-vuh"}
     result = finder.lookup("shiva")
     assert result == {"word": "shiva", "respelling": "SHEE-vuh", "iast": "", "ipa": "", "confidence": "manual",
-                      "status": "manual", "sources": [], "picked_by": ""}
+                      "status": "manual", "sources": [], "picked_by": "", "origin": ""}
 
 
 def test_confirmed_section_keeps_original(tmp_path):

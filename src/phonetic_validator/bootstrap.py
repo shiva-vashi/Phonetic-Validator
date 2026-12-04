@@ -50,10 +50,11 @@ def build_word_steps(cfg: Config, output_dir: Path | None = None, use_llm: bool 
     llm_source = picker = None
     llm_cfg = next(iter(cfg.resolver.enabled("llm")), None) if use_llm else None
     if llm_cfg:
-        llm_source = LlmSourceStep(LlmSource(llm_cfg, output_dir, ollama_factory(llm_cfg.model, llm_cfg.think)),
-                                   llm_cfg)
+        llm_source = LlmSourceStep(LlmSource(llm_cfg, output_dir, ollama_factory(llm_cfg.model, llm_cfg.think),
+                                             cfg.data_path), llm_cfg)
     if use_llm and cfg.llm_picker.enabled:
-        picker = PickerStep(LlmPicker(output_dir, ollama_factory("", cfg.llm_picker.think)), cfg.llm_picker.run_on)
+        picker = PickerStep(LlmPicker(output_dir, ollama_factory("", cfg.llm_picker.think), cfg.data_path),
+                            cfg.llm_picker.run_on)
     return WordSteps(build_resolver(cfg), load_manual_overrides(cfg), load_confirmed_sections(cfg),
                      llm_source, picker)
 

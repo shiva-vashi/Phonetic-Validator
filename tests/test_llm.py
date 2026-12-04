@@ -57,10 +57,41 @@ def test_clean_iast(raw, cleaned):
 # --- LLM source -------------------------------------------------------------------------------------------
 
 def test_source_answer_is_cached_and_not_asked_again(monkeypatch, tmp_path):
-    src, model = source_with(monkeypatch, tmp_path, {"iast": "Śiva", "reason": "r"})
+    src, model = source_with(monkeypatch, tmp_path, {"origin": "sanskrit", "iast": "Śiva", "reason": "r"})
     assert src.suggest("Shiva", "_section_gods")["iast"] == "śiva"
     assert "Topic: gods" in model.prompts[0]
     assert src.suggest("Shiva", "")["iast"] == "śiva" and len(model.prompts) == 1
+
+
+def test_source_skips_english_words(monkeypatch, tmp_path):
+    src, model = source_with(monkeypatch, tmp_path, {"origin": "english", "iast": None, "reason": "brand name"})
+    result = src.suggest("Spotify", "")
+    assert result["origin"] == "english" and not result["iast"]
+    assert src.suggest("Spotify", "")["origin"] == "english" and len(model.prompts) == 1  # cached
+
+
+def test_source_null_iast_is_not_the_word_none(monkeypatch, tmp_path):
+    src, model = source_with(monkeypatch, tmp_path, {"origin": "sanskrit", "iast": None}, {"iast": "śiva"})
+    assert src.suggest("Shiva", "")["iast"] == "śiva" and len(model.prompts) == 2
+
+
+@pytest.mark.parametrize("origin", ["hindi", "pali", "Sanskrit (Vedic)", ""])
+def test_source_only_english_or_other_skips(monkeypatch, tmp_path, origin):
+    src, _ = source_with(monkeypatch, tmp_path, {"origin": origin, "iast": "śiva"})
+    assert src.suggest("Shiva", "")["iast"] == "śiva"
+
+
+def test_source_reasks_answers_from_before_origin(monkeypatch, tmp_path):
+    save_cache(tmp_path / "llm_sources.json", {"Spotify": {"iast": "spotify", "reason": "r"}}, "n")
+    src, model = source_with(monkeypatch, tmp_path, {"origin": "english", "iast": None})
+    assert src.suggest("Spotify", "")["origin"] == "english" and len(model.prompts) == 1
+
+
+def test_source_missing_prompt_file_fails_at_startup(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        LlmSource(get_config().resolver.enabled("llm")[0], tmp_path, lambda: None, data_path=tmp_path)
+    with pytest.raises(FileNotFoundError):
+        LlmPicker(tmp_path, lambda: None, data_path=tmp_path)
 
 
 def test_source_retries_once_with_a_hint_then_caches_the_rejection(monkeypatch, tmp_path):
@@ -80,6 +111,7 @@ def test_source_repairs_an_old_rejection_without_asking(monkeypatch, tmp_path):
     save_cache(tmp_path / "llm_sources.json", {"Mrityu": {"iast": "", "rejected": "mr̥tyu"}}, "n")
     src, model = source_with(monkeypatch, tmp_path)
     assert src.suggest("Mrityu", "")["iast"] == "mṛtyu" and model.prompts == []
+    assert src.suggest("Mrityu", "")["iast"] == "mṛtyu" and model.prompts == []   # repair kept, not re-asked
 
 
 def test_source_call_failure_is_not_cached(monkeypatch, tmp_path):

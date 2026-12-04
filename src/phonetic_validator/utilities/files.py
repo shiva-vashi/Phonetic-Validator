@@ -53,6 +53,12 @@ def write_json(path: Path, data: Any) -> bool:
     return False
 
 
+def load_prompt(path: Path) -> str:
+    """A prompt text file, stripped of leading/trailing whitespace."""
+    with open(path, encoding="utf-8") as f:
+        return f.read().strip()
+
+
 def load_cache(path: Path) -> dict[str, dict]:
     """A cache file's entries, without its `_note`; {} if it is missing or unreadable."""
     data = read_json(path, default={})

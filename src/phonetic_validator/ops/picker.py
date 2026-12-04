@@ -7,24 +7,18 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+from phonetic_validator.config import get_config
 from phonetic_validator.core.events import LogContext
 from phonetic_validator.core.exceptions import LlmError
 from phonetic_validator.core.protocols import LanguageModel, ModelFactory
 from phonetic_validator.services.ollama_client import timed_chat
-from phonetic_validator.utilities.files import load_cache, save_cache
+from phonetic_validator.utilities.files import load_cache, load_prompt, save_cache
 
 log = logging.getLogger(__name__)
 
 PICKS_FILE = "llm_picks.json"
 NOTE = "LLM picks for ambiguous entries. Delete a word to re-ask the LLM next run."
-SYSTEM_PROMPT = """\
-You are a Sanskrit pronunciation expert. You will be given a romanized Sanskrit word \
-and several candidates, each with an English respelling (what a TTS voice will read aloud), \
-its IAST transliteration, IPA, and which sources proposed it (more agreeing sources is stronger evidence). \
-Pick the single candidate whose respelling, read aloud by an English voice, is closest to how \
-this word is actually pronounced in Hindu/Vedic tradition.
-
-Respond with ONLY a JSON object: {"pick": <0-based index>, "reason": "<one sentence>"}"""
+PROMPT_FILE = "llm_picker.txt"
 
 
 def build_user_msg(word: str, candidates: list[dict]) -> str:
@@ -47,7 +41,8 @@ def same_candidate(c: dict, prev: dict) -> bool:
 
 
 class LlmPicker:
-    def __init__(self, output_dir: Path, connect: ModelFactory):
+    def __init__(self, output_dir: Path, connect: ModelFactory, data_path: Path | None = None):
+        self.system_prompt = load_prompt((data_path or get_config().data_path) / "prompts" / PROMPT_FILE)
         self.path = output_dir / PICKS_FILE
         self.cache = load_cache(self.path)
         self.connect = connect
@@ -72,7 +67,7 @@ class LlmPicker:
         user = build_user_msg(word, candidates)
         try:
             with timed_chat(logctx, client, "iast_pick", user) as span:
-                data = client.ask_json(SYSTEM_PROMPT, user)
+                data = client.ask_json(self.system_prompt, user)
                 span.event.metadata["candidates"] = len(candidates)
             idx = int((data or {}).get("pick", -1))
         except (LlmError, ValueError, TypeError) as e:  # call failed, or "pick" isn't a number

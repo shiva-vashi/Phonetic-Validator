@@ -15,7 +15,7 @@ class PipelineResult:
     meta: dict[str, dict] = field(default_factory=dict)
     review: dict[str, dict] = field(default_factory=dict)
     stats: dict[str, int] = field(default_factory=lambda: {
-        "total": 0, "manual": 0, "confirmed": 0, "generated": 0, "pending": 0, "review": 0,
+        "total": 0, "manual": 0, "confirmed": 0, "generated": 0, "skipped": 0, "pending": 0, "review": 0,
         "llm_source": 0, "llm_picked": 0,
     })
 
@@ -41,6 +41,8 @@ def collect(data: dict, entries: list[Entry], review_levels: frozenset[str]) -> 
                          "sources": list(e.chosen.sources), "confidence": e.confidence})
         if e.picked_by:
             meta.update({"picked_by": e.picked_by, "llm_reason": e.llm_reason})
+        if e.origin:
+            meta.update({"origin": e.origin, "llm_reason": e.llm_reason})
         if e.value != value:
             meta["original"] = value
         if len(e.candidates) > 1:

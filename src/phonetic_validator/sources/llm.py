@@ -16,21 +16,17 @@ from phonetic_validator.core.events import LogContext
 from phonetic_validator.core.exceptions import LlmError
 from phonetic_validator.services.ollama_client import timed_chat
 from phonetic_validator.core.protocols import LanguageModel, ModelFactory
-from phonetic_validator.utilities.files import load_json
-from phonetic_validator.utilities.files import load_cache, save_cache
+from phonetic_validator.utilities.files import load_cache, load_json, load_prompt, save_cache
 
 log = logging.getLogger(__name__)
 
 CACHE_FILE = "llm_sources.json"
 NOTE = "LLM answers for the 'llm' source. Delete a word to ask again next run."
-SYSTEM_PROMPT = """\
-You are a Sanskrit scholar. Given a loosely romanized Sanskrit (or Hindu/Vedic) word or name, \
-give its correct IAST spelling as used in Sanskrit, with all diacritics (ā ī ū ṛ ṃ ḥ ś ṣ ṭ ḍ ṇ ñ ṅ). \
-Use Latin letters only, never Devanagari, and write the vocalic r as ṛ (not r̥). \
-Keep spaces between words. If it is an English plural or adjective of a Sanskrit word \
-(e.g. Puranas, Vedantic), give the IAST of the Sanskrit word followed by the English ending.
+PROMPT_FILE = "llm_source.txt"
 
-Respond with ONLY a JSON object: {"iast": "<spelling>", "reason": "<one short sentence>"}"""
+# Only an explicit English/other answer skips a word: any other origin the model writes ("hindi", "pali",
+# "Sanskrit (Vedic)") is an Indian-language word and keeps its IAST.
+NOT_SANSKRIT_ORIGINS = frozenset({"english", "other"})
 
 IAST_ONLY = re.compile(r"^[a-zāīūṛṝḷḹṃṁḥśṣṭḍṇñṅ ]+$")
 DEVANAGARI = re.compile("[ऀ-ॿ]")
@@ -67,8 +63,9 @@ def clean_iast(raw: str) -> str:
 
 
 class LlmSource:
-    def __init__(self, source: SourceConfig, output_dir: Path, connect: ModelFactory):
+    def __init__(self, source: SourceConfig, output_dir: Path, connect: ModelFactory, data_path: Path | None = None):
         self.source = source
+        self.system_prompt = load_prompt((data_path or get_config().data_path) / "prompts" / PROMPT_FILE)
         self.path = output_dir / CACHE_FILE
         self.cache = load_cache(self.path)
         self.connect = connect
@@ -76,16 +73,21 @@ class LlmSource:
         self._unavailable = False
 
     def suggest(self, word: str, section: str, logctx: LogContext | None = None) -> dict | None:
-        """{"iast", "reason"} for the word, from the cache or a new LLM call (saved immediately)."""
+        """{"iast", "origin", "reason"} for the word, from the cache or a new LLM call.
+        Returns a dict with origin but no iast for non-Sanskrit words, or None if the LLM failed."""
         prev = self.cache.get(word)
-        if prev and prev.get("iast"):
+        if prev and prev.get("origin") in NOT_SANSKRIT_ORIGINS:
+            return prev  # cached as English/other: origin but no iast
+        if prev and prev.get("iast") and prev.get("origin"):
             return prev
-        if prev and prev.get("version", 1) >= cleanup().version:
+        # An answer with IAST but no origin is from the prompt before origin classification: asked again below.
+        if prev and not prev.get("iast") and prev.get("version", 1) >= cleanup().version:
             return None  # rejected under the current cleanup: not asked again every run
-        if prev:  # rejected under an older cleanup: the stored answer may be repairable now, for free
-            iast = clean_iast(prev.get("rejected", ""))
+        if prev and prev.get("rejected"):  # rejected under an older cleanup: maybe repairable now, for free
+            iast = clean_iast(prev["rejected"])
             if IAST_ONLY.match(iast):
-                return self.save(word, {"iast": iast, "reason": "repaired: " + prev.get("rejected", "")})
+                return self.save(word, {"iast": iast, "origin": "sanskrit",
+                                        "reason": "repaired: " + prev["rejected"]})
 
         client = self.client()
         if client is None:
@@ -97,15 +99,20 @@ class LlmSource:
         for attempt in range(2):  # one retry, telling the model what was wrong with its answer
             try:
                 with timed_chat(logctx, client, "iast_source", user, attempt + 1) as span:
-                    data = client.ask_json(SYSTEM_PROMPT, user) or {}
+                    data = client.ask_json(self.system_prompt, user) or {}
                     span.event.metadata["answered"] = bool(data)
             except LlmError as e:
                 log.warning("LLM source failed for %s: %s", word, e)
                 return None
-            raw = str(data.get("iast", "")).strip()
+            origin = str(data.get("origin") or "").strip().lower()
+            if origin in NOT_SANSKRIT_ORIGINS:
+                return self.save(word, {"iast": "", "origin": origin,
+                                        "reason": str(data.get("reason") or "")})
+            raw = str(data.get("iast") or "").strip()
             iast = clean_iast(raw)
             if IAST_ONLY.match(iast):
-                return self.save(word, {"iast": iast, "reason": str(data.get("reason", ""))})
+                return self.save(word, {"iast": iast, "origin": origin or "sanskrit",
+                                        "reason": str(data.get("reason", ""))})
             hint = "It is in Devanagari script. " if DEVANAGARI.search(raw) else ""
             user += (f"\n\nYour previous answer {raw!r} is not valid IAST. {hint}"
                      "Give the IAST spelling in Latin letters with IAST diacritics only.")
