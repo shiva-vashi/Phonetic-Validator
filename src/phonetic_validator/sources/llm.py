@@ -5,6 +5,7 @@ Answers are saved to output/llm_sources.json after every call, so a stopped run 
 from __future__ import annotations
 
 import functools
+import hashlib
 import logging
 import re
 import unicodedata
@@ -66,6 +67,8 @@ class LlmSource:
     def __init__(self, source: SourceConfig, output_dir: Path, connect: ModelFactory, data_path: Path | None = None):
         self.source = source
         self.system_prompt = load_prompt((data_path or get_config().data_path) / "prompts" / PROMPT_FILE)
+        # Skipping a word is the costly mistake, so an English/other verdict holds only for the prompt it came from.
+        self.prompt_id = hashlib.sha256(self.system_prompt.encode("utf-8")).hexdigest()[:12]
         self.path = output_dir / CACHE_FILE
         self.cache = load_cache(self.path)
         self.connect = connect
@@ -77,7 +80,9 @@ class LlmSource:
         Returns a dict with origin but no iast for non-Sanskrit words, or None if the LLM failed."""
         prev = self.cache.get(word)
         if prev and prev.get("origin") in NOT_SANSKRIT_ORIGINS:
-            return prev  # cached as English/other: origin but no iast
+            if prev.get("prompt") == self.prompt_id:
+                return prev  # cached as English/other: origin but no iast
+            prev = None  # an English/other verdict under an older prompt: asked again
         if prev and prev.get("iast") and prev.get("origin"):
             return prev
         # An answer with IAST but no origin is from the prompt before origin classification: asked again below.
@@ -106,7 +111,7 @@ class LlmSource:
                 return None
             origin = str(data.get("origin") or "").strip().lower()
             if origin in NOT_SANSKRIT_ORIGINS:
-                return self.save(word, {"iast": "", "origin": origin,
+                return self.save(word, {"iast": "", "origin": origin, "prompt": self.prompt_id,
                                         "reason": str(data.get("reason") or "")})
             raw = str(data.get("iast") or "").strip()
             iast = clean_iast(raw)

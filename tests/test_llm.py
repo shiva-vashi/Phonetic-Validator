@@ -87,6 +87,18 @@ def test_source_reasks_answers_from_before_origin(monkeypatch, tmp_path):
     assert src.suggest("Spotify", "")["origin"] == "english" and len(model.prompts) == 1
 
 
+def test_source_reasks_english_verdicts_from_an_older_prompt(monkeypatch, tmp_path):
+    save_cache(tmp_path / "llm_sources.json",
+               {"Shivaratri": {"iast": "", "origin": "english", "prompt": "old", "reason": "r"}}, "n")
+    src, model = source_with(monkeypatch, tmp_path, {"origin": "sanskrit", "iast": "śivarātri"})
+    assert src.suggest("Shivaratri", "")["iast"] == "śivarātri" and len(model.prompts) == 1
+
+
+def test_prompt_counts_familiar_sanskrit_names_as_sanskrit():
+    prompt = (get_config().data_path / "prompts" / "llm_source.txt").read_text(encoding="utf-8")
+    assert "Shivaratri" in prompt and "however familiar" in prompt
+
+
 def test_source_missing_prompt_file_fails_at_startup(tmp_path):
     with pytest.raises(FileNotFoundError):
         LlmSource(get_config().resolver.enabled("llm")[0], tmp_path, lambda: None, data_path=tmp_path)
