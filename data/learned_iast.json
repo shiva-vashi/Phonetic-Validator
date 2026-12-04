@@ -14,55 +14,57 @@
     "iast": "ābhāsa",
     "respelling": "Aa-baa-suh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "abhava": {
     "iast": "abhāva",
     "respelling": "Uh-baa-vuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "abhaya": {
     "iast": "abhaya",
     "respelling": "Uh-buh-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "abhimanyu": {
     "iast": "abhimanyu",
     "respelling": "Uh-bih-mun-yoo",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "abhinavagupta": {
     "iast": "abhinavagupta",
     "respelling": "Uh-bih-nuh-vuh-goop-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -71,12 +73,12 @@
     "iast": "abhirāma",
     "respelling": "Uh-bih-raa-muh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "abhisheka": {
@@ -93,22 +95,24 @@
     "iast": "abhyāsa",
     "respelling": "Ub-yaa-suh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "abja": {
-    "iast": "abjā",
-    "respelling": "Ub-jaa",
+    "iast": "abja",
+    "respelling": "Ub-juh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "achyuta": {
@@ -125,44 +129,46 @@
     "iast": "adharma",
     "respelling": "Uh-dur-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adhibhuta": {
     "iast": "adhibhūta",
     "respelling": "Uh-dih-boo-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adhidaiva": {
     "iast": "adhidaiva",
     "respelling": "Uh-dih-dy-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adhinatha": {
     "iast": "adhinātha",
     "respelling": "Uh-dih-naa-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adhishthana": {
@@ -187,11 +193,11 @@
     "iast": "adhiyajña",
     "respelling": "Uh-dih-yuh-gyuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -200,87 +206,90 @@
     "iast": "adhvara",
     "respelling": "Ud-vuh-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adhyaropa": {
     "iast": "adhyāropa",
     "respelling": "Ud-yaa-ro-puh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adhyasa": {
     "iast": "adhyāsa",
     "respelling": "Ud-yaa-suh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adhyatma": {
     "iast": "adhyātma",
     "respelling": "Ud-yaat-muh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adi": {
     "iast": "ādi",
     "respelling": "Aa-dee",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adideva": {
     "iast": "ādideva",
     "respelling": "Aa-dih-day-vuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "adikarana": {
     "iast": "ādikāraṇa",
     "respelling": "Aa-dih-kaa-ruh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "aditi": {
     "iast": "aditi",
     "respelling": "Uh-dih-tee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -289,11 +298,11 @@
     "iast": "advaita",
     "respelling": "Ud-vy-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -311,33 +320,36 @@
     "iast": "advaitin",
     "respelling": "Ud-vy-tin",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "advaya": {
     "iast": "advaya",
     "respelling": "Ud-vuh-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "advitiya": {
     "iast": "advitīya",
     "respelling": "Ud-vih-tee-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "agama": {
@@ -376,12 +388,12 @@
     "iast": "aghora",
     "respelling": "Uh-go-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "aghori": {
@@ -397,31 +409,33 @@
     "iast": "agni",
     "respelling": "Ug-nee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ahalya": {
     "iast": "ahalyā",
     "respelling": "Uh-hul-yaa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "aham": {
     "iast": "ahaṃ",
     "respelling": "Uh-hum",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "aham brahmasmi": {
@@ -437,10 +451,11 @@
     "iast": "ahaṃkāra",
     "respelling": "Uh-hum-kaa-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ahanta": {
@@ -466,33 +481,35 @@
     "iast": "aitareya",
     "respelling": "Ai-tuh-ray-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ajna": {
     "iast": "ājñā",
     "respelling": "Aa-gyaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ajnana": {
-    "iast": "ājñāna",
-    "respelling": "Aa-gyaa-nuh",
+    "iast": "ajñāna",
+    "respelling": "Uh-gyaa-nuh",
     "sources": [
       "mw",
-      "llm"
+      "apte",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "akasha": {
@@ -508,10 +525,10 @@
     "iast": "akhaṇḍa",
     "respelling": "Uh-kun-duh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "akhandakara": {
@@ -587,27 +604,30 @@
     "iast": "ambara",
     "respelling": "Um-buh-ruh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ambika": {
     "iast": "ambikā",
     "respelling": "Um-bih-kaa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ambuja": {
     "iast": "ambuja",
     "respelling": "Um-boo-juh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
@@ -628,54 +648,57 @@
     "iast": "anāhata",
     "respelling": "Uh-naa-huh-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anala": {
-    "iast": "ānala",
-    "respelling": "Aa-nuh-luh",
+    "iast": "anala",
+    "respelling": "Uh-nuh-luh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anandamaya": {
     "iast": "ānandamaya",
     "respelling": "Aa-nun-duh-muh-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ananta": {
     "iast": "ananta",
     "respelling": "Uh-nun-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anatma": {
     "iast": "anātma",
     "respelling": "Uh-naat-muh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anavamala": {
@@ -700,39 +723,42 @@
     "iast": "andha",
     "respelling": "Un-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anga": {
-    "iast": "āṅga",
-    "respelling": "Aan-guh",
+    "iast": "aṅga",
+    "respelling": "Un-guh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "angada": {
     "iast": "aṅgada",
     "respelling": "Un-guh-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anghri": {
     "iast": "aṅghri",
     "respelling": "Ung-ree",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
@@ -744,10 +770,10 @@
     "iast": "aṅgiras",
     "respelling": "Un-gih-rus",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -775,11 +801,11 @@
     "iast": "anitya",
     "respelling": "Uh-nit-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -788,29 +814,31 @@
     "iast": "añjali",
     "respelling": "Un-juh-lee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ankola": {
     "iast": "aṅkola",
     "respelling": "Un-ko-luh",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ankura": {
     "iast": "aṅkūra",
     "respelling": "Un-koo-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -828,10 +856,11 @@
     "iast": "annamaya",
     "respelling": "Uh-nuh-muh-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "annapurna": {
@@ -857,9 +886,9 @@
     "iast": "antaḥkaraṇa",
     "respelling": "Un-tuh-kuh-ruh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -877,66 +906,69 @@
     "iast": "anugraha",
     "respelling": "Uh-noo-gruh-huh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anuloma": {
     "iast": "anuloma",
     "respelling": "Uh-noo-lo-muh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anupaya": {
     "iast": "anupāya",
     "respelling": "Uh-noo-paa-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anuradha": {
     "iast": "anūrādha",
     "respelling": "Uh-noo-raa-duh",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anuttara": {
     "iast": "anuttara",
     "respelling": "Uh-noo-tuh-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "anvaya": {
     "iast": "anvaya",
     "respelling": "Un-vuh-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -945,10 +977,11 @@
     "iast": "apāna",
     "respelling": "Uh-paa-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "apara": {
@@ -984,11 +1017,11 @@
     "iast": "apavāda",
     "respelling": "Uh-puh-vaa-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "appar": {
@@ -1004,20 +1037,22 @@
     "iast": "āpsara",
     "respelling": "Aap-suh-ruh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "aravinda": {
     "iast": "aravinda",
     "respelling": "Uh-ruh-vin-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "archana": {
@@ -1052,10 +1087,11 @@
     "iast": "ārdrā",
     "respelling": "Aard-raa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "aren": {
@@ -1071,34 +1107,37 @@
     "iast": "arjana",
     "respelling": "Ur-juh-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "arjuna": {
     "iast": "arjuna",
     "respelling": "Ur-joo-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "arka": {
-    "iast": "ārka",
-    "respelling": "Aar-kuh",
+    "iast": "arka",
+    "respelling": "Ur-kuh",
     "sources": [
       "mw",
-      "llm"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "artha": {
@@ -1116,22 +1155,23 @@
     "iast": "āruṇī",
     "respelling": "Aa-roo-nee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "asana": {
     "iast": "āsana",
     "respelling": "Aa-suh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ashadha": {
@@ -1231,140 +1271,150 @@
     "iast": "āśī",
     "respelling": "Aa-shee",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "asura": {
     "iast": "asūra",
     "respelling": "Uh-soo-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "atharvaveda": {
     "iast": "atharvaveda",
     "respelling": "Uh-tur-vuh-vay-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "atma": {
     "iast": "ātma",
     "respelling": "Aat-muh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "atman": {
     "iast": "ātman",
     "respelling": "Aat-mun",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "atmananda": {
     "iast": "ātmānanda",
     "respelling": "Aat-maa-nun-duh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "atmanivedana": {
     "iast": "ātmanivedana",
     "respelling": "Aat-muh-nih-vay-duh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "atri": {
     "iast": "atri",
     "respelling": "Uh-tree",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "attahasa": {
     "iast": "aṭṭahāsa",
     "respelling": "Uh-tuh-haa-suh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "aum": {
     "iast": "aum",
     "respelling": "Owm",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "avaccheda": {
     "iast": "avaccheda",
     "respelling": "Uh-vuch-chay-duh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "avalambana": {
     "iast": "avalambana",
     "respelling": "Uh-vuh-lum-buh-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "avarana": {
     "iast": "āvaraṇa",
     "respelling": "Aa-vuh-ruh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "avesha": {
@@ -1391,19 +1441,21 @@
     "iast": "āyam ātma brāhma",
     "respelling": "Aa-yum Aat-muh Braah-muh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ayaskanta": {
     "iast": "ayaskānta",
     "respelling": "Uh-yus-kaan-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bagalamukhi": {
@@ -1419,21 +1471,22 @@
     "iast": "bālā",
     "respelling": "Baa-laa",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bandha": {
     "iast": "bandha",
     "respelling": "Bun-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -1442,9 +1495,10 @@
     "iast": "bandhu",
     "respelling": "Bun-doo",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -1473,20 +1527,21 @@
     "iast": "bhadrakālī",
     "respelling": "Buh-druh-kaa-lee",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhadrapada": {
     "iast": "bhādrapadā",
     "respelling": "Baa-druh-puh-daa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhagatyaga": {
@@ -1502,22 +1557,23 @@
     "iast": "bhagavad",
     "respelling": "Buh-guh-vud",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhagavata": {
     "iast": "bhāgavata",
     "respelling": "Baa-guh-vuh-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhagavatpada": {
@@ -1533,12 +1589,12 @@
     "iast": "bhairava",
     "respelling": "By-ruh-vuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhairave": {
@@ -1556,9 +1612,9 @@
     "iast": "bhairavī",
     "respelling": "By-ruh-vee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -1567,9 +1623,10 @@
     "iast": "bhājā",
     "respelling": "Baa-jaa",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhaje": {
@@ -1597,11 +1654,12 @@
     "iast": "bhakti",
     "respelling": "Buk-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhandasura": {
@@ -1617,11 +1675,11 @@
     "iast": "bhānu",
     "respelling": "Baa-noo",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhanukoti": {
@@ -1646,33 +1704,35 @@
     "iast": "bharaṇī",
     "respelling": "Buh-ruh-nee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bharata": {
     "iast": "bharata",
     "respelling": "Buh-ruh-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bharati": {
     "iast": "bhāratī",
     "respelling": "Baa-ruh-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhashya": {
@@ -1694,99 +1754,107 @@
     "learned_on": "2026-12-03"
   },
   "bhasita": {
-    "iast": "bhāṣita",
-    "respelling": "Baa-shih-tuh",
+    "iast": "bhasita",
+    "respelling": "Buh-sih-tuh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhasma": {
     "iast": "bhasma",
     "respelling": "Bus-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhasmanga": {
     "iast": "bhasmāṅga",
     "respelling": "Bus-maan-guh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhastrika": {
     "iast": "bhastrikā",
     "respelling": "Bust-rih-kaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhasvara": {
     "iast": "bhāsvara",
     "respelling": "Baas-vuh-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhava": {
-    "iast": "bhāva",
-    "respelling": "Baa-vuh",
+    "iast": "bhava",
+    "respelling": "Buh-vuh",
     "sources": [
       "mw",
-      "llm"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhavabdhi": {
     "iast": "bhavābdhi",
     "respelling": "Buh-vaab-dee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhavani": {
     "iast": "bhavānī",
     "respelling": "Buh-vaa-nee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bheda": {
     "iast": "bheda",
     "respelling": "Bay-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -1841,12 +1909,12 @@
     "iast": "bhojana",
     "respelling": "Bo-juh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhojya": {
@@ -1873,22 +1941,23 @@
     "iast": "bhrama",
     "respelling": "Bruh-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhramari": {
     "iast": "bhramarī",
     "respelling": "Bruh-muh-ree",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhramati": {
@@ -1905,11 +1974,11 @@
     "iast": "bhrānti",
     "respelling": "Braan-tee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhringa": {
@@ -1925,10 +1994,10 @@
     "iast": "bhū",
     "respelling": "Boo",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -1946,10 +2015,10 @@
     "iast": "bhukti",
     "respelling": "Book-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -1958,6 +2027,7 @@
     "iast": "bhūmī",
     "respelling": "Boo-mee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
@@ -1969,29 +2039,31 @@
     "iast": "bhūpa",
     "respelling": "Boo-puh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhupala": {
     "iast": "bhūpāla",
     "respelling": "Boo-paa-luh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhupura": {
     "iast": "bhūpura",
     "respelling": "Boo-poo-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2010,21 +2082,22 @@
     "iast": "bhūta",
     "respelling": "Boo-tuh",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhutabhavya": {
     "iast": "bhūtabhavya",
     "respelling": "Boo-tuh-buv-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhutam": {
@@ -2040,11 +2113,11 @@
     "iast": "bhūtanātha",
     "respelling": "Boo-tuh-naa-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bhutasangha": {
@@ -2071,10 +2144,11 @@
     "iast": "bīja",
     "respelling": "Bee-juh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bijakshara": {
@@ -2090,12 +2164,12 @@
     "iast": "bilva",
     "respelling": "Bil-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bilvashtakam": {
@@ -2111,22 +2185,22 @@
     "iast": "bimba",
     "respelling": "Bim-buh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "bindu": {
     "iast": "bindu",
     "respelling": "Bin-doo",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2135,22 +2209,24 @@
     "iast": "bodha",
     "respelling": "Bo-duh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brahma": {
-    "iast": "brāhma",
-    "respelling": "Braah-muh",
+    "iast": "brahma",
+    "respelling": "Bruh-muh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brahmacharini": {
@@ -2177,10 +2253,11 @@
     "iast": "brahmahatyā",
     "respelling": "Bruh-muh-hut-yaa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brahmaiva": {
@@ -2198,11 +2275,11 @@
     "iast": "brahman",
     "respelling": "Bruh-mun",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2211,43 +2288,44 @@
     "iast": "brāhmaṇa",
     "respelling": "Braah-muh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brahmananda": {
     "iast": "brahmānanda",
     "respelling": "Bruh-maa-nun-duh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brahmanda": {
     "iast": "brahmāṇḍa",
     "respelling": "Bruh-maan-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brahmanirvana": {
     "iast": "brahmanirvāṇa",
     "respelling": "Bruh-muh-nir-vaa-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brahmanishtha": {
@@ -2263,23 +2341,25 @@
   },
   "brahmans": {
     "iast": "brahmans",
-    "respelling": "Bruh-muns",
+    "respelling": "Bruh-munz",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brahmavid": {
     "iast": "brahmavid",
     "respelling": "Bruh-muh-vid",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2288,10 +2368,11 @@
     "iast": "brahmavidyā",
     "respelling": "Bruh-muh-vid-yaa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "brihadaranyaka": {
@@ -2307,10 +2388,10 @@
     "iast": "buddhi",
     "respelling": "Bood-dee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2319,24 +2400,24 @@
     "iast": "budha",
     "respelling": "Boo-duh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "camatkara": {
     "iast": "camatkāra",
     "respelling": "Chuh-mut-kaa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "chaitanya": {
@@ -2403,10 +2484,11 @@
     "iast": "chandana",
     "respelling": "Chun-duh-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "chandi": {
@@ -2423,9 +2505,10 @@
     "iast": "chāndogya",
     "respelling": "Chaan-dog-yuh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "chandra": {
@@ -2595,6 +2678,7 @@
     "iast": "chiṭi",
     "respelling": "Chih-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -2642,34 +2726,35 @@
     "iast": "dahana",
     "respelling": "Duh-huh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dainya": {
     "iast": "dainya",
     "respelling": "Dyn-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "daivata": {
     "iast": "daivata",
     "respelling": "Dy-vuh-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2695,12 +2780,14 @@
     "learned_on": "2026-12-03"
   },
   "dala": {
-    "iast": "dāla",
-    "respelling": "Daa-luh",
+    "iast": "dala",
+    "respelling": "Duh-luh",
     "sources": [
-      "mw"
+      "mw",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dama": {
@@ -2717,9 +2804,9 @@
     "iast": "ḍamaru",
     "respelling": "Duh-muh-roo",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2728,10 +2815,10 @@
     "iast": "dāmodara",
     "respelling": "Daa-mo-duh-ruh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "damshtra": {
@@ -2748,34 +2835,34 @@
     "iast": "daṇḍa",
     "respelling": "Dun-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "daridra": {
     "iast": "daridra",
     "respelling": "Duh-rih-druh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "darpa": {
     "iast": "darpa",
     "respelling": "Dur-puh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2784,10 +2871,10 @@
     "iast": "darpaṇa",
     "respelling": "Dur-puh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2827,53 +2914,54 @@
     "iast": "dāsya",
     "respelling": "Daas-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dattatreya": {
     "iast": "dattātreya",
     "respelling": "Duh-taa-tray-yuh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "daya": {
     "iast": "dayā",
     "respelling": "Duh-yaa",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dayaka": {
     "iast": "dāyaka",
     "respelling": "Daa-yuh-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "deha": {
     "iast": "deha",
     "respelling": "Day-huh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -2882,13 +2970,13 @@
     "iast": "deva",
     "respelling": "Day-vuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "devadatta": {
@@ -2906,52 +2994,57 @@
     "iast": "devarāja",
     "respelling": "Day-vuh-raa-juh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "devatas": {
     "iast": "devatās",
-    "respelling": "Day-vuh-taas",
+    "respelling": "Day-vuh-taaz",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "devi": {
     "iast": "devī",
     "respelling": "Day-vee",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhana": {
-    "iast": "dhāna",
-    "respelling": "Daa-nuh",
+    "iast": "dhana",
+    "respelling": "Duh-nuh",
     "sources": [
-      "mw"
+      "mw",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhanagama": {
     "iast": "dhanāgama",
     "respelling": "Duh-naa-guh-muh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhananjaya": {
@@ -2978,6 +3071,7 @@
     "iast": "dhanū",
     "respelling": "Duh-noo",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
@@ -2989,66 +3083,70 @@
     "iast": "dhanurāsana",
     "respelling": "Duh-noo-raa-suh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhanya": {
     "iast": "dhanya",
     "respelling": "Dun-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhara": {
     "iast": "dhārā",
     "respelling": "Daa-raa",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dharana": {
     "iast": "dhāraṇa",
     "respelling": "Daa-ruh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dharmasetu": {
     "iast": "dharmasetu",
     "respelling": "Dur-muh-say-too",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhatu": {
     "iast": "dhātu",
     "respelling": "Daa-too",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhritarashtra": {
@@ -3064,29 +3162,31 @@
     "iast": "dhruva",
     "respelling": "Droo-vuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhumavati": {
     "iast": "dhūmāvatī",
     "respelling": "Doo-maa-vuh-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dhurjati": {
     "iast": "dhūrjaṭi",
     "respelling": "Door-juh-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -3097,34 +3197,36 @@
     "iast": "dhyāna",
     "respelling": "Dyaa-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "digambara": {
     "iast": "digambara",
     "respelling": "Dih-gum-buh-ruh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "digvijaya": {
     "iast": "digvijaya",
     "respelling": "Dig-vih-juh-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "diksha": {
@@ -3140,11 +3242,11 @@
     "iast": "dīpa",
     "respelling": "Dee-puh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dirga": {
@@ -3161,35 +3263,36 @@
     "iast": "divākara",
     "respelling": "Dih-vaa-kuh-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "divya": {
     "iast": "divya",
     "respelling": "Div-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "draupadi": {
     "iast": "draupadī",
     "respelling": "Drow-puh-dee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "drishtipata": {
@@ -3233,55 +3336,56 @@
     "iast": "drupada",
     "respelling": "Droo-puh-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "duhkha": {
     "iast": "duḥkha",
     "respelling": "Dooh-kuh",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "durga": {
     "iast": "durgā",
     "respelling": "Door-gaa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "durvasa": {
     "iast": "durvāsa",
     "respelling": "Door-vaa-suh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "duryodhana": {
     "iast": "duryodhana",
     "respelling": "Door-yo-duh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dushasana": {
@@ -3297,22 +3401,22 @@
     "iast": "dvāpara",
     "respelling": "Dvaa-puh-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "dvaya": {
     "iast": "dvaya",
     "respelling": "Dvuh-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -3332,34 +3436,36 @@
     "iast": "ekadanta",
     "respelling": "Ay-kuh-dun-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ekalavya": {
     "iast": "ekalavya",
     "respelling": "Ay-kuh-luv-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gabhira": {
     "iast": "gabhīra",
     "respelling": "Guh-bee-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gada": {
@@ -3376,44 +3482,46 @@
     "iast": "gadya",
     "respelling": "Gud-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gajanana": {
     "iast": "gajānana",
     "respelling": "Guh-jaa-nuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gam": {
     "iast": "gam",
     "respelling": "Gum",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ganapati": {
     "iast": "gaṇapati",
     "respelling": "Guh-nuh-puh-tee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -3422,95 +3530,101 @@
     "iast": "gandha",
     "respelling": "Gun-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gandhari": {
     "iast": "gāndhārī",
     "respelling": "Gaan-daa-ree",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gandharva": {
     "iast": "gandharva",
     "respelling": "Gun-dur-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gandiva": {
     "iast": "gāṇḍīva",
     "respelling": "Gaan-dee-vuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ganga": {
     "iast": "gaṅgā",
     "respelling": "Gun-gaa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gangadhara": {
     "iast": "gaṅgādhara",
     "respelling": "Gun-gaa-duh-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "garala": {
     "iast": "garala",
     "respelling": "Guh-ruh-luh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "garuda": {
     "iast": "garuḍa",
     "respelling": "Guh-roo-duh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "garva": {
     "iast": "garva",
     "respelling": "Gur-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -3519,20 +3633,21 @@
     "iast": "gauḍapāda",
     "respelling": "Gow-duh-paa-duh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gauri": {
     "iast": "gaurī",
     "respelling": "Gow-ree",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -3550,33 +3665,35 @@
     "iast": "gautama",
     "respelling": "Gow-tuh-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gayatri": {
     "iast": "gāyatrī",
     "respelling": "Gaa-yuh-tree",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ghata": {
     "iast": "ghāṭā",
     "respelling": "Gaa-taa",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ghatotkacha": {
@@ -3592,35 +3709,35 @@
     "iast": "ghora",
     "respelling": "Go-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ghrana": {
     "iast": "ghrāṇa",
     "respelling": "Graa-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "girija": {
     "iast": "girijā",
     "respelling": "Gih-rih-jaa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "girisha": {
@@ -3636,9 +3753,10 @@
     "iast": "godāvarī",
     "respelling": "Go-daa-vuh-ree",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gomati": {
@@ -3663,11 +3781,11 @@
     "iast": "govinda",
     "respelling": "Go-vin-duh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "govindam": {
@@ -3681,13 +3799,14 @@
   },
   "granthas": {
     "iast": "granthas",
-    "respelling": "Grun-tus",
+    "respelling": "Grun-tuz",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "grishneshwar": {
@@ -3712,41 +3831,45 @@
     "iast": "gūha",
     "respelling": "Goo-huh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gunas": {
     "iast": "gūnas",
-    "respelling": "Goo-nus",
+    "respelling": "Goo-nuz",
     "sources": [
+      "learned",
       "mw",
-      "apte"
+      "apte",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "gunatita": {
     "iast": "guṇātīta",
     "respelling": "Goo-naa-tee-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "guru": {
     "iast": "guru",
     "respelling": "Goo-roo",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -3765,10 +3888,11 @@
     "iast": "halāhala",
     "respelling": "Huh-laa-huh-luh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "halasana": {
@@ -3784,10 +3908,11 @@
     "iast": "hanuman",
     "respelling": "Huh-noo-mun",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "har har mahadev": {
@@ -3800,13 +3925,15 @@
     "learned_on": "2026-12-03"
   },
   "hara": {
-    "iast": "hāra",
-    "respelling": "Haa-ruh",
+    "iast": "hara",
+    "respelling": "Huh-ruh",
     "sources": [
       "mw",
-      "llm"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "hari": {
@@ -3824,31 +3951,34 @@
     "iast": "harihara",
     "respelling": "Huh-rih-huh-ruh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "haripriya": {
     "iast": "haripriyā",
     "respelling": "Huh-rih-prih-yaa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "hasta": {
-    "iast": "hāsta",
-    "respelling": "Haas-tuh",
+    "iast": "hasta",
+    "respelling": "Hus-tuh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "hatha": {
@@ -3875,12 +4005,12 @@
     "iast": "hema",
     "respelling": "Hay-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "hemambara": {
@@ -3896,10 +4026,10 @@
     "iast": "heramba",
     "respelling": "Hay-rum-buh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -3908,41 +4038,44 @@
     "iast": "hiraṇya",
     "respelling": "Hih-run-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "hiranyagarbha": {
     "iast": "hiraṇyagarbha",
     "respelling": "Hih-run-yuh-gur-buh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "homa": {
     "iast": "homa",
     "respelling": "Ho-muh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "hrim": {
     "iast": "hrīm",
     "respelling": "Hreem",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "hrishikesha": {
@@ -3958,6 +4091,7 @@
     "iast": "hūm",
     "respelling": "Hoom",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
@@ -3969,98 +4103,103 @@
     "iast": "icchā",
     "respelling": "Ich-chaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ida": {
     "iast": "idā",
     "respelling": "I-daa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "idam": {
     "iast": "idam",
     "respelling": "I-dum",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "idanta": {
     "iast": "idantā",
     "respelling": "I-dun-taa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "indira": {
     "iast": "indirā",
     "respelling": "In-dih-raa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "indra": {
     "iast": "indra",
     "respelling": "Ind-ruh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "indrajit": {
     "iast": "indrajit",
     "respelling": "Ind-ruh-jit",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "indriya": {
     "iast": "indriya",
     "respelling": "Ind-rih-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "indu": {
     "iast": "indu",
     "respelling": "In-doo",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -4160,22 +4299,23 @@
     "iast": "jaḍa",
     "respelling": "Juh-duh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jagadananda": {
     "iast": "jagadānanda",
     "respelling": "Juh-guh-daa-nun-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jagadisha": {
@@ -4201,11 +4341,11 @@
     "iast": "jagat",
     "respelling": "Juh-gut",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -4214,10 +4354,10 @@
     "iast": "jagatpati",
     "respelling": "Juh-gut-puh-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -4226,24 +4366,25 @@
     "iast": "jāgrat",
     "respelling": "Jaa-grut",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jala": {
     "iast": "jala",
     "respelling": "Juh-luh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jalandhara": {
@@ -4259,33 +4400,34 @@
     "iast": "jamadagni",
     "respelling": "Juh-muh-dug-nee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "janaka": {
     "iast": "janaka",
     "respelling": "Juh-nuh-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "janani": {
     "iast": "jananī",
     "respelling": "Juh-nuh-nee",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -4294,21 +4436,21 @@
     "iast": "janārdana",
     "respelling": "Juh-naar-duh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "janma": {
     "iast": "janma",
     "respelling": "Jun-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -4324,13 +4466,15 @@
     "learned_on": "2026-12-03"
   },
   "japa": {
-    "iast": "japā",
-    "respelling": "Juh-paa",
+    "iast": "japa",
+    "respelling": "Juh-puh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jata": {
@@ -4347,77 +4491,82 @@
     "iast": "jaṭādhara",
     "respelling": "Juh-taa-duh-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jatayu": {
     "iast": "jaṭāyu",
     "respelling": "Juh-taa-yoo",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jathara": {
     "iast": "jaṭhara",
     "respelling": "Juh-tuh-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jati": {
     "iast": "jātī",
     "respelling": "Jaa-tee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jayadratha": {
     "iast": "jayadratha",
     "respelling": "Juh-yuh-druh-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jayaratha": {
     "iast": "jayaratha",
     "respelling": "Juh-yuh-ruh-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jihva": {
     "iast": "jihvā",
     "respelling": "Jih-vaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jiva": {
@@ -4434,76 +4583,77 @@
     "iast": "jīvanmukta",
     "respelling": "Jee-vun-mook-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jivanmukti": {
     "iast": "jīvanmukti",
     "respelling": "Jee-vun-mook-tee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jivatman": {
     "iast": "jīvātman",
     "respelling": "Jee-vaat-mun",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jivita": {
     "iast": "jīvita",
     "respelling": "Jee-vih-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jnana": {
     "iast": "jñāna",
     "respelling": "Gyaa-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jnanada": {
     "iast": "jñānada",
     "respelling": "Gyaa-nuh-duh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jnanendriya": {
     "iast": "jñānendriya",
     "respelling": "Gyaa-naynd-rih-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "jnani": {
@@ -4538,10 +4688,11 @@
     "iast": "jyotirliṅga",
     "respelling": "Jyo-tir-lin-guh",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kaala": {
@@ -4559,20 +4710,22 @@
     "iast": "kaikeyī",
     "respelling": "Ky-kay-yee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kailasa": {
     "iast": "kailāsa",
     "respelling": "Ky-laa-suh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kailash": {
@@ -4588,10 +4741,10 @@
     "iast": "kaivalya",
     "respelling": "Ky-vul-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -4611,11 +4764,11 @@
     "iast": "kāla bhairava",
     "respelling": "Kaa-luh By-ruh-vuh",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kaladi": {
@@ -4640,41 +4793,43 @@
     "iast": "kalakala",
     "respelling": "Kuh-luh-kuh-luh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kalantaka": {
     "iast": "kālāntaka",
     "respelling": "Kaa-laan-tuh-kuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kalaratri": {
     "iast": "kālarātrī",
     "respelling": "Kaa-luh-raa-tree",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kalatra": {
     "iast": "kalatra",
     "respelling": "Kuh-luh-truh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -4683,11 +4838,11 @@
     "iast": "kālī",
     "respelling": "Kaa-lee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kaliyan": {
@@ -4700,34 +4855,37 @@
     "learned_on": "2026-12-03"
   },
   "kalpa": {
-    "iast": "kālpa",
-    "respelling": "Kaal-puh",
+    "iast": "kalpa",
+    "respelling": "Kul-puh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kama": {
     "iast": "kāma",
     "respelling": "Kaa-muh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kamadahana": {
     "iast": "kāmadahana",
     "respelling": "Kaa-muh-duh-huh-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kamakshi": {
@@ -4753,11 +4911,11 @@
     "iast": "kamalālaya",
     "respelling": "Kuh-muh-laa-luh-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kameshvara": {
@@ -4802,132 +4960,140 @@
     "iast": "kāntā",
     "respelling": "Kaan-taa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kantha": {
     "iast": "kaṇṭha",
     "respelling": "Kun-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kanya": {
     "iast": "kanyā",
     "respelling": "Kun-yaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kapala": {
     "iast": "kāpāla",
     "respelling": "Kaa-paa-luh",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kapalabhati": {
     "iast": "kapālabhātī",
     "respelling": "Kuh-paa-luh-baa-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kapalamala": {
     "iast": "kapālamālā",
     "respelling": "Kuh-paa-luh-maa-laa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kapalika": {
     "iast": "kāpālika",
     "respelling": "Kaa-paa-lih-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kapardin": {
     "iast": "kapardin",
     "respelling": "Kuh-pur-din",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kapila": {
-    "iast": "kāpila",
-    "respelling": "Kaa-pih-luh",
+    "iast": "kapila",
+    "respelling": "Kuh-pih-luh",
     "sources": [
       "mw",
       "apte",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "karala": {
     "iast": "karāla",
     "respelling": "Kuh-raa-luh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "karana": {
     "iast": "kāraṇa",
     "respelling": "Kaa-ruh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "karka": {
     "iast": "karka",
     "respelling": "Kur-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "karmamala": {
@@ -4943,10 +5109,10 @@
     "iast": "karmendriya",
     "respelling": "Kur-maynd-rih-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -4975,44 +5141,46 @@
     "iast": "karuṇā",
     "respelling": "Kuh-roo-naa",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "karunakara": {
     "iast": "karuṇākara",
     "respelling": "Kuh-roo-naa-kuh-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "karya": {
     "iast": "kārya",
     "respelling": "Kaar-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kasara": {
     "iast": "kāsāra",
     "respelling": "Kaa-saa-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kashi": {
@@ -5074,66 +5242,73 @@
     "iast": "kathā",
     "respelling": "Kuh-taa",
     "sources": [
-      "mw",
-      "apte",
-      "llm"
-    ],
-    "picked_by": "llm",
-    "learned_on": "2026-12-03"
-  },
-  "kati": {
-    "iast": "kāti",
-    "respelling": "Kaa-tee",
-    "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "kati": {
+    "iast": "kati",
+    "respelling": "Kuh-tee",
+    "sources": [
+      "mw",
+      "apte",
+      "rule",
+      "input"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "katyayani": {
     "iast": "kātyāyanī",
     "respelling": "Kaat-yaa-yuh-nee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kaula": {
     "iast": "kaula",
     "respelling": "Kow-luh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kaunteya": {
     "iast": "kaunteya",
     "respelling": "Kown-tay-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kauravas": {
     "iast": "kauravas",
-    "respelling": "Kow-ruh-vus",
+    "respelling": "Kow-ruh-vuz",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kaushalya": {
@@ -5159,22 +5334,22 @@
     "iast": "kāverī",
     "respelling": "Kaa-vay-ree",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kavitva": {
     "iast": "kavitva",
     "respelling": "Kuh-vit-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -5183,17 +5358,18 @@
     "iast": "kāya",
     "respelling": "Kaa-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kena": {
     "iast": "kena",
     "respelling": "Kay-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
@@ -5216,10 +5392,10 @@
     "iast": "ketu",
     "respelling": "Kay-too",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -5228,13 +5404,13 @@
     "iast": "kevala",
     "respelling": "Kay-vuh-luh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "khandha": {
@@ -5250,19 +5426,20 @@
     "iast": "khaṭvāṅga",
     "respelling": "Kut-vaan-guh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "khecari": {
     "iast": "khecarī",
     "respelling": "Kay-chuh-ree",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "khechari": {
@@ -5279,6 +5456,7 @@
     "iast": "kiṅkiṇī",
     "respelling": "Kin-kih-nee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -5289,31 +5467,32 @@
     "iast": "kinnara",
     "respelling": "Kih-nuh-ruh",
     "sources": [
-      "apte",
-      "llm"
+      "learned",
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kirtana": {
     "iast": "kīrtana",
     "respelling": "Keer-tuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kirti": {
     "iast": "kīrti",
     "respelling": "Keer-tee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "klim": {
@@ -5330,11 +5509,11 @@
     "iast": "kopa",
     "respelling": "Ko-puh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kosha": {
@@ -5360,10 +5539,11 @@
     "iast": "koṭī",
     "respelling": "Ko-tee",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kotwal": {
@@ -5379,22 +5559,22 @@
     "iast": "kovida",
     "respelling": "Ko-vih-duh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "krama": {
     "iast": "krama",
     "respelling": "Kruh-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -5403,10 +5583,10 @@
     "iast": "kratu",
     "respelling": "Kruh-too",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -5461,12 +5641,12 @@
     "iast": "kriyā",
     "respelling": "Krih-yaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kshama": {
@@ -5564,40 +5744,43 @@
     "iast": "kubera",
     "respelling": "Koo-bay-ruh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kularnava": {
     "iast": "kulārṇava",
     "respelling": "Koo-laar-nuh-vuh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kumbha": {
     "iast": "kumbha",
     "respelling": "Koom-buh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kumbhakarna": {
     "iast": "kumbhakarṇa",
     "respelling": "Koom-buh-kur-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -5606,40 +5789,44 @@
     "iast": "kumbhodbhava",
     "respelling": "Koom-bod-buh-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kundalini": {
     "iast": "kuṇḍalinī",
     "respelling": "Koon-duh-lih-nee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kunkuma": {
     "iast": "kuṅkuma",
     "respelling": "Koon-koo-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kunti": {
     "iast": "kunti",
     "respelling": "Koon-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -5668,17 +5855,19 @@
     "iast": "kusuma",
     "respelling": "Koo-soo-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "kutastha": {
     "iast": "kūṭastha",
     "respelling": "Koo-tus-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -5689,23 +5878,24 @@
     "iast": "lagna",
     "respelling": "Lug-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "lahari": {
     "iast": "laharī",
     "respelling": "Luh-huh-ree",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "lakshyartha": {
@@ -5740,10 +5930,11 @@
     "iast": "lambodara",
     "respelling": "Lum-bo-duh-ruh",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "lata": {
@@ -5760,22 +5951,22 @@
     "iast": "līlā",
     "respelling": "Lee-laa",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "linga": {
     "iast": "liṅga",
     "respelling": "Lin-guh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "lingam": {
@@ -5819,11 +6010,11 @@
     "iast": "lobha",
     "respelling": "Lo-buh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "lochana": {
@@ -5839,11 +6030,11 @@
     "iast": "loka",
     "respelling": "Lo-kuh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "lokasangraha": {
@@ -5856,29 +6047,33 @@
     "learned_on": "2026-12-03"
   },
   "mada": {
-    "iast": "māda",
-    "respelling": "Maa-duh",
+    "iast": "mada",
+    "respelling": "Muh-duh",
     "sources": [
-      "mw"
+      "mw",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "madhava": {
     "iast": "mādhava",
     "respelling": "Maa-duh-vuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "madhusudana": {
     "iast": "madhusūdana",
     "respelling": "Muh-doo-soo-duh-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -5889,34 +6084,35 @@
     "iast": "mādrī",
     "respelling": "Maa-dree",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "magha": {
     "iast": "maghā",
     "respelling": "Muh-gaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahabhuta": {
     "iast": "mahābhūta",
     "respelling": "Muh-haa-boo-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahadev": {
@@ -5932,22 +6128,22 @@
     "iast": "mahāgaurī",
     "respelling": "Muh-haa-gow-ree",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahakala": {
     "iast": "mahākāla",
     "respelling": "Muh-haa-kaa-luh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahakaleshwar": {
@@ -5963,10 +6159,11 @@
     "iast": "mahāmaṇi",
     "respelling": "Muh-haa-muh-nee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahamrityunjaya": {
@@ -5980,64 +6177,69 @@
   },
   "mahapuranas": {
     "iast": "mahāpurāṇas",
-    "respelling": "Muh-haa-poo-raa-nus",
+    "respelling": "Muh-haa-poo-raa-nuz",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahat": {
     "iast": "mahat",
     "respelling": "Muh-hut",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahatmyam": {
     "iast": "māhātmyaṃ",
     "respelling": "Maa-haatm-yum",
     "sources": [
+      "learned",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahavakya": {
     "iast": "mahāvākya",
     "respelling": "Muh-haa-vaak-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahavakyas": {
     "iast": "mahāvākyas",
-    "respelling": "Muh-haa-vaak-yus",
+    "respelling": "Muh-haa-vaak-yuz",
     "sources": [
-      "mw"
+      "learned",
+      "mw",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahavidya": {
     "iast": "mahāvidyā",
     "respelling": "Muh-haa-vid-yaa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahesha": {
@@ -6081,13 +6283,14 @@
     "learned_on": "2026-12-03"
   },
   "mahimna": {
-    "iast": "mahimnā",
-    "respelling": "Muh-him-naa",
+    "iast": "mahimna",
+    "respelling": "Muh-him-nuh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mahishasura": {
@@ -6112,9 +6315,9 @@
     "iast": "maitreyī",
     "respelling": "My-tray-yee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6130,92 +6333,94 @@
     "learned_on": "2026-12-03"
   },
   "mala": {
-    "iast": "mālā",
-    "respelling": "Maa-laa",
+    "iast": "mala",
+    "respelling": "Muh-luh",
     "sources": [
       "mw",
       "apte",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "malika": {
     "iast": "mālikā",
     "respelling": "Maa-lih-kaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "malinivijaya": {
     "iast": "mālinīvijaya",
     "respelling": "Maa-lih-nee-vih-juh-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mallikarjuna": {
     "iast": "mallikārjuna",
     "respelling": "Muh-lih-kaar-joo-nuh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "manana": {
     "iast": "manana",
     "respelling": "Muh-nuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "manas": {
     "iast": "manas",
     "respelling": "Muh-nus",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mandakini": {
     "iast": "mandākinī",
     "respelling": "Mun-daa-kih-nee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mandala": {
     "iast": "maṇḍala",
     "respelling": "Mun-duh-luh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6224,9 +6429,9 @@
     "iast": "maṇḍana",
     "respelling": "Mun-duh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6235,63 +6440,66 @@
     "iast": "mandāra",
     "respelling": "Mun-daa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mandodari": {
     "iast": "mandodarī",
     "respelling": "Mun-do-duh-ree",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "manduka": {
     "iast": "maṇḍūka",
     "respelling": "Mun-doo-kuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mandukya": {
     "iast": "māṇḍūkya",
     "respelling": "Maan-dook-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mangala": {
     "iast": "maṅgala",
     "respelling": "Mun-guh-luh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mani": {
     "iast": "maṇi",
     "respelling": "Muh-nee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "manikkavacakar": {
@@ -6307,6 +6515,7 @@
     "iast": "maṇipūra",
     "respelling": "Muh-nih-poo-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -6337,30 +6546,33 @@
     "iast": "manomaya",
     "respelling": "Muh-no-muh-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "manonmani": {
     "iast": "manonmanī",
     "respelling": "Muh-non-muh-nee",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mantra": {
-    "iast": "māntra",
-    "respelling": "Maant-ruh",
+    "iast": "mantra",
+    "respelling": "Munt-ruh",
     "sources": [
-      "mw"
+      "mw",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mantravirya": {
@@ -6376,11 +6588,11 @@
     "iast": "mārga",
     "respelling": "Maar-guh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "marichi": {
@@ -6396,43 +6608,45 @@
     "iast": "mārkaṇḍeya",
     "respelling": "Maar-kun-day-yuh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "markata": {
     "iast": "markaṭa",
     "respelling": "Mur-kuh-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "maruts": {
     "iast": "maruts",
-    "respelling": "Muh-roots",
+    "respelling": "Muh-rootz",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "input"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mata": {
     "iast": "mātā",
     "respelling": "Maa-taa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "matangi": {
@@ -6448,53 +6662,59 @@
     "iast": "matha",
     "respelling": "Muh-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mathas": {
     "iast": "mathas",
-    "respelling": "Muh-tus",
+    "respelling": "Muh-tuz",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "matrika": {
     "iast": "mātrikā",
     "respelling": "Maa-trih-kaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "matsarya": {
     "iast": "mātsarya",
     "respelling": "Maat-sur-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "matsyasana": {
     "iast": "matsyāśana",
     "respelling": "Muts-yaa-shuh-nuh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "matsyendranath": {
@@ -6538,10 +6758,10 @@
     "iast": "meru",
     "respelling": "May-roo",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6561,11 +6781,11 @@
     "iast": "mithuna",
     "respelling": "Mih-too-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6574,24 +6794,24 @@
     "iast": "mithyā",
     "respelling": "Mit-yaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mitra": {
     "iast": "mitra",
     "respelling": "Mih-truh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mochaka": {
@@ -6608,23 +6828,23 @@
     "iast": "modaka",
     "respelling": "Mo-duh-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "moha": {
     "iast": "moha",
     "respelling": "Mo-huh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "moksha": {
@@ -6651,66 +6871,70 @@
     "iast": "mūḍha",
     "respelling": "Moo-duh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mudhamati": {
     "iast": "mūḍhamati",
     "respelling": "Moo-duh-muh-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mudra": {
     "iast": "mudrā",
     "respelling": "Moo-draa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mugdha": {
     "iast": "mugdha",
     "respelling": "Moog-duh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mukta": {
-    "iast": "muktā",
-    "respelling": "Mook-taa",
+    "iast": "mukta",
+    "respelling": "Mook-tuh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mukti": {
     "iast": "mukti",
     "respelling": "Mook-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6719,10 +6943,10 @@
     "iast": "mukula",
     "respelling": "Moo-koo-luh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6731,10 +6955,10 @@
     "iast": "mukunda",
     "respelling": "Moo-koon-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6743,21 +6967,22 @@
     "iast": "mūlā",
     "respelling": "Moo-laa",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "muladhara": {
     "iast": "mūlādhāra",
     "respelling": "Moo-laa-daa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "mumukshu": {
@@ -6786,6 +7011,7 @@
     "iast": "muṇḍaka",
     "respelling": "Moon-duh-kuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -6796,6 +7022,7 @@
     "iast": "muni",
     "respelling": "Moo-nee",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
@@ -6807,31 +7034,32 @@
     "iast": "munīndra",
     "respelling": "Moo-neend-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "murari": {
     "iast": "murāri",
     "respelling": "Moo-raa-ree",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "murti": {
     "iast": "mūrti",
     "respelling": "Moor-tee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -6859,66 +7087,69 @@
     "iast": "nāda",
     "respelling": "Naa-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nadi": {
     "iast": "nāḍī",
     "respelling": "Naa-dee",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nadis": {
     "iast": "nāḍīs",
-    "respelling": "Naa-dees",
+    "respelling": "Naa-deez",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "naga": {
     "iast": "nāga",
     "respelling": "Naa-guh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nagari": {
     "iast": "nagarī",
     "respelling": "Nuh-guh-ree",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nagendra": {
     "iast": "nāgendra",
     "respelling": "Naa-gaynd-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nageshwar": {
@@ -6934,44 +7165,47 @@
     "iast": "naivedya",
     "respelling": "Ny-vayd-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nakara": {
     "iast": "ṅakāra",
     "respelling": "Nuh-kaa-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nakula": {
     "iast": "nakula",
     "respelling": "Nuh-koo-luh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nalini": {
     "iast": "nalinī",
     "respelling": "Nuh-lih-nee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "namah": {
@@ -6998,32 +7232,33 @@
     "iast": "namaskāra",
     "respelling": "Nuh-mus-kaa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nana": {
     "iast": "nānā",
     "respelling": "Naa-naa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nandi": {
-    "iast": "nāndī",
-    "respelling": "Naan-dee",
+    "iast": "nandī",
+    "respelling": "Nun-dee",
     "sources": [
-      "mw"
+      "mw",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nandishvara": {
@@ -7049,56 +7284,57 @@
     "iast": "nārada",
     "respelling": "Naa-ruh-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "narasimha": {
     "iast": "nārasiṃha",
     "respelling": "Naa-ruh-sim-huh",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "narayana": {
     "iast": "nārāyaṇa",
     "respelling": "Naa-raa-yuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nari": {
     "iast": "nārī",
     "respelling": "Naa-ree",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "narmada": {
     "iast": "narmadā",
     "respelling": "Nur-muh-daa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nashaka": {
@@ -7133,10 +7369,10 @@
     "iast": "navagraha",
     "respelling": "Nuh-vuh-gruh-huh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -7145,12 +7381,12 @@
     "iast": "nāyaka",
     "respelling": "Naa-yuh-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nayanars": {
@@ -7166,6 +7402,7 @@
     "iast": "netī",
     "respelling": "Nay-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -7176,6 +7413,7 @@
     "iast": "netī netī",
     "respelling": "Nay-tee Nay-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -7186,10 +7424,10 @@
     "iast": "netra",
     "respelling": "Nay-truh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -7198,33 +7436,33 @@
     "iast": "nididhyāsana",
     "respelling": "Nih-did-yaa-suh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nidra": {
     "iast": "nidrā",
     "respelling": "Nih-draa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nigama": {
     "iast": "nigama",
     "respelling": "Nih-guh-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -7233,11 +7471,12 @@
     "iast": "nigraha",
     "respelling": "Nih-gruh-huh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nimesha": {
@@ -7255,42 +7494,42 @@
     "iast": "nimitta",
     "respelling": "Nih-mih-tuh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "niramaya": {
     "iast": "nirāmaya",
     "respelling": "Nih-raa-muh-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "niranjana": {
     "iast": "nirañjana",
     "respelling": "Nih-run-juh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nirguna": {
     "iast": "nirguṇa",
     "respelling": "Nir-goo-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -7299,33 +7538,34 @@
     "iast": "nirmala",
     "respelling": "Nir-muh-luh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nirvana": {
     "iast": "nirvāṇa",
     "respelling": "Nir-vaa-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nirvikalpa": {
     "iast": "nirvikalpa",
     "respelling": "Nir-vih-kul-puh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -7383,51 +7623,55 @@
     "iast": "nīti",
     "respelling": "Nee-tee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nitya": {
-    "iast": "nityā",
-    "respelling": "Nit-yaa",
+    "iast": "nitya",
+    "respelling": "Nit-yuh",
     "sources": [
       "mw",
-      "llm"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "nityananda": {
     "iast": "nityānanda",
     "respelling": "Nit-yaa-nun-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "niyama": {
-    "iast": "niyāma",
-    "respelling": "Nih-yaa-muh",
+    "iast": "niyama",
+    "respelling": "Nih-yuh-muh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "niyati": {
     "iast": "niyati",
     "respelling": "Nih-yuh-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -7436,12 +7680,12 @@
     "iast": "nyāsa",
     "respelling": "Nyaa-suh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "om namah shivaya": {
@@ -7457,11 +7701,11 @@
     "iast": "oṃkāra",
     "respelling": "Om-kaa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "omkareshwar": {
@@ -7477,83 +7721,90 @@
     "iast": "pāda",
     "respelling": "Paa-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "padaravinda": {
     "iast": "pādāravinda",
     "respelling": "Paa-daa-ruh-vin-duh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "padmanabha": {
     "iast": "padmanābha",
     "respelling": "Pud-muh-naa-buh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "padmasana": {
     "iast": "padmāsana",
     "respelling": "Pud-maa-suh-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "padmini": {
     "iast": "padminī",
     "respelling": "Pud-mih-nee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "paduka": {
     "iast": "pādukā",
     "respelling": "Paa-doo-kaa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "padya": {
-    "iast": "pādya",
-    "respelling": "Paad-yuh",
+    "iast": "padya",
+    "respelling": "Pud-yuh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "palaka": {
     "iast": "pālaka",
     "respelling": "Paa-luh-kuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pancha kosha": {
@@ -7614,36 +7865,40 @@
     "iast": "pañcīkaraṇa",
     "respelling": "Pun-chee-kuh-ruh-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pandavas": {
     "iast": "pāṇḍavas",
-    "respelling": "Paan-duh-vus",
+    "respelling": "Paan-duh-vuz",
     "sources": [
+      "learned",
       "mw",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pani": {
     "iast": "pāṇī",
     "respelling": "Paa-nee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pankaja": {
     "iast": "paṅkaja",
     "respelling": "Pun-kuh-juh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
@@ -7655,12 +7910,12 @@
     "iast": "pāpa",
     "respelling": "Paa-puh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "para": {
@@ -7677,22 +7932,23 @@
     "iast": "paramānanda",
     "respelling": "Puh-ruh-maa-nun-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "paramarthika": {
     "iast": "pāramārthika",
     "respelling": "Paa-ruh-maar-tih-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "paramashiva": {
@@ -7710,10 +7966,10 @@
     "iast": "paramātman",
     "respelling": "Puh-ruh-maat-mun",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "parameshwara": {
@@ -7759,20 +8015,22 @@
     "iast": "pariṇāma",
     "respelling": "Puh-rih-naa-muh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "parivara": {
     "iast": "parīvāra",
     "respelling": "Puh-ree-vaa-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "paroksha": {
@@ -7789,22 +8047,23 @@
     "iast": "pārtha",
     "respelling": "Paar-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "parvati": {
     "iast": "pārvatī",
     "respelling": "Paar-vuh-tee",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pasha": {
@@ -7853,21 +8112,22 @@
     "iast": "pātāla",
     "respelling": "Paa-taa-luh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "patanjali": {
     "iast": "patañjali",
     "respelling": "Puh-tun-juh-lee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "patanti": {
@@ -7895,44 +8155,47 @@
     "iast": "pautra",
     "respelling": "Pow-truh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pavana": {
     "iast": "pāvana",
     "respelling": "Paa-vuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "payu": {
     "iast": "pāyu",
     "respelling": "Paa-yoo",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "phala": {
-    "iast": "phāla",
-    "respelling": "Paa-luh",
+    "iast": "phala",
+    "respelling": "Puh-luh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "phalguni": {
@@ -7949,16 +8212,18 @@
     "iast": "phāṇi",
     "respelling": "Paa-nee",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "phanipati": {
     "iast": "phaṇipati",
     "respelling": "Puh-nih-puh-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -7969,21 +8234,22 @@
     "iast": "phāṭ",
     "respelling": "Paat",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pinaka": {
     "iast": "pināka",
     "respelling": "Pih-naa-kuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pingala": {
@@ -7999,42 +8265,44 @@
     "iast": "pippalāda",
     "respelling": "Pih-puh-laa-duh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pita": {
     "iast": "pīta",
     "respelling": "Pee-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prabha": {
     "iast": "prabhā",
     "respelling": "Pruh-baa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prabhu": {
     "iast": "prabhu",
     "respelling": "Pruh-boo",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -8043,10 +8311,11 @@
     "iast": "prabodha",
     "respelling": "Pruh-bo-duh",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pradipika": {
@@ -8062,21 +8331,23 @@
     "iast": "prajāpatī",
     "respelling": "Pruh-jaa-puh-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prajna": {
     "iast": "prājña",
     "respelling": "Praa-gyuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prajnanam brahma": {
@@ -8092,10 +8363,11 @@
     "iast": "prakaraṇa",
     "respelling": "Pruh-kuh-ruh-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prakasha": {
@@ -8111,56 +8383,59 @@
     "iast": "pramāṇa",
     "respelling": "Pruh-maa-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pramata": {
     "iast": "pramata",
     "respelling": "Pruh-muh-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pramatha": {
     "iast": "pramatha",
     "respelling": "Pruh-muh-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prameya": {
     "iast": "prameya",
     "respelling": "Pruh-may-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prana": {
     "iast": "prāṇa",
     "respelling": "Praa-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pranamami": {
@@ -8176,21 +8451,21 @@
     "iast": "prāṇamaya",
     "respelling": "Praa-nuh-muh-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pranava": {
     "iast": "praṇava",
     "respelling": "Pruh-nuh-vuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -8199,21 +8474,21 @@
     "iast": "prāṇāyāma",
     "respelling": "Praa-naa-yaa-muh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prapatti": {
     "iast": "prapatti",
     "respelling": "Pruh-puh-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -8222,23 +8497,23 @@
     "iast": "prārabdha",
     "respelling": "Praa-rub-duh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prasada": {
     "iast": "prasāda",
     "respelling": "Pruh-saa-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prashasta": {
@@ -8255,32 +8530,33 @@
     "iast": "prasthāna",
     "respelling": "Prus-taa-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pratardana": {
     "iast": "pratardana",
     "respelling": "Pruh-tur-duh-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pratibandha": {
     "iast": "pratibandha",
     "respelling": "Pruh-tih-bun-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -8299,21 +8575,22 @@
     "iast": "prātibhāsika",
     "respelling": "Praa-tih-baa-sih-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pratibimba": {
     "iast": "pratibimba",
     "respelling": "Pruh-tih-bim-buh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -8322,12 +8599,12 @@
     "iast": "pratyabhijñā",
     "respelling": "Prut-yuh-bih-gyaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pratyabhijnahridaya": {
@@ -8343,33 +8620,35 @@
     "iast": "pratyagātma",
     "respelling": "Prut-yuh-gaat-muh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pratyahara": {
     "iast": "pratyāhāra",
     "respelling": "Prut-yaa-haa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pravara": {
     "iast": "pravara",
     "respelling": "Pruh-vuh-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "prayanti": {
@@ -8383,67 +8662,72 @@
     "learned_on": "2026-12-03"
   },
   "prema": {
-    "iast": "premā",
-    "respelling": "Pray-maa",
+    "iast": "prema",
+    "respelling": "Pray-muh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "priya": {
-    "iast": "priyā",
-    "respelling": "Prih-yaa",
+    "iast": "priya",
+    "respelling": "Prih-yuh",
     "sources": [
       "mw",
-      "llm"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "puja": {
     "iast": "pūjā",
     "respelling": "Poo-jaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pulaha": {
     "iast": "pulaha",
     "respelling": "Poo-luh-huh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pulaka": {
     "iast": "pulaka",
     "respelling": "Poo-luh-kuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "pulastya": {
     "iast": "pulastya",
     "respelling": "Poo-lust-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -8471,6 +8755,7 @@
     "iast": "punarvasu",
     "respelling": "Poo-nur-vuh-soo",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
@@ -8491,24 +8776,24 @@
     "iast": "puṇya",
     "respelling": "Poon-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "purana": {
     "iast": "purāṇa",
     "respelling": "Poo-raa-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "puranas": {
@@ -8525,11 +8810,12 @@
     "iast": "purātana",
     "respelling": "Poo-raa-tuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "purushas": {
@@ -8556,22 +8842,22 @@
     "iast": "rāga",
     "respelling": "Raa-guh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "rahu": {
     "iast": "rāhu",
     "respelling": "Raa-hoo",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "rajarajeshwari": {
@@ -8587,23 +8873,25 @@
     "iast": "rajas",
     "respelling": "Ruh-jus",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "rajata": {
-    "iast": "rājata",
-    "respelling": "Raa-juh-tuh",
+    "iast": "rajata",
+    "respelling": "Ruh-juh-tuh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "rajju": {
@@ -8648,53 +8936,57 @@
     "iast": "raṅganātha",
     "respelling": "Run-guh-naa-tuh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "rasa": {
-    "iast": "rāsa",
-    "respelling": "Raa-suh",
+    "iast": "rasa",
+    "respelling": "Ruh-suh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ratna": {
     "iast": "ratna",
     "respelling": "Rut-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ratnakara": {
     "iast": "ratnākara",
     "respelling": "Rut-naa-kuh-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ravana": {
     "iast": "rāvaṇa",
     "respelling": "Raa-vuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ree": {
@@ -8710,11 +9002,12 @@
     "iast": "revatī",
     "respelling": "Ray-vuh-tee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "rih": {
@@ -8732,10 +9025,10 @@
     "iast": "ripu",
     "respelling": "Rih-poo",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -8744,23 +9037,24 @@
     "iast": "rohiṇī",
     "respelling": "Ro-hih-nee",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "rudra": {
     "iast": "rudra",
     "respelling": "Roo-druh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "rudraksha": {
@@ -8796,11 +9090,11 @@
     "iast": "rūpa",
     "respelling": "Roo-puh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sadashiva": {
@@ -8816,22 +9110,24 @@
     "iast": "sadguru",
     "respelling": "Sud-goo-roo",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sadhaka": {
     "iast": "sādhaka",
     "respelling": "Saa-duh-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sadhana": {
@@ -8849,21 +9145,22 @@
     "iast": "sādhvī",
     "respelling": "Saad-vee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sadhya": {
-    "iast": "sādhyā",
-    "respelling": "Saad-yaa",
+    "iast": "sādhya",
+    "respelling": "Saad-yuh",
     "sources": [
       "mw",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sadyojata": {
@@ -8890,23 +9187,24 @@
     "iast": "saguṇa",
     "respelling": "Suh-goo-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sahadeva": {
     "iast": "sahadeva",
     "respelling": "Suh-huh-day-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sahaja": {
@@ -8932,20 +9230,23 @@
     "iast": "sahasrāra",
     "respelling": "Suh-huh-sraa-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sakala": {
-    "iast": "śākala",
-    "respelling": "Shaa-kuh-luh",
+    "iast": "sakala",
+    "respelling": "Suh-kuh-luh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sakhya": {
@@ -8991,12 +9292,12 @@
     "iast": "salila",
     "respelling": "Suh-lih-luh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "salokya": {
@@ -9013,12 +9314,12 @@
     "iast": "sama",
     "respelling": "Suh-muh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samacchadana": {
@@ -9034,20 +9335,22 @@
     "iast": "samādhāna",
     "respelling": "Suh-maa-daa-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samadhi": {
     "iast": "samādhi",
     "respelling": "Suh-maa-dee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samana": {
@@ -9064,54 +9367,57 @@
     "iast": "sāmānya",
     "respelling": "Saa-maan-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samasta": {
     "iast": "samasta",
     "respelling": "Suh-mus-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samatvam": {
     "iast": "samatvaṃ",
     "respelling": "Suh-mut-vum",
     "sources": [
+      "learned",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samavaya": {
     "iast": "samavāya",
     "respelling": "Suh-muh-vaa-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samaveda": {
     "iast": "sāmaveda",
     "respelling": "Saa-muh-vay-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samavesha": {
@@ -9127,11 +9433,12 @@
     "iast": "samaya",
     "respelling": "Suh-muh-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sambandar": {
@@ -9145,121 +9452,127 @@
     "learned_on": "2026-12-03"
   },
   "sambhava": {
-    "iast": "śāmbhava",
-    "respelling": "Shaam-buh-vuh",
+    "iast": "sambhava",
+    "respelling": "Sum-buh-vuh",
     "sources": [
-      "mw"
+      "mw",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samhara": {
     "iast": "saṃhāra",
     "respelling": "Sum-haa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samipya": {
     "iast": "sāmīpya",
     "respelling": "Saa-meep-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samkhya": {
     "iast": "sāṃkhya",
     "respelling": "Saamk-yuh",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samprapta": {
     "iast": "samprāpta",
     "respelling": "Sump-raap-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samsara": {
     "iast": "saṃsāra",
     "respelling": "Sum-saa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samsarin": {
     "iast": "saṃsārin",
     "respelling": "Sum-saa-rin",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samskara": {
     "iast": "saṃskāra",
     "respelling": "Sums-kaa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "samudbhava": {
     "iast": "samudbhava",
     "respelling": "Suh-mood-buh-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sanatana": {
     "iast": "sanātana",
     "respelling": "Suh-naa-tuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sanatkumara": {
     "iast": "sanatkumāra",
     "respelling": "Suh-nut-koo-maa-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sangha": {
@@ -9296,9 +9609,10 @@
     "iast": "śāṅkhya",
     "respelling": "Shaank-yuh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sankocha": {
@@ -9351,66 +9665,70 @@
     "iast": "saptadhātu",
     "respelling": "Sup-tuh-daa-too",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sarayu": {
     "iast": "sarayū",
     "respelling": "Suh-ruh-yoo",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sarit": {
     "iast": "sarit",
     "respelling": "Suh-rit",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sarpa": {
-    "iast": "sārpa",
-    "respelling": "Saar-puh",
+    "iast": "sarpa",
+    "respelling": "Sur-puh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sarupya": {
     "iast": "sārūpya",
     "respelling": "Saa-roop-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sarva": {
     "iast": "sarva",
     "respelling": "Sur-vuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sarvagya": {
@@ -9428,11 +9746,11 @@
     "iast": "sarvam",
     "respelling": "Sur-vum",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sarvangasana": {
@@ -9468,99 +9786,105 @@
     "iast": "satī",
     "respelling": "Suh-tee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "satsanga": {
     "iast": "satsaṅga",
     "respelling": "Sut-sun-guh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sattva": {
     "iast": "sattva",
     "respelling": "Sut-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "satya": {
-    "iast": "satyā",
-    "respelling": "Sut-yaa",
+    "iast": "satya",
+    "respelling": "Sut-yuh",
     "sources": [
       "mw",
       "apte",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "satyakama": {
     "iast": "satyakāma",
     "respelling": "Sut-yuh-kaa-muh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "satyaki": {
     "iast": "sātyaki",
     "respelling": "Saat-yuh-kee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "saukhya": {
     "iast": "saukhya",
     "respelling": "Sowk-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "saundarya": {
     "iast": "saundarya",
     "respelling": "Sown-dur-yuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "savikalpa": {
     "iast": "savikalpa",
     "respelling": "Suh-vih-kul-puh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -9569,31 +9893,33 @@
     "iast": "sāvitrī",
     "respelling": "Saa-vih-tree",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sayujya": {
     "iast": "sāyujya",
     "respelling": "Saa-yooj-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "setu": {
     "iast": "setu",
     "respelling": "Say-too",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -9602,34 +9928,35 @@
     "iast": "seva",
     "respelling": "Say-vuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sevana": {
     "iast": "sevana",
     "respelling": "Say-vuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sevyamana": {
     "iast": "sevyamāna",
     "respelling": "Sayv-yuh-maa-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "shabari": {
@@ -10358,30 +10685,31 @@
     "iast": "siddha",
     "respelling": "Sid-duh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "siddhanta": {
     "iast": "siddhānta",
     "respelling": "Sid-daan-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "siddhi": {
     "iast": "siddhi",
     "respelling": "Sid-dee",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
@@ -10393,42 +10721,43 @@
     "iast": "siddhidātrī",
     "respelling": "Sid-dih-daa-tree",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "siddhivinayaka": {
     "iast": "siddhivināyaka",
     "respelling": "Sid-dih-vih-naa-yuh-kuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "simha": {
     "iast": "siṃha",
     "respelling": "Sim-huh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sindhu": {
     "iast": "sindhu",
     "respelling": "Sin-doo",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -10448,12 +10777,12 @@
     "iast": "skanda",
     "respelling": "Skun-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "skandamata": {
@@ -10479,22 +10808,23 @@
     "iast": "smarahara",
     "respelling": "Smuh-ruh-huh-ruh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "smarana": {
     "iast": "smaraṇa",
     "respelling": "Smuh-ruh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "smriti": {
@@ -10521,19 +10851,20 @@
     "iast": "somānanda",
     "respelling": "So-maa-nun-duh",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "somanatha": {
     "iast": "somanātha",
     "respelling": "So-muh-naa-tuh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "somaskanda": {
@@ -10550,10 +10881,10 @@
     "iast": "spanda",
     "respelling": "Spun-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -10562,11 +10893,11 @@
     "iast": "spandakārikā",
     "respelling": "Spun-duh-kaa-rih-kaa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sparsha": {
@@ -10584,10 +10915,11 @@
     "iast": "sphoṭā",
     "respelling": "Spo-taa",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sphuratta": {
@@ -10604,42 +10936,43 @@
     "iast": "śrāvaṇa",
     "respelling": "Shraa-vuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "srinivasa": {
     "iast": "śrīnivāsa",
     "respelling": "Shree-nih-vaa-suh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "srividya": {
     "iast": "śrīvidyā",
     "respelling": "Shree-vid-yaa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sthitaprajna": {
     "iast": "sthitaprajña",
     "respelling": "Stih-tuh-pruh-gyuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -10648,10 +10981,10 @@
     "iast": "sthiti",
     "respelling": "Stih-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -10660,54 +10993,55 @@
     "iast": "sthūla",
     "respelling": "Stoo-luh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "stotra": {
     "iast": "stotra",
     "respelling": "Sto-truh",
     "sources": [
+      "learned",
       "mw",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "stotram": {
     "iast": "stotraṃ",
     "respelling": "Sto-trum",
     "sources": [
-      "apte",
-      "llm"
+      "learned",
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "stotras": {
     "iast": "stotras",
-    "respelling": "Sto-trus",
+    "respelling": "Sto-truz",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "stuti": {
     "iast": "stuti",
     "respelling": "Stoo-tee",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -10716,21 +11050,22 @@
     "iast": "subhadrā",
     "respelling": "Soo-buh-draa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "subrahmanya": {
     "iast": "subrahmaṇya",
     "respelling": "Soo-bruh-mun-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "suchika": {
@@ -10743,58 +11078,59 @@
     "learned_on": "2026-12-03"
   },
   "sugandha": {
-    "iast": "sugandhā",
-    "respelling": "Soo-gun-daa",
+    "iast": "sugandha",
+    "respelling": "Soo-gun-duh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sugriva": {
     "iast": "sugrīva",
     "respelling": "Soo-gree-vuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sukha": {
     "iast": "sukha",
     "respelling": "Soo-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sukhasana": {
     "iast": "sukhāsana",
     "respelling": "Soo-kaa-suh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sumitra": {
     "iast": "sumitrā",
     "respelling": "Soo-mih-traa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sundarar": {
@@ -10811,20 +11147,21 @@
     "iast": "śūra",
     "respelling": "Shoo-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "suraguru": {
     "iast": "suraguru",
     "respelling": "Soo-ruh-goo-roo",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -10842,30 +11179,33 @@
     "iast": "surāsura",
     "respelling": "Soo-raa-soo-ruh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "surupa": {
     "iast": "surūpa",
     "respelling": "Soo-roo-puh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "surya": {
     "iast": "sūryā",
     "respelling": "Soor-yaa",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sushumna": {
@@ -10881,31 +11221,33 @@
     "iast": "sūtra",
     "respelling": "Soo-truh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "sutras": {
     "iast": "sūtras",
-    "respelling": "Soo-trus",
+    "respelling": "Soo-truz",
     "sources": [
-      "mw"
+      "learned",
+      "mw",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "svacchanda": {
     "iast": "svacchanda",
     "respelling": "Svuch-chun-duh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "svadesha": {
@@ -10923,11 +11265,12 @@
     "iast": "svadharma",
     "respelling": "Svuh-dur-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "svadhishthana": {
@@ -10943,34 +11286,34 @@
     "iast": "svāhā",
     "respelling": "Svaa-haa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "svapna": {
     "iast": "svapna",
     "respelling": "Svup-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "svarga": {
     "iast": "svarga",
     "respelling": "Svur-guh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -10979,6 +11322,7 @@
     "iast": "svarṇa",
     "respelling": "Svur-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -10989,30 +11333,32 @@
     "iast": "svarūpa",
     "respelling": "Svuh-roo-puh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "svatantrya": {
     "iast": "svātantrya",
     "respelling": "Svaa-tuntr-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "svetaketu": {
     "iast": "śvetaketu",
     "respelling": "Shvay-tuh-kay-too",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "swati": {
@@ -11037,22 +11383,22 @@
     "iast": "tādātmya",
     "respelling": "Taa-daatm-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "taijasa": {
     "iast": "taijasa",
     "respelling": "Ty-juh-suh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -11061,74 +11407,78 @@
     "iast": "taittirīya",
     "respelling": "Ty-tih-ree-yuh",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tamala": {
-    "iast": "tāmala",
-    "respelling": "Taa-muh-luh",
+    "iast": "tamāla",
+    "respelling": "Tuh-maa-luh",
     "sources": [
       "mw",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tamas": {
     "iast": "tamas",
     "respelling": "Tuh-mus",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tandava": {
     "iast": "tāṇḍava",
     "respelling": "Taan-duh-vuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tanka": {
     "iast": "taṅka",
     "respelling": "Tun-kuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tanmatra": {
     "iast": "tanmātra",
     "respelling": "Tun-maa-truh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tanmatras": {
     "iast": "tanmātras",
-    "respelling": "Tun-maa-trus",
+    "respelling": "Tun-maa-truz",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tantraloka": {
@@ -11155,11 +11505,11 @@
     "iast": "tantrasāra",
     "respelling": "Tunt-ruh-saa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tantrika": {
@@ -11176,36 +11526,37 @@
     "iast": "tāpa",
     "respelling": "Taa-puh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tapas": {
     "iast": "tapas",
     "respelling": "Tuh-pus",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tara": {
     "iast": "tārā",
     "respelling": "Taa-raa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "taraka": {
@@ -11222,22 +11573,23 @@
     "iast": "tarala",
     "respelling": "Tuh-ruh-luh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tarpana": {
     "iast": "tarpaṇa",
     "respelling": "Tur-puh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -11246,15 +11598,17 @@
     "iast": "tāt tvaṃ āśī",
     "respelling": "Taat Tvum Aa-shee",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tatastha": {
     "iast": "taṭastha",
     "respelling": "Tuh-tus-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -11275,35 +11629,37 @@
     "iast": "tattva",
     "respelling": "Tut-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tattvas": {
     "iast": "tattvas",
-    "respelling": "Tut-vus",
+    "respelling": "Tut-vuz",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tejas": {
     "iast": "tejas",
     "respelling": "Tay-jus",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tevaram": {
@@ -11319,21 +11675,21 @@
     "iast": "tirodhāna",
     "respelling": "Tih-ro-daa-nuh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tirtha": {
     "iast": "tīrtha",
     "respelling": "Teer-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tirumular": {
@@ -11368,21 +11724,22 @@
     "iast": "trapā",
     "respelling": "Truh-paa",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "trayi": {
     "iast": "trayī",
     "respelling": "Truh-yee",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -11391,23 +11748,25 @@
     "iast": "tretā",
     "respelling": "Tray-taa",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "trika": {
     "iast": "trika",
     "respelling": "Trih-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "trikona": {
@@ -11452,9 +11811,9 @@
     "iast": "trimūrti",
     "respelling": "Trih-moor-tee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -11463,21 +11822,21 @@
     "iast": "trinetra",
     "respelling": "Trih-nay-truh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tripundra": {
     "iast": "tripuṇḍra",
     "respelling": "Trih-poond-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -11486,20 +11845,22 @@
     "iast": "tripurāntaka",
     "respelling": "Trih-poo-raan-tuh-kuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tripurasundari": {
     "iast": "tripurasundarī",
     "respelling": "Trih-poo-ruh-soon-duh-ree",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "trishna": {
@@ -11526,43 +11887,46 @@
     "iast": "trivikrama",
     "respelling": "Trih-vih-kruh-muh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tryambaka": {
     "iast": "tryambaka",
     "respelling": "Tryum-buh-kuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tula": {
     "iast": "tūlā",
     "respelling": "Too-laa",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tulya": {
     "iast": "tulya",
     "respelling": "Tool-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -11571,42 +11935,44 @@
     "iast": "tuṅgabhadrā",
     "respelling": "Toon-guh-buh-draa",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "turiya": {
     "iast": "turīya",
     "respelling": "Too-ree-yuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "turiyatita": {
     "iast": "turīyātīta",
     "respelling": "Too-ree-yaa-tee-tuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "tvak": {
     "iast": "tvak",
     "respelling": "Tvuk",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -11615,6 +11981,7 @@
     "iast": "tvaṃ",
     "respelling": "Tvum",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
@@ -11623,34 +11990,37 @@
     "learned_on": "2026-12-03"
   },
   "ubhaya": {
-    "iast": "ubhayā",
-    "respelling": "Oo-buh-yaa",
+    "iast": "ubhaya",
+    "respelling": "Oo-buh-yuh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "udana": {
     "iast": "udāna",
     "respelling": "Oo-daa-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "uddalaka": {
     "iast": "uddālaka",
     "respelling": "Oo-daa-luh-kuh",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "uddiyana": {
@@ -11666,12 +12036,13 @@
     "iast": "ugra",
     "respelling": "Oo-gruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ujjayi": {
@@ -11707,10 +12078,11 @@
     "iast": "umāpati",
     "respelling": "Oo-maa-puh-tee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "unmesha": {
@@ -11727,42 +12099,44 @@
     "iast": "upādāna",
     "respelling": "Oo-paa-daa-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "upadesa sahasri": {
     "iast": "upadeśa sāhasrī",
     "respelling": "Oo-puh-day-shuh Saa-huh-sree",
     "sources": [
+      "learned",
       "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "upadhi": {
     "iast": "upādhi",
     "respelling": "Oo-paa-dee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "upala": {
     "iast": "upala",
     "respelling": "Oo-puh-luh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "upanishad": {
@@ -11798,10 +12172,10 @@
     "iast": "uparati",
     "respelling": "Oo-puh-ruh-tee",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -11817,35 +12191,38 @@
     "learned_on": "2026-12-03"
   },
   "upastha": {
-    "iast": "upasthā",
-    "respelling": "Oo-pus-taa",
+    "iast": "upastha",
+    "respelling": "Oo-pus-tuh",
     "sources": [
       "mw",
-      "apte"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "upaya": {
     "iast": "upāya",
     "respelling": "Oo-paa-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "urmila": {
     "iast": "ūrmilā",
     "respelling": "Oor-mih-laa",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "ushas": {
@@ -11892,33 +12269,35 @@
     "iast": "vadana",
     "respelling": "Vuh-duh-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vahana": {
-    "iast": "vāhana",
-    "respelling": "Vaa-huh-nuh",
+    "iast": "vahana",
+    "respelling": "Vuh-huh-nuh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vaibhava": {
     "iast": "vaibhava",
     "respelling": "Vy-buh-vuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vaidyanath": {
@@ -11934,22 +12313,22 @@
     "iast": "vaikuṇṭha",
     "respelling": "Vy-koon-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vairagya": {
     "iast": "vairāgya",
     "respelling": "Vy-raag-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vaishvanara": {
@@ -11965,53 +12344,56 @@
     "iast": "vajrāsana",
     "respelling": "Vuh-jraa-suh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vak": {
     "iast": "vāk",
     "respelling": "Vaak",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vakya": {
     "iast": "vākya",
     "respelling": "Vaak-yuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vali": {
     "iast": "vālī",
     "respelling": "Vaa-lee",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vallabha": {
     "iast": "vallabha",
     "respelling": "Vuh-luh-buh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "valmiki": {
@@ -12029,55 +12411,56 @@
     "iast": "vāmadeva",
     "respelling": "Vaa-muh-day-vuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vamana": {
     "iast": "vāmana",
     "respelling": "Vaa-muh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vanaprastha": {
     "iast": "vānaprastha",
     "respelling": "Vaa-nuh-prus-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vandana": {
     "iast": "vandana",
     "respelling": "Vun-duh-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vandita": {
     "iast": "vandita",
     "respelling": "Vun-dih-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -12086,23 +12469,23 @@
     "iast": "varada",
     "respelling": "Vuh-ruh-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "varaha": {
     "iast": "vārāha",
     "respelling": "Vaa-raa-huh",
     "sources": [
+      "learned",
       "mw",
-      "apte",
-      "llm"
+      "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "varanasi": {
@@ -12120,45 +12503,47 @@
     "iast": "vardhana",
     "respelling": "Vur-duh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "varna": {
     "iast": "varṇa",
     "respelling": "Vur-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "varuna": {
     "iast": "varuṇa",
     "respelling": "Vuh-roo-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vasana": {
     "iast": "vāsanā",
     "respelling": "Vaa-suh-naa",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vashatkara": {
@@ -12172,69 +12557,73 @@
     "learned_on": "2026-12-03"
   },
   "vastu": {
-    "iast": "vāstu",
-    "respelling": "Vaas-too",
-    "sources": [
-      "mw",
-      "apte"
-    ],
-    "picked_by": "llm",
-    "learned_on": "2026-12-03"
-  },
-  "vasudeva": {
-    "iast": "vāsudeva",
-    "respelling": "Vaa-soo-day-vuh",
-    "sources": [
-      "mw",
-      "input",
-      "llm"
-    ],
-    "picked_by": "llm",
-    "learned_on": "2026-12-03"
-  },
-  "vasugupta": {
-    "iast": "vasugupta",
-    "respelling": "Vuh-soo-goop-tuh",
-    "sources": [
-      "mw",
-      "rule",
-      "input"
-    ],
-    "picked_by": "llm",
-    "learned_on": "2026-12-03"
-  },
-  "vatsala": {
-    "iast": "vatsala",
-    "respelling": "Vut-suh-luh",
+    "iast": "vastu",
+    "respelling": "Vus-too",
     "sources": [
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "vasudeva": {
+    "iast": "vāsudeva",
+    "respelling": "Vaa-soo-day-vuh",
+    "sources": [
+      "learned",
+      "mw",
+      "input"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "vasugupta": {
+    "iast": "vasugupta",
+    "respelling": "Vuh-soo-goop-tuh",
+    "sources": [
+      "learned",
+      "mw",
+      "rule",
+      "input"
+    ],
+    "picked_by": "",
+    "learned_on": "2026-12-03"
+  },
+  "vatsala": {
+    "iast": "vatsala",
+    "respelling": "Vut-suh-luh",
+    "sources": [
+      "learned",
+      "mw",
+      "apte",
+      "rule",
+      "input"
+    ],
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vayu": {
     "iast": "vāyu",
     "respelling": "Vaa-yoo",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vedanta": {
     "iast": "vedānta",
     "respelling": "Vay-daan-tuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vedantic": {
@@ -12250,11 +12639,12 @@
     "iast": "vedas",
     "respelling": "Vay-dus",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "venkatesha": {
@@ -12280,10 +12670,11 @@
     "iast": "vibhu",
     "respelling": "Vih-boo",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -12292,21 +12683,22 @@
     "iast": "vibhūti",
     "respelling": "Vih-boo-tee",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vicara": {
-    "iast": "vicāra",
-    "respelling": "Vih-chaa-ruh",
+    "iast": "vicara",
+    "respelling": "Vih-chuh-ruh",
     "sources": [
       "mw",
-      "llm"
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vichara": {
@@ -12333,12 +12725,12 @@
     "iast": "videha",
     "respelling": "Vih-day-huh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "videsha": {
@@ -12356,6 +12748,7 @@
     "iast": "vidūra",
     "respelling": "Vih-doo-ruh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
@@ -12367,12 +12760,12 @@
     "iast": "vidyā",
     "respelling": "Vid-yaa",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vighnesha": {
@@ -12400,54 +12793,57 @@
     "iast": "vigraha",
     "respelling": "Vih-gruh-huh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vijana": {
     "iast": "vijana",
     "respelling": "Vih-juh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vijnana bhairava": {
     "iast": "vijñāna bhairava",
     "respelling": "Vih-gyaa-nuh By-ruh-vuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vijnanamaya": {
     "iast": "vijñānamaya",
     "respelling": "Vih-gyaa-nuh-muh-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vikalpa": {
     "iast": "vikalpa",
     "respelling": "Vih-kul-puh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -12456,6 +12852,7 @@
     "iast": "vikarṇa",
     "respelling": "Vih-kur-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
@@ -12466,23 +12863,24 @@
     "iast": "vīkāśa",
     "respelling": "Vee-kaa-shuh",
     "sources": [
+      "learned",
       "mw",
       "apte"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vikrama": {
     "iast": "vikrama",
     "respelling": "Vih-kruh-muh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vikshepa": {
@@ -12500,12 +12898,12 @@
     "iast": "viloma",
     "respelling": "Vih-lo-muh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vimarsha": {
@@ -12540,43 +12938,45 @@
     "iast": "vināyaka",
     "respelling": "Vih-naa-yuh-kuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vipina": {
     "iast": "vipina",
     "respelling": "Vih-pih-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "virabhadra": {
     "iast": "vīrabhadra",
     "respelling": "Vee-ruh-buh-druh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "virasana": {
     "iast": "vīrāsana",
     "respelling": "Vee-raa-suh-nuh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "virashaiva": {
@@ -12592,21 +12992,23 @@
     "iast": "virāṭ",
     "respelling": "Vih-raat",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "virata": {
     "iast": "virāṭa",
     "respelling": "Vih-raa-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "virupaksha": {
@@ -12622,11 +13024,12 @@
     "iast": "visarga",
     "respelling": "Vih-sur-guh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vishakha": {
@@ -12757,21 +13160,21 @@
     "iast": "vitta",
     "respelling": "Vih-tuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "rule",
-      "llm"
+      "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vitthala": {
     "iast": "viṭṭhala",
     "respelling": "Vit-tuh-luh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -12780,21 +13183,22 @@
     "iast": "vivardhana",
     "respelling": "Vih-vur-duh-nuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vivarta": {
     "iast": "vivarta",
     "respelling": "Vih-vur-tuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -12803,10 +13207,11 @@
     "iast": "viveka",
     "respelling": "Vih-vay-kuh",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vivekachudamani": {
@@ -12861,76 +13266,80 @@
     "iast": "vyāla",
     "respelling": "Vyaa-luh",
     "sources": [
+      "learned",
       "mw",
       "apte",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vyana": {
     "iast": "vyāna",
     "respelling": "Vyaa-nuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vyasa": {
     "iast": "vyāsa",
     "respelling": "Vyaa-suh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vyatireka": {
     "iast": "vyatireka",
     "respelling": "Vyuh-tih-ray-kuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vyavahara": {
     "iast": "vyavahāra",
     "respelling": "Vyuh-vuh-haa-ruh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vyavaharika": {
     "iast": "vyāvahārika",
     "respelling": "Vyaa-vuh-haa-rih-kuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vyoma": {
     "iast": "vyoma",
     "respelling": "Vyo-muh",
     "sources": [
+      "learned",
       "mw",
       "rule"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "vyomakesha": {
@@ -12965,31 +13374,32 @@
     "iast": "yāga",
     "respelling": "Yaa-guh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yajna": {
     "iast": "yajña",
     "respelling": "Yuh-gyuh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yajnasutra": {
     "iast": "yajñasūtra",
     "respelling": "Yuh-gyuh-soo-truh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -12998,20 +13408,21 @@
     "iast": "yājñavalkya",
     "respelling": "Yaa-gyuh-vulk-yuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yajur": {
     "iast": "yajur",
     "respelling": "Yuh-joor",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -13020,10 +13431,10 @@
     "iast": "yajurveda",
     "respelling": "Yuh-joor-vay-duh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -13040,34 +13451,37 @@
     "learned_on": "2026-12-03"
   },
   "yama": {
-    "iast": "yāma",
-    "respelling": "Yaa-muh",
+    "iast": "yama",
+    "respelling": "Yuh-muh",
     "sources": [
       "mw",
-      "llm"
+      "apte",
+      "rule",
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yamantaka": {
     "iast": "yamāntaka",
     "respelling": "Yuh-maan-tuh-kuh",
     "sources": [
+      "learned",
       "mw",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yamaraja": {
     "iast": "yamarāja",
     "respelling": "Yuh-muh-raa-juh",
     "sources": [
+      "learned",
       "mw",
-      "input",
-      "llm"
+      "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yamuna": {
@@ -13084,11 +13498,12 @@
     "iast": "yantra",
     "respelling": "Yunt-ruh",
     "sources": [
+      "learned",
       "mw",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yashas": {
@@ -13105,12 +13520,13 @@
     "iast": "yauvana",
     "respelling": "Yow-vuh-nuh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
       "input"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yogakshema": {
@@ -13137,10 +13553,10 @@
     "iast": "yoginī",
     "respelling": "Yo-gih-nee",
     "sources": [
-      "mw",
-      "llm"
+      "learned",
+      "mw"
     ],
-    "picked_by": "llm",
+    "picked_by": "",
     "learned_on": "2026-12-03"
   },
   "yogivrinda": {
@@ -13156,10 +13572,10 @@
     "iast": "yuga",
     "respelling": "Yoo-guh",
     "sources": [
+      "learned",
       "mw",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"
@@ -13168,11 +13584,11 @@
     "iast": "yugma",
     "respelling": "Yoog-muh",
     "sources": [
+      "learned",
       "mw",
       "apte",
       "rule",
-      "input",
-      "llm"
+      "input"
     ],
     "picked_by": "",
     "learned_on": "2026-12-03"

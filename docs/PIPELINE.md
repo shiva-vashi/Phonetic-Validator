@@ -134,6 +134,10 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 
 - **Turn a source off:** set its `"enabled": false`.
 - **Order:** sources run in list order; on an exact tie the earlier source's candidate wins.
+- **Unknown type:** a `type` that isn't one of the types above stops the run with an error naming it.
+- **New source type (code):** write a class in `sources.py` with `name` and `propose(key, original)`, returning
+  `Proposal`s (an IAST form, or a respelling with `is_iast=False`), and register it in `SOURCE_TYPES`. Merging,
+  agreement and confidence stay in `resolver.py`.
 - **Add a dictionary:** add another `"type": "dictionary"` entry with a Cologne `url`
   (`https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/<code>/<code>.txt`), then run
   `python main.py --build-dicts`.

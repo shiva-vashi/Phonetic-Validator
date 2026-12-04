@@ -1,8 +1,8 @@
-"""Collect IAST candidates for a loosely romanized word from every source enabled in config.json.
+"""Merge every enabled source's answers for a word into candidates, and score them.
 
-Sources run in config order: known list, Cologne dictionaries (Monier-Williams, Apte, ...), rules.
-The "llm" source is slow, so the pipeline asks it separately (llm_source.py) and merges its answer with
-add_candidate(). A candidate proposed by several sources records all of them; agreement raises confidence.
+The sources themselves are in sources.py. The "llm" source is slow, so the pipeline asks it separately
+(llm_source.py) and merges its answer with add_candidate(). A candidate proposed by several sources records
+all of them; agreement raises confidence.
 """
 from __future__ import annotations
 
@@ -12,98 +12,45 @@ import logging
 import re
 from dataclasses import dataclass, field
 
-from phonetic_validator import dictionary
-from phonetic_validator.config import get_config
+from phonetic_validator.config import Config, get_config
 from phonetic_validator.ipa import iast_to_ipa
 from phonetic_validator.respell import iast_to_respelling
 from phonetic_validator.slp1 import strip_diacritics
+from phonetic_validator.sources import FolderSource, HeadwordSource, Source, build_sources, stems
+from phonetic_validator.sources import learned_path  # noqa: F401  (used by the pipeline and the command line)
 
 log = logging.getLogger(__name__)
 
 CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2}
-BASE_CONFIDENCE = {"known": "high", "llm": "medium", "rule": "low"}
-
-
-def _load_known_iast() -> dict[str, str]:
-    path = get_config().data_path / "known_iast.json"
-    if not path.is_file():
-        return {}
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    return {k: v for k, v in data.items() if not k.startswith("_")}
-
-
-KNOWN_IAST: dict[str, str] = _load_known_iast()
 
 # Sources that only repeat other sources' answers, so they never count as independent agreement.
 NOT_INDEPENDENT = frozenset({"rule", "learned"})
-_learned: dict[str, str] | None = None
+
+# The sources built for the current config, made once per run (each reads its data once).
+_built: tuple[Config, list[Source]] | None = None
 
 
-def learned_path():
+def active_sources() -> list[Source]:
+    global _built
     cfg = get_config()
-    return cfg.data_path / cfg.learning.file
+    if _built is None or _built[0] is not cfg:
+        _built = (cfg, build_sources(cfg.resolver.enabled()))
+    return _built[1]
 
 
-def _load_learned() -> dict[str, str]:
-    """word (lowercase) -> IAST from data/learned_iast.json, as it was when the run started."""
-    global _learned
-    if _learned is None:
-        _learned = {}
-        path = learned_path()
-        if path.is_file():
-            with open(path, encoding="utf-8") as f:
-                data = json.load(f)
-            _learned = {k: v["iast"] for k, v in data.items() if not k.startswith("_") and v.get("iast")}
-    return _learned
-
-
-IAST_LETTERS = re.compile("[āīūṛṝḷḹṃṁḥśṣṭḍṇñṅ]")
-# folder source name -> {file stem -> {word (lowercase) -> value}}; read once per run.
-_folders: dict[str, dict[str, dict[str, str]]] = {}
-
-
-def _load_folder(src) -> dict[str, dict[str, str]]:
-    """Every *.json in the folder source's path (except `exclude`), one source per file, named by its stem."""
-    if src.name not in _folders:
-        files: dict[str, dict[str, str]] = {}
-        path = get_config().root / src.path
-        for f in sorted(path.glob("*.json")) if path.is_dir() else []:
-            if f.name in src.exclude:
-                continue
-            try:
-                with open(f, encoding="utf-8") as fh:
-                    data = json.load(fh)
-            except (OSError, ValueError) as e:
-                log.warning("Skipping source file %s: %s", f, e)
-                continue
-            if isinstance(data, dict):
-                files[f.stem] = {k.lower().strip(): str(v) for k, v in data.items()
-                                 if not k.startswith("_") and isinstance(v, str) and v.strip()}
-        _folders[src.name] = files
-    return _folders[src.name]
+def reset_sources() -> None:
+    """Build the sources again on next use (after their data files changed)."""
+    global _built
+    _built = None
+    english_ending.cache_clear()
 
 
 def drop_folder_copies_of(input_data: dict) -> None:
     """Skip folder files that are just a copy of the input file, so the input never counts twice."""
     words = {k.lower().strip(): str(v) for k, v in input_data.items() if not k.startswith("_")}
-    for src in get_config().resolver.enabled("folder"):
-        files = _load_folder(src)
-        for stem in [s for s, entries in files.items() if entries == words]:
-            log.warning("Source file %s.json is identical to the input file; skipped", stem)
-            del files[stem]
-
-
-def _folder(src, key: str) -> list[tuple[str, str, str]]:
-    """(file stem, value, english ending) for every file in the folder that has the word."""
-    lower = key.lower().strip()
-    found = []
-    for stem_name, entries in _load_folder(src).items():
-        for stem, ending in _stems(lower):
-            if stem in entries:
-                found.append((stem_name, entries[stem], ending))
-                break
-    return found
+    for src in active_sources():
+        if isinstance(src, FolderSource):
+            src.drop_copies_of(words)
 
 
 @dataclass
@@ -123,30 +70,12 @@ def resolve_all(key: str, original: str = "") -> list[Candidate]:
     """Candidates from every enabled source except "llm". `original` is the word's current value in the
     input file, used by the "input" source."""
     candidates: list[Candidate] = []
-    for src in get_config().resolver.enabled():
-        if src.type == "input":
-            if original:
-                add_input_candidate(candidates, original, src.name, src.confidence)
-            continue
-        if src.type == "known":
-            for iast in _known(key):
-                add_candidate(candidates, key, iast, src.name, "high")
-        elif src.type == "learned":
-            learned = _load_learned().get(key.lower().strip())
-            if learned:
-                add_candidate(candidates, key, learned, src.name, src.confidence)
-        elif src.type == "dictionary":
-            matches = _dictionary(src.name, key)
-            for iast in matches:
-                add_candidate(candidates, key, iast, src.name, "high" if len(matches) == 1 else "medium")
-        elif src.type == "folder":
-            for name, value, ending in _folder(src, key):
-                if IAST_LETTERS.search(value):
-                    add_candidate(candidates, key, value + ending, name, src.confidence)
-                else:
-                    add_input_candidate(candidates, value, name, src.confidence)
-        elif src.type == "rule":
-            add_candidate(candidates, key, _rules_to_iast(key.lower()), src.name, "low")
+    for src in active_sources():
+        for p in src.propose(key, original):
+            if p.is_iast:
+                add_candidate(candidates, key, p.value, p.source, p.confidence)
+            else:
+                add_input_candidate(candidates, p.value, p.source, p.confidence)
     return candidates
 
 
@@ -200,10 +129,11 @@ def english_ending(key: str) -> str:
     known list and dictionaries: the whole word is looked up first, so Tamas (a headword) has none, while
     Tanmatras (only its stem tanmātra is a headword) ends in an English "s"."""
     lower = key.lower().strip()
-    for src in get_config().resolver.enabled():
-        for stem, ending in _stems(lower):
-            if (src.type == "known" and stem in KNOWN_IAST) or                     (src.type == "dictionary" and dictionary.lookup(src.name, stem)):
-                return ending
+    for src in active_sources():
+        if isinstance(src, HeadwordSource):
+            for stem, ending in stems(lower):
+                if src.has_headword(stem):
+                    return ending
     return ""
 
 
@@ -287,37 +217,6 @@ def _agreed_confidence(c: Candidate, new: str) -> str:
     return next(k for k, v in CONFIDENCE_RANK.items() if v == level)
 
 
-def _stems(word: str) -> list[tuple[str, str]]:
-    """(stem, english ending) pairs to try: the word itself, then with each English suffix removed."""
-    pairs = [(word, "")]
-    for suffix in get_config().resolver.english_stem_suffixes:
-        if word.endswith(suffix) and len(word) > len(suffix) + 2:
-            pairs.append((word[:-len(suffix)], suffix))
-    return pairs
-
-
-def _known(key: str) -> list[str]:
-    lower = key.lower().strip()
-    for stem, ending in _stems(lower):
-        if stem in KNOWN_IAST:
-            return [KNOWN_IAST[stem] + ending]
-    return []
-
-
-def _dictionary(name: str, key: str) -> list[str]:
-    lower = key.lower().strip()
-    for stem, ending in _stems(lower):
-        found = dictionary.lookup(name, stem)
-        if found:
-            return [iast + ending for iast in found]
-    words = lower.split()
-    if len(words) > 1:
-        per_word = [_dictionary(name, w) for w in words]
-        if all(per_word):
-            return [" ".join(pw[0] for pw in per_word)]
-    return []
-
-
 def _match_spaces(key: str, iast: str) -> str:
     """Put the key's word breaks into a joined IAST form: 'Kala Bhairava' + 'kālabhairava' -> 'kāla bhairava'."""
     words = key.lower().split()
@@ -337,29 +236,3 @@ def _match_spaces(key: str, iast: str) -> str:
         out.append(ch)
         count += len(p)
     return "".join(out)
-
-
-def _load_romanization_rules() -> list[tuple[str, str]]:
-    path = get_config().data_path / "romanization_rules.json"
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    return [(r[0], r[1]) for r in data["rules"]]
-
-
-_ROMAN_TO_IAST = _load_romanization_rules()
-
-
-def _rules_to_iast(text: str) -> str:
-    """Best-effort rule-based transliteration of loose English romanization to IAST."""
-    result: list[str] = []
-    pos = 0
-    while pos < len(text):
-        for rom, iast in _ROMAN_TO_IAST:
-            if text.startswith(rom, pos):
-                result.append(iast)
-                pos += len(rom)
-                break
-        else:
-            result.append(text[pos])
-            pos += 1
-    return "".join(result)

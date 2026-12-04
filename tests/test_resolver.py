@@ -127,8 +127,9 @@ def test_input_source_uses_the_original_value():
     assert any(c.sources == ["input"] and c.respelling == "Sum-thing" for c in cands)
 
 
-def test_learned_source_counts_as_medium(monkeypatch):
-    monkeypatch.setattr(resolver, "_learned", {"somethingmadeup": "samthing"})
+def test_learned_source_counts_as_medium(isolated_data):
+    isolated_data.write_text(json.dumps({"somethingmadeup": {"iast": "samthing"}}), encoding="utf-8")
+    resolver.reset_sources()
     c = next(c for c in resolve_all("Somethingmadeup") if "learned" in c.sources)
     assert c.iast == "samthing" and c.confidence == "medium"
 
@@ -146,7 +147,8 @@ def test_folder_source_files(tmp_path, monkeypatch):
                         dataclasses.replace(cfg, resolver=dataclasses.replace(cfg.resolver, sources=(folder,))))
 
     resolver.drop_folder_copies_of({"Rudra": "Roo-druh"})
-    assert set(resolver._load_folder(folder)) == {"one"}       # copy, bad and excluded files skipped
+    (source,) = resolver.active_sources()
+    assert set(source.files) == {"one"}                           # copy, bad and excluded files skipped
     assert [(c.iast, c.sources) for c in resolve_all("Kala")] == [("kāla", ["one"])]   # IAST value
     assert [(c.respelling, c.iast) for c in resolve_all("Foo")] == [("Foo-vuh", "")]   # respelling value
     assert resolve_all("Nothing") == []

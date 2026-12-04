@@ -10,7 +10,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from phonetic_validator import dictionary, pipeline, resolver  # noqa: E402
+import dataclasses  # noqa: E402
+
+from phonetic_validator import config as config_module  # noqa: E402
+from phonetic_validator import dictionary, pipeline, resolver, sources  # noqa: E402
 from phonetic_validator.config import get_config  # noqa: E402
 
 
@@ -18,13 +21,18 @@ from phonetic_validator.config import get_config  # noqa: E402
 def isolated_data(tmp_path, monkeypatch):
     """Empty learned list and sources folders, and the learned list written to a temp file."""
     learned = tmp_path / "learned_iast.json"
-    monkeypatch.setattr(resolver, "learned_path", lambda: learned)
-    monkeypatch.setattr(pipeline, "learned_path", lambda: learned)
-    monkeypatch.setattr(resolver, "_learned", {})
-    monkeypatch.setattr(resolver, "_folders", {s.name: {} for s in get_config().resolver.enabled("folder")})
-    resolver.english_ending.cache_clear()
+    for module in (sources, resolver, pipeline):
+        monkeypatch.setattr(module, "learned_path", lambda: learned)
+    empty = tmp_path / "empty_sources"
+    empty.mkdir()
+    cfg = get_config()
+    isolated = tuple(dataclasses.replace(s, path=str(empty)) if s.type == "folder" else s
+                     for s in cfg.resolver.sources)
+    monkeypatch.setattr(config_module, "_config",
+                        dataclasses.replace(cfg, resolver=dataclasses.replace(cfg.resolver, sources=isolated)))
+    resolver.reset_sources()
     yield learned
-    resolver.english_ending.cache_clear()
+    resolver.reset_sources()
 
 
 def has_dictionaries() -> bool:
