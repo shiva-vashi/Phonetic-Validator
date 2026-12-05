@@ -9,6 +9,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - `scripts/install_release.py [version]`: downloads a GitHub release's wheel into the packages folder and
   installs it on this machine.
 
+### Changed
+- `README.md`: version badge 1.0.3, command table (incl. `--learn`), installing a GitHub release, `.github/`
+  in the project structure.
+
 ## [1.0.3] - 2026-12-05
 
 ### Added

@@ -1,6 +1,6 @@
 # Phonetic Validator
 
-![version](https://img.shields.io/badge/version-1.0.2-blue)
+![version](https://img.shields.io/badge/version-1.0.3-blue)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![dependencies](https://img.shields.io/badge/runtime%20deps-none-lightgrey)
@@ -28,6 +28,15 @@ python main.py --word bhairava
 python main.py --stats
 ```
 
+| Command | What it does |
+|---|---|
+| `python main.py [input.json]` | Full run on a word list (default: `input_file` in `config.json`) |
+| `python main.py --word <word>` | Show every source's candidates for one word (no LLM) |
+| `python main.py --build-dicts` | Download and index the enabled dictionaries |
+| `python main.py --stats` | Source and confidence breakdown |
+| `python main.py --learn` | Add high-confidence words from the last run to `data/learned_iast.json` |
+| `--no-llm`, `-o <dir>`, `-v` | Skip LLM steps, set output folder, verbose logging |
+
 Results land in `output/`. For the LLM steps, install [Ollama](https://ollama.com), run `ollama pull qwen3:14b`
 and `python -m pip install ollama`; otherwise add `--no-llm`.
 
@@ -37,6 +46,15 @@ From another Python app:
 from phonetic_validator import lookup
 lookup("bhairava")["respelling"]   # 'By-ruh-vuh'
 ```
+
+To install a published GitHub release (wheel) on this machine:
+
+```powershell
+python scripts/install_release.py
+```
+
+Add a version (`python scripts/install_release.py 1.0.3`) for a specific release, or
+`--python <path to python.exe>` to install into another app's environment.
 
 ## Documentation
 
@@ -63,7 +81,8 @@ Phonetic-Validator/
 ├── output/                  results and LLM caches
 ├── scripts/                 release.py, install_release.py, stress_lookup.py
 ├── tests/                   pytest suite and golden files
-└── docs/                    documentation
+├── docs/                    documentation
+└── .github/                 CI, release and Dependabot workflows; doc/test prompts
 ```
 
 ## Contributing
