@@ -1880,6 +1880,12 @@
     "iast": "kāñcuka",
     "reason": "The term uses a long ā and a nasalized ñ as per Sanskrit orthography."
   },
+  "Kane": {
+    "iast": "",
+    "origin": "english",
+    "prompt": "9c04d03f129c",
+    "reason": "Kane is an English surname and not of Sanskrit or Indian origin."
+  },
   "Kanta": {
     "iast": "kaṇta",
     "reason": "The anusvara (ं) is present after the क, and no other diacritics are required in this context."
@@ -2015,6 +2021,11 @@
   "Kaushalya": {
     "iast": "kauśalyā",
     "reason": "It is the standard IAST spelling of the Sanskrit name for the mother of Rama in the Ramayana, with correct diacritics for ś and long ā."
+  },
+  "Kaushitaki": {
+    "iast": "kaushītakī",
+    "origin": "sanskrit",
+    "reason": "Kaushitaki is a Sanskrit name, commonly found in Hindu texts, referring to a sage or a river."
   },
   "Kavacha": {
     "iast": "kāvaca",
@@ -2403,6 +2414,11 @@
   "Maitreyi": {
     "iast": "maitreyī",
     "reason": "Maitreyī is a well-known figure in the Chandogya Upanishad, and her name is correctly transliterated with the long 'ī' in IAST."
+  },
+  "Maitri": {
+    "iast": "maitrī",
+    "origin": "sanskrit",
+    "reason": "Maitri is a Sanskrit word meaning 'friendship' and is used in philosophical and spiritual contexts."
   },
   "Makara": {
     "iast": "makara",
@@ -3012,6 +3028,11 @@
     "iast": "pāṇḍavas",
     "reason": "The English plural of the Sanskrit word 'pāṇḍava' (Pandava) is formed by adding '-s' to the Sanskrit stem."
   },
+  "Pandurang": {
+    "iast": "pāṇḍurāṇga",
+    "origin": "sanskrit",
+    "reason": "Pandurang is a Sanskrit name, referring to a deity, and its IAST spelling is pāṇḍurāṇga."
+  },
   "Pani": {
     "iast": "pāṇi",
     "reason": "The correct IAST spelling for 'hand' (related to tattva organs) includes the long 'ā' and 'ṇ' diacritics."
@@ -3592,6 +3613,11 @@
     "iast": "saṃhāra",
     "reason": "The term 'Samhara' in Trika panchakritya is correctly spelled with bindu (ṁ) and long 'a' (ā) in IAST."
   },
+  "Samhita": {
+    "iast": "samhitā",
+    "origin": "sanskrit",
+    "reason": "Samhita is a Sanskrit term referring to a collection of texts, typically found in Hindu scripture."
+  },
   "Samipya": {
     "iast": "samīpya",
     "reason": "Derived from 'samīpa' (near) with the suffix '-ya', common in Sanskrit nominalizations."
@@ -3699,6 +3725,11 @@
   "Sarvangasana": {
     "iast": "sarvaṅgāsana",
     "reason": "Combines 'sarva' (all), 'aṅga' (limb), and 'āsana' (posture) as the standard term for this yoga pose."
+  },
+  "Sarvapriya": {
+    "iast": "sarvapriya",
+    "origin": "sanskrit",
+    "reason": "Sarvapriya is a Sanskrit name meaning 'beloved by all'."
   },
   "Sarveshwara": {
     "iast": "sarveśvara",
@@ -4736,6 +4767,11 @@
     "iast": "vāmadeva",
     "reason": "The correct IAST spelling includes the macron (ā) on the first 'a' as per Sanskrit phonetics."
   },
+  "Vaman": {
+    "iast": "vāmaṇa",
+    "origin": "sanskrit",
+    "reason": "Vaman is a Sanskrit name, referring to a form of Vishnu, and is spelled as vāmaṇa in IAST."
+  },
   "Vamana": {
     "iast": "vāmāna",
     "reason": "Vamana is the correct IAST spelling for the avatar of Vishnu, with proper diacritics."
@@ -5188,6 +5224,12 @@
     "iast": "āraṇa",
     "reason": "The word 'aren' is likely a romanization of 'āraṇa', which means 'to scatter' or 'to spread' in Sanskrit."
   },
+  "attributeless": {
+    "iast": "",
+    "origin": "english",
+    "prompt": "9c04d03f129c",
+    "reason": "The word 'attributeless' is an English adjective meaning without attributes, and is not derived from Sanskrit or any Indian language."
+  },
   "bhakta": {
     "iast": "bhakta",
     "reason": "The word 'bhakta' is already correctly spelled in IAST as it appears in Sanskrit texts."
@@ -5199,6 +5241,12 @@
   "chakram": {
     "iast": "cakram",
     "reason": "The correct IAST spelling of 'chakram' is 'cakram' with the 'a' and 'r' properly represented."
+  },
+  "egoic": {
+    "iast": "",
+    "origin": "english",
+    "prompt": "9c04d03f129c",
+    "reason": "Egoic is an English adjective derived from 'ego' and is not a Sanskrit or Indian word."
   },
   "gada": {
     "iast": "gāḍa",
@@ -5241,9 +5289,20 @@
     "iast": "līlā",
     "reason": "The correct IAST spelling of the Sanskrit word for 'play' or 'divine activity' is līlā."
   },
+  "mahamaya": {
+    "iast": "mahāmaya",
+    "origin": "sanskrit",
+    "reason": "Mahamaya is a Sanskrit term referring to the divine power or illusion of the universe, commonly associated with Hinduism."
+  },
   "nadis": {
     "iast": "nāḍī",
     "reason": "The correct IAST spelling of the Sanskrit word for 'veins' or 'channels' is nāḍī, and the plural form in English is derived from this."
+  },
+  "nondual": {
+    "iast": "",
+    "origin": "english",
+    "prompt": "9c04d03f129c",
+    "reason": "The word 'nondual' is an English term derived from philosophical concepts, not from Sanskrit or another Indian language."
   },
   "paramatman": {
     "iast": "paramātman",
@@ -5324,6 +5383,11 @@
   "vichara": {
     "iast": "viśāra",
     "reason": "The correct IAST spelling of the Sanskrit word for 'learned names' is viśāra, which reflects the proper diacritics and phonetic structure."
+  },
+  "vijnana": {
+    "iast": "vijñāna",
+    "origin": "sanskrit",
+    "reason": "vijnana is a Sanskrit word meaning 'knowledge' or 'consciousness'."
   },
   "vuh": {
     "iast": "vuh",

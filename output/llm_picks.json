@@ -2556,6 +2556,12 @@
     "iast": "kauśalya",
     "reason": "Candidate 0 provides a more accurate respelling that aligns with the IPA transcription and traditional Sanskrit pronunciation rules, despite lower confidence."
   },
+  "Kaushitaki": {
+    "pick": 0,
+    "respelling": "Kow-shih-tuh-kee",
+    "iast": "kauśitaki",
+    "reason": "Candidate 0's respelling 'Kow-shih-tuh-kee' better aligns with the IPA 'kaʊˈʃɪtəkɪ' and the IAST 'kauśitaki', which are more consistent with traditional Sanskrit pronunciation rules."
+  },
   "Kavacha": {
     "pick": 0,
     "respelling": "Kuh-vuh-chuh",
@@ -3702,6 +3708,12 @@
     "iast": "pāṇḍavas",
     "reason": "Candidate 0 has the highest confidence and aligns with established sources (mw,llm) and IPA transcription that reflects the traditional pronunciation of 'Pandavas' in Hindu/Vedic tradition."
   },
+  "Pandurang": {
+    "pick": 0,
+    "respelling": "Pun-doo-rung",
+    "iast": "panduraṅg",
+    "reason": "Candidate 0's respelling 'Pun-doo-rung' aligns more closely with the traditional pronunciation of 'panduraṅg' as per rule-based sources, despite lower confidence."
+  },
   "Pani": {
     "pick": 0,
     "respelling": "Paa-nee",
@@ -4427,6 +4439,12 @@
     "respelling": "Sum-haa-ruh",
     "iast": "saṃhāra",
     "reason": "Candidate 1's respelling 'Sum-haa-ruh' aligns closely with the IPA transcription and is supported by multiple sources, making it the most reliable option."
+  },
+  "Samhita": {
+    "pick": 2,
+    "respelling": "Sum-hih-tuh",
+    "iast": "saṃhita",
+    "reason": "Candidate 2 aligns with authoritative sources (mw, apte) and accurately reflects the traditional pronunciation with a short final vowel as indicated by the IPA and IAST."
   },
   "Samipya": {
     "pick": 0,
@@ -5766,6 +5784,12 @@
     "iast": "vāmadeva",
     "reason": "Candidate 0 has a higher confidence level and aligns better with traditional Sanskrit pronunciation as supported by multiple sources."
   },
+  "Vaman": {
+    "pick": 0,
+    "respelling": "Vaa-mun",
+    "iast": "vāman",
+    "reason": "Candidate 0 has the highest confidence and aligns well with traditional Sanskrit pronunciation as indicated by the IAST and IPA."
+  },
   "Vamana": {
     "pick": 1,
     "respelling": "Vaa-muh-nuh",
@@ -6348,6 +6372,12 @@
     "iast": "līlā",
     "reason": "Candidate 0 has the highest confidence and aligns with multiple authoritative sources, with IPA and respelling that accurately reflect traditional pronunciation."
   },
+  "mahamaya": {
+    "pick": 0,
+    "respelling": "Muh-haa-maa-yaa",
+    "iast": "mahāmāyā",
+    "reason": "Candidate 0 has the most accurate IPA and respelling that aligns with traditional Sanskrit pronunciation, as indicated by the sources and the consistency of the vowel elongation in 'mahāmāyā'."
+  },
   "nadis": {
     "pick": 1,
     "respelling": "Naa-dees",
@@ -6467,6 +6497,12 @@
     "respelling": "Vih-chuh-ruh",
     "iast": "vicara",
     "reason": "Candidate 0's respelling 'Vih-chuh-ruh' and IPA 'ˈvɪtʃəɹə' aligns more closely with traditional Sanskrit pronunciation rules for 'vichara' as per IAST 'vicara'."
+  },
+  "vijnana": {
+    "pick": 0,
+    "respelling": "Vih-gyaa-nuh",
+    "iast": "vijñāna",
+    "reason": "Candidate 0 has higher confidence and IPA aligns better with traditional pronunciation of 'vijnana' in Hindu/Vedic tradition."
   },
   "vuh": {
     "pick": 0,
