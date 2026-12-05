@@ -62,13 +62,26 @@ installed copy.
 
 ## CI/CD
 
-There is no CI pipeline. The release script is the gate:
+GitHub Actions workflows in `.github/workflows/`, copied from Project-Rudra:
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `build-and-test.yml` | Push or PR to `main` / `stage`; manual; called by release | Installs the package, runs pytest with coverage (gate: `fail_under` in `.coveragerc`, 75%), publishes test results and a coverage comment on PRs |
+| `enforce-branch-rule.yml` | PR into `main` | Fails unless the PR comes from this repo's `stage` branch |
+| `release.yml` | Manual (`workflow_dispatch`) | Validates the version, runs build-and-test, builds the wheel (its version must match), tags `v<version>` and creates a GitHub release with that version's CHANGELOG section and the wheel attached |
+
+`.github/dependabot.yml` opens one PR every two months (pip and GitHub Actions together) against `stage`.
 
 ```mermaid
 flowchart LR
-    A([Clean tree]) --> B[Bump version] --> C{pytest passes?}
-    C -- No --> D([Revert version, stop])
-    C -- Yes --> E[Commit 'Release vX.Y.Z'] --> F[Tag vX.Y.Z] --> G[Build wheel] --> H([Manual: git push --follow-tags])
+    F([Feature branch]) -- PR --> S[stage]
+    S -- "build-and-test" --> S
+    S -- "PR (only source allowed)" --> M[main]
+    M -- "Create Release workflow" --> R([Tag vX.Y.Z + GitHub release])
+    D([Dependabot]) -- PR --> S
 ```
+
+CI runs without the dictionary indexes (gitignored), so dictionary-dependent tests skip there; coverage in CI is
+about 94%. `scripts/release.py` still builds the wheel locally for `PIP_FIND_LINKS`; the release workflow attaches a copy to the GitHub release.
 
 Steps: [operations/deployment.md](../operations/deployment.md).

@@ -9,11 +9,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Arc42 / C4 / Diátaxis documentation set under `docs/` (architecture, guides, reference, operations, diagrams).
 - `CHANGELOG.md`, `CONTRIBUTING.md`, `docs/INDEX.md`.
 - Documentation and unit-test prompts in `.github/prompts/`.
+- GitHub Actions from Project-Rudra: build-and-test (pytest, coverage gate 75% in `.coveragerc`, PR result
+  comments), enforce-branch-rule (PRs into `main` only from `stage`), and the Create Release workflow,
+  which attaches the built wheel to the GitHub release.
+- Dependabot: one grouped pip and GitHub Actions update every two months, targeting `stage`.
+- Repo-level `CLAUDE.md`.
 
 ### Changed
 - `README.md` rewritten with quick start and documentation links.
 - LLM caches updated.
-
 - Old docs reorganized: `PIPELINE.md` → `docs/reference/pipeline.md`, `PACKAGING.md` →
   `docs/operations/packaging.md`, `DESIGN.md` and `translations.md` → `docs/history/`.
 

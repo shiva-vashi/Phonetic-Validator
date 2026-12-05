@@ -29,7 +29,6 @@ last_updated: 2026-12-05
 | Design notes describe an unbuilt plan | [`docs/history/design-notes.md`](../history/design-notes.md) | Marked historical; IPA output, Wiktionary resolver, `cache/`, `lang: hindi` were not built. |
 | `ollama` not declared | `pyproject.toml` | Optional, installed by hand. Consider an `llm` extra. |
 | Copied events module | `core/events.py` | Manual sync with YouTube Automation. |
-| No CI | — | Tests run only locally and in `release.py`. |
 | Stale build output | `build/lib/` | Leftover copy of the package on disk (gitignored); can mislead searches. |
 
 ## Known issues

@@ -1,0 +1,28 @@
+name: Enforce Branch Rule
+
+# Make "Source must be stage" a required status check on main so only stage can merge into it.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  enforce-source-branch:
+    name: Source must be stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check pull request source branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" != "stage" ] || [ "$HEAD_REPO" != "$REPO" ]; then
+            echo "::error::Pull requests into main must come from the 'stage' branch of $REPO (got '$HEAD_REPO:$HEAD_REF'). Retarget this PR to 'stage'."
+            exit 1
+          fi
+          echo "Source branch is stage. Merge into main is allowed."

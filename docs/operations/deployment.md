@@ -31,7 +31,18 @@ Set once for your Windows user, then open a new terminal:
 [Environment]::SetEnvironmentVariable('PHONETIC_VALIDATOR_HOME', 'D:\Work\Orgs\shiva-vashi\Phonetic-Validator', 'User')
 ```
 
+## Branch flow
+
+Work lands on `stage` first (feature PRs and Dependabot target it). `main` only accepts PRs from `stage`;
+the `Source must be stage` check enforces this. Make it a required status check in the repository's branch
+protection for `main`, along with `Test (Python 3.11)`.
+
 ## Release a new version
+
+Two tools take part: `scripts/release.py` bumps the version, runs the tests, commits and builds the wheel
+locally; the **Create Release** workflow tags the commit on GitHub and publishes the release notes from
+`CHANGELOG.md`, with the wheel attached as a download. Push the release commit **without** its local tag (`git push`, not `--follow-tags`), merge
+`stage` into `main`, then run the workflow with the same version; it fails if the tag already exists on GitHub.
 
 Choose the part by Semantic Versioning:
 
@@ -56,11 +67,9 @@ python scripts/release.py patch
 The script checks the tree and tag, bumps `pyproject.toml`, runs the tests (reverting on failure), commits
 `Release vX.Y.Z`, tags `vX.Y.Z`, and builds the wheel into `PIP_FIND_LINKS` (or `--out <folder>`).
 
-Publish to GitHub when ready:
-
-```powershell
-git push --follow-tags
-```
+Then publish on GitHub: Actions → **Create Release** → Run workflow, with the version (e.g. `1.0.3`),
+`release_type` `stable` and `target_branch` `main`. The workflow stops if that version differs from
+`pyproject.toml`'s.
 
 Update `CHANGELOG.md` in the same release.
 

@@ -1,0 +1,186 @@
+name: Create Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, Semantic Versioning without the leading v (e.g. 1.0.0 or 1.1.0-rc.1)"
+        required: true
+        type: string
+      release_type:
+        description: "Stable releases must come from main; pre-releases may come from main or stage"
+        required: true
+        type: choice
+        default: stable
+        options:
+          - stable
+          - prerelease
+      target_branch:
+        description: "Branch to tag"
+        required: true
+        type: choice
+        default: main
+        options:
+          - main
+          - stage
+      title:
+        description: "Release title (defaults to v<version>)"
+        required: false
+        type: string
+      notes:
+        description: "Extra release notes shown above the changelog section"
+        required: false
+        type: string
+      generate_notes:
+        description: "Append GitHub's auto-generated notes (merged PRs and contributors)"
+        required: false
+        type: boolean
+        default: true
+      draft:
+        description: "Create the release as a draft"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: create-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+      sha: ${{ steps.check.outputs.sha }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - name: Check out ${{ inputs.target_branch }}
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.target_branch }}
+          fetch-depth: 0
+
+      - name: Validate version, branch, and tag
+        id: check
+        env:
+          VERSION: ${{ inputs.version }}
+          RELEASE_TYPE: ${{ inputs.release_type }}
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          # Spaces pasted around the version would otherwise fail the check with a hard-to-see reason.
+          VERSION="$(echo "$VERSION" | xargs)"
+          semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'
+          if [[ ! "$VERSION" =~ $semver ]]; then
+            echo "::error::'$VERSION' is not a valid Semantic Version: it needs three numbers, MAJOR.MINOR.PATCH (e.g. 1.0.0, 1.2.3, or 1.2.3-rc.1), with no leading v and no leading zeros."
+            exit 1
+          fi
+          if [[ "$RELEASE_TYPE" == "stable" && "$VERSION" == *-* ]]; then
+            echo "::error::'$VERSION' has a pre-release suffix; choose release_type 'prerelease'."
+            exit 1
+          fi
+          if [[ "$RELEASE_TYPE" == "stable" && "$TARGET_BRANCH" != "main" ]]; then
+            echo "::error::Stable releases can only be created from main."
+            exit 1
+          fi
+          tag="v$VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
+            echo "::error::Tag $tag already exists."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  tests:
+    name: Build and test
+    needs: validate
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    uses: ./.github/workflows/build-and-test.yml
+
+  release:
+    name: Publish release
+    needs: [validate, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out release commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.validate.outputs.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      # The wheel's version comes from pyproject.toml (bumped by scripts/release.py), so it must match the input.
+      - name: Build wheel
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist
+          wheel=$(ls dist/*.whl)
+          if [[ "$(basename "$wheel")" != "phonetic_validator-${VERSION}-"* ]]; then
+            echo "::error::Built $(basename "$wheel"), but the release version is $VERSION. Run scripts/release.py so pyproject.toml has the same version."
+            exit 1
+          fi
+          echo "Built $(basename "$wheel")"
+
+      - name: Build release notes
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+          EXTRA_NOTES: ${{ inputs.notes }}
+        run: |
+          # Use the "## [<version>]" CHANGELOG section if present, otherwise "## [Unreleased]".
+          extract() {
+            awk -v heading="## [$1]" '
+              index($0, heading) == 1 { found = 1; next }
+              found && /^## \[/ { exit }
+              found { print }
+            ' CHANGELOG.md
+          }
+          section="$(extract "$VERSION")"
+          [ -z "${section//[[:space:]]/}" ] && section="$(extract "Unreleased")"
+          {
+            if [ -n "$EXTRA_NOTES" ]; then
+              printf '%s\n\n' "$EXTRA_NOTES"
+            fi
+            if [ -n "${section//[[:space:]]/}" ]; then
+              echo "## Changelog"
+              printf '%s\n' "$section"
+            fi
+          } > release-notes.md
+          cat release-notes.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.validate.outputs.tag }}
+          SHA: ${{ needs.validate.outputs.sha }}
+          TITLE: ${{ inputs.title }}
+          RELEASE_TYPE: ${{ inputs.release_type }}
+          DRAFT: ${{ inputs.draft }}
+          GENERATE_NOTES: ${{ inputs.generate_notes }}
+        run: |
+          args=(--target "$SHA" --title "${TITLE:-$TAG}" --notes-file release-notes.md)
+          if [ "$RELEASE_TYPE" = "prerelease" ]; then args+=(--prerelease); fi
+          if [ "$DRAFT" = "true" ]; then args+=(--draft); fi
+          if [ "$GENERATE_NOTES" = "true" ]; then args+=(--generate-notes); fi
+          gh release create "$TAG" dist/*.whl "${args[@]}"
+          {
+            echo "## Release $TAG"
+            echo "- Commit: \`$SHA\`"
+            echo "- Type: $RELEASE_TYPE (draft: $DRAFT)"
+            echo "- Wheel: \`$(basename dist/*.whl)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
