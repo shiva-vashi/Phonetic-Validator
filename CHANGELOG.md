@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-05
+
 ### Added
 - Arc42 / C4 / Diátaxis documentation set under `docs/` (architecture, guides, reference, operations, diagrams).
 - `CHANGELOG.md`, `CONTRIBUTING.md`, `docs/INDEX.md`.
@@ -59,7 +61,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ### Changed
 - Layered refactor (`core`, `ops`, `sources`, `phonetics`, `services`, `utilities`) with a composition root.
 
-[Unreleased]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.1a...v1.0.1
 [1.0.1a]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.0...v1.0.1a
