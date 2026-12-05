@@ -800,6 +800,11 @@
     "iast": "bhūtanātha",
     "reason": "Correctly uses long vowels and diacritics for the Sanskrit epithet of Shiva meaning 'Lord of Beings'."
   },
+  "Bhutas": {
+    "iast": "bhūtas",
+    "origin": "sanskrit",
+    "reason": "Bhutas is a Sanskrit word meaning 'beings' or 'spirits', and is commonly used in Hindu and Buddhist contexts."
+  },
   "Bhutasangha": {
     "iast": "bhūsaṅgha",
     "reason": "Bhūta (with long 'ū') + saṅgha (with long 'a' and nasal 'ṅ') forms the correct IAST spelling."
@@ -2355,6 +2360,11 @@
     "iast": "mahāmrtyunjaya",
     "reason": "The term 'Mahamrityunjaya' refers to Shiva as the conqueror of death, with correct IAST diacritics for long vowels and consonant clusters."
   },
+  "Mahaprasada": {
+    "iast": "mahāprasāda",
+    "origin": "sanskrit",
+    "reason": "Mahaprasada is a Sanskrit term referring to a sacred offering, commonly associated with Hindu temples."
+  },
   "Mahapuranas": {
     "iast": "mahāpurāṇāni",
     "reason": "The correct IAST spelling of 'Mahapuranas' is 'mahāpurāṇāni', reflecting the plural form of 'mahāpurāṇa' with appropriate diacritics."
@@ -2763,6 +2773,11 @@
   "Namaskara": {
     "iast": "namaskāra",
     "reason": "The 'a' in 'kāra' is long (ā) in Sanskrit, requiring the macron diacritic."
+  },
+  "Namo": {
+    "iast": "nāmo",
+    "origin": "sanskrit",
+    "reason": "Namo is a Sanskrit word meaning 'I bow' or 'I salute', commonly used in prayers and salutations."
   },
   "Nana": {
     "iast": "nānā",
@@ -4023,6 +4038,11 @@
     "iast": "śobhita",
     "reason": "Follows standard IAST transliteration with correct diacritics for 'Sh' (ś), long 'o' (ō), and proper consonant placement."
   },
+  "Shodasha": {
+    "iast": "ṣoḍaśa",
+    "origin": "sanskrit",
+    "reason": "Shodasha is a Sanskrit word meaning 'sixteen' and is derived from the Sanskrit numeral 'ṣoḍaśa'."
+  },
   "Shodashi": {
     "iast": "śoḍaśī",
     "reason": "The correct IAST spelling uses Ṡ for 'Sh' sound, ḍ for 'd' with retroflexion, and long 'ī' vowel."
@@ -5196,6 +5216,11 @@
     "iast": "yogānanda",
     "reason": "Yogananda is the transliteration of Yogānanda, with correct diacritics for the long ā and proper consonants."
   },
+  "Yogin": {
+    "iast": "yogin",
+    "origin": "sanskrit",
+    "reason": "Yogin is a Sanskrit term referring to a practitioner of yoga, derived from the Sanskrit root 'yoga'."
+  },
   "Yogini": {
     "iast": "yoginī",
     "reason": "The correct IAST spelling of 'Yogini' includes a long 'ī' due to the feminine suffix '-inī' in Sanskrit."
@@ -5294,6 +5319,12 @@
     "origin": "sanskrit",
     "reason": "Mahamaya is a Sanskrit term referring to the divine power or illusion of the universe, commonly associated with Hinduism."
   },
+  "misalign": {
+    "iast": "",
+    "origin": "english",
+    "prompt": "9c04d03f129c",
+    "reason": "Misalign is an English word meaning to cause something to be out of alignment."
+  },
   "nadis": {
     "iast": "nāḍī",
     "reason": "The correct IAST spelling of the Sanskrit word for 'veins' or 'channels' is nāḍī, and the plural form in English is derived from this."
@@ -5359,6 +5390,11 @@
   "shatkarma": {
     "iast": "ṣaṭkarma",
     "reason": "The correct IAST spelling uses ṣ for the aspirated 'sh' sound and ṛ is not needed here."
+  },
+  "shodashopachara": {
+    "iast": "ṣoḍaśopācāra",
+    "origin": "sanskrit",
+    "reason": "It is a Sanskrit term referring to a specific ritual or practice, with proper IAST diacritics."
   },
   "sravana": {
     "iast": "śravaṇa",

@@ -1044,6 +1044,12 @@
     "iast": "bhūtanātha",
     "reason": "Candidate 0 has a higher confidence level and its IPA and respelling more accurately reflect the traditional pronunciation of 'Bhutanatha' as found in sources like MW, input, and LLM."
   },
+  "Bhutas": {
+    "pick": 1,
+    "respelling": "Boo-tuz",
+    "iast": "bhūtas",
+    "reason": "The respelling 'Boo-tuz' with IPA 'ˈbuːtəs' aligns more closely with traditional Sanskrit pronunciation as supported by multiple authoritative sources."
+  },
   "Bhutasangha": {
     "pick": 0,
     "respelling": "Boo-tuh-sun-guh",
@@ -3407,6 +3413,12 @@
     "respelling": "Nuh-mus-kaa-ruh",
     "iast": "namaskāra",
     "reason": "Candidate 0 has a higher confidence level and aligns better with the traditional pronunciation of 'Namaskara' as supported by multiple sources."
+  },
+  "Namo": {
+    "pick": 0,
+    "respelling": "Nuh-mo",
+    "iast": "namo",
+    "reason": "The respelling 'Nuh-mo' aligns better with the traditional pronunciation of 'namo' as found in authoritative sources like MW and rule."
   },
   "Nana": {
     "pick": 0,
