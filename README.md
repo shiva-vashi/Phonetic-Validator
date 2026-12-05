@@ -44,6 +44,7 @@ lookup("bhairava")["respelling"]   # 'By-ruh-vuh'
 |---|---|
 | Documentation home | [docs/INDEX.md](docs/INDEX.md) |
 | Getting started | [docs/guides/getting-started.md](docs/guides/getting-started.md) |
+| Everyday usage | [docs/guides/usage.md](docs/guides/usage.md) |
 | Architecture (Arc42) | [docs/architecture/01-introduction.md](docs/architecture/01-introduction.md) |
 | CLI and Python API | [docs/reference/api-reference.md](docs/reference/api-reference.md) |
 | Configuration | [docs/reference/configuration.md](docs/reference/configuration.md) |

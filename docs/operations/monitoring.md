@@ -25,10 +25,22 @@ Both rotate at midnight and keep `log_keep_days` (90) days. `-v` adds DEBUG line
 
 The YouTube Automation Filebeat input reads `${YTA_LOG_DIR}/*events.jsonl*`. Either:
 
-- Set `log_dir` in `config.local.json` to that project's log folder, or
+- Set `log_dir` in `config.local.json` to that project's log folder (`<output_root>\logs`). The file names
+  differ from its `events.jsonl`, so the two processes never rotate the same file. Or:
 - Add `D:\Work\Orgs\shiva-vashi\Phonetic-Validator\logs\*events.jsonl*` to Filebeat's `paths`.
 
-No template or data view changes are needed.
+No template, data view or policy changes are needed: every field written is already mapped.
+`tests/test_logging.py` checks this against `deploy/elastic/index-template.json` in the YouTube Automation repo.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Nothing failed |
+| `1` | An ERROR was logged |
+| `2` | The run crashed or was interrupted (Ctrl+C); the stack trace is in the `run.command` event |
+
+Full list: [error codes](../reference/error-codes.md).
 
 ## Correlation IDs
 
@@ -48,13 +60,17 @@ No template or data view changes are needed.
 | `event.dataset` | `event.action` | When | Metadata |
 |---|---|---|---|
 | `run` | `run.start` | Every command | `command`, `python`, `platform`, `log_dir` |
-| `run` | `run.finish` | Every command | Counts, `errors`, `exit_code` |
+| `run` | `run.finish` | Every command, with its duration | validate: `total`, `manual`, `confirmed`, `generated`, `pending`, `review`, `llm_source`, `llm_picked`, `errors`, `exit_code`. `--learn`: `learned`, `errors`, `exit_code` |
 | `batch` | `batch.start` | Validation begins | `words`, `use_llm` |
-| `batch` | `batch.validate` | Validation ends | Counts |
+| `batch` | `batch.validate` | Validation ends, with its duration | The same counts as `run.finish` |
 | `item` | `item.result` | Each word | `status`, `confidence`, `respelling`, `iast`, `sources`, `candidates`, `picked_by`, `changed` |
 | `llm` | `ollama.chat` | Each uncached LLM call | `prompt_chars`, `answered` / `candidates`; `app.llm.purpose` `iast_source` / `iast_pick` |
 | `method` | `dictionary.build` | `--build-dicts` per dictionary | `headwords` |
 | `error` | `run.command` | Crash | Stack trace |
+| `log`, `error` | `<module>.<function>` | Plain log lines | Carry the IDs of the word they ran for |
+
+A failed LLM call is a WARNING with `error.code` (`llm_unreachable`, `timeout`, …), because the run goes on
+without that answer.
 
 ## Useful KQL
 
@@ -66,6 +82,9 @@ trace.id : "trk-…"
 ```
 
 ## Suggested Lens panels
+
+The YouTube Automation dashboards filter on that project's own actions, so they don't show these events.
+Build panels in Lens with `service.name : "phonetic-validator"` as the base filter, for example:
 
 - Median `event.duration` of `ollama.chat` by `app.llm.purpose`.
 - `item.result` count by confidence (`app.metadataKey2Value`).

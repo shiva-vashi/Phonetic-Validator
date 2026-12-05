@@ -92,20 +92,22 @@ Implement `LanguageModel.ask_json(system, user) -> dict | None` in `services/`, 
 
 ## Code rules
 
+The rules follow the YouTube Automation project's.
+
 | Rule | Why |
 |---|---|
 | `bootstrap.py` is the only place that picks concrete classes. | Swap parts; test with fakes. |
 | Depend on `core/protocols.py` interfaces. | Same. |
 | A source type is one module plus one `register()` line. | Never touch the resolver or pipeline. |
 | Sources only propose. | One place decides confidence. |
-| No data read at import time. | No import side effects. |
+| No data is read at import time. Mapping tables load on first use (`tables()` in each `phonetics/` module). | Importing a module has no side effects, and tests control what is read. |
 | Code goes in the folder for its role. | Location tells purpose. |
-| No `_`-prefixed functions or methods. | Everything is testable. |
+| No `_`-prefixed functions or methods. Module constants and instance attributes may be private. | Everything can be tested directly. |
 | Tunable data lives in `data/*.json`. | Tune without code changes. |
-| `log = logging.getLogger(__name__)`, `%`-style args; `print()` only in `cli.py`. | Consistent logs. |
-| Logged work takes `logctx: LogContext \| None = None`; time outside calls with `span()`. | Shared event schema. |
-| JSON through `utilities/files.py`. | Clear failures, atomic writes. |
-| Wrap library errors in `core/exceptions.py` types at the call site. | Callers handle two known errors. |
+| One `log = logging.getLogger(__name__)` in each module that logs, with `%`-style arguments. `print()` only for a command's own output in `cli.py` (`--word`, the run summary, `--stats`, `--learn`). | Consistent logs. |
+| Logged work takes `logctx: LogContext \| None = None` and passes it down; outside calls are timed with `span()`. `core/events.py` is a copy of YouTube Automation's: change both together. See [monitoring](../operations/monitoring.md#logging-in-new-code). | Both projects write the same fields to one data stream. |
+| JSON files go through `utilities/files.py`: `load_json` for files the run needs (it raises), `read_json` for optional ones (a default and a warning), `write_json` for every output. The one exception is the dictionary index, written compactly by `sources/dictionary.build`. | Clear failures for missing data, and one atomic write with the Windows file-lock retry. |
+| Library errors are turned into this project's own (`core/exceptions.py`) where the library is called. `except Exception` is allowed only there (`services/ollama_client.py`), always re-raised as `LlmUnavailable` or `LlmError`. The one other broad catch is `ops/run_log.run_command`, the run's last stop, which logs a crash once and exits 2. | Callers handle two known errors, not every library's. |
 | A refactor keeps the golden check unchanged. | Behavior changes are deliberate. |
 
 ## Code review checklist

@@ -101,4 +101,4 @@ The run prints a summary and writes to `output/`:
 | `ModuleNotFoundError: phonetic_validator` | Running from elsewhere without install | Run `python main.py` from the project, or install the package. |
 | Installed package can't find `config.json` | `PHONETIC_VALIDATOR_HOME` not set | See [deployment](../operations/deployment.md#environment-variables). |
 
-Next: [Development guide](development.md) · [Configuration](../reference/configuration.md)
+Next: [Usage](usage.md) · [Development guide](development.md) · [Configuration](../reference/configuration.md)

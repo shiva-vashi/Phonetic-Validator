@@ -11,7 +11,7 @@ Documentation for version 1.0.2. Structure follows [Arc42](https://arc42.org/),
 
 ## Start here
 
-- New to the project? [Getting started](guides/getting-started.md)
+- New to the project? [Getting started](guides/getting-started.md), then [Usage](guides/usage.md)
 - Want the big picture? [Introduction](architecture/01-introduction.md) → [Context](architecture/03-context.md)
 - Calling it from code? [API reference](reference/api-reference.md)
 
@@ -37,6 +37,7 @@ Documentation for version 1.0.2. Structure follows [Arc42](https://arc42.org/),
 | Guide | Type |
 |---|---|
 | [Getting started](guides/getting-started.md) | Tutorial |
+| [Usage](guides/usage.md) | How-to |
 | [Development](guides/development.md) | How-to |
 | [Testing](guides/testing.md) | How-to |
 | [Troubleshooting](guides/troubleshooting.md) | How-to |
