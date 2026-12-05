@@ -61,7 +61,7 @@ Phonetic-Validator/
 ├── data/                    mappings, word lists, prompts, dictionaries, learned list
 ├── wordFiles/               default input
 ├── output/                  results and LLM caches
-├── scripts/                 release.py, stress_lookup.py
+├── scripts/                 release.py, install_release.py, stress_lookup.py
 ├── tests/                   pytest suite and golden files
 └── docs/                    documentation
 ```

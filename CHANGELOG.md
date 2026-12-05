@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Added
+- `scripts/install_release.py [version]`: downloads a GitHub release's wheel into the packages folder and
+  installs it on this machine.
+
 ## [1.0.3] - 2026-12-05
 
 ### Added

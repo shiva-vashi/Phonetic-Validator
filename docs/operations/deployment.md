@@ -67,8 +67,8 @@ The workflow then:
 6. Fast-forwards `stage` to the release commit. If `stage` has commits `main` doesn't, it warns instead;
    merge `main` into `stage` yourself.
 
-Afterwards, install the wheel locally ([From a GitHub release](#from-a-github-release)) and pull `main` and
-`stage`.
+Afterwards, run `python scripts/install_release.py` to install it locally
+([From a GitHub release](#from-a-github-release)), then pull `main` and `stage`.
 
 When you add branch protection to `main`, let GitHub Actions push to it (add it to the bypass list), or step 3
 is rejected.
@@ -88,18 +88,25 @@ Pin a version in that app's requirements (`phonetic-validator==1.0.2`) to upgrad
 
 ### From a GitHub release
 
-To install the wheel attached to a GitHub release (for example on a machine that didn't run
-`scripts/release.py`), download it into the packages folder, then install that version:
+Run this whenever you want a GitHub release on this machine. It needs the GitHub CLI (`gh`), signed in.
 
 ```powershell
-gh release download v1.0.3 -R shiva-vashi/Phonetic-Validator -p "*.whl" -D "D:\Work\cuustom pkgs" --clobber
+python scripts/install_release.py
+```
+
+That installs the latest release. For a given version, or into another app's environment:
+
+```powershell
+python scripts/install_release.py 1.0.3
 ```
 
 ```powershell
-python -m pip install --upgrade "phonetic-validator==1.0.3"
+python scripts/install_release.py --python "D:\Work\other-app\.venv\Scripts\python.exe"
 ```
 
-Leave out the tag (`v1.0.3`) to get the latest release. Then sync tags with `git fetch --tags --force`.
+It downloads the release's wheel into the packages folder (`--dir`, else `PIP_FIND_LINKS`), installs that
+exact version and checks it. It stops with a clear message if the release doesn't exist, has no wheel, or
+the installed version doesn't match. Then sync tags with `git fetch --tags --force`.
 
 ## Adopt a validated pronunciation file
 
