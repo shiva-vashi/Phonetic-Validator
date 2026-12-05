@@ -81,6 +81,21 @@ python -m pip install --upgrade phonetic-validator
 
 Pin a version in that app's requirements (`phonetic-validator==1.0.2`) to upgrade on your schedule.
 
+### From a GitHub release
+
+To install the wheel attached to a GitHub release (for example on a machine that didn't run
+`scripts/release.py`), download it into the packages folder, then install that version:
+
+```powershell
+gh release download v1.0.3 -R shiva-vashi/Phonetic-Validator -p "*.whl" -D "D:\Work\cuustom pkgs" --clobber
+```
+
+```powershell
+python -m pip install --upgrade "phonetic-validator==1.0.3"
+```
+
+Leave out the tag (`v1.0.3`) to get the latest release. Then sync tags with `git fetch --tags --force`.
+
 ## Adopt a validated pronunciation file
 
 1. `python main.py --stats`
