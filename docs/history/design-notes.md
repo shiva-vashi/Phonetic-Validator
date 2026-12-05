@@ -1,4 +1,18 @@
-# Phonetic-Validator — Design
+---
+title: Original Design Notes
+status: historical
+last_updated: 2026-12-05
+---
+
+[Docs](../INDEX.md) › History › Design Notes
+
+# Original Design Notes
+
+> **Historical document.** This is the plan written before the tool was built. Parts were built differently:
+> the output is English respellings, not `/IPA/` values ([ADR-003](../architecture/09-decisions.md#adr-003-respellings-instead-of-ipa-as-output));
+> there is no Wiktionary resolver, `cache/` folder or `lang: hindi` tag; LLM caches live in `output/`.
+> The current design is in [architecture](../architecture/01-introduction.md). Keep this for the reasoning
+> and for the corrections confirmed by ear below.
 
 A standalone tool that validates and regenerates the Sanskrit pronunciation list used by the
 shiva-vashi YouTube voiceover. It is **independent of the YouTube Automation repo**: it reads a

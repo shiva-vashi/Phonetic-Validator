@@ -1,4 +1,4 @@
-"""Main validation pipeline, word by word (see docs/PIPELINE.md). Built by bootstrap.py.
+"""Main validation pipeline, word by word (see docs/reference/pipeline.md). Built by bootstrap.py.
 
 Each word goes through: 2. manual overrides  3. confirmed sections  4. sources (known, dictionaries, rules)
 5. LLM source  6. score  7. LLM picker (ops/steps.py)  8. every output file is rewritten (ops/outputs.py), so output/

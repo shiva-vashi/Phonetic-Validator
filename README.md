@@ -1,9 +1,75 @@
-# Phonetic-Validator
+# Phonetic Validator
 
-Checks and regenerates Sanskrit word → respelling lists (e.g. `"Bhairava": "By-ruh-vuh"`) so Kokoro TTS reads
-them correctly.
+![version](https://img.shields.io/badge/version-1.0.2-blue)
+![python](https://img.shields.io/badge/python-3.11%2B-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+![dependencies](https://img.shields.io/badge/runtime%20deps-none-lightgrey)
 
-- [docs/USAGE.md](docs/USAGE.md): commands
-- [docs/PIPELINE.md](docs/PIPELINE.md): how a word is processed, sources, confidence, config.json, code layout
-- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): tests and code rules
-- [docs/DESIGN.md](docs/DESIGN.md): design notes
+Phonetic Validator checks and regenerates Sanskrit word → respelling lists (for example
+`"Bhairava": "By-ruh-vuh"`) so the Kokoro TTS voice reads them correctly. It resolves each word to its exact
+IAST spelling from hand-checked lists, the Monier-Williams and Apte dictionaries, romanization rules and a
+local LLM, scores the answers by agreement, and writes a drop-in `pronunciations.json` plus a short review list.
+
+## Quick start
+
+```powershell
+python -m pip install -e ".[dev]"
+```
+
+```powershell
+python main.py --build-dicts
+```
+
+```powershell
+python main.py --word bhairava
+```
+
+```powershell
+python main.py --stats
+```
+
+Results land in `output/`. For the LLM steps, install [Ollama](https://ollama.com), run `ollama pull qwen3:14b`
+and `python -m pip install ollama`; otherwise add `--no-llm`.
+
+From another Python app:
+
+```python
+from phonetic_validator import lookup
+lookup("bhairava")["respelling"]   # 'By-ruh-vuh'
+```
+
+## Documentation
+
+| Area | Link |
+|---|---|
+| Documentation home | [docs/INDEX.md](docs/INDEX.md) |
+| Getting started | [docs/guides/getting-started.md](docs/guides/getting-started.md) |
+| Architecture (Arc42) | [docs/architecture/01-introduction.md](docs/architecture/01-introduction.md) |
+| CLI and Python API | [docs/reference/api-reference.md](docs/reference/api-reference.md) |
+| Configuration | [docs/reference/configuration.md](docs/reference/configuration.md) |
+| Deployment and releases | [docs/operations/deployment.md](docs/operations/deployment.md) |
+| Troubleshooting | [docs/guides/troubleshooting.md](docs/guides/troubleshooting.md) |
+
+## Project structure
+
+```text
+Phonetic-Validator/
+├── main.py                  entry point for a source checkout
+├── config.json              settings (config.local.json overrides)
+├── src/phonetic_validator/  package: core, ops, sources, phonetics, services, utilities
+├── data/                    mappings, word lists, prompts, dictionaries, learned list
+├── wordFiles/               default input
+├── output/                  results and LLM caches
+├── scripts/                 release.py, stress_lookup.py
+├── tests/                   pytest suite and golden files
+└── docs/                    documentation
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Downloaded dictionary data from the Cologne Digital Sanskrit Lexicon keeps its
+own terms.

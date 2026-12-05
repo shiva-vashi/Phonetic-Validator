@@ -1,7 +1,17 @@
-# Phonetic Validator — Packaging
+---
+title: Packaging
+type: how-to
+version: 1.0.2
+last_updated: 2026-12-05
+---
+
+[Docs](../INDEX.md) › Operations › Packaging
+
+# Packaging
 
 How the package is built, where it is stored, and how another app installs and calls it. The call itself
-is in [USAGE.md](USAGE.md#use-from-another-app-python).
+is in the [API reference](../reference/api-reference.md#python-api). The short release checklist is in
+[deployment](deployment.md).
 
 ## What is in the package
 

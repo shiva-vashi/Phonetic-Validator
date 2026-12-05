@@ -1,4 +1,16 @@
-# Phonetic Validator — Pipeline
+---
+title: Pipeline Reference
+type: reference
+version: 1.0.2
+last_updated: 2026-12-05
+---
+
+[Docs](../INDEX.md) › Reference › Pipeline
+
+# Pipeline Reference
+
+Step-by-step detail of what happens to each word. Overview diagrams: [06 Runtime view](../architecture/06-runtime-view.md)
+and [flowcharts](../diagrams/flowcharts.md). Settings: [configuration](configuration.md).
 
 The pipeline reads a `pronunciations.json` (`input_file` in `config.json`, default `wordFiles/pronunciations.json`) (word → respelling, e.g. `"Bhairava": "By-ra-vaa"`),
 asks several sources how each word is spelled in Sanskrit (IAST), turns every answer into a respelling the
@@ -108,49 +120,10 @@ or fix anything wrong, and move entries you've verified into `known_iast.json`.
 | `output/llm_picks.json` | Cache of the LLM picker's choices. Delete a word to ask again. A pick is reused only while its IAST is still a candidate. |
 | `data/learned_iast.json` | The learned list (see above). |
 
-## config.json
+## Configuration
 
-```json
-{
-  "llm":        {"provider": "ollama", "model": "qwen3:14b", "timeout_seconds": 600, "think": false,
-                 "temperature": 0, "seed": 42},
-  "llm_picker": {"enabled": true, "run_on": ["low", "medium", "high"], "think": false},
-  "pipeline":   {"overwrite_min_confidence": "high", "review_confidences": ["low", "medium"],
-                 "write_interval_seconds": 2},
-  "learning":   {"enabled": true, "file": "learned_iast.json", "min_confidence": "high"},
-  "resolver": {
-    "english_stem_suffixes": ["s", "es", "ic"],
-    "sources": [
-      {"name": "known",   "type": "known",      "enabled": true},
-      {"name": "learned", "type": "learned",    "enabled": true, "confidence": "medium"},
-      {"name": "mw",      "type": "dictionary", "enabled": true, "url": ".../mw/mw.txt"},
-      {"name": "apte",    "type": "dictionary", "enabled": true, "url": ".../ap90/ap90.txt"},
-      {"name": "llm",     "type": "llm",        "enabled": true, "run_on": ["low", "medium", "high"],
-       "think": false},
-      {"name": "rule",    "type": "rule",       "enabled": true},
-      {"name": "folder",  "type": "folder",     "enabled": true, "path": "data/sources",
-       "confidence": "medium", "exclude": ["pronunciations.run1.json"]},
-      {"name": "input",   "type": "input",      "enabled": true, "confidence": "medium"}
-    ]
-  }
-}
-```
-
-- **Turn a source off:** set its `"enabled": false`.
-- **Order:** sources run in list order; on an exact tie the earlier source's candidate wins.
-- **Unknown type:** a `type` that isn't one of the types above stops the run with an error naming it.
-- **New source type (code):** write a module in `sources/` with a class that takes `(source config, config)` and has `name`
-  and `propose(key, original)`, returning `Proposal`s (an IAST form, or a respelling with `is_iast=False`), and
-  register it in `sources/registry.py`. Merging, agreement and confidence stay in `ops/resolver.py` and
-  `core/candidates.py`.
-- **Add a dictionary:** add another `"type": "dictionary"` entry with a Cologne `url`
-  (`https://raw.githubusercontent.com/sanskrit-lexicon/csl-orig/master/v02/<code>/<code>.txt`), then run
-  `python main.py --build-dicts`.
-- **LLM steps on fewer words:** narrow `run_on` (e.g. `["low", "medium"]` skips words the dictionaries already
-  agree on, which is much faster). A different model for the source step only: add `"model": "<name>"` to the
-  `llm` source entry. Turn the picker off with `llm_picker.enabled: false`.
-- **Skip both LLM steps for one run:** `python main.py <file> --no-llm`.
-- **Stop learning:** `learning.enabled: false`. Stop *using* what was learned: disable the `learned` source.
+Every key and common recipes: [configuration.md](configuration.md). Adding source types or
+dictionaries: [development guide](../guides/development.md).
 
 ## Timing
 
@@ -164,7 +137,7 @@ A new word needs up to two LLM calls (source and picker). Neither step re-asks a
 fast. Output files are rewritten at most every `pipeline.write_interval_seconds` (and after the last word), so
 they lag the log by a couple of seconds at most; LLM answers are saved right after each call regardless.
 The log prints one `item.result` line per word, ending in `[i/total] word -> respelling (confidence)`. Logs and
-the events shipped to Kibana: [LOGGING.md](LOGGING.md).
+the events shipped to Kibana: [monitoring](../operations/monitoring.md).
 
 `think: false` was picked after a small check (3 words) where its answers were as good or better and ~14x
 faster. Set it to `true` to compare; answers cached with one setting are not re-asked with the other.
@@ -177,37 +150,4 @@ default is `true`; likewise a missing `run_on` defaults to `["low", "medium"]` f
 
 ## Code layout
 
-Layers, interfaces and data flow are in [ARCHITECTURE.md](ARCHITECTURE.md). Folders follow the Youtube Automation project: each one holds one kind of code.
-
-```
-src/phonetic_validator/
-├── cli.py            command line
-├── bootstrap.py      builds everything from config.json; the only place that picks concrete classes
-├── config.py         config.json and config.local.json
-├── core/             interfaces, types and rules used across the project
-│   ├── protocols.py      interfaces: Source, HeadwordSource, LanguageModel
-│   ├── events.py         LogEvent / LogContext, the ECS log events (copied from YouTube Automation)
-│   ├── candidates.py     Candidate, agreement, confidence, ranking, sound-alike matching
-│   └── exceptions.py     LlmUnavailable, LlmError
-├── ops/              the pipeline
-│   ├── pipeline.py       reads the input, runs each word, saves as it goes
-│   ├── steps.py          steps 2–7 for one word (WordSteps), and Entry, a word's state
-│   ├── resolver.py       merges the sources' answers into candidates; English endings
-│   ├── picker.py         step 7, the LLM picker
-│   ├── outputs.py        step 8, the output files
-│   ├── learning.py       the learned list
-│   └── run_log.py        log files, run.start / run.finish, exit codes
-├── sources/          one module per source type (step 4), plus the LLM source (step 5)
-│   ├── registry.py       which class handles each `type` in config.json
-│   ├── base.py           helpers shared by the sources
-│   ├── input.py, known.py, learned.py, dictionary.py, folder.py, rule.py
-│   └── llm.py            the LLM source and its IAST cleanup
-├── phonetics/        IAST conversions; tables read from data/ on first use
-│   ├── ipa.py            IAST → IPA
-│   ├── respell.py        IAST → English respelling
-│   └── slp1.py           SLP1 ↔ IAST (the Cologne dictionaries' encoding)
-├── services/         outside systems
-│   └── ollama_client.py  Ollama
-└── utilities/
-    └── files.py          JSON reading and atomic writing, the LLM cache files
-```
+Modules, layers and interfaces: [05 Building blocks](../architecture/05-building-blocks.md).

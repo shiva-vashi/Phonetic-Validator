@@ -1,3 +1,17 @@
+---
+title: Transliteration Research
+status: background
+last_updated: 2026-12-05
+---
+
+[Docs](../INDEX.md) › History › Transliteration Research
+
+# Transliteration Research
+
+> **Background reading.** General notes on Sanskrit/Hindi transliteration schemes and Python libraries,
+> gathered while designing the tool. None of these libraries is used: the project converts SLP1 ↔ IAST
+> itself (`phonetics/slp1.py`).
+
 Representing Sanskrit and Hindi phonetics accurately in the Roman alphabet requires standardized transliteration rather than informal English spellings. Informal phonetic spellings (like writing *Rama* or *Krishna*) blur critical distinctions between short and long vowels, aspirated and unaspirated consonants, and dental versus retroflex sounds.
 
 ## Standardized Transliteration Schemes
@@ -133,5 +147,3 @@ If your goal is typing Hindi or Sanskrit in English letters and getting Devanaga
 
 * **Programmatic input:** Accept user input in **ITRANS** or **Harvard-Kyoto** and convert it on the fly with `sanscript.transliterate(user_input, sanscript.ITRANS, sanscript.DEVANAGARI)`.
 * **Desktop and browser typing:** Built-in OS phonetic keyboards (such as Windows Hindi Phonetic or macOS Devanagari - QWERTY) and browser-based IMEs like Google Input Tools let you type phonetic English (`namaste`) and select the matching Devanagari word (`नमस्ते`) directly.
-
-If you have a specific Hindi or Sanskrit text pipeline in mind—such as handling Hindi schwa deletion or building a web input form—let me know and I can tailor the setup.
