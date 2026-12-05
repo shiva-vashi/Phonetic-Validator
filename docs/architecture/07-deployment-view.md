@@ -68,7 +68,7 @@ GitHub Actions workflows in `.github/workflows/`, copied from Project-Rudra:
 |---|---|---|
 | `build-and-test.yml` | Push or PR to `main` / `stage`; manual; called by release | Installs the package, runs pytest with coverage (gate: `fail_under` in `.coveragerc`, 75%), publishes test results and a coverage comment on PRs |
 | `enforce-branch-rule.yml` | PR into `main` | Fails unless the PR comes from this repo's `stage` branch |
-| `release.yml` | Manual (`workflow_dispatch`) | Validates the version, runs build-and-test, builds the wheel (its version must match), tags `v<version>` and creates a GitHub release with that version's CHANGELOG section and the wheel attached |
+| `release.yml` | Manual (`workflow_dispatch`) | Validates the version, runs build-and-test, writes the version into `pyproject.toml` and `CHANGELOG.md` and commits it, builds the wheel, tags `v<version>`, creates a GitHub release with that version's CHANGELOG section and the wheel attached, and fast-forwards `stage` |
 
 `.github/dependabot.yml` opens one PR every two months (pip and GitHub Actions together) against `stage`.
 
@@ -77,11 +77,11 @@ flowchart LR
     F([Feature branch]) -- PR --> S[stage]
     S -- "build-and-test" --> S
     S -- "PR (only source allowed)" --> M[main]
-    M -- "Create Release workflow" --> R([Tag vX.Y.Z + GitHub release])
+    M -- "Create Release: bump, tag, wheel" --> R([GitHub release + wheel])
     D([Dependabot]) -- PR --> S
 ```
 
 CI runs without the dictionary indexes (gitignored), so dictionary-dependent tests skip there; coverage in CI is
-about 94%. `scripts/release.py` still builds the wheel locally for `PIP_FIND_LINKS`; the release workflow attaches a copy to the GitHub release.
+about 94%. Releases run in GitHub Actions; `scripts/release.py` remains for an optional local release.
 
 Steps: [operations/deployment.md](../operations/deployment.md).

@@ -39,39 +39,44 @@ protection for `main`, along with `Test (Python 3.11)`.
 
 ## Release a new version
 
-Two tools take part: `scripts/release.py` bumps the version, runs the tests, commits and builds the wheel
-locally; the **Create Release** workflow tags the commit on GitHub and publishes the release notes from
-`CHANGELOG.md`, with the wheel attached as a download. Push the release commit **without** its local tag (`git push`, not `--follow-tags`), merge
-`stage` into `main`, then run the workflow with the same version; it fails if the tag already exists on GitHub.
+Releases run entirely in GitHub Actions. Before you start, merge `stage` into `main` and make sure
+`CHANGELOG.md`'s `[Unreleased]` section lists the changes.
 
-Choose the part by Semantic Versioning:
+1. Actions → **Create Release** → Run workflow.
+2. Enter the version without a `v` (e.g. `1.0.3`). Choose it by Semantic Versioning:
 
-| Part | When |
-|---|---|
-| `patch` | Fixes, mapping or data tweaks |
-| `minor` | New features; old calls still work |
-| `major` | Callers must adapt (e.g. `lookup()` keys change) |
+   | Part | Example | When |
+   |---|---|---|
+   | Patch | 1.0.2 → 1.0.3 | Fixes, mapping or data tweaks |
+   | Minor | 1.0.3 → 1.1.0 | New features; old calls still work |
+   | Major | 1.1.0 → 2.0.0 | Callers must adapt (e.g. `lookup()` keys change) |
 
-Preview:
+3. Keep `release_type` `stable` and `target_branch` `main`. For a pre-release, use a version like `1.1.0rc1`,
+   `prerelease`, and `main` or `stage`.
 
-```powershell
-python scripts/release.py patch --dry-run
-```
+The workflow then:
 
-Release:
+1. Checks the version format, the branch rules, and that the tag doesn't exist yet.
+2. Runs Build and Test.
+3. Writes the version into `pyproject.toml`, moves the `[Unreleased]` notes under `## [X.Y.Z] - <date>`,
+   updates the compare links, and pushes a `Release vX.Y.Z` commit to the target branch (as
+   `github-actions[bot]`).
+4. Builds the wheel and checks its version.
+5. Tags that commit `vX.Y.Z` and creates the GitHub release: your extra notes, the version's changelog
+   section, GitHub's generated notes, and the wheel attached.
+6. Fast-forwards `stage` to the release commit. If `stage` has commits `main` doesn't, it warns instead;
+   merge `main` into `stage` yourself.
 
-```powershell
-python scripts/release.py patch
-```
+Afterwards, install the wheel locally ([From a GitHub release](#from-a-github-release)) and pull `main` and
+`stage`.
 
-The script checks the tree and tag, bumps `pyproject.toml`, runs the tests (reverting on failure), commits
-`Release vX.Y.Z`, tags `vX.Y.Z`, and builds the wheel into `PIP_FIND_LINKS` (or `--out <folder>`).
+When you add branch protection to `main`, let GitHub Actions push to it (add it to the bypass list), or step 3
+is rejected.
 
-Then publish on GitHub: Actions → **Create Release** → Run workflow, with the version (e.g. `1.0.3`),
-`release_type` `stable` and `target_branch` `main`. The workflow stops if that version differs from
-`pyproject.toml`'s.
+### Local release (optional)
 
-Update `CHANGELOG.md` in the same release.
+`python scripts/release.py patch` still bumps, tests, commits, tags and builds the wheel on your machine, for
+a release without GitHub. Don't mix the two for one version: the workflow stops if the tag already exists.
 
 ## Install in a consuming app
 

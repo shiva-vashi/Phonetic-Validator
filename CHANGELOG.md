@@ -11,7 +11,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Documentation and unit-test prompts in `.github/prompts/`.
 - GitHub Actions from Project-Rudra: build-and-test (pytest, coverage gate 75% in `.coveragerc`, PR result
   comments), enforce-branch-rule (PRs into `main` only from `stage`), and the Create Release workflow,
-  which attaches the built wheel to the GitHub release.
+  which bumps `pyproject.toml`, moves the `[Unreleased]` notes to the version's section, tags, and
+  attaches the built wheel to the GitHub release.
+- `scripts/release.py set X.Y.Z`: writes a version and its CHANGELOG section (used by the release workflow).
 - Dependabot: one grouped pip and GitHub Actions update every two months, targeting `stage`.
 - Repo-level `CLAUDE.md`.
 

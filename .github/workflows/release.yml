@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to release, Semantic Versioning without the leading v (e.g. 1.0.0 or 1.1.0-rc.1)"
+        description: "Version to release, without the leading v (e.g. 1.0.3, or 1.1.0rc1 for a pre-release). The workflow writes it into pyproject.toml and CHANGELOG.md."
         required: true
         type: string
       release_type:
@@ -74,13 +74,18 @@ jobs:
         run: |
           # Spaces pasted around the version would otherwise fail the check with a hard-to-see reason.
           VERSION="$(echo "$VERSION" | xargs)"
-          semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'
-          if [[ ! "$VERSION" =~ $semver ]]; then
-            echo "::error::'$VERSION' is not a valid Semantic Version: it needs three numbers, MAJOR.MINOR.PATCH (e.g. 1.0.0, 1.2.3, or 1.2.3-rc.1), with no leading v and no leading zeros."
+          # pyproject.toml form (PEP 440): X.Y.Z, or X.Y.Z followed by a, b or rc and a number for a pre-release.
+          pattern='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)((a|b|rc)[0-9]+)?$'
+          if [[ ! "$VERSION" =~ $pattern ]]; then
+            echo "::error::'$VERSION' is not a valid version: use MAJOR.MINOR.PATCH (e.g. 1.0.3), or add a, b or rc and a number for a pre-release (e.g. 1.1.0rc1). No leading v and no leading zeros."
             exit 1
           fi
-          if [[ "$RELEASE_TYPE" == "stable" && "$VERSION" == *-* ]]; then
-            echo "::error::'$VERSION' has a pre-release suffix; choose release_type 'prerelease'."
+          if [[ "$RELEASE_TYPE" == "stable" && "$VERSION" =~ (a|b|rc)[0-9]+$ ]]; then
+            echo "::error::'$VERSION' is a pre-release version; choose release_type 'prerelease'."
+            exit 1
+          fi
+          if [[ "$RELEASE_TYPE" == "prerelease" && ! "$VERSION" =~ (a|b|rc)[0-9]+$ ]]; then
+            echo "::error::A pre-release needs a version like 1.1.0rc1."
             exit 1
           fi
           if [[ "$RELEASE_TYPE" == "stable" && "$TARGET_BRANCH" != "main" ]]; then
@@ -113,17 +118,37 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Check out release commit
+      - name: Check out ${{ inputs.target_branch }}
         uses: actions/checkout@v7
         with:
-          ref: ${{ needs.validate.outputs.sha }}
+          ref: ${{ inputs.target_branch }}
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
-      # The wheel's version comes from pyproject.toml (bumped by scripts/release.py), so it must match the input.
+      # Writes the version into pyproject.toml and moves CHANGELOG.md's [Unreleased] notes under its heading, then
+      # commits and pushes that to the target branch. A rerun for the same version finds nothing to commit.
+      - name: Bump version and changelog
+        id: bump
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          python scripts/release.py set "$VERSION"
+          git add pyproject.toml CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "pyproject.toml and CHANGELOG.md already at $VERSION; nothing to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Release v$VERSION"
+            git push origin "HEAD:$TARGET_BRANCH"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: Build wheel
         env:
           VERSION: ${{ needs.validate.outputs.version }}
@@ -132,7 +157,7 @@ jobs:
           python -m build --wheel --outdir dist
           wheel=$(ls dist/*.whl)
           if [[ "$(basename "$wheel")" != "phonetic_validator-${VERSION}-"* ]]; then
-            echo "::error::Built $(basename "$wheel"), but the release version is $VERSION. Run scripts/release.py so pyproject.toml has the same version."
+            echo "::error::Built $(basename "$wheel"), but the release version is $VERSION."
             exit 1
           fi
           echo "Built $(basename "$wheel")"
@@ -142,16 +167,12 @@ jobs:
           VERSION: ${{ needs.validate.outputs.version }}
           EXTRA_NOTES: ${{ inputs.notes }}
         run: |
-          # Use the "## [<version>]" CHANGELOG section if present, otherwise "## [Unreleased]".
-          extract() {
-            awk -v heading="## [$1]" '
-              index($0, heading) == 1 { found = 1; next }
-              found && /^## \[/ { exit }
-              found { print }
-            ' CHANGELOG.md
-          }
-          section="$(extract "$VERSION")"
-          [ -z "${section//[[:space:]]/}" ] && section="$(extract "Unreleased")"
+          # The "## [<version>] - <date>" CHANGELOG section written by the bump step.
+          section="$(awk -v heading="## [$VERSION]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md)"
           {
             if [ -n "$EXTRA_NOTES" ]; then
               printf '%s\n\n' "$EXTRA_NOTES"
@@ -167,7 +188,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.validate.outputs.tag }}
-          SHA: ${{ needs.validate.outputs.sha }}
+          SHA: ${{ steps.bump.outputs.sha }}
           TITLE: ${{ inputs.title }}
           RELEASE_TYPE: ${{ inputs.release_type }}
           DRAFT: ${{ inputs.draft }}
@@ -184,3 +205,13 @@ jobs:
             echo "- Type: $RELEASE_TYPE (draft: $DRAFT)"
             echo "- Wheel: \`$(basename dist/*.whl)\`"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # Keep stage level with main, so work on stage starts from the released version.
+      - name: Bring stage up to main
+        if: inputs.target_branch == 'main'
+        run: |
+          if git push origin HEAD:stage; then
+            echo "stage fast-forwarded to the release commit."
+          else
+            echo "::warning::stage has commits that aren't on main, so it wasn't fast-forwarded. Merge main into stage before the next stage -> main PR."
+          fi
