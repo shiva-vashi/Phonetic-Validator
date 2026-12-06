@@ -1592,10 +1592,11 @@
       "learned",
       "mw",
       "apte",
-      "rule"
+      "rule",
+      "input"
     ],
     "picked_by": "",
-    "learned_on": "2026-12-03"
+    "learned_on": "2026-12-06"
   },
   "bhairave": {
     "iast": "bhairave",

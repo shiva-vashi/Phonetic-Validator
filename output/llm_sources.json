@@ -588,6 +588,11 @@
     "iast": "bhāgavata",
     "reason": "The correct IAST spelling of the Sanskrit term for the Bhagavata Purana, a major Hindu text, includes the long 'ā' and proper diacritics."
   },
+  "Bhagavate": {
+    "iast": "bhagavate",
+    "origin": "sanskrit",
+    "reason": "Bhagavate is a Sanskrit word, commonly used in religious contexts, and retains its Sanskrit origin despite its English spelling."
+  },
   "Bhagavatpada": {
     "iast": "bhagavānpāda",
     "reason": "The correct IAST spelling of the title 'Bhagavatpada' used for Adi Shankaracharya includes the long 'a' (ā) and the 'pāda' with long 'a' (ā) and diacritic (ā)."
@@ -1133,6 +1138,11 @@
     "iast": "dāyaka",
     "reason": "The 'a' is long (ā) and correctly represented with a macron in IAST."
   },
+  "Dayananda": {
+    "iast": "dayānanda",
+    "origin": "indic",
+    "reason": "Dayananda is a name of Indian origin, commonly associated with the Indian religious leader Swami Dayananda Saraswati."
+  },
   "Deha": {
     "iast": "deha",
     "reason": "Deha (देह) is the standard Sanskrit term for 'body,' used in Vedic and philosophical contexts."
@@ -1313,6 +1323,11 @@
     "iast": "duṣāsana",
     "reason": "The original Sanskrit name uses the retroflex ṣ and long ā, which are correctly represented in the IAST transcription."
   },
+  "Dvaita": {
+    "iast": "dvaita",
+    "origin": "sanskrit",
+    "reason": "Dvaita is a Sanskrit term referring to the philosophical doctrine of duality, particularly in the context of Hinduism."
+  },
   "Dvapara": {
     "iast": "dvāpara",
     "reason": "Dvāpara is the correct Sanskrit term for the age in the Yuga cycle, with the long ā vowel."
@@ -1364,6 +1379,11 @@
   "Gandharva": {
     "iast": "gandharva",
     "reason": "Gandharva is the standard Sanskrit term for celestial beings in cosmological contexts."
+  },
+  "Gandhi": {
+    "iast": "gandhī",
+    "origin": "indic",
+    "reason": "Gandhi is an Indian name, originally from Sanskrit and used in Indian languages."
   },
   "Gandiva": {
     "iast": "gaṇḍiva",
@@ -2368,6 +2388,11 @@
   "Mahapuranas": {
     "iast": "mahāpurāṇāni",
     "reason": "The correct IAST spelling of 'Mahapuranas' is 'mahāpurāṇāni', reflecting the plural form of 'mahāpurāṇa' with appropriate diacritics."
+  },
+  "Maharshi": {
+    "iast": "maharṣi",
+    "origin": "sanskrit",
+    "reason": "Maharshi is a Sanskrit title meaning 'great sage' and is commonly used in Indian contexts."
   },
   "Mahat": {
     "iast": "mahāt",
@@ -3436,6 +3461,11 @@
     "iast": "rāma",
     "reason": "It is the standard IAST spelling of the name of the king in the Ramayana."
   },
+  "Ramana": {
+    "iast": "ramaṇa",
+    "origin": "sanskrit",
+    "reason": "Ramana is a Sanskrit name, commonly associated with Ramana Maharshi, a renowned Indian spiritual teacher."
+  },
   "Rameshwaram": {
     "iast": "rāmeśvaram",
     "reason": "It is the Sanskrit name for the Jyotirlinga located at Rameshwaram, with correct diacritics for 'e' and 'ś'."
@@ -3551,6 +3581,11 @@
   "Sahasrara": {
     "iast": "śaśārāra",
     "reason": "The term 'Sahasrara' is derived from Sanskrit 'śaśārāra' (thousand-petaled), with correct diacritics for retroflex 'ś' and long vowels."
+  },
+  "Sahasri": {
+    "iast": "sahasri",
+    "origin": "sanskrit",
+    "reason": "Sahasri is a Sanskrit word meaning 'thousand'."
   },
   "Sakala": {
     "iast": "śakala",
@@ -4171,6 +4206,11 @@
     "iast": "śītā",
     "reason": "Traditional Sanskrit spelling of the name in the Ramayana with correct diacritics."
   },
+  "Sivananda": {
+    "iast": "śivanānda",
+    "origin": "sanskrit",
+    "reason": "Sivananda is a Sanskrit name, commonly associated with Hindu spiritual teachers."
+  },
   "Skanda": {
     "iast": "skanda",
     "reason": "Skanda is the standard transliteration for the deity in Sanskrit texts."
@@ -4242,6 +4282,11 @@
   "Srividya": {
     "iast": "śrīvidyā",
     "reason": "Correct diacritics for 'Sri' (Śrī) and 'vidya' (vidyā) with long 'ā' for feminine noun."
+  },
+  "Sthavara": {
+    "iast": "sthavara",
+    "origin": "sanskrit",
+    "reason": "Sthavara is a Sanskrit term referring to things that are fixed or immovable, commonly used in philosophical and religious contexts."
   },
   "Sthitaprajna": {
     "iast": "sthitaprajña",
@@ -4671,6 +4716,11 @@
     "iast": "upadeśa sahasram",
     "reason": "Sahasri is a common misspelling; the correct form is Sahasram (सहस्रम्), meaning 'thousand' in the locative case."
   },
+  "Upadesha": {
+    "iast": "upadeśa",
+    "origin": "sanskrit",
+    "reason": "Upadesha is a Sanskrit word meaning 'instruction' or 'teaching'."
+  },
   "Upadhi": {
     "iast": "upādhi",
     "reason": "The 'a' is long and requires a macron in IAST."
@@ -4856,6 +4906,11 @@
     "iast": "vāsudeva",
     "reason": "The correct IAST spelling of 'Vasudeva' includes the long 'a' (ā) and proper vowel markings as used in the Bhagavad Gita context."
   },
+  "Vasudevaya": {
+    "iast": "vasudevāya",
+    "origin": "sanskrit",
+    "reason": "Vasudevaya is a Sanskrit name, referring to Vasudeva, a figure in Hindu mythology, and is spelled with appropriate diacritics in IAST."
+  },
   "Vasugupta": {
     "iast": "vāsugupta",
     "reason": "The correct IAST spelling of the 9th-century Shaiva philosopher's name includes a long ā in 'Vasu' and short u in 'gupta'."
@@ -5035,6 +5090,11 @@
   "Vishesha": {
     "iast": "viśeṣa",
     "reason": "viśeṣa is the correct Sanskrit term meaning 'special' or 'distinct', used in Vedanta to denote the unique nature of Brahman."
+  },
+  "Vishishtadvaita": {
+    "iast": "viśiṣṭādvaita",
+    "origin": "sanskrit",
+    "reason": "Vishishtadvaita is a Sanskrit philosophical term referring to a school of thought in Hinduism."
   },
   "Vishnu": {
     "iast": "viṣṇu",
@@ -5241,6 +5301,12 @@
     "iast": "yugma",
     "reason": "It is the standard transliteration of the Sanskrit word 'युग्म' (yugma), meaning 'pair' or 'couple'."
   },
+  "ahm": {
+    "iast": "",
+    "origin": "other",
+    "prompt": "9c04d03f129c",
+    "reason": "Ahm is not a Sanskrit, Indian, or English word."
+  },
   "akhanda": {
     "iast": "akhaṇḍa",
     "reason": "The correct IAST spelling of 'akhanda' with the appropriate diacritic for the 'ṇ' sound is 'akhaṇḍa'."
@@ -5277,6 +5343,11 @@
     "iast": "gāḍa",
     "reason": "The correct IAST spelling of 'gada' with the appropriate diacritic for the long 'a' is 'gāḍa'."
   },
+  "haath": {
+    "iast": "hātha",
+    "origin": "indic",
+    "reason": "Haath is a Hindi/Urdu word for 'hand', derived from Sanskrit 'hātha'."
+  },
   "idam": {
     "iast": "idaṃ",
     "reason": "The correct IAST spelling includes the short 'a' and the anusvāra (ṃ) diacritic."
@@ -5285,6 +5356,11 @@
     "iast": "",
     "rejected": "i�a",
     "version": 2
+  },
+  "iti": {
+    "iast": "iti",
+    "origin": "sanskrit",
+    "reason": "Iti is a Sanskrit word meaning 'thus' or 'so'."
   },
   "jivatman": {
     "iast": "jīvātman",
@@ -5436,5 +5512,11 @@
   "wasn": {
     "iast": "vās",
     "reason": "The word 'wasn' is likely a misromanization of the Sanskrit word 'vās', meaning 'dwelling' or 'residence'."
+  },
+  "yahm": {
+    "iast": "",
+    "origin": "other",
+    "prompt": "9c04d03f129c",
+    "reason": "Yahm is not a recognized word in Sanskrit, English, or other major languages."
   }
 }

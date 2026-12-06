@@ -4194,6 +4194,12 @@
     "iast": "rāmā",
     "reason": "Candidate 0's respelling 'Raa-maa' with IPA 'ˈɹɑːmɑː' aligns most closely with traditional Vedic pronunciation, as supported by multiple authoritative sources."
   },
+  "Ramana": {
+    "pick": 2,
+    "respelling": "Ruh-muh-naa",
+    "iast": "ramaṇā",
+    "reason": "Candidate 2 has the highest confidence and aligns with traditional pronunciation sources, with a respelling that better reflects the expected Vedic pronunciation."
+  },
   "Rameshwaram": {
     "pick": 2,
     "respelling": "Raa-maysh-vuh-rum",
@@ -4337,6 +4343,12 @@
     "respelling": "Suh-huh-sraa-ruh",
     "iast": "sahasrāra",
     "reason": "Candidate 0's respelling and IPA align closely with traditional Vedic pronunciation and is supported by multiple sources with high confidence."
+  },
+  "Sahasri": {
+    "pick": 0,
+    "respelling": "Saa-huh-sree",
+    "iast": "sāhasri",
+    "reason": "Candidate 0's respelling 'Saa-huh-sree' aligns better with the IAST and IPA, reflecting a longer 'a' sound in the first syllable, which is more consistent with traditional Sanskrit pronunciation."
   },
   "Sakala": {
     "pick": 0,
@@ -5046,6 +5058,12 @@
     "iast": "śītā",
     "reason": "Candidate 0 has the respelling 'Shee-taa' which aligns with the IAST 'śītā' and IPA 'ˈʃiːtɑː', widely supported by authoritative sources like MW, Apte, and LLM, and reflects the traditional pronunciation of 'Sita' in Hindu/Vedic tradition."
   },
+  "Sivananda": {
+    "pick": 0,
+    "respelling": "Shih-vaa-nun-duh",
+    "iast": "śivānanda",
+    "reason": "Candidate 0 has a higher confidence level and its IPA aligns more closely with traditional Vedic pronunciation as per the source 'mw'."
+  },
   "Skanda": {
     "pick": 1,
     "respelling": "Skun-duh",
@@ -5135,6 +5153,12 @@
     "respelling": "Shree-vid-yaa",
     "iast": "śrīvidyā",
     "reason": "Candidate 0's respelling 'Shree-vid-yaa' aligns more closely with traditional Vedic pronunciation as indicated by the IPA and multiple authoritative sources."
+  },
+  "Sthavara": {
+    "pick": 1,
+    "respelling": "Staa-vuh-ruh",
+    "iast": "sthāvara",
+    "reason": "Candidate 1 aligns with the IAST and IPA that are supported by multiple authoritative sources (mw, apte), making it the most reliable representation of the traditional pronunciation."
   },
   "Sthula": {
     "pick": 1,
@@ -6341,6 +6365,12 @@
     "respelling": "Isn",
     "iast": "isn",
     "reason": "Candidate 0 provides a consistent respelling, IAST, and IPA, making it the most reliable option despite low confidence."
+  },
+  "iti": {
+    "pick": 0,
+    "respelling": "Ee-tee",
+    "iast": "īti",
+    "reason": "The respelling 'Ee-tee' more accurately reflects the long 'i' sound (ī) in the IAST transliteration and IPA pronunciation."
   },
   "jivatman": {
     "pick": 0,

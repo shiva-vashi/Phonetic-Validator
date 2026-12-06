@@ -10,6 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   installs it on this machine.
 
 ### Changed
+- `data/manual_overrides.json`: "Mahatmyam" locked to `Mah-haath-tee-um` (corrected by ear; was `Maa-haatm-yum`).
 - `README.md`: version badge 1.0.3, command table (incl. `--learn`), installing a GitHub release, `.github/`
   in the project structure.
 
