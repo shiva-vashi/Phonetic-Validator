@@ -186,7 +186,7 @@ def test_an_exclusive_task_is_skipped_with_exit_3_while_another_runs(tmp_path):
 
     assert code == BUSY
     assert tracker.find("run-1").status == "running"
-    assert [r.status for r in tracker.history() if r.task_id != "run-1"] == ["busy"]
+    assert [(r.status, r.exit_code) for r in tracker.history() if r.task_id != "run-1"] == [("busy", BUSY)]
     assert by_action(read_events(log_dir), "task.busy")[0]["app"]["metadataKey2Value"] == "run-1"
 
 

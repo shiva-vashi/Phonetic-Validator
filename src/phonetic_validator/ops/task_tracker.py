@@ -36,6 +36,9 @@ class TaskStatus:
     BY_EXIT_CODE = {0: DONE, 1: FAILED, 2: CRASHED, 3: BUSY}
 
 
+BUSY_EXIT_CODE = 3  # the exit code of a task skipped because another exclusive task held the lock
+
+
 @dataclass
 class TaskRecord:
     task_id: str             # the run_id: the same ID as app.run_id on every log event of the run
@@ -90,6 +93,7 @@ class TaskTracker:
             holder = self.acquire_lock(record)
             if holder is not None:
                 record.status, record.finished_at = TaskStatus.BUSY, record.started_at
+                record.exit_code = BUSY_EXIT_CODE
                 self.save(record)
                 raise TaskBusy(holder)
         self.save(record)
