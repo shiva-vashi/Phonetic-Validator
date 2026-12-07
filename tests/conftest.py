@@ -15,6 +15,7 @@ import dataclasses  # noqa: E402
 from phonetic_validator import config as config_module  # noqa: E402
 from phonetic_validator.bootstrap import build_resolver  # noqa: E402
 from phonetic_validator.config import get_config  # noqa: E402
+from phonetic_validator.ops.run_log import stop_library_logging  # noqa: E402
 from phonetic_validator.sources import dictionary  # noqa: E402
 
 
@@ -32,6 +33,7 @@ def isolated_data(tmp_path, monkeypatch):
         cfg, log_dir=str(tmp_path / "logs"), learning=dataclasses.replace(cfg.learning, file=str(learned)),
         resolver=dataclasses.replace(cfg.resolver, sources=isolated)))
     yield learned
+    stop_library_logging()  # a PhoneticLookup's session writes to this test's temp log folder: close it
 
 
 @pytest.fixture

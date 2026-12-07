@@ -1,8 +1,8 @@
 ---
 title: Error Codes
 type: reference
-version: 1.0.2
-last_updated: 2026-12-05
+version: 1.0.3
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Reference › Error Codes
@@ -16,6 +16,7 @@ last_updated: 2026-12-05
 | `0` | `OK` | Nothing failed |
 | `1` | `FAILURES` | An ERROR was logged, or the input file was not found |
 | `2` | `CRASHED` | Uncaught exception or Ctrl+C; stack trace in the `run.command` event |
+| `3` | `BUSY` | Not run: another validate run holds the run lock (`task.busy` event; task status `busy` in `tasks.json`) |
 | `2` | argparse | Invalid arguments, or no input and no `input_file` |
 
 ## Exceptions (`core/exceptions.py`)

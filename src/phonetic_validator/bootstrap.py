@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from phonetic_validator.config import Config, get_config
-from phonetic_validator.core.events import LogContext
+from phonetic_validator.core.events import Category, LogContext, ensure
 from phonetic_validator.core.protocols import ModelFactory
 from phonetic_validator.ops.learning import LearnedList
 from phonetic_validator.ops.outputs import OutputWriter, PipelineResult
@@ -36,41 +36,54 @@ def ollama_factory(model: str, think: bool | None) -> ModelFactory:
     return lambda: connect(model, think)
 
 
-def build_pipeline(cfg: Config, output_dir: Path | None = None, use_llm: bool = True) -> Pipeline:
+def build_pipeline(cfg: Config, output_dir: Path | None = None, use_llm: bool = True,
+                   logctx: LogContext | None = None) -> Pipeline:
     output_dir = output_dir or cfg.output_path
-    steps = build_word_steps(cfg, output_dir, use_llm)
+    steps = build_word_steps(cfg, output_dir, use_llm, logctx)
     learned = LearnedList(cfg.learned_path, cfg.learning.min_confidence, cfg.learning.enabled)
     return Pipeline(steps, learned, OutputWriter(output_dir, cfg.pipeline.overwrite_min_confidence),
                     frozenset(cfg.pipeline.review_confidences), cfg.pipeline.write_interval_seconds)
 
 
-def build_word_steps(cfg: Config, output_dir: Path | None = None, use_llm: bool = True) -> WordSteps:
-    """Steps 2-7 for one word, as the pipeline runs them. LLM answers are cached in `output_dir`."""
+def build_word_steps(cfg: Config, output_dir: Path | None = None, use_llm: bool = True,
+                     logctx: LogContext | None = None) -> WordSteps:
+    """Steps 2-7 for one word, as the pipeline runs them. LLM answers are cached in `output_dir`. Sends a
+    steps.build event: which sources loaded and whether the LLM steps are on."""
     output_dir = output_dir or cfg.output_path
-    llm_source = picker = None
-    llm_cfg = next(iter(cfg.resolver.enabled("llm")), None) if use_llm else None
-    if llm_cfg:
-        llm_source = LlmSourceStep(LlmSource(llm_cfg, output_dir, ollama_factory(llm_cfg.model, llm_cfg.think),
-                                             cfg.data_path), llm_cfg)
-    if use_llm and cfg.llm_picker.enabled:
-        picker = PickerStep(LlmPicker(output_dir, ollama_factory("", cfg.llm_picker.think), cfg.data_path),
-                            cfg.llm_picker.run_on)
-    return WordSteps(build_resolver(cfg), load_manual_overrides(cfg), load_confirmed_sections(cfg),
-                     llm_source, picker)
+    with ensure(logctx).span(Category.METHOD, "steps.build") as span:
+        llm_source = picker = None
+        llm_cfg = next(iter(cfg.resolver.enabled("llm")), None) if use_llm else None
+        if llm_cfg:
+            llm_source = LlmSourceStep(LlmSource(llm_cfg, output_dir, ollama_factory(llm_cfg.model, llm_cfg.think),
+                                                 cfg.data_path), llm_cfg)
+        if use_llm and cfg.llm_picker.enabled:
+            picker = PickerStep(LlmPicker(output_dir, ollama_factory("", cfg.llm_picker.think), cfg.data_path),
+                                cfg.llm_picker.run_on)
+        steps = WordSteps(build_resolver(cfg), load_manual_overrides(cfg), load_confirmed_sections(cfg),
+                          llm_source, picker)
+        span.span_event.metadata.update(sources=len(steps.resolver.sources), llm_source=llm_source is not None,
+                                   llm_picker=picker is not None, manual=len(steps.manual),
+                                   confirmed_sections=len(steps.confirmed))
+    return steps
 
 
 def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True,
         cfg: Config | None = None, logctx: LogContext | None = None) -> PipelineResult:
-    return build_pipeline(cfg or get_config(), output_dir, use_llm).run(input_path, logctx)
+    return build_pipeline(cfg or get_config(), output_dir, use_llm, logctx).run(input_path, logctx)
 
 
-def learn_from_output(output_dir: Path | None = None, cfg: Config | None = None) -> int:
+def learn_from_output(output_dir: Path | None = None, cfg: Config | None = None,
+                      logctx: LogContext | None = None) -> int:
     """Add the high-confidence words in an existing pronunciations.meta.json to the learned list.
-    No LLM calls; for runs that finished (or are still going) without learning."""
+    No LLM calls; for runs that finished (or are still going) without learning. Sends a learn.from_output event."""
     cfg = cfg or get_config()
-    meta: dict = load_json((output_dir or cfg.output_path) / "pronunciations.meta.json")
-    learned = LearnedList(cfg.learned_path, cfg.learning.min_confidence)
-    added = learned.learn_from_meta(meta)
-    learned.dirty = True  # the file is always written, as before
-    learned.save()
+    meta_path = (output_dir or cfg.output_path) / "pronunciations.meta.json"
+    with ensure(logctx).span(Category.METHOD, "learn.from_output") as span:
+        meta: dict = load_json(meta_path)
+        learned = LearnedList(cfg.learned_path, cfg.learning.min_confidence)
+        added = learned.learn_from_meta(meta)
+        learned.dirty = True  # the file is always written, as before
+        total = learned.save()
+        span.span_event.message = f"Added {added} words from {meta_path} to {cfg.learned_path}"
+        span.span_event.metadata.update(words_read=len(meta), added=added, learned_total=total)
     return added

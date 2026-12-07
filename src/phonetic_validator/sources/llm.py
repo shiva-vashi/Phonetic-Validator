@@ -103,9 +103,9 @@ class LlmSource:
         raw, data = "", {}
         for attempt in range(2):  # one retry, telling the model what was wrong with its answer
             try:
-                with timed_chat(logctx, client, "iast_source", user, attempt + 1) as span:
+                with timed_chat(logctx, client, "iast_source", user, attempt + 1, self.system_prompt) as span:
                     data = client.ask_json(self.system_prompt, user) or {}
-                    span.event.metadata["answered"] = bool(data)
+                    span.span_event.metadata["answered"] = bool(data)
             except LlmError as e:
                 log.warning("LLM source failed for %s: %s", word, e)
                 return None

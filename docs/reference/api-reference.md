@@ -1,8 +1,8 @@
 ---
 title: API Reference
 type: reference
-version: 1.0.2
-last_updated: 2026-12-05
+version: 1.0.3
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Reference › API
@@ -18,11 +18,14 @@ last_updated: 2026-12-05
 | `input` | `input_file` in `config.json` | Path to a `pronunciations.json` |
 | `-o`, `--output-dir` | `output_dir` (`output/`) | Output folder (also holds the LLM caches) |
 | `-v`, `--verbose` | off | DEBUG logging |
-| `--word WORD` | — | Print every source's candidates for one word (no LLM, no log files) and exit |
+| `--word WORD` | — | Print every source's candidates for one word (no LLM) and exit |
 | `--build-dicts` | — | Download and index every enabled dictionary source, then exit |
 | `--stats` | off | After a run, print counts by agreeing sources and by confidence |
 | `--no-llm` | off | Skip the LLM source and the LLM picker |
 | `--learn` | — | Add `high` words from `output/pronunciations.meta.json` to the learned list, then exit |
+| `--status` | — | Print the running task and the last 10 from `<log_dir>/tasks.json`, then exit (not itself a task) |
+
+Every other command is logged and recorded as a task ([monitoring](../operations/monitoring.md#tasks)).
 
 Exit codes: [error-codes.md](error-codes.md).
 
@@ -102,7 +105,12 @@ offline = PhoneticLookup(use_llm=False, output_dir=Path("scratch"))
 offline.lookup("rudra")["respelling"]   # 'Roo-druh'
 ```
 
-Nothing is learned, logged or written to `pronunciations*.json`. LLM caches in `output_dir` are read and updated.
+Nothing is learned or written to `pronunciations*.json`. LLM caches in `output_dir` are read and updated.
+Each lookup is logged as a `lookup.result` event in this package's own files in `log_dir`. Nothing, not even a
+warning, goes to the calling app's log; the app logs its own side. The process is one `lookup` task in
+`tasks.json`. `PhoneticLookup(..., client="Project-Rudra")` names the caller in the logs (default: the folder of
+the script it runs)
+([monitoring](../operations/monitoring.md#library-lookups)).
 
 ### `phonetic_validator.__version__`
 
@@ -113,10 +121,10 @@ The installed version (`"1.0.2"`), or `"0+unknown"` in a never-installed source 
 | Function | Description |
 |---|---|
 | `run(input_path, output_dir=None, use_llm=True, cfg=None, logctx=None) -> PipelineResult` | Full pipeline |
-| `build_pipeline(cfg, output_dir=None, use_llm=True) -> Pipeline` | Wire a pipeline |
-| `build_word_steps(cfg, output_dir=None, use_llm=True) -> WordSteps` | Steps 2–7 only |
+| `build_pipeline(cfg, output_dir=None, use_llm=True, logctx=None) -> Pipeline` | Wire a pipeline |
+| `build_word_steps(cfg, output_dir=None, use_llm=True, logctx=None) -> WordSteps` | Steps 2–7 only |
 | `build_resolver(cfg) -> Resolver` | Sources without the LLM |
-| `learn_from_output(output_dir=None, cfg=None) -> int` | Same as `--learn`; returns words added |
+| `learn_from_output(output_dir=None, cfg=None, logctx=None) -> int` | Same as `--learn`; returns words added |
 
 ## Extension interfaces (`core/protocols.py`)
 

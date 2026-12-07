@@ -6,10 +6,38 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Added
+- **Every task is recorded** in `<log_dir>/tasks.json` (ported from Project-Rudra): each command (`validate`,
+  `learn`, `build-dicts`, `word`) and each process that calls `lookup()`, with run ID, command, input, PID,
+  status (`running`, `done`, `failed`, `crashed`, `busy`, `abandoned`), times, exit code and counts.
+  `python main.py --status` lists them. Only one validate run goes at a time; a second one exits with code 3.
+  New setting `task_history_keep` (200).
+- **Every step is logged**: `steps.build`, `input.read`, `outputs.write`, and per word `step.manual` /
+  `step.confirmed` / `step.sources` / `step.llm_source` / `step.score` / `step.pick` (DEBUG, with the word's
+  `trace.id`; a skipped step says why). `--word` and `--learn` send `word.candidates` and `learn.from_output`.
+- **Library `lookup()` calls are logged** in this package's own files (`phonetic-validator-lookup-<pid>.log` and
+  `-events.jsonl` in `log_dir`), one `lookup.result` event per word, with `session.start` / `session.finish`.
+  Nothing goes to the calling app's handlers or log folder; the app logs its own side. The caller is named in
+  `app.channel` and the task (`PhoneticLookup(client=...)`, default: its script's folder, e.g. `Project-Rudra`),
+  and a process's lookups share one `bat-lookup-…` batch ID.
+- **Fuller event payloads**, using only fields Metrics-Nest's index template maps: `ollama.chat` now carries
+  token counts and speed (`app.llm.prompt_tokens`, `completion_tokens`, `tokens_per_sec`), the endpoint
+  (`url.full`, `http.*`), and `response_chars`, `reasoning_chars`, `load_ms`, `think`, `prompt_version`.
+  `dictionary.build` carries its download URL, status and sizes. `item.result` / `lookup.result` add `origin` and
+  `llm_reason`; the step, `run.start`, `task.start`, `input.read` and `outputs.write` events carry more detail
+  (candidates with their sources, the LLM's reasons, pid, cwd, package version, sizes). No event drops metadata.
+- `tests/data/index-template.json`: a copy of Metrics-Nest's index template, so the field-mapping test runs.
 - `scripts/install_release.py [version]`: downloads a GitHub release's wheel into the packages folder and
   installs it on this machine.
 
 ### Changed
+- `service.name` is now `Phonetic-Validator` (the repo name), as Metrics-Nest's dashboards expect; it was
+  `phonetic-validator`.
+- On this machine `log_dir` is `D:/Work/App Logs/Phonetic-Validator/Logs` (git-ignored `config.local.json`),
+  next to Project-Rudra's, where Metrics-Nest's Filebeat reads it.
+- The log files always keep DEBUG events; the console shows them with `-v` as before.
+- `run.finish` of a validate run fits the 10 metadata slots: `pending` (always 0 there) is left out, so
+  `exit_code` is no longer dropped.
+- `--word` is now a logged run.
 - `data/manual_overrides.json`: "Mahatmyam" locked to `Mah-haath-tee-um` (corrected by ear; was `Maa-haatm-yum`).
 - `README.md`: version badge 1.0.3, command table (incl. `--learn`), installing a GitHub release, `.github/`
   in the project structure.

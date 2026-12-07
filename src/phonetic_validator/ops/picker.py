@@ -66,9 +66,9 @@ class LlmPicker:
             return None
         user = build_user_msg(word, candidates)
         try:
-            with timed_chat(logctx, client, "iast_pick", user) as span:
+            with timed_chat(logctx, client, "iast_pick", user, system=self.system_prompt) as span:
                 data = client.ask_json(self.system_prompt, user)
-                span.event.metadata["candidates"] = len(candidates)
+                span.span_event.metadata["candidates"] = len(candidates)
             idx = int((data or {}).get("pick", -1))
         except (LlmError, ValueError, TypeError) as e:  # call failed, or "pick" isn't a number
             log.warning("LLM picker failed for %s: %s", word, e)

@@ -1,8 +1,8 @@
 ---
 title: Usage
 type: how-to
-version: 1.0.2
-last_updated: 2026-12-05
+version: 1.0.3
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Guides › Usage
@@ -84,6 +84,23 @@ safe while a run is still going, and again after it finishes:
 ```powershell
 python main.py --learn
 ```
+
+## See what ran
+
+Every command is recorded in `tasks.json` in the log folder. A second validate run while one is going is
+skipped with exit code 3.
+
+```powershell
+python main.py --status
+```
+
+```text
+Nothing is running.
+Last runs:
+  DONE      validate [pronunciations.json] 2026-12-07T08:19:51-05:00 → 2026-12-07T08:31:02-05:00 exit 0 — 112 total, … (run 20261207-081951-0836, pid 40032)
+```
+
+Logs and events: [monitoring](../operations/monitoring.md).
 
 ## Long runs in the background
 

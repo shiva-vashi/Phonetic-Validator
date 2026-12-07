@@ -48,7 +48,10 @@ class LearnedList:
                                   m.get("picked_by", ""))
         return added
 
-    def save(self) -> None:
-        if self.dirty:
-            save_cache(self.path, self.words, LEARNED_NOTE)
-            self.dirty = False
+    def save(self) -> int:
+        """Write the list if it changed; the number of words written (0 if nothing changed)."""
+        if not self.dirty:
+            return 0
+        save_cache(self.path, self.words, LEARNED_NOTE)
+        self.dirty = False
+        return len(self.words)

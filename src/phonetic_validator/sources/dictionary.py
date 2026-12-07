@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from phonetic_validator.config import Config, SourceConfig, get_config
-from phonetic_validator.core.events import Category, LogContext, ensure
+from phonetic_validator.core.events import Category, HttpInfo, LogContext, ensure
 from phonetic_validator.core.protocols import Proposal
 from phonetic_validator.phonetics.slp1 import slp1_to_iast, strip_diacritics
 from phonetic_validator.sources.base import stems
@@ -79,11 +79,13 @@ class DictionarySource:
         return []
 
 
-def build(source: SourceConfig, data_path: Path | None = None) -> int:
+def build(source: SourceConfig, data_path: Path | None = None, stats: dict | None = None) -> int:
     """Download (if missing) and index one dictionary source, in data_path (default: the config's data/).
-    Returns the number of headwords."""
+    Returns the number of headwords; `stats`, if given, gets downloaded, raw_bytes, keys and index_bytes."""
     data_path = data_path or get_config().data_path
     raw = data_path / f"{source.name}.txt"
+    stats = stats if stats is not None else {}
+    stats["downloaded"] = not raw.is_file()
     if not raw.is_file():
         log.info("[%s] Downloading %s ...", source.name, source.label or source.name)
         raw.parent.mkdir(parents=True, exist_ok=True)
@@ -107,10 +109,20 @@ def build(source: SourceConfig, data_path: Path | None = None) -> int:
     with open(out, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False)
     log.info("[%s] %d headwords, %d keys -> %s", source.name, len(headwords), len(index), out.name)
+    stats.update(raw_bytes=raw.stat().st_size, keys=len(index), index_bytes=out.stat().st_size)
     return len(headwords)
 
 
 def build_all(logctx: LogContext | None = None) -> None:
     for source in get_config().resolver.enabled("dictionary"):
-        with ensure(logctx).span(Category.METHOD, "dictionary.build", provider=source.name) as span:
-            span.event.metadata["headwords"] = build(source)
+        with ensure(logctx).span(Category.METHOD, "dictionary.build", provider=source.name,
+                                 http=HttpInfo(method="GET", url=source.url)) as span:
+            event = span.span_event
+            stats: dict = {}
+            event.metadata["headwords"] = build(source, stats=stats)
+            event.metadata.update(stats, label=source.label)
+            if stats.get("downloaded") and event.http is not None:
+                event.http.status_code, event.http.response_bytes = 200, stats.get("raw_bytes")
+            else:
+                event.http = None  # no request was made: the raw file was already there
+            event.message = f"{source.label or source.name}: {event.metadata['headwords']} headwords"

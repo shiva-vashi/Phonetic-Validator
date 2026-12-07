@@ -4,12 +4,14 @@ from __future__ import annotations
 import argparse
 import sys
 from collections import Counter
+from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
 from phonetic_validator.config import get_config
-from phonetic_validator.core.events import LogContext
-from phonetic_validator.ops.run_log import OK, console_only, run_command
+from phonetic_validator.core.events import Category, LogContext
+from phonetic_validator.ops.run_log import OK, run_command
+from phonetic_validator.ops.task_tracker import TaskTracker
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -33,27 +35,27 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--learn", action="store_true",
                         help="Add high-confidence words from output/pronunciations.meta.json to "
                              "data/learned_iast.json (no LLM calls), then exit")
+    parser.add_argument("--status", action="store_true",
+                        help="Show the running task and the last ones (from <log_dir>/tasks.json), then exit")
     args = parser.parse_args(argv)
 
-    if args.word:
-        console_only(args.verbose)
-        from phonetic_validator.bootstrap import build_resolver
-        from phonetic_validator.core.candidates import best, settled_confidence
-        candidates = build_resolver(get_config()).resolve_all(args.word)
-        top = best(candidates)
-        print(f"  Word: {args.word}")
-        print(f"  Candidates ({len(candidates)}):")
-        for i, c in enumerate(candidates):
-            marker = " <-- best" if c is top else ""
-            print(f"    [{i}] {c.respelling:24s} IAST={c.iast}  IPA={c.ipa}  "
-                  f"sources={','.join(c.sources)} ({c.confidence}){marker}")
-        print(f"  Confidence: {settled_confidence(candidates)}")
+    cfg = get_config()
+    tracker = TaskTracker(cfg.log_path, cfg.task_history_keep)
+    if args.status:
+        print("\n".join(tracker.status_lines()))
         return
 
-    if args.build_dicts:
-        work = build_dicts
+    # Only one validate run at a time: two would fight over Ollama and the output files. --learn stays safe to
+    # run during one (it only adds to the learned list).
+    inputs: list[str] = []
+    exclusive = False
+    work: Callable[[LogContext], dict[str, int] | None]
+    if args.word:
+        task, work = "word", partial(show_word, args.word)
+    elif args.build_dicts:
+        task, work = "build-dicts", build_dicts
     elif args.learn:
-        work = partial(learn, args.output_dir)
+        task, work = "learn", partial(learn, args.output_dir)
     else:
         if args.input is None:
             args.input = get_config().input_path
@@ -62,13 +64,31 @@ def main(argv: list[str] | None = None) -> None:
         if not args.input.is_file():
             print(f"Error: {args.input} not found", file=sys.stderr)
             sys.exit(1)
-        work = partial(validate, args)
+        task, work, inputs, exclusive = "validate", partial(validate, args), [args.input.name], True
 
-    cfg = get_config()
     command = " ".join(sys.argv[1:] if argv is None else argv)
-    code = run_command(cfg.log_path, command, work, keep_days=cfg.log_keep_days, verbose=args.verbose)
+    code = run_command(cfg.log_path, command, work, keep_days=cfg.log_keep_days, verbose=args.verbose,
+                       tracker=tracker, task=task, inputs=inputs, exclusive=exclusive)
     if code != OK:
         sys.exit(code)
+
+
+def show_word(word: str, logctx: LogContext) -> None:
+    """--word: every source's candidates for one word (no LLM)."""
+    from phonetic_validator.bootstrap import build_resolver
+    from phonetic_validator.core.candidates import best, settled_confidence
+    with logctx.item(word, channel="word").span(Category.METHOD, "word.candidates", topic=word) as span:
+        candidates = build_resolver(get_config()).resolve_all(word)
+        top = best(candidates)
+        span.span_event.metadata.update(candidates=len(candidates), confidence=settled_confidence(candidates),
+                                   respelling=top.respelling if top else "")
+    print(f"  Word: {word}")
+    print(f"  Candidates ({len(candidates)}):")
+    for i, c in enumerate(candidates):
+        marker = " <-- best" if c is top else ""
+        print(f"    [{i}] {c.respelling:24s} IAST={c.iast}  IPA={c.ipa}  "
+              f"sources={','.join(c.sources)} ({c.confidence}){marker}")
+    print(f"  Confidence: {settled_confidence(candidates)}")
 
 
 def build_dicts(logctx: LogContext) -> None:
@@ -78,7 +98,7 @@ def build_dicts(logctx: LogContext) -> None:
 
 def learn(output_dir: Path | None, logctx: LogContext) -> dict[str, int]:
     from phonetic_validator.bootstrap import learn_from_output
-    added = learn_from_output(output_dir)
+    added = learn_from_output(output_dir, logctx=logctx)
     print(f"Added {added} words to {get_config().learned_path}")
     return {"learned": added}
 
@@ -87,7 +107,8 @@ def validate(args: argparse.Namespace, logctx: LogContext) -> dict[str, int]:
     from phonetic_validator.bootstrap import run
     result = run(args.input, args.output_dir, use_llm=not args.no_llm, logctx=logctx)
     print_summary(result, args.stats)
-    return dict(result.stats)
+    # run.finish adds errors and exit_code: 10 metadata slots. "pending" is left out; a finished run has none.
+    return {k: v for k, v in result.stats.items() if k != "pending"}
 
 
 def print_summary(result, show_stats: bool) -> None:

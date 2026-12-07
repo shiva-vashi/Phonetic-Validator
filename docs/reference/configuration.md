@@ -1,8 +1,8 @@
 ---
 title: Configuration
 type: reference
-version: 1.0.2
-last_updated: 2026-12-05
+version: 1.0.3
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Reference › Configuration
@@ -32,8 +32,9 @@ The project root is `PHONETIC_VALIDATOR_HOME` if set, else the source checkout's
 | `input_file` | `""` | Default input; `config.json` sets `wordFiles/pronunciations.json` |
 | `output_dir` | `output` | Results and LLM caches |
 | `data_dir` | `data` | Data tables and lists |
-| `log_dir` | `logs` | Log files |
+| `log_dir` | `logs` | Log files and `tasks.json`. On this machine `config.local.json` sets `D:/Work/App Logs/Phonetic-Validator/Logs`, which Metrics-Nest's Filebeat reads. An app's `lookup()` calls log here too ([monitoring](../operations/monitoring.md)) |
 | `log_keep_days` | `90` | Days of rotated logs kept |
+| `task_history_keep` | `200` | Tasks kept in `<log_dir>/tasks.json` |
 
 Relative paths resolve against the project root.
 
@@ -104,7 +105,7 @@ Relative paths resolve against the project root.
 | Different source model | `"model": "<name>"` on the `llm` source |
 | Stop learning | `learning.enabled: false` |
 | Stop using learned answers | `enabled: false` on the `learned` source |
-| Ship logs with YouTube Automation | `log_dir` in `config.local.json` → that project's log folder |
+| Ship logs to Kibana | `log_dir` in `config.local.json` → `D:/Work/App Logs/Phonetic-Validator/Logs` (Metrics-Nest's Filebeat reads every app's `Logs` folder there) |
 
 ## Feature flags
 

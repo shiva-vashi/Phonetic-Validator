@@ -86,6 +86,7 @@ class Config:
     data_dir: str = "data"
     log_dir: str = "logs"
     log_keep_days: int = 90
+    task_history_keep: int = 200  # tasks kept in <log_dir>/tasks.json
     llm: LlmConfig = field(default_factory=LlmConfig)
     llm_picker: LlmPickerConfig = field(default_factory=LlmPickerConfig)
     pipeline: PipelineConfig = field(default_factory=PipelineConfig)
@@ -132,6 +133,7 @@ class Config:
             data_dir=merged.get("data_dir", "data"),
             log_dir=merged.get("log_dir", "logs"),
             log_keep_days=int(merged.get("log_keep_days", 90)),
+            task_history_keep=int(merged.get("task_history_keep", 200)),
             llm=LlmConfig(**{k: v for k, v in merged.get("llm", {}).items()
                              if k in ("provider", "model", "timeout_seconds", "think", "temperature", "seed")}),
             llm_picker=make_picker(merged.get("llm_picker", {})),

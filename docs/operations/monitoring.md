@@ -1,36 +1,81 @@
 ---
 title: Monitoring
 type: reference
-version: 1.0.2
-last_updated: 2026-12-05
+version: 1.0.3
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Operations › Monitoring
 
 # Monitoring
 
-Every command except `--word` writes structured events in the same Elastic Common Schema fields as YouTube
-Automation, distinguished by `service.name: phonetic-validator`.
+Every command, and every `lookup()` another app makes, writes structured events in the shared Elastic Common
+Schema fields (the same as Project-Rudra), with `service.name: Phonetic-Validator`. Every command, and each
+process that uses the library, is also recorded as a task in `tasks.json`.
 
 ## Log files
 
-| File (in `log_dir`) | Contents |
-|---|---|
-| `phonetic-validator.log` | One readable line per event, with the run ID |
-| `phonetic-validator-events.jsonl` | One ECS document per event, read by Filebeat |
+`log_dir` is `D:\Work\App Logs\Phonetic-Validator\Logs` on this machine (set in the git-ignored
+`config.local.json`; `config.json` keeps `logs`). It sits next to `D:\Work\App Logs\Project-Rudra\Logs`.
 
-Both rotate at midnight and keep `log_keep_days` (90) days. `-v` adds DEBUG lines.
+| File (in `log_dir`) | Written by | Contents |
+|---|---|---|
+| `phonetic-validator.log` | Every command | One readable line per event, with the run ID |
+| `phonetic-validator-events.jsonl` | Every command | One ECS document per event, read by Filebeat |
+| `phonetic-validator-lookup-<pid>.log` | An app calling `lookup()` | The same, for that process's lookups |
+| `phonetic-validator-lookup-<pid>-events.jsonl` | An app calling `lookup()` | The same, read by Filebeat |
+| `tasks.json` | Both | The last `task_history_keep` (200) tasks, newest last |
+| `tasks.lock` | A validate run | The run lock, while one runs |
+
+The files rotate at midnight and keep `log_keep_days` (90) days. A library process writes its own files because
+two processes rotating one file conflict on Windows. When a process starts, it deletes lookup files that other
+processes left more than `log_keep_days` days ago.
+
+The files always get DEBUG events, including each word's steps. The console shows INFO and up, or DEBUG with `-v`.
+
+## Tasks
+
+Every command is a task in `tasks.json`, with its run ID (the same as `app.run_id`), its command, input file,
+PID, host, status, start and finish times, exit code and counts. `python main.py --status` prints the running
+task and the last 10.
+
+| Task | Command | Exclusive |
+|---|---|---|
+| `validate` | `python main.py [input]` | Yes |
+| `learn` | `--learn` (still safe during a validate run) | No |
+| `build-dicts` | `--build-dicts` | No |
+| `word` | `--word WORD` | No |
+| `lookup` | An app's process calling `lookup()` (one task per process, not per word) | No |
+
+Only one validate run goes at a time, because two would compete for Ollama and the output files. A second one
+is recorded as `busy` and exits with code 3. The task's status is `running`, then `done` (exit 0), `failed`
+(1), `crashed` (2) or `busy` (3). A task whose process died (killed, power loss) is marked `abandoned` the next
+time a task starts or `--status` runs. A `lookup` task stays `running` until its process exits, then gets the
+counts `lookups` and one per status (`generated`, `manual`, …).
+
+## Library lookups
+
+When another app (a client such as Project-Rudra) calls `phonetic_validator.lookup()` or `PhoneticLookup`,
+everything this package logs, warnings and errors included, goes only to its own
+`phonetic-validator-lookup-<pid>` files in its own `log_dir`. Nothing reaches the client's handlers or its log
+folder. The client logs its own side of each call in its own logs.
+
+Each lookup is one `lookup.result` event, with its steps and LLM calls under the same `trace.id`. A process's
+lookups share one `app.run_id` and one `app.batch_id` (`bat-lookup-…`). `app.channel` is the client's name: the
+folder of the script it runs (`Project-Rudra` for its `main.py`), else its working folder's name. A client can
+name itself with `PhoneticLookup(client="…")`.
+
+The installed package reads `log_dir` from `config.local.json` in `PHONETIC_VALIDATOR_HOME`. A `lookup()` that
+runs inside one of this package's own commands logs to that command's run instead.
 
 ## Shipping to Elasticsearch
 
-The YouTube Automation Filebeat input reads `${YTA_LOG_DIR}/*events.jsonl*`. Either:
+Metrics-Nest's Filebeat reads `<App Logs root>\*\Logs\*events.jsonl*`, so it picks up both events files with no
+config change. Its onboarding guide and dashboards are in `D:\Work\Orgs\shiva-vashi\Metrics-Nest`.
 
-- Set `log_dir` in `config.local.json` to that project's log folder (`<output_root>\logs`). The file names
-  differ from its `events.jsonl`, so the two processes never rotate the same file. Or:
-- Add `D:\Work\Orgs\shiva-vashi\Phonetic-Validator\logs\*events.jsonl*` to Filebeat's `paths`.
-
-No template, data view or policy changes are needed: every field written is already mapped.
-`tests/test_logging.py` checks this against `deploy/elastic/index-template.json` in the YouTube Automation repo.
+Every field written must be mapped in Metrics-Nest's `elasticsearch/index-template.json`. `tests/test_logging.py`
+checks this against a copy of that file, `tests/data/index-template.json`. Copy the file again when the template
+changes.
 
 ## Exit codes
 
@@ -39,6 +84,7 @@ No template, data view or policy changes are needed: every field written is alre
 | `0` | Nothing failed |
 | `1` | An ERROR was logged |
 | `2` | The run crashed or was interrupted (Ctrl+C); the stack trace is in the `run.command` event |
+| `3` | Skipped: another validate run was running (`task.busy` event, task status `busy`) |
 
 Full list: [error codes](../reference/error-codes.md).
 
@@ -46,52 +92,68 @@ Full list: [error codes](../reference/error-codes.md).
 
 | Field | Scope | Example |
 |---|---|---|
-| `app.run_id` | One command | `20261203-213309-9cbf` |
-| `app.batch_id` | One pass over the file | `bat-validate-<time>-<random>` |
+| `app.run_id` | One command, or one library process; the same as `task_id` in `tasks.json` | `20261203-213309-9cbf` |
+| `app.batch_id` | One pass over the file, or one library process | `bat-validate-<time>-<random>`, `bat-lookup-…` |
 | `trace.id` | One word, stable across runs | `trk-<hash of file/section/word>` |
-| `app.channel` | Input file name | `pronunciations.json` |
+| `app.channel` | Input file name; the client's name for library lookups; `word` for `--word` | `pronunciations.json`, `Project-Rudra` |
 | `app.playlist` | Section | `_section_deities` |
 | `app.topic` | Word | `Bhairava` |
-| `service.version` | Git commit | `git describe --always --dirty` |
+| `service.version` | Git commit (commands) or package version (library) | `git describe --always --dirty` |
 | `app.item_status` | Word outcome | `generated`, or `skipped` (manual, confirmed section, or English/other) |
 
 ## Events
 
-| `event.dataset` | `event.action` | When | Metadata |
-|---|---|---|---|
-| `run` | `run.start` | Every command | `command`, `python`, `platform`, `log_dir` |
-| `run` | `run.finish` | Every command, with its duration | validate: `total`, `manual`, `confirmed`, `generated`, `pending`, `review`, `llm_source`, `llm_picked`, `errors`, `exit_code`. `--learn`: `learned`, `errors`, `exit_code` |
-| `batch` | `batch.start` | Validation begins | `words`, `use_llm` |
-| `batch` | `batch.validate` | Validation ends, with its duration | The same counts as `run.finish` |
-| `item` | `item.result` | Each word | `status`, `confidence`, `respelling`, `iast`, `sources`, `candidates`, `picked_by`, `changed` |
-| `llm` | `ollama.chat` | Each uncached LLM call | `prompt_chars`, `answered` / `candidates`; `app.llm.purpose` `iast_source` / `iast_pick` |
-| `method` | `dictionary.build` | `--build-dicts` per dictionary | `headwords` |
-| `error` | `run.command` | Crash | Stack trace |
-| `log`, `error` | `<module>.<function>` | Plain log lines | Carry the IDs of the word they ran for |
+| `event.dataset` | `event.action` | Level | When | Metadata |
+|---|---|---|---|---|
+| `run` | `run.start` | INFO | Every command | `command`, `python`, `platform`, `log_dir`, `task`, `pid`, `cwd`, `package_version`, `verbose` |
+| `run` | `task.start` | DEBUG | The task was recorded | `task`, `exclusive`, `inputs`, `pid`, `host`, `history` |
+| `run` | `task.busy` | WARNING | Skipped: another validate run is going | `running_task`, `running_run_id` |
+| `run` | `run.finish` | INFO | Every command, with its duration | validate: `total`, `manual`, `confirmed`, `generated`, `skipped`, `review`, `llm_source`, `llm_picked`, `errors`, `exit_code` (10 slots). `--learn`: `learned`, `errors`, `exit_code` |
+| `run` | `session.start` | INFO | A process's first `PhoneticLookup` | `client`, `host_program`, `pid`, `cwd`, `package_version`, `python`, `platform`, `log_dir`, `task` |
+| `run` | `session.finish` | INFO | That process exits, with its duration | `lookups`, a count per status, `errors`, `exit_code` |
+| `method` | `steps.build` | INFO | Sources and LLM steps loaded | `sources`, `llm_source`, `llm_picker`, `manual`, `confirmed_sections` |
+| `method` | `input.read` | INFO | The input file is read | `words`, `sections`, `path`, `bytes`, `keys` |
+| `batch` | `batch.start` | INFO | Validation begins | `words`, `use_llm` |
+| `method` | `step.manual` / `step.confirmed` | DEBUG | Step 2-3: a manual override or confirmed section ends the word | `ran`, `respelling` |
+| `method` | `step.sources` | DEBUG | Step 4, with its duration | `ran`, `candidates`, `sources`, `confidence`, `respellings` (each with its sources and confidence), `best`, `iast`, `lookup_key`, `original` |
+| `method` | `step.llm_source` | DEBUG | Step 5, with its duration | `ran`, `result` (`answered`, `not_sanskrit`, `no_answer`), `iast`, `origin`, `reason` (the LLM's), `sources_confidence`; or `ran` false and `reason` |
+| `method` | `step.score` | DEBUG | Step 6 | `ran`, `confidence`, `respelling`, `candidates`, `iast`, `ipa`, `sources`, `candidate_confidence` |
+| `method` | `step.pick` | DEBUG | Step 7, with its duration | `ran`, `choices`, `picked`, `confidence_before`, `options`, `respelling`, `confidence`, `pick`, `reason` (the LLM's); or `ran` false and `reason` |
+| `method` | `outputs.write` | DEBUG, INFO for the last | Step 8: learned list and output files written | `words`, `of`, `review`, `learned_saved`, `final`, `output_dir` |
+| `item` | `item.result` | INFO | Each word of a validate run | `status`, `confidence`, `respelling`, `iast`, `sources`, `candidates`, `picked_by`, `changed`, `origin`, `llm_reason` |
+| `item` | `lookup.result` | INFO | Each library lookup, with its duration | The same 10 as `item.result` |
+| `batch` | `batch.validate` | INFO | Validation ends, with its duration | `total`, `manual`, `confirmed`, `generated`, `skipped`, `pending`, `review`, `llm_source`, `llm_picked` |
+| `llm` | `ollama.chat` | INFO | Each uncached LLM call, with its duration | `prompt_chars`, `answered` / `candidates`, `response_chars`, `reasoning_chars`, `load_ms`, `think`, `prompt_version` (`<purpose>@<prompt fingerprint>`). Also `app.llm.model`, `purpose` (`iast_source` / `iast_pick`), `prompt_tokens`, `completion_tokens`, `tokens_per_sec`; `app.attempt`; `url.full` (the Ollama endpoint), `http.request.method`, `http.request.bytes`, `http.response.status_code` |
+| `method` | `word.candidates` | INFO | `--word` | `candidates`, `confidence`, `respelling` |
+| `method` | `learn.from_output` | INFO | `--learn` | `words_read`, `added`, `learned_total` |
+| `method` | `dictionary.build` | INFO | `--build-dicts` per dictionary, with its duration | `headwords`, `downloaded`, `raw_bytes`, `keys`, `index_bytes`, `label`; `app.provider` (the dictionary). When it downloads: `url.full`, `http.request.method`, `http.response.status_code`, `http.response.bytes` |
+| `error` | `run.command` | ERROR | Crash | Stack trace |
+| `log`, `error` | `<module>.<function>` | Any | Plain log lines | Carry the IDs of the word they ran for |
 
-A failed LLM call is a WARNING with `error.code` (`llm_unreachable`, `timeout`, …), because the run goes on
-without that answer.
+A step that doesn't run still sends its event, with `ran` false and the `reason` (`LLM source off`, `sources
+already high`, `candidates agree`, …). A failed LLM call is a WARNING with `error.code` (`llm_unreachable`,
+`timeout`, …), because the run goes on without that answer.
 
 ## Useful KQL
 
 ```text
-service.name : "phonetic-validator" and event.action : "run.finish"
-service.name : "phonetic-validator" and event.action : "item.result" and app.metadataKey2Value : "low"
-service.name : "phonetic-validator" and event.dataset : "llm" and event.outcome : "failure"
+service.name : "Phonetic-Validator" and event.action : "run.finish"
+service.name : "Phonetic-Validator" and event.action : "item.result" and app.metadataKey2Value : "low"
+service.name : "Phonetic-Validator" and event.action : "lookup.result"
+service.name : "Phonetic-Validator" and event.dataset : "llm" and event.outcome : "failure"
 trace.id : "trk-…"
 ```
 
-## Suggested Lens panels
+## Dashboards
 
-The YouTube Automation dashboards filter on that project's own actions, so they don't show these events.
-Build panels in Lens with `service.name : "phonetic-validator"` as the base filter, for example:
-
-- Median `event.duration` of `ollama.chat` by `app.llm.purpose`.
-- `item.result` count by confidence (`app.metadataKey2Value`).
-- `run.finish` by `exit_code` over time.
+Metrics-Nest builds this app's dashboards (`kibana/apps/phonetic_validator.py`, on its
+`onboarding/phonetic-validator` branch). They filter on `service.name`, which is now `Phonetic-Validator`.
 
 ## Logging in new code
 
-Take `logctx: LogContext | None = None` and pass it down. Time outside calls with
-`ensure(logctx).span(Category.<X>, "<provider>.<call>", ...)`. Keep metadata to 10 slots. Never log prompts or
-secrets. Mirror any `core/events.py` change in YouTube Automation.
+Fill every mapped field that fits (see Metrics-Nest's `elasticsearch/index-template.json`; never invent new
+ones) and use the metadata slots for the rest. Take `logctx: LogContext | None = None` and pass it down. Time each step with
+`ensure(logctx).span(Category.<X>, "<area>.<step>", ...)` and fill it in through `span.span_event`. Send per-word
+detail at DEBUG (`span.span_event.level = "DEBUG"`, or `logctx.debug(...)`). A new command needs a task name in
+`cli.py`. Keep metadata to 10 slots. Never log prompts or secrets. Mirror any `core/events.py` change in
+Project-Rudra.

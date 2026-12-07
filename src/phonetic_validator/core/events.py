@@ -44,7 +44,7 @@ from datetime import datetime
 from typing import Any, Iterator
 
 SCHEMA_VERSION = 1
-SERVICE_NAME = "phonetic-validator"
+SERVICE_NAME = "Phonetic-Validator"  # the repo name, as Metrics-Nest's dashboards filter on it
 ECS_VERSION = "8.11.0"
 LOGGER_NAME = "app.events"
 
@@ -319,6 +319,15 @@ class LogContext:
         self.topic = topic
         self.event = event   # the span this context is running inside, if any
 
+    @property
+    def span_event(self) -> LogEvent:
+        """The event of the span this context runs in: inside `with ctx.span(...) as span`, `span.span_event`.
+        Unlike `.event` it's never None, so a block can fill it in without a check. Raises RuntimeError
+        outside a span."""
+        if self.event is None:
+            raise RuntimeError("span_event is only set inside `with ctx.span(...)`")
+        return self.event
+
     # Deriving contexts
 
     _FIELDS = ("run_id", "batch_id", "tracking_id", "channel", "playlist", "topic")
@@ -392,6 +401,9 @@ class LogContext:
         logger = logging.getLogger(event.logger) if event.logger else self._logger
         logger.log(level, "%s", event.summary(), extra={"event": event})
         return event
+
+    def debug(self, message: str, operation: str = "", category: str = Category.LOG, **fields_) -> LogEvent:
+        return self.message_event(logging.DEBUG, message, operation, category, fields_)
 
     def info(self, message: str, operation: str = "", category: str = Category.LOG, **fields_) -> LogEvent:
         return self.message_event(logging.INFO, message, operation, category, fields_)

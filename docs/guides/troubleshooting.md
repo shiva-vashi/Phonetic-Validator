@@ -2,7 +2,7 @@
 title: Troubleshooting
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Guides › Troubleshooting
@@ -54,12 +54,15 @@ The destination file takes new values only at `high` confidence. Check `.review.
 ## Log analysis
 
 ```powershell
-Select-String -Path logs\phonetic-validator.log -Pattern "WARNING|ERROR"
+Select-String -Path "D:\Work\App Logs\Phonetic-Validator\Logs\phonetic-validator.log" -Pattern "WARNING|ERROR"
 ```
 
 ```powershell
-Get-Content logs\phonetic-validator-events.jsonl | ConvertFrom-Json | Where-Object { $_.event.action -eq "run.finish" } | Select-Object -Last 1
+Get-Content "D:\Work\App Logs\Phonetic-Validator\Logs\phonetic-validator-events.jsonl" | ConvertFrom-Json | Where-Object { $_.event.action -eq "run.finish" } | Select-Object -Last 1
 ```
+
+What ran, and whether it finished: `python main.py --status`. A run that exits with code 3 was skipped
+because another validate run was going.
 
 KQL examples: [monitoring](../operations/monitoring.md#useful-kql).
 
