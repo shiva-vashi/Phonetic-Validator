@@ -1,8 +1,8 @@
 ---
 title: Development Guide
 type: how-to
-version: 1.0.2
-last_updated: 2026-12-05
+version: 1.0.3
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Guides › Development
@@ -23,6 +23,7 @@ last_updated: 2026-12-05
 Phonetic-Validator/
 ├── main.py                    source-checkout entry (adds src/ to sys.path)
 ├── config.json                settings (config.local.json overrides, gitignored)
+├── config.local.example.json  template for config.local.json (log_dir)
 ├── pyproject.toml             package metadata, version
 ├── src/phonetic_validator/    the package (see architecture/05-building-blocks.md)
 ├── data/                      tables, word lists, prompts, dictionaries, learned list

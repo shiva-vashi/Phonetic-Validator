@@ -13,7 +13,12 @@ last_updated: 2026-12-07
 
 1. Code defaults (`config.py` dataclasses).
 2. `config.json` at the project root (committed).
-3. `config.local.json` (gitignored) — deep-merged key by key on top.
+3. `config.local.json` (gitignored) — deep-merged key by key on top. Start from the committed
+   `config.local.example.json`, which sets this machine's `log_dir`:
+
+```powershell
+Copy-Item config.local.example.json config.local.json
+```
 
 The project root is `PHONETIC_VALIDATOR_HOME` if set, else the source checkout's folder.
 

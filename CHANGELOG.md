@@ -25,6 +25,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   `dictionary.build` carries its download URL, status and sizes. `item.result` / `lookup.result` add `origin` and
   `llm_reason`; the step, `run.start`, `task.start`, `input.read` and `outputs.write` events carry more detail
   (candidates with their sources, the LLM's reasons, pid, cwd, package version, sizes). No event drops metadata.
+- `config.local.example.json`: the template for the git-ignored `config.local.json`, with this machine's
+  `log_dir`. Copy it to `config.local.json`.
 - `tests/data/index-template.json`: a copy of Metrics-Nest's index template, so the field-mapping test runs.
 - `scripts/install_release.py [version]`: downloads a GitHub release's wheel into the packages folder and
   installs it on this machine.
