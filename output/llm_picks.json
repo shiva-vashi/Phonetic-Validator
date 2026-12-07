@@ -2814,6 +2814,12 @@
     "iast": "lambodara",
     "reason": "Candidate 0 has the highest confidence and aligns with established sources (mw, rule) and IPA transcription that accurately reflects the Vedic pronunciation."
   },
+  "Lanka": {
+    "pick": 0,
+    "respelling": "Lun-kaa",
+    "iast": "laṅkā",
+    "reason": "The respelling 'Lun-kaa' with the IPA ˈləŋkɑː better reflects the long 'a' sound in the Sanskrit word, as indicated by the IAST transliteration laṅkā and supported by high-confidence sources."
+  },
   "Lata": {
     "pick": 0,
     "respelling": "Laa-tuh",
