@@ -2,7 +2,7 @@
 title: Runbook
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Operations › Runbook
@@ -63,7 +63,9 @@ Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.Co
 
 ### Run exits with code 2
 
-Find the `run.command` event in `logs/phonetic-validator-events.jsonl`; it holds the stack trace.
+Find the `run.command` event in `phonetic-validator-events.jsonl` in the log folder
+(`D:\Work\App Logs\Phonetic-Validator\Logs`); it holds the stack trace. `python main.py --status` shows the
+task as `crashed`.
 
 ### Output file locked (Windows)
 

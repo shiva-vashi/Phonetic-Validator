@@ -4,6 +4,7 @@
   "data_dir": "data",
   "log_dir": "logs",
   "log_keep_days": 90,
+  "task_history_keep": 200,
   "llm": {
     "provider": "ollama",
     "model": "qwen3:14b",

@@ -219,3 +219,29 @@ def test_connect_returns_none_when_ollama_is_unusable(monkeypatch):
     assert connect() is None
     monkeypatch.setitem(sys.modules, "ollama", None)          # import fails: package not installed
     assert connect() is None
+
+
+def test_an_ollama_reply_fills_the_llm_events_tokens_speed_and_endpoint(monkeypatch, caplog):
+    import logging
+
+    from phonetic_validator.core.events import LogContext
+    from phonetic_validator.services.ollama_client import Ollama, timed_chat
+    fake = FakeOllamaPackage(reply='{"iast": "śiva"}')
+    monkeypatch.setitem(sys.modules, "ollama", fake)
+    monkeypatch.delenv("OLLAMA_HOST", raising=False)
+    client = Ollama(think=False)
+    client._client.chat = lambda **kw: {"message": {"content": '{"iast": "śiva"}', "thinking": "hmm"},
+                                        "prompt_eval_count": 120, "eval_count": 30, "eval_duration": 1_500_000_000,
+                                        "load_duration": 2_000_000}
+    caplog.set_level(logging.INFO)
+
+    with timed_chat(LogContext(run_id="r"), client, "iast_source", "Word: Shiva", 1, "system prompt") as span:
+        client.ask_json("system prompt", "Word: Shiva")
+        span.span_event.metadata["answered"] = True
+
+    [event] = [r.event for r in caplog.records if getattr(r, "event", None)]
+    assert (event.llm.prompt_tokens, event.llm.completion_tokens, event.llm.tokens_per_sec) == (120, 30, 20.0)
+    assert (event.http.method, event.http.url, event.http.status_code) == ("POST", "http://127.0.0.1:11434/api/chat", 200)
+    assert list(event.metadata) == ["prompt_chars", "answered", "response_chars", "reasoning_chars", "load_ms",
+                                    "think", "prompt_version"]
+    assert (event.metadata["reasoning_chars"], event.metadata["load_ms"], event.metadata["think"]) == (3, 2.0, False)

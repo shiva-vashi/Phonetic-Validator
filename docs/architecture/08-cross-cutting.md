@@ -2,7 +2,7 @@
 title: Cross-cutting Concepts
 section: arc42-08
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-07
 ---
 
 [Docs](../INDEX.md) › Architecture › 08 Cross-cutting
@@ -52,11 +52,15 @@ The LLM client connects lazily, so a fully cached run never contacts Ollama.
 
 ## Logging and monitoring
 
-- `ops/run_log.run_command` wraps every command except `--word`.
-- Two files in `log_dir`: a readable `phonetic-validator.log` and ECS `phonetic-validator-events.jsonl`.
+- `ops/run_log.run_command` wraps every command except `--status`, and records it as a task in
+  `<log_dir>/tasks.json` (`ops/task_tracker.py`); only one validate run goes at a time.
+- Two files in `log_dir` (`D:/Work/App Logs/Phonetic-Validator/Logs` on this machine): a readable
+  `phonetic-validator.log` and ECS `phonetic-validator-events.jsonl`. An app calling `lookup()` writes its own
+  `phonetic-validator-lookup-<pid>` pair (`start_library_logging`) and is one `lookup` task.
+- Every step sends an event; each word's steps are DEBUG (in the files, on the console with `-v`).
 - Rotate at midnight, keep `log_keep_days` (90).
 - Correlation: `app.run_id` (command) → `app.batch_id` (pass) → `trace.id` (word, stable across runs).
-- Event schema shared with YouTube Automation (`service.name: phonetic-validator`).
+- Event schema shared with Project-Rudra and Metrics-Nest (`service.name: Phonetic-Validator`).
 - Details: [operations/monitoring.md](../operations/monitoring.md).
 
 ## Error handling
@@ -87,7 +91,8 @@ The LLM client connects lazily, so a fully cached run never contacts Ollama.
 | Machine memory | `data/learned_iast.json` | `LearnedList` | Counts as `medium`, never as agreement |
 | LLM caches | `output/llm_sources.json`, `output/llm_picks.json` | LLM steps, after every call | Makes reruns offline and fast |
 | Results | `output/pronunciations*.json` | `OutputWriter` | Hold only finished words |
-| Logs | `logs/phonetic-validator.log`, `logs/phonetic-validator-events.jsonl` | `ops/run_log` | ECS events for Kibana |
+| Logs | `<log_dir>/phonetic-validator.log`, `phonetic-validator-events.jsonl`, `phonetic-validator-lookup-<pid>*` | `ops/run_log` | ECS events for Kibana |
+| Task history | `<log_dir>/tasks.json`, `tasks.lock` | `ops/task_tracker` | Every command and library session; the run lock |
 
 ## Persistence and atomicity
 

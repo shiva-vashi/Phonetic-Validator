@@ -1,0 +1,4 @@
+{
+  "_note": "Copy to config.local.json (git-ignored) and adjust for this machine. Its keys override config.json key by key.",
+  "log_dir": "D:/Work/App Logs/Phonetic-Validator/Logs"
+}

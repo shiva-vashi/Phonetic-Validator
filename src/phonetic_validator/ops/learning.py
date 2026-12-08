@@ -25,10 +25,18 @@ class LearnedList:
         return (e.status == "generated" and e.chosen is not None and bool(e.chosen.iast)  # input pick: no IAST
                 and at_least(e.confidence, self.min_confidence))
 
-    def learn(self, e: Entry) -> None:
-        """Remember a finished word if it qualifies; saved by the next save()."""
-        if self.enabled and self.should_learn(e):
-            self.add(e.word, e.chosen.iast, e.chosen.respelling, list(e.chosen.sources), e.picked_by)
+    def learn(self, e: Entry) -> str:
+        """Remember a finished word if it qualifies; saved by the next save(). Returns what happened, for the
+        step.learn event: "added", "updated", or why not ("learning off", "status manual", "no IAST",
+        "confidence low")."""
+        if not self.enabled:
+            return "learning off"
+        if not self.should_learn(e):
+            if e.status != "generated" or e.chosen is None:
+                return f"status {e.status}"
+            return "no IAST" if not e.chosen.iast else f"confidence {e.confidence or 'none'}"
+        new = self.add(e.word, e.chosen.iast, e.chosen.respelling, list(e.chosen.sources), e.picked_by)
+        return "added" if new else "updated"
 
     def add(self, word: str, iast: str, respelling: str, sources: list[str], picked_by: str) -> bool:
         """Add or replace a word; True if it is new."""
@@ -48,7 +56,10 @@ class LearnedList:
                                   m.get("picked_by", ""))
         return added
 
-    def save(self) -> None:
-        if self.dirty:
-            save_cache(self.path, self.words, LEARNED_NOTE)
-            self.dirty = False
+    def save(self) -> int:
+        """Write the list if it changed; the number of words written (0 if nothing changed)."""
+        if not self.dirty:
+            return 0
+        save_cache(self.path, self.words, LEARNED_NOTE)
+        self.dirty = False
+        return len(self.words)

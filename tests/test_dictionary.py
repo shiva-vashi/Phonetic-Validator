@@ -35,9 +35,28 @@ def test_build_downloads_once_and_indexes_headwords(tmp_path, monkeypatch):
 
 def test_build_all_builds_enabled_dictionaries(monkeypatch):
     built = []
-    monkeypatch.setattr(dictionary, "build", lambda source: built.append(source.name))
+    monkeypatch.setattr(dictionary, "build", lambda source, stats=None: built.append(source.name) or 0)
     dictionary.build_all()
     assert built == [s.name for s in get_config().resolver.enabled("dictionary")]
+
+
+def test_a_dictionary_download_is_logged_with_its_url_and_sizes(monkeypatch, caplog):
+    import logging
+
+    def fake_build(source, stats=None):
+        stats.update(downloaded=True, raw_bytes=5000, keys=40, index_bytes=900)
+        return 50
+    monkeypatch.setattr(dictionary, "build", fake_build)
+    caplog.set_level(logging.INFO)
+
+    dictionary.build_all()
+
+    event = next(r.event for r in caplog.records if getattr(r, "event", None))
+    source = get_config().resolver.enabled("dictionary")[0]
+    assert (event.operation, event.provider, event.http.url) == ("dictionary.build", source.name, source.url)
+    assert (event.http.status_code, event.http.response_bytes) == (200, 5000)
+    assert event.metadata == {"headwords": 50, "downloaded": True, "raw_bytes": 5000, "keys": 40,
+                              "index_bytes": 900, "label": source.label}
 
 
 def test_lookup_without_an_index_returns_nothing(tmp_path):

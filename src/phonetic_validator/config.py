@@ -86,6 +86,7 @@ class Config:
     data_dir: str = "data"
     log_dir: str = "logs"
     log_keep_days: int = 90
+    task_history_keep: int = 200  # tasks kept in <log_dir>/tasks.json
     llm: LlmConfig = field(default_factory=LlmConfig)
     llm_picker: LlmPickerConfig = field(default_factory=LlmPickerConfig)
     pipeline: PipelineConfig = field(default_factory=PipelineConfig)
@@ -132,6 +133,7 @@ class Config:
             data_dir=merged.get("data_dir", "data"),
             log_dir=merged.get("log_dir", "logs"),
             log_keep_days=int(merged.get("log_keep_days", 90)),
+            task_history_keep=int(merged.get("task_history_keep", 200)),
             llm=LlmConfig(**{k: v for k, v in merged.get("llm", {}).items()
                              if k in ("provider", "model", "timeout_seconds", "think", "temperature", "seed")}),
             llm_picker=make_picker(merged.get("llm_picker", {})),
@@ -141,6 +143,24 @@ class Config:
             resolver=make_resolver(merged.get("resolver", {})),
             root=root,
         )
+
+
+def config_summary(cfg: Config) -> dict:
+    """The settings a run uses, for its config.load event (10 metadata slots)."""
+    files = [name for name in (CONFIG_FILE, LOCAL_CONFIG_FILE) if (cfg.root / name).is_file()]
+    picker = cfg.llm_picker
+    return {
+        "root": f"{cfg.root}{' (' + HOME_ENV + ')' if os.environ.get(HOME_ENV) else ''}",
+        "files": ", ".join(files) or "(none: defaults)",
+        "default_output": str(cfg.output_path),  # -o overrides it; outputs.write has the one used
+        "model": cfg.llm.model,
+        "think": cfg.llm.think,
+        "picker": f"on ({', '.join(picker.run_on)})" if picker.enabled else "off",
+        "sources": ", ".join(s.name for s in cfg.resolver.enabled()),
+        "overwrite_min": cfg.pipeline.overwrite_min_confidence,
+        "review": ", ".join(cfg.pipeline.review_confidences),
+        "learning": f"on (min {cfg.learning.min_confidence})" if cfg.learning.enabled else "off",
+    }
 
 
 def read_config_file(path: Path) -> dict:

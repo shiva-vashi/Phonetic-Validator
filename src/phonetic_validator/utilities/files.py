@@ -5,6 +5,8 @@ import json
 import logging
 import os
 import time
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -71,3 +73,41 @@ def save_cache(path: Path, entries: dict[str, dict], note: str) -> None:
     """Write a cache file sorted by word, with `note` first. If the file is locked by another program the
     entries stay in memory and the next save writes them all."""
     write_json(path, {"_note": note, **dict(sorted(entries.items()))})
+
+
+@contextmanager
+def file_lock(path: str | Path, timeout: float = 15.0, stale_after: float = 120.0) -> Iterator[None]:
+    """Hold `<path>.lock` while reading and rewriting `path`, so two processes (a run and an app calling
+    lookup()) can't overwrite each other's changes. A lock older than `stale_after` seconds was left by a killed
+    process."""
+    lock = Path(f"{path}.lock")
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except (FileExistsError, PermissionError):  # PermissionError: Windows, while the lock is being deleted
+            try:
+                if time.time() - lock.stat().st_mtime > stale_after:
+                    lock.unlink(missing_ok=True)
+                    continue
+            except OSError:
+                pass
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"{path} is locked by another process (delete {lock} if nothing is running)")
+        time.sleep(0.05)
+    os.write(fd, str(os.getpid()).encode())
+    os.close(fd)
+    try:
+        yield
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def update_json(path: str | Path, change: Callable[[Any], Any], default: Any = None) -> Any:
+    """Read `path` (or `default`), let `change` return the new data, and write it, all under file_lock().
+    Use this instead of read_json + write_json whenever another process may change the file meanwhile."""
+    with file_lock(path):
+        data = change(read_json(Path(path), default=default))
+        write_json(Path(path), data)
+        return data

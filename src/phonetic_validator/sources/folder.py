@@ -32,11 +32,13 @@ class FolderSource:
                 self.files[f.stem] = {k.lower().strip(): str(v) for k, v in data.items()
                                       if not k.startswith("_") and isinstance(v, str) and v.strip()}
 
-    def drop_copies_of(self, words: dict[str, str]) -> None:
-        """Skip files that are just a copy of the input file, so the input never counts twice."""
-        for stem in [s for s, entries in self.files.items() if entries == words]:
-            log.warning("Source file %s.json is identical to the input file; skipped", stem)
+    def drop_copies_of(self, words: dict[str, str]) -> list[str]:
+        """Skip files that are just a copy of the input file, so the input never counts twice. Returns the
+        skipped file names (the pipeline logs them as a sources.drop_copies event)."""
+        dropped = [s for s, entries in self.files.items() if entries == words]
+        for stem in dropped:
             del self.files[stem]
+        return [f"{stem}.json" for stem in dropped]
 
     def propose(self, key: str, original: str) -> list[Proposal]:
         lower = key.lower().strip()

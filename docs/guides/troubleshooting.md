@@ -2,7 +2,7 @@
 title: Troubleshooting
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-08
 ---
 
 [Docs](../INDEX.md) › Guides › Troubleshooting
@@ -13,16 +13,17 @@ last_updated: 2026-12-05
 
 | Message / symptom | Cause | Fix |
 |---|---|---|
-| `<name> index not found at … — run: python main.py --build-dicts` | Dictionary not indexed | `python main.py --build-dicts` |
+| `Source <name> (DictionarySource): 0 entries — index not found at …, run: python main.py --build-dicts` | Dictionary not indexed | `python main.py --build-dicts` |
 | `ollama package not installed (pip install ollama); skipping LLM steps` | Package missing | `python -m pip install ollama` |
 | `Ollama unavailable (…); skipping LLM steps` | Server down | Start Ollama |
 | `LLM source failed for <word>: …` / `error.code: timeout` | Slow call | Raise `llm.timeout_seconds`, or set `think: false` |
 | `LLM source: rejected answer for <word>` | Model gave non-IAST twice | Add a repair to `data/iast_cleanup.json` and bump its `version`, or add the word to `known_iast.json` |
 | `LLM picker: invalid pick for <word>` | Model returned a bad index | Usually harmless; the scored best stays |
 | `Unknown source type: <type> (source <name>)` | Typo in `config.json` | Use a registered type |
-| `Error: <file> not found` (exit 1) | Wrong input path | Check the path |
+| `Input file not found: <file>` (exit 1, `input.missing` event) | Wrong input path | Check the path |
 | Exit code `1` | An ERROR was logged | Search the log for `ERROR` |
-| Exit code `2` | Crash or Ctrl+C | See the `run.command` event's stack trace |
+| Exit code `2` | Crash | See the `run.command` event's stack trace |
+| Exit code `130` | Stopped with Ctrl+C | Run it again: cached answers are reused |
 
 ## Wrong pronunciation for a word
 
@@ -54,12 +55,15 @@ The destination file takes new values only at `high` confidence. Check `.review.
 ## Log analysis
 
 ```powershell
-Select-String -Path logs\phonetic-validator.log -Pattern "WARNING|ERROR"
+Select-String -Path "D:\Work\App Logs\Phonetic-Validator\Logs\phonetic-validator.log" -Pattern "WARNING|ERROR"
 ```
 
 ```powershell
-Get-Content logs\phonetic-validator-events.jsonl | ConvertFrom-Json | Where-Object { $_.event.action -eq "run.finish" } | Select-Object -Last 1
+Get-Content "D:\Work\App Logs\Phonetic-Validator\Logs\phonetic-validator-events.jsonl" | ConvertFrom-Json | Where-Object { $_.event.action -eq "run.finish" } | Select-Object -Last 1
 ```
+
+What ran, and whether it finished: `python main.py --status`. A run that exits with code 3 was skipped
+because another validate run was going.
 
 KQL examples: [monitoring](../operations/monitoring.md#useful-kql).
 
