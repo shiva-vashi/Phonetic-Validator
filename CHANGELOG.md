@@ -11,6 +11,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   issues are off and the docs are linked. `CONTRIBUTING.md` says how to report issues and where to find
   `good first issue` tasks.
 
+### Fixed
+- **Docs versions:** the README version badge now follows the latest GitHub release instead of being
+  hard-coded (it still said 1.0.3), and `docs/INDEX.md` says 1.0.4.
+
 ## [1.0.4] - 2026-12-08
 
 ### Added

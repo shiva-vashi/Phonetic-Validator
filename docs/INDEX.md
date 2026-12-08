@@ -1,12 +1,12 @@
 ---
 title: Documentation Home
-version: 1.0.2
-last_updated: 2026-12-05
+version: 1.0.4
+last_updated: 2026-12-08
 ---
 
 # Phonetic Validator Documentation
 
-Documentation for version 1.0.2. Structure follows [Arc42](https://arc42.org/),
+Documentation for version 1.0.4. Structure follows [Arc42](https://arc42.org/),
 [C4](https://c4model.com/) and [Diátaxis](https://diataxis.fr/).
 
 ## Start here
