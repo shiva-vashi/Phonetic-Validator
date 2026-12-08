@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/shiva-vashi/Phonetic-Validator/blob/main/docs/INDEX.md
+    about: Setup, usage and troubleshooting guides.

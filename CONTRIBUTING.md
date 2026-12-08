@@ -22,6 +22,15 @@ python -m pytest
 
 Full walkthrough: [docs/guides/getting-started.md](docs/guides/getting-started.md).
 
+## Reporting issues
+
+Open an issue with one of the forms: **Wrong pronunciation** for a word that is respelled wrong, **Bug report**
+for a command that fails, or **Feature request**.
+
+New here? Pick an issue labelled
+[`good first issue`](https://github.com/shiva-vashi/Phonetic-Validator/labels/good%20first%20issue) and say in a
+comment that you are working on it.
+
 ## Pull request process
 
 1. Branch from `main`.
