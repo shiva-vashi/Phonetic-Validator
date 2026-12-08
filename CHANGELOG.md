@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Added
+- **Issue forms** in `.github/ISSUE_TEMPLATE/`: Wrong pronunciation, Bug report and Feature request; blank
+  issues are off and the docs are linked. `CONTRIBUTING.md` says how to report issues and where to find
+  `good first issue` tasks.
+
 ## [1.0.4] - 2026-12-08
 
 ### Added

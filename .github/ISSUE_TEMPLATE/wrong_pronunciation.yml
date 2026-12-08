@@ -1,0 +1,55 @@
+name: Wrong pronunciation
+description: A word is respelled wrong, or its IAST spelling is wrong.
+title: "[Pronunciation] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a word. Running `python main.py --word <word>` shows what each source found,
+        which helps a lot.
+  - type: input
+    id: word
+    attributes:
+      label: Word
+      description: The word as it appears in your input.
+      placeholder: bhairava
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: Respelling you got
+      placeholder: Bye-ruh-vuh
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Respelling you expected
+      placeholder: By-ruh-vuh
+    validations:
+      required: true
+  - type: input
+    id: iast
+    attributes:
+      label: Correct IAST spelling (if you know it)
+      placeholder: bhairava
+  - type: textarea
+    id: why
+    attributes:
+      label: Source or reason
+      description: A dictionary entry, a recording, or how the word is usually said.
+  - type: textarea
+    id: candidates
+    attributes:
+      label: Output of `python main.py --word <word>`
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`python -c \"import phonetic_validator as p; print(p.__version__)\"`"
+      placeholder: 1.0.4
+    validations:
+      required: true
