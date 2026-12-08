@@ -268,7 +268,8 @@ def test_a_library_session_is_one_lookup_task_with_its_counts(tmp_path):
 
     [task] = TaskTracker(get_config().log_path, 10).history()
     assert (task.task, task.status, task.exclusive) == ("lookup", "done", False)
-    assert task.counts == {"lookups": 2, "generated": 2}
+    # Warnings depend on the machine (a dictionary index not built, as in CI, is one each), so they're left out.
+    assert {k: v for k, v in task.counts.items() if k != "warnings"} == {"lookups": 2, "generated": 2}
 
 
 def test_library_warnings_stay_out_of_the_host_apps_handlers(tmp_path):
