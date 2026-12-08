@@ -10,7 +10,7 @@ from phonetic_validator.core.protocols import ModelFactory
 from phonetic_validator.ops.learning import LearnedList
 from phonetic_validator.ops.outputs import OutputWriter, PipelineResult
 from phonetic_validator.ops.picker import LlmPicker
-from phonetic_validator.ops.pipeline import Pipeline
+from phonetic_validator.ops.pipeline import Pipeline, validate_batch
 from phonetic_validator.ops.resolver import Resolver
 from phonetic_validator.ops.steps import LlmSourceStep, PickerStep, WordSteps
 from phonetic_validator.services.ollama_client import connect
@@ -98,7 +98,10 @@ def log_llm_caches(logctx: LogContext, steps: WordSteps) -> None:
 
 def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True,
         cfg: Config | None = None, logctx: LogContext | None = None) -> PipelineResult:
-    return build_pipeline(cfg or get_config(), output_dir, use_llm, logctx).run(input_path, logctx)
+    """Validate a file. The batch is made first, so every event of the run after task.start (loading the
+    sources, reading the input, each word, the writes) carries its batch_id and the input's name as channel."""
+    batch = validate_batch(ensure(logctx), input_path)
+    return build_pipeline(cfg or get_config(), output_dir, use_llm, batch).run(input_path, batch)
 
 
 def learn_from_output(output_dir: Path | None = None, cfg: Config | None = None,

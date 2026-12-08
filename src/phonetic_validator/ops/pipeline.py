@@ -6,7 +6,6 @@ always shows every finished word. Words not reached yet keep their original valu
 """
 from __future__ import annotations
 
-import logging
 import time
 from pathlib import Path
 
@@ -15,8 +14,6 @@ from phonetic_validator.ops.learning import LearnedList
 from phonetic_validator.ops.outputs import OutputWriter, PipelineResult, collect
 from phonetic_validator.ops.steps import Entry, WordSteps
 from phonetic_validator.utilities.files import load_json
-
-log = logging.getLogger(__name__)
 
 
 def read_input(input_path: Path, logctx: LogContext | None = None) -> tuple[dict, list[Entry]]:
@@ -48,18 +45,19 @@ class Pipeline:
         self.write_interval_seconds = write_interval_seconds
 
     def run(self, input_path: Path, logctx: LogContext | None = None) -> PipelineResult:
-        data, entries = read_input(input_path, logctx)
-        dropped = self.steps.resolver.drop_folder_copies_of(data)
+        """Validate the input file. `logctx` is the validate batch (bootstrap.run makes it before building the
+        steps, so loading the sources is in the batch too); given a context without a batch, one is made here."""
         ctx = ensure(logctx)
+        batch = ctx if ctx.batch_id else validate_batch(ctx, input_path)
+        data, entries = read_input(input_path, batch)
+        dropped = self.steps.resolver.drop_folder_copies_of(data)
         if dropped:
-            ctx.warning(f"Skipped source files identical to the input file: {', '.join(dropped)}",
+            batch.warning(f"Skipped source files identical to the input file: {', '.join(dropped)}",
                         "sources.drop_copies", Category.METHOD, metadata={"dropped": len(dropped),
                                                                           "files": ", ".join(dropped)})
         else:
-            ctx.debug("No source file is a copy of the input file", "sources.drop_copies", Category.METHOD,
+            batch.debug("No source file is a copy of the input file", "sources.drop_copies", Category.METHOD,
                       metadata={"dropped": 0})
-
-        batch = ctx.batch("validate", channel=Path(input_path).name)
         batch.info(f"Validating {len(entries)} words from {Path(input_path).resolve()}", "batch.start",
                    Category.BATCH, metadata={"words": len(entries), "use_llm": self.steps.llm_source is not None})
         started = time.monotonic()
@@ -86,7 +84,7 @@ class Pipeline:
         batch.send(batch.new_event(Category.BATCH, "batch.validate", message="Validation finished",
                                    response_time_ms=round((time.monotonic() - started) * 1000, 1),
                                    metadata=dict(result.stats)))
-        log_stats(result.stats)
+        log_stats(result.stats, batch)
         return result
 
     def save(self, data: dict, entries: list[Entry], logctx: LogContext, final: bool) -> PipelineResult:
@@ -115,7 +113,12 @@ def word_metadata(e: Entry) -> dict:
             "origin": e.origin, "llm_reason": e.llm_reason}
 
 
-def log_stats(stats: dict[str, int]) -> None:
-    log.info("Done: %d entries — %d manual, %d confirmed, %d generated, %d LLM-source answers, "
-             "%d LLM picks, %d for review", stats["total"], stats["manual"], stats["confirmed"],
-             stats["generated"], stats["llm_source"], stats["llm_picked"], stats["review"])
+def validate_batch(logctx: LogContext, input_path: Path) -> LogContext:
+    """The context of one validate run's batch: its own batch_id, and the input file's name as the channel."""
+    return logctx.batch("validate", channel=Path(input_path).name)
+
+
+def log_stats(stats: dict[str, int], logctx: LogContext | None = None) -> None:
+    ensure(logctx).info(f"Done: {stats['total']} entries — {stats['manual']} manual, {stats['confirmed']} confirmed, "
+                        f"{stats['generated']} generated, {stats['llm_source']} LLM-source answers, "
+                        f"{stats['llm_picked']} LLM picks, {stats['review']} for review", "pipeline.log_stats")

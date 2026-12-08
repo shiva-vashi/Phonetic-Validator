@@ -21,6 +21,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   `sources.drop_copies` the folder files skipped as copies of the input; `outputs.write` the files written.
   LLM failures are named events (`llm_source.failed`, `llm_source.rejected`, `picker.failed`, `picker.invalid`)
   with the word's `trace.id`.
+  A validate run's batch is made before the sources load, so `source.load`, `steps.build`, `input.read`,
+  `sources.drop_copies` and the stats line carry its `batch_id` and the input file as `channel`, like the rest of
+  the run.
+- **Failures no longer pass silently**: a validate with no input or a missing input file is a logged run
+  (`input.missing` ERROR, exit 1, task `failed`); a `lookup()` that raises sends `lookup.failed` (ERROR), counts as
+  `failed` and ends the session `failed`; a task found still running after its process died sends
+  `task.abandoned` under the dead task's own `run_id`. Warnings are counted in `run.finish`, `session.finish` and
+  `tasks.json`. Every command and library session logs the settings it uses as `config.load`.
 - **Library `lookup()` calls are logged** in this package's own files (`phonetic-validator-lookup-<pid>.log` and
   `-events.jsonl` in `log_dir`), one `lookup.result` event per word, with `session.start` / `session.finish`.
   Nothing goes to the calling app's handlers or log folder; the app logs its own side. The caller is named in
@@ -39,6 +47,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   installs it on this machine.
 
 ### Changed
+- Ctrl+C now exits with 130 and records the task as `interrupted` (`run.interrupted` event), not as a crash
+  (exit 2). `--status` no longer marks dead tasks `abandoned` itself: it shows them, and the next task records
+  and logs them.
 - `service.name` is now `Phonetic-Validator` (the repo name), as Metrics-Nest's dashboards expect; it was
   `phonetic-validator`.
 - On this machine `log_dir` is `D:/Work/App Logs/Phonetic-Validator/Logs` (git-ignored `config.local.json`),

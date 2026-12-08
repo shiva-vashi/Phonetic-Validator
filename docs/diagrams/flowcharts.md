@@ -1,6 +1,6 @@
 ---
 title: Flowcharts
-last_updated: 2026-12-05
+last_updated: 2026-12-08
 ---
 
 [Docs](../INDEX.md) › Diagrams › Flowcharts
@@ -95,6 +95,7 @@ flowchart TD
     D --> E{LlmError?}
     E -- Yes --> F[Warn, skip this word's answer]
     E -- No --> G[Use answer, cache it]
-    H([Uncaught exception or Ctrl+C]) --> I[run.command event<br/>stack trace] --> J([exit 2])
+    H([Uncaught exception]) --> I[run.command event<br/>stack trace] --> J([exit 2])
+    H2([Ctrl+C]) --> I2[run.interrupted event] --> J2([exit 130])
     K([Restart]) --> L[Cached answers reused] --> M([Continue])
 ```

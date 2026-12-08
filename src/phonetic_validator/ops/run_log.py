@@ -16,8 +16,9 @@ The files rotate at midnight and keep log_keep_days days. They always get DEBUG 
 the console shows INFO and up, or DEBUG with -v. Metrics-Nest's Filebeat reads *events.jsonl* from every
 app's Logs folder, so nothing else is needed to ship them.
 
-Exit codes: 0 nothing failed, 1 an ERROR was logged, 2 the run crashed or was interrupted, 3 skipped because
-another validate run was running.
+Exit codes: 0 nothing failed, 1 an ERROR was logged, 2 the run crashed, 3 skipped because another validate run
+was running, 130 stopped with Ctrl+C. WARNINGs don't change the exit code; they're counted in run.finish,
+session.finish and tasks.json.
 """
 from __future__ import annotations
 
@@ -50,24 +51,29 @@ LIBRARY_EVENTS_LOG = "phonetic-validator-lookup-{pid}-events.jsonl"
 LIBRARY_LOGGER = "phonetic_validator"
 NOISY_LOGGERS = ("urllib3", "httpx", "httpcore")
 
-OK, FAILURES, CRASHED, BUSY = 0, 1, 2, 3
+OK, FAILURES, CRASHED, BUSY, INTERRUPTED = 0, 1, 2, 3, 130
 
 
 class RunReport(logging.Handler):
-    """What one run did. As a log handler it counts ERROR lines."""
+    """What one run did. As a log handler it counts WARNING and ERROR lines."""
 
     def __init__(self, command: str = "", run_id: str = ""):
-        super().__init__(level=logging.ERROR)
+        super().__init__(level=logging.WARNING)
         self.run_id = run_id or new_run_id()
         self.command = command
         self.started = time.monotonic()
         self.errors = 0
+        self.warnings = 0
         self.crashed = False
+        self.interrupted = False
         self.busy = False
         self.root = LogContext(run_id=self.run_id)
 
     def emit(self, record: logging.LogRecord) -> None:
-        self.errors += 1
+        if record.levelno >= logging.ERROR:
+            self.errors += 1
+        else:
+            self.warnings += 1
 
     @property
     def seconds(self) -> float:
@@ -77,6 +83,8 @@ class RunReport(logging.Handler):
     def exit_code(self) -> int:
         if self.busy:
             return BUSY
+        if self.interrupted:
+            return INTERRUPTED
         if self.crashed:
             return CRASHED
         return FAILURES if self.errors else OK
@@ -154,9 +162,10 @@ def finish_run(report: RunReport, counts: dict[str, int] | None = None) -> int:
     exit_code = report.exit_code
     event = report.root.new_event(
         Category.RUN, "run.finish", outcome=Outcome.SUCCESS if exit_code == OK else Outcome.FAILURE,
-        message=f"Run {report.run_id} finished with exit code {exit_code}",
+        message=f"Run {report.run_id} finished with exit code {exit_code} ({report.errors} errors, "
+                f"{report.warnings} warnings)",
         response_time_ms=round(report.seconds * 1000, 1),
-        metadata={**(counts or {}), "errors": report.errors, "exit_code": exit_code},
+        metadata=finish_metadata(counts, report),
     )
     report.root.send(event, logging.INFO if exit_code == OK else logging.WARNING)
     stop_logging()
@@ -165,21 +174,57 @@ def finish_run(report: RunReport, counts: dict[str, int] | None = None) -> int:
     return exit_code
 
 
+def finish_metadata(counts: dict[str, int] | None, report: RunReport) -> dict:
+    """run.finish's metadata: the work's counts, then errors and exit_code; warnings too while a slot is free
+    (a validate run's 8 counts fill them: its warnings are in the message and tasks.json)."""
+    metadata = {**(counts or {}), "errors": report.errors, "exit_code": report.exit_code}
+    if len(metadata) < 10:
+        metadata["warnings"] = report.warnings
+    return metadata
+
+
+def log_settings(logctx: LogContext, settings: dict | None) -> None:
+    """A config.load event: the settings the run uses (config.config_summary)."""
+    if settings:
+        logctx.info(f"Settings from {settings.get('files', '')} in {settings.get('root', '')}", "config.load",
+                    Category.RUN, metadata=settings)
+
+
+def log_abandoned(logctx: LogContext, tracker: TaskTracker) -> None:
+    """A task.abandoned WARNING for each task found still marked running whose process is gone (killed, power
+    loss). It carries that task's run_id, so filtering on the dead run shows how it ended."""
+    try:
+        abandoned = tracker.reap()
+    except OSError as e:
+        logctx.warning(f"Couldn't check for abandoned tasks: {e}", "task.track")
+        return
+    for record in abandoned:
+        logctx.child(run_id=record.task_id).warning(
+            f"Task {record.task} (run {record.task_id}, pid {record.pid}) was still marked running but its "
+            f"process is gone: abandoned", "task.abandoned", Category.RUN,
+            metadata={"task": record.task, "command": record.command, "inputs": ",".join(record.inputs),
+                      "pid": record.pid, "host": record.host, "started_at": record.started_at,
+                      "found_by": logctx.run_id})
+
+
 def run_command(log_dir: Path, command: str, work: Callable[[LogContext], dict[str, int] | None], *,
                 keep_days: int, verbose: bool = False, version: str | None = None,
                 tracker: TaskTracker | None = None, task: str = "", inputs: list[str] | None = None,
-                exclusive: bool = False) -> int:
+                exclusive: bool = False, settings: dict | None = None) -> int:
     """Run `work` inside a logged run and return its exit code. `work` gets the run's root log context and
     may return counts for run.finish (at most 8, so they and errors and exit_code fit the 10 metadata slots).
-    A crash or Ctrl+C is logged with its stack trace instead of escaping.
+    A crash is logged with its stack trace instead of escaping (exit 2); Ctrl+C as run.interrupted (exit 130).
+    `settings` (config.config_summary) is logged as config.load.
 
     With a `tracker`, the run is recorded in tasks.json as task `task`; an `exclusive` task takes the run lock
     first and, if another exclusive task holds it, is skipped with exit code 3."""
     report = start_run(log_dir, command, verbose, code_version() if version is None else version,
                        keep_days=keep_days, task=task)
     logctx = report.root
+    log_settings(logctx, settings)
     record = None
     if tracker is not None:
+        log_abandoned(logctx, tracker)
         try:
             record = tracker.start(task, command, inputs or [], report.run_id, exclusive=exclusive)
             logctx.debug(f"Task {task} recorded in {tracker.history_path}", "task.start", Category.RUN,
@@ -196,12 +241,16 @@ def run_command(log_dir: Path, command: str, work: Callable[[LogContext], dict[s
     if not report.busy:
         try:
             counts = work(logctx)
+        except KeyboardInterrupt:
+            logctx.warning("Run interrupted (Ctrl+C)", operation="run.interrupted", category=Category.RUN)
+            report.interrupted = True
         except BaseException as e:  # the run's last stop: logged once with its stack trace, then exit 2
             logctx.error(f"Run crashed: {type(e).__name__}: {e}", "run.command", exc=e)
             report.crashed = True
     if record is not None and tracker is not None:
         try:
-            tracker.finish(record, report.exit_code, counts)
+            tracker.finish(record, report.exit_code, {**(counts or {}), "errors": report.errors,
+                                                      "warnings": report.warnings})
         except OSError as e:
             logctx.warning(f"Couldn't record the task's result: {e}", "task.track")
     return finish_run(report, counts)
@@ -256,7 +305,8 @@ class LibrarySession:
     tasks.json that stays "running" until the process exits (then "done", or "failed" if an ERROR was logged).
     `client` names the calling app (app.channel of its events, the task's input)."""
 
-    def __init__(self, log_dir: Path, keep_days: int, history_keep: int, version: str, client: str = ""):
+    def __init__(self, log_dir: Path, keep_days: int, history_keep: int, version: str, client: str = "",
+                 settings: dict | None = None):
         self.log_dir = log_dir
         self.client = client or client_name()
         self.version = version
@@ -293,6 +343,7 @@ class LibrarySession:
         remove_old_library_logs(log_dir, keep_days)
         try:
             self.tracker = TaskTracker(log_dir, history_keep)
+            log_abandoned(self.root, self.tracker)
             self.record = self.tracker.start("lookup", f"lookup() from {self.client}: {' '.join(sys.argv)}",
                                              [self.client], self.run_id, exclusive=False)
         except OSError as e:
@@ -303,6 +354,7 @@ class LibrarySession:
                                  "cwd": str(Path.cwd()), "package_version": version,
                                  "python": platform.python_version(), "platform": platform.platform(),
                                  "log_dir": str(log_dir), "task": "lookup"})
+        log_settings(self.root, settings)
 
     def count(self, status: str) -> None:
         self.counts["lookups"] += 1
@@ -314,10 +366,12 @@ class LibrarySession:
             Category.RUN, "session.finish", outcome=Outcome.SUCCESS if exit_code == OK else Outcome.FAILURE,
             message=f"Library session {self.run_id} finished: {self.counts['lookups']} lookups",
             response_time_ms=round(self.report.seconds * 1000, 1),
-            metadata={**dict(self.counts.most_common(8)), "errors": self.report.errors, "exit_code": exit_code}))
+            metadata={**dict(self.counts.most_common(7)), "warnings": self.report.warnings,
+                      "errors": self.report.errors, "exit_code": exit_code}))
         if self.tracker is not None and self.record is not None:
             try:
-                self.tracker.finish(self.record, exit_code, dict(self.counts))
+                self.tracker.finish(self.record, exit_code, {**self.counts, "errors": self.report.errors,
+                                                             "warnings": self.report.warnings})
             except OSError:
                 pass
         for handler in self.handlers:
@@ -337,13 +391,14 @@ def command_running() -> bool:
     return _command is not None
 
 
-def start_library_logging(log_dir: Path, *, keep_days: int, history_keep: int, client: str = "") -> LibrarySession:
+def start_library_logging(log_dir: Path, *, keep_days: int, history_keep: int, client: str = "",
+                          settings: dict | None = None) -> LibrarySession:
     """The process's library session, started on first use (or again if log_dir changed)."""
     global _library
     if _library is not None and _library.log_dir == log_dir:
         return _library
     stop_library_logging()
-    _library = LibrarySession(log_dir, keep_days, history_keep, library_version(), client)
+    _library = LibrarySession(log_dir, keep_days, history_keep, library_version(), client, settings)
     atexit.register(stop_library_logging)
     return _library
 

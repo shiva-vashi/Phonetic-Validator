@@ -145,6 +145,24 @@ class Config:
         )
 
 
+def config_summary(cfg: Config) -> dict:
+    """The settings a run uses, for its config.load event (10 metadata slots)."""
+    files = [name for name in (CONFIG_FILE, LOCAL_CONFIG_FILE) if (cfg.root / name).is_file()]
+    picker = cfg.llm_picker
+    return {
+        "root": f"{cfg.root}{' (' + HOME_ENV + ')' if os.environ.get(HOME_ENV) else ''}",
+        "files": ", ".join(files) or "(none: defaults)",
+        "default_output": str(cfg.output_path),  # -o overrides it; outputs.write has the one used
+        "model": cfg.llm.model,
+        "think": cfg.llm.think,
+        "picker": f"on ({', '.join(picker.run_on)})" if picker.enabled else "off",
+        "sources": ", ".join(s.name for s in cfg.resolver.enabled()),
+        "overwrite_min": cfg.pipeline.overwrite_min_confidence,
+        "review": ", ".join(cfg.pipeline.review_confidences),
+        "learning": f"on (min {cfg.learning.min_confidence})" if cfg.learning.enabled else "off",
+    }
+
+
 def read_config_file(path: Path) -> dict:
     data = read_json(path, {})
     return data if isinstance(data, dict) else {}

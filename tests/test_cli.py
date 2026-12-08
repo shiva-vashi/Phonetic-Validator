@@ -50,4 +50,4 @@ def test_no_input_anywhere_is_an_error(monkeypatch):
     use_config(monkeypatch, input_file="")
     with pytest.raises(SystemExit) as e:
         main(["--no-llm"])
-    assert e.value.code == 2
+    assert e.value.code == 1  # a logged run with an input.missing ERROR (tests/test_logging.py)

@@ -2,7 +2,7 @@
 title: Error Codes
 type: reference
 version: 1.0.3
-last_updated: 2026-12-07
+last_updated: 2026-12-08
 ---
 
 [Docs](../INDEX.md) › Reference › Error Codes
@@ -14,10 +14,11 @@ last_updated: 2026-12-07
 | Code | Name (`ops/run_log.py`) | Meaning |
 |---|---|---|
 | `0` | `OK` | Nothing failed |
-| `1` | `FAILURES` | An ERROR was logged, or the input file was not found |
-| `2` | `CRASHED` | Uncaught exception or Ctrl+C; stack trace in the `run.command` event |
+| `1` | `FAILURES` | An ERROR was logged, or there's no input / the input file was not found (`input.missing` event) |
+| `2` | `CRASHED` | Uncaught exception; stack trace in the `run.command` event |
 | `3` | `BUSY` | Not run: another validate run holds the run lock (`task.busy` event; task status `busy` in `tasks.json`) |
-| `2` | argparse | Invalid arguments, or no input and no `input_file` |
+| `130` | `INTERRUPTED` | Stopped with Ctrl+C (`run.interrupted` event; task status `interrupted`) |
+| `2` | argparse | Invalid arguments |
 
 ## Exceptions (`core/exceptions.py`)
 
@@ -31,7 +32,8 @@ last_updated: 2026-12-07
 ## Event error codes
 
 Failed LLM calls are WARNING events with `error.code`, for example `llm_unreachable` and `timeout`. The run
-continues without that answer.
+continues without that answer. A validate run with no input file sends an `input.missing` ERROR with
+`error.code` `input_missing`.
 
 ## Review reasons
 

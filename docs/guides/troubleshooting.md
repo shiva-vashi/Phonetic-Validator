@@ -20,9 +20,10 @@ last_updated: 2026-12-08
 | `LLM source: rejected answer for <word>` | Model gave non-IAST twice | Add a repair to `data/iast_cleanup.json` and bump its `version`, or add the word to `known_iast.json` |
 | `LLM picker: invalid pick for <word>` | Model returned a bad index | Usually harmless; the scored best stays |
 | `Unknown source type: <type> (source <name>)` | Typo in `config.json` | Use a registered type |
-| `Error: <file> not found` (exit 1) | Wrong input path | Check the path |
+| `Input file not found: <file>` (exit 1, `input.missing` event) | Wrong input path | Check the path |
 | Exit code `1` | An ERROR was logged | Search the log for `ERROR` |
-| Exit code `2` | Crash or Ctrl+C | See the `run.command` event's stack trace |
+| Exit code `2` | Crash | See the `run.command` event's stack trace |
+| Exit code `130` | Stopped with Ctrl+C | Run it again: cached answers are reused |
 
 ## Wrong pronunciation for a word
 

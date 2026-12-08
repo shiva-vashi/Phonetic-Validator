@@ -8,7 +8,7 @@ from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
-from phonetic_validator.config import get_config
+from phonetic_validator.config import config_summary, get_config
 from phonetic_validator.core.events import Category, LogContext
 from phonetic_validator.ops.run_log import OK, run_command
 from phonetic_validator.ops.task_tracker import TaskTracker
@@ -60,15 +60,18 @@ def main(argv: list[str] | None = None) -> None:
         if args.input is None:
             args.input = get_config().input_path
         if args.input is None:
-            parser.error("no input: pass a path to pronunciations.json or set input_file in config.json")
-        if not args.input.is_file():
-            print(f"Error: {args.input} not found", file=sys.stderr)
-            sys.exit(1)
-        task, work, inputs, exclusive = "validate", partial(validate, args), [args.input.name], True
+            task, work = "validate", partial(missing_input, "No input: pass a path to pronunciations.json or "
+                                                            "set input_file in config.json")
+        elif not args.input.is_file():
+            task, inputs = "validate", [args.input.name]
+            work = partial(missing_input, f"Input file not found: {args.input}")
+        else:
+            task, work, inputs, exclusive = "validate", partial(validate, args), [args.input.name], True
 
     command = " ".join(sys.argv[1:] if argv is None else argv)
     code = run_command(cfg.log_path, command, work, keep_days=cfg.log_keep_days, verbose=args.verbose,
-                       tracker=tracker, task=task, inputs=inputs, exclusive=exclusive)
+                       tracker=tracker, task=task, inputs=inputs, exclusive=exclusive,
+                       settings=config_summary(cfg))
     if code != OK:
         sys.exit(code)
 
@@ -101,6 +104,11 @@ def learn(output_dir: Path | None, logctx: LogContext) -> dict[str, int]:
     added = learn_from_output(output_dir, logctx=logctx)
     print(f"Added {added} words to {get_config().learned_path}")
     return {"learned": added}
+
+
+def missing_input(message: str, logctx: LogContext) -> None:
+    """A validate run with no input file: an input.missing ERROR, so the run and its task record end with exit 1."""
+    logctx.error(message, "input.missing", code="input_missing")
 
 
 def validate(args: argparse.Namespace, logctx: LogContext) -> dict[str, int]:

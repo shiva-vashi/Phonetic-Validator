@@ -2,7 +2,7 @@
 title: Runtime View
 section: arc42-06
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-08
 ---
 
 [Docs](../INDEX.md) › Architecture › 06 Runtime View
@@ -126,7 +126,8 @@ sequenceDiagram
 
 ## Scenario 5: Stop and resume
 
-1. You stop a run (Ctrl+C or `Stop-Process`). The run exits with code 2.
+1. You stop a run. Ctrl+C exits with code 130 (task `interrupted`, a `run.interrupted` event). `Stop-Process`
+   kills it outright: the task stays `running` until the next run marks it `abandoned` and logs `task.abandoned`.
 2. Every LLM answer obtained so far is already in `output/llm_sources.json` and `output/llm_picks.json`.
 3. Output files hold every word finished up to the last timed write.
 4. You start the run again. Cached words finish in milliseconds; the run continues with uncached words.

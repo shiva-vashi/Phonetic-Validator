@@ -5,7 +5,10 @@ import json
 import logging
 import logging.handlers
 import os
+import socket
 from pathlib import Path
+
+import pytest
 
 from test_llm import FakeModel, source_with
 from test_pipeline import word_steps
@@ -21,7 +24,7 @@ from phonetic_validator.ops.picker import LlmPicker
 from phonetic_validator.ops.resolver import Resolver
 from phonetic_validator.ops.run_log import BUSY, EVENTS_LOG, run_command
 from phonetic_validator.ops.steps import Entry, WordSteps
-from phonetic_validator.ops.task_tracker import TaskTracker
+from phonetic_validator.ops.task_tracker import TaskRecord, TaskTracker
 from phonetic_validator.sources.folder import FolderSource
 
 # A copy of Metrics-Nest's elasticsearch/index-template.json: copy it again when that one changes.
@@ -49,7 +52,7 @@ def test_a_run_writes_ecs_events_with_run_batch_and_word_ids(tmp_path):
     assert {e["service"]["name"] for e in events} == {"Phonetic-Validator"}
     assert len({e["app"]["run_id"] for e in events}) == 1
     assert [e["event"]["action"] for e in events if e["event"]["dataset"] in ("run", "batch", "item")] == [
-        "run.start", "task.start", "batch.start", "item.result", "batch.validate", "run.finish"]
+        "run.start", "config.load", "task.start", "batch.start", "item.result", "batch.validate", "run.finish"]
 
     item = by_action(events, "item.result")[0]
     assert item["trace"]["id"].startswith("trk-")
@@ -167,6 +170,19 @@ def test_each_step_of_a_word_is_a_debug_event_with_its_trace_id(tmp_path):
     assert (skipped["metadataKey1Value"], skipped["metadataKey2Value"]) == ("false", "LLM source off")
 
 
+def test_every_validate_event_after_the_task_carries_the_batch_and_the_input_as_channel(tmp_path):
+    events = run_input(tmp_path)
+    actions = [e["event"]["action"] for e in events]
+    # From loading the sources to the stats line; the task record's write at the end is the run's, not the batch's.
+    in_batch = events[actions.index("task.start") + 1:actions.index("pipeline.log_stats") + 1]
+
+    assert {"source.load", "steps.build", "input.read", "sources.drop_copies", "pipeline.log_stats"} <= {
+        e["event"]["action"] for e in in_batch}
+    assert [e["event"]["action"] for e in in_batch if not e["app"].get("batch_id")] == []
+    assert len({e["app"]["batch_id"] for e in in_batch}) == 1
+    assert {e["app"].get("channel") for e in in_batch} == {"in.json"}
+
+
 def test_a_run_logs_building_reading_and_writing(tmp_path):
     actions = {e["event"]["action"] for e in run_input(tmp_path)}
 
@@ -227,7 +243,7 @@ def test_a_lookup_is_logged_in_the_packages_own_files_not_the_host_apps(tmp_path
 
     events = library_events(get_config().log_path)
     assert [e["event"]["action"] for e in events if e["event"]["dataset"] in ("run", "item")] == [
-        "session.start", "lookup.result", "session.finish"]
+        "session.start", "config.load", "lookup.result", "session.finish"]
     result = by_action(events, "lookup.result")[0]
     assert result["service"]["name"] == "Phonetic-Validator"
     assert (result["app"]["channel"], result["app"]["playlist"], result["app"]["topic"]) == (
@@ -427,3 +443,89 @@ def test_the_output_writer_says_which_files_it_wrote(tmp_path):
 
     written = writer.write(PipelineResult(), {})
     assert written.review_removed and "pronunciations.review.json" not in written.files
+
+
+# --- Failures that must not pass silently ---------------------------------------------------------------
+
+def test_a_missing_input_file_is_a_logged_failed_run(tmp_path):
+    try:
+        main([str(tmp_path / "nope.json"), "--no-llm"])
+    except SystemExit as e:
+        assert e.code == 1
+
+    events = read_events(get_config().log_path)
+    [missing] = by_action(events, "input.missing")
+    assert missing["log"]["level"] == "error" and missing["error"]["code"] == "input_missing"
+    [task] = TaskTracker(get_config().log_path, 10).history()
+    assert (task.task, task.status, task.exit_code, task.inputs) == ("validate", "failed", 1, ["nope.json"])
+
+
+def test_a_killed_task_is_logged_as_abandoned_under_its_own_run_id():
+    tracker = TaskTracker(get_config().log_path, 10)
+    dead = TaskRecord(task_id="20260101-000000-dead", task="validate", pid=999_999_9, host=socket.gethostname(),
+                      started_at="2026-01-01T00:00:00")
+    tracker.save(dead)
+    assert "ABANDONED" in "\n".join(tracker.status_lines())   # --status shows it, but changes nothing
+    assert tracker.history()[0].status == "running"
+
+    main(["--word", "shiva"])
+
+    [event] = by_action(read_events(get_config().log_path), "task.abandoned")
+    assert event["app"]["run_id"] == "20260101-000000-dead" and event["log"]["level"] == "warning"
+    assert next(r for r in tracker.history() if r.task_id == dead.task_id).status == "abandoned"
+
+
+def test_a_lookup_that_fails_is_an_error_and_fails_the_session(tmp_path, monkeypatch):
+    from phonetic_validator.api import PhoneticLookup
+    from phonetic_validator.ops.run_log import stop_library_logging
+    finder = PhoneticLookup(use_llm=False, output_dir=tmp_path / "out", client="c")
+
+    def boom(e, logctx=None):
+        raise RuntimeError("broken")
+    monkeypatch.setattr(finder.steps, "process", boom)
+    with pytest.raises(RuntimeError):
+        finder.lookup("shiva")
+    stop_library_logging()
+
+    events = library_events(get_config().log_path)
+    [failed] = by_action(events, "lookup.failed")
+    assert failed["log"]["level"] == "error" and failed["app"]["topic"] == "shiva" and failed["trace"]["id"]
+    finish = by_action(events, "session.finish")[0]["app"]
+    slots = {finish[f"metadataKey{i}Name"]: finish.get(f"metadataKey{i}Value") for i in range(1, 11)
+             if f"metadataKey{i}Name" in finish}
+    assert slots["failed"] == "1" and slots["errors"] == "1" and slots["exit_code"] == "1"
+    assert TaskTracker(get_config().log_path, 10).history()[0].status == "failed"
+
+
+def test_warnings_are_counted_in_run_finish_and_the_task_record(tmp_path):
+    log_dir = tmp_path / "logs"
+    tracker = TaskTracker(log_dir, 10)
+    def warn(ctx):
+        ctx.warning("careful", "x.y")
+    assert run_command(log_dir, "w", warn, keep_days=1, version="v", tracker=tracker, task="t") == 0
+
+    finish = by_action(read_events(log_dir), "run.finish")[0]["app"]
+    assert finish["metadataKey3Name"] == "warnings" and finish["metadataKey3Value"] == "1"
+    assert tracker.history()[0].counts == {"warnings": 1}
+
+
+def test_ctrl_c_is_an_interrupted_run_not_a_crash(tmp_path):
+    log_dir = tmp_path / "logs"
+    tracker = TaskTracker(log_dir, 10)
+
+    def stop(ctx):
+        raise KeyboardInterrupt
+    assert run_command(log_dir, "i", stop, keep_days=1, version="v", tracker=tracker, task="t") == 130
+
+    events = read_events(log_dir)
+    assert by_action(events, "run.interrupted") and not by_action(events, "run.command")
+    assert tracker.history()[0].status == "interrupted"
+
+
+def test_a_run_logs_the_settings_it_uses(tmp_path):
+    [settings] = by_action(run_input(tmp_path), "config.load")
+    app = settings["app"]
+    names = [app[f"metadataKey{i}Name"] for i in range(1, 11)]
+    assert names == ["root", "files", "default_output", "model", "think", "picker", "sources", "overwrite_min",
+                     "review", "learning"]
+    assert "metadataDropped" not in app

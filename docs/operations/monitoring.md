@@ -49,9 +49,12 @@ task and the last 10.
 
 Only one validate run goes at a time, because two would compete for Ollama and the output files. A second one
 is recorded as `busy` and exits with code 3. The task's status is `running`, then `done` (exit 0), `failed`
-(1), `crashed` (2) or `busy` (3). A task whose process died (killed, power loss) is marked `abandoned` the next
-time a task starts or `--status` runs. A `lookup` task stays `running` until its process exits, then gets the
-counts `lookups` and one per status (`generated`, `manual`, …).
+(1), `crashed` (2), `busy` (3) or `interrupted` (130, Ctrl+C). A task whose process died (killed, power loss) is
+marked `abandoned` when the next task starts, with a `task.abandoned` WARNING that carries the dead task's own
+`run_id`, so filtering on that run shows how it ended. `--status` shows such a task as abandoned but changes
+nothing. A `lookup` task stays `running` until its process exits, then gets the counts `lookups` and one per
+status (`generated`, `manual`, `failed`, …). Every task's counts include its `errors` and `warnings` (when not
+zero): a run that finished `done` with warnings (failed LLM calls, for example) shows them there.
 
 ## Library lookups
 
@@ -83,8 +86,12 @@ changes.
 |---|---|
 | `0` | Nothing failed |
 | `1` | An ERROR was logged |
-| `2` | The run crashed or was interrupted (Ctrl+C); the stack trace is in the `run.command` event |
+| `2` | The run crashed; the stack trace is in the `run.command` event |
 | `3` | Skipped: another validate run was running (`task.busy` event, task status `busy`) |
+| `130` | Stopped with Ctrl+C (`run.interrupted` event, task status `interrupted`) |
+
+Warnings don't change the exit code. They're counted in `run.finish` (in the message, and in a `warnings` slot
+when one is free: not for validate, whose counts fill all 10), `session.finish` and `tasks.json`.
 
 Full list: [error codes](../reference/error-codes.md).
 
@@ -101,16 +108,27 @@ Full list: [error codes](../reference/error-codes.md).
 | `service.version` | Git commit (commands) or package version (library) | `git describe --always --dirty` |
 | `app.item_status` | Word outcome | `generated`, or `skipped` (manual, confirmed section, or English/other) |
 
+Every event carries `app.run_id`, so one filter shows a whole run or library session from start to end. In a
+validate run, every event from loading the sources to the stats line also carries the batch's `app.batch_id` and
+the input file as `app.channel`; only `run.start`, `task.start`, the task record's writes and `run.finish` are the
+run's alone. Every event of one word (its steps, its `ollama.chat` calls, `item.result` / `lookup.result`) carries
+its `trace.id`.
+
 ## Events
 
 | `event.dataset` | `event.action` | Level | When | Metadata |
 |---|---|---|---|---|
 | `run` | `run.start` | INFO | Every command | `command`, `python`, `platform`, `log_dir`, `task`, `pid`, `cwd`, `package_version`, `verbose` |
+| `run` | `config.load` | INFO | Every command and library session: the settings it uses | `root` (with `(PHONETIC_VALIDATOR_HOME)` when set), `files` (`config.json, config.local.json`), `default_output`, `model`, `think`, `picker`, `sources`, `overwrite_min`, `review`, `learning` |
+| `run` | `task.abandoned` | WARNING | A task still marked running whose process is gone, found when the next task starts. Carries the dead task's `run_id` | `task`, `command`, `inputs`, `pid`, `host`, `started_at`, `found_by` (the run that found it) |
 | `run` | `task.start` | DEBUG | The task was recorded | `task`, `exclusive`, `inputs`, `pid`, `host`, `history` |
 | `run` | `task.busy` | WARNING | Skipped: another validate run is going | `running_task`, `running_run_id` |
-| `run` | `run.finish` | INFO | Every command, with its duration | validate: `total`, `manual`, `confirmed`, `generated`, `skipped`, `review`, `llm_source`, `llm_picked`, `errors`, `exit_code` (10 slots). `--learn`: `learned`, `errors`, `exit_code` |
+| `run` | `run.finish` | INFO | Every command, with its duration | validate: `total`, `manual`, `confirmed`, `generated`, `skipped`, `review`, `llm_source`, `llm_picked`, `errors`, `exit_code` (10 slots; warnings are in the message). `--learn`: `learned`, `errors`, `exit_code`, `warnings` |
+| `run` | `run.interrupted` | WARNING | Ctrl+C stopped the run (exit 130) | — |
+| `error` | `input.missing` | ERROR | Validate with no input, or an input file that doesn't exist (exit 1, task `failed`); `error.code` `input_missing` | — |
 | `run` | `session.start` | INFO | A process's first `PhoneticLookup` | `client`, `host_program`, `pid`, `cwd`, `package_version`, `python`, `platform`, `log_dir`, `task` |
-| `run` | `session.finish` | INFO | That process exits, with its duration | `lookups`, a count per status, `errors`, `exit_code` |
+| `run` | `session.finish` | INFO | That process exits, with its duration | `lookups`, a count per status (up to 7 in all), `warnings`, `errors`, `exit_code` |
+| `error` | `lookup.failed` | ERROR | A `lookup()` raised: counted as `failed`, and the session ends `failed` (exit 1). The exception still reaches the caller | Stack trace in `error.*` |
 | `method` | `source.load` | DEBUG; WARNING for a dictionary whose index isn't built | Each source as it loads (validate, `--word`, library), and the LLM source's and picker's caches | `name`, `type`, `entries`; dictionaries: `path`, `found`; folders: `files`, `file_names`; LLM: `path`, `model`, `prompt`; picker: `path`, `run_on` |
 | `method` | `steps.build` | INFO | Sources and LLM steps loaded | `sources`, `llm_source`, `llm_picker`, `manual`, `confirmed_sections` |
 | `method` | `input.read` | INFO | The input file is read | `words`, `sections`, `path`, `bytes`, `keys` |

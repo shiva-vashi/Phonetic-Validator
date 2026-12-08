@@ -13,7 +13,7 @@ import os
 import socket
 import sys
 import time
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field, fields, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -32,8 +32,9 @@ class TaskStatus:
     CRASHED = "crashed"
     BUSY = "busy"            # not started: another exclusive task held the lock
     ABANDONED = "abandoned"  # still marked running, but its process is gone (killed, power loss)
+    INTERRUPTED = "interrupted"  # stopped with Ctrl+C
 
-    BY_EXIT_CODE = {0: DONE, 1: FAILED, 2: CRASHED, 3: BUSY}
+    BY_EXIT_CODE = {0: DONE, 1: FAILED, 2: CRASHED, 3: BUSY, 130: INTERRUPTED}
 
 
 BUSY_EXIT_CODE = 3  # the exit code of a task skipped because another exclusive task held the lock
@@ -108,9 +109,14 @@ class TaskTracker:
             self.lock_path.unlink(missing_ok=True)
 
     def running(self) -> list[TaskRecord]:
-        """Tasks still running. Records whose process is gone are marked ABANDONED first."""
-        self.reap()
-        return [r for r in self.history() if r.status == TaskStatus.RUNNING]
+        """Tasks still running: marked running, and (on this host) their process is alive. Changes nothing, so
+        a dead task is left for the next run's reap(), which logs it."""
+        return [r for r in self.history() if r.status == TaskStatus.RUNNING and not self.dead(r)]
+
+    def dead(self, record: TaskRecord) -> bool:
+        """A task of this host marked running whose process has exited."""
+        return (record.status == TaskStatus.RUNNING and record.host == socket.gethostname()
+                and not running(record.pid, record.pid_started))
 
     def history(self, limit: int | None = None) -> list[TaskRecord]:
         """Recorded tasks, newest first."""
@@ -123,22 +129,27 @@ class TaskTracker:
         running = self.running()
         lines = ["Running now:" if running else "Nothing is running."]
         lines += [f"  {record.describe()}" for record in running]
-        finished = [r for r in self.history(limit) if r.status != TaskStatus.RUNNING]
+        finished = [replace(r, status=TaskStatus.ABANDONED) if self.dead(r) else r for r in self.history(limit)
+                    if r.status != TaskStatus.RUNNING or self.dead(r)]
         if finished:
             lines.append("Last runs:")
             lines += [f"  {record.describe()}" for record in finished]
         return lines
 
-    def reap(self) -> None:
-        """Mark RUNNING records of this host whose process has exited as ABANDONED, and drop a stale lock."""
+    def reap(self) -> list[TaskRecord]:
+        """Mark RUNNING records of this host whose process has exited as ABANDONED, and drop a stale lock.
+        Returns the records it marked, so the run that found them can log a task.abandoned event for each."""
         host = socket.gethostname()
+        abandoned = []
         for record in self.history():
-            if record.status == TaskStatus.RUNNING and record.host == host and not running(record.pid, record.pid_started):
+            if self.dead(record):
                 record.status, record.finished_at = TaskStatus.ABANDONED, now()
                 self.save(record)
+                abandoned.append(record)
         owner = self.read_lock()
         if owner is not None and owner.get("host") == host and not running(owner.get("pid", 0), owner.get("pid_started")):
             self.lock_path.unlink(missing_ok=True)
+        return abandoned
 
     # Lock
 
