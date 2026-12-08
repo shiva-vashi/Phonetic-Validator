@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-08
+
 ### Added
 - **Every task is recorded** in `<log_dir>/tasks.json` (ported from Project-Rudra): each command (`validate`,
   `learn`, `build-dicts`, `word`) and each process that calls `lookup()`, with run ID, command, input, PID,
@@ -118,7 +120,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ### Changed
 - Layered refactor (`core`, `ops`, `sources`, `phonetics`, `services`, `utilities`) with a composition root.
 
-[Unreleased]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/shiva-vashi/Phonetic-Validator/compare/v1.0.1a...v1.0.1
