@@ -51,6 +51,21 @@ SOURCE_TYPES.register("folder", FolderSource)
 SOURCE_TYPES.register("rule", RuleSource)
 
 
+def describe(src: Source) -> dict:
+    """What a source loaded, for its source.load event: entries, and the files or path it read them from."""
+    info: dict = {"name": src.name, "type": type(src).__name__}
+    if isinstance(src, DictionarySource):
+        info.update(entries=len(src.index.load()), path=str(src.index.path), found=src.index.found)
+    elif isinstance(src, FolderSource):
+        info.update(entries=sum(len(f) for f in src.files.values()), files=len(src.files),
+                    file_names=", ".join(f"{stem}.json" for stem in src.files))
+    elif isinstance(src, (KnownSource, LearnedSource)):
+        info.update(entries=len(src.words))
+    elif isinstance(src, RuleSource):
+        info.update(entries=len(src.rules))
+    return info
+
+
 def build_sources(cfg: Config, registry: SourceRegistry = SOURCE_TYPES) -> list[Source]:
     """A source for every enabled source in the config, in order, except the types the pipeline runs itself."""
     return [registry.create(s, cfg) for s in cfg.resolver.enabled() if s.type not in PIPELINE_TYPES]

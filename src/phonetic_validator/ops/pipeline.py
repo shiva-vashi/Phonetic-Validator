@@ -49,9 +49,17 @@ class Pipeline:
 
     def run(self, input_path: Path, logctx: LogContext | None = None) -> PipelineResult:
         data, entries = read_input(input_path, logctx)
-        self.steps.resolver.drop_folder_copies_of(data)
+        dropped = self.steps.resolver.drop_folder_copies_of(data)
+        ctx = ensure(logctx)
+        if dropped:
+            ctx.warning(f"Skipped source files identical to the input file: {', '.join(dropped)}",
+                        "sources.drop_copies", Category.METHOD, metadata={"dropped": len(dropped),
+                                                                          "files": ", ".join(dropped)})
+        else:
+            ctx.debug("No source file is a copy of the input file", "sources.drop_copies", Category.METHOD,
+                      metadata={"dropped": 0})
 
-        batch = ensure(logctx).batch("validate", channel=Path(input_path).name)
+        batch = ctx.batch("validate", channel=Path(input_path).name)
         batch.info(f"Validating {len(entries)} words from {Path(input_path).resolve()}", "batch.start",
                    Category.BATCH, metadata={"words": len(entries), "use_llm": self.steps.llm_source is not None})
         started = time.monotonic()
@@ -64,7 +72,10 @@ class Pipeline:
         for i, e in enumerate(entries, 1):
             item = batch.item(e.word, playlist=e.section)
             self.steps.process(e, item)
-            self.learned.learn(e)
+            learned = self.learned.learn(e)
+            item.debug(f"{e.word}: learn {learned}", "step.learn", Category.METHOD,
+                       metadata={"ran": learned in ("added", "updated"), "result": learned,
+                                 "confidence": e.confidence, "min_confidence": self.learned.min_confidence})
             if i == len(entries) or time.monotonic() - last_write >= self.write_interval_seconds:
                 result = self.save(data, entries, batch, final=i == len(entries))
                 last_write = time.monotonic()
@@ -86,11 +97,12 @@ class Pipeline:
             learned = self.learned.save()
             result = collect(data, entries, self.review_levels)
             result.stats.update(self.steps.counts)
-            self.writer.write(result, data)
+            written = self.writer.write(result, data)
             span.span_event.message = f"Wrote {self.writer.output_dir} ({result.stats['total']} words finished)"
             span.span_event.metadata.update(words=result.stats["total"], of=len(entries),
                                             review=result.stats["review"], learned_saved=learned, final=final,
-                                            output_dir=str(self.writer.output_dir))
+                                            output_dir=str(self.writer.output_dir),
+                                            files=", ".join(written.files), review_removed=written.review_removed)
         return result
 
 

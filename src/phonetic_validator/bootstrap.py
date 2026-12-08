@@ -15,7 +15,7 @@ from phonetic_validator.ops.resolver import Resolver
 from phonetic_validator.ops.steps import LlmSourceStep, PickerStep, WordSteps
 from phonetic_validator.services.ollama_client import connect
 from phonetic_validator.sources.llm import LlmSource
-from phonetic_validator.sources.registry import build_sources
+from phonetic_validator.sources.registry import build_sources, describe
 from phonetic_validator.utilities.files import load_json, read_json
 
 
@@ -28,8 +28,21 @@ def load_confirmed_sections(cfg: Config) -> frozenset[str]:
     return frozenset(read_json(cfg.data_path / "confirmed_sections.json", {}).get("sections", []))
 
 
-def build_resolver(cfg: Config) -> Resolver:
-    return Resolver(build_sources(cfg), cfg.resolver.english_stem_suffixes)
+def build_resolver(cfg: Config, logctx: LogContext | None = None) -> Resolver:
+    """The resolver with every enabled source, and a source.load event for each (DEBUG; WARNING for a
+    dictionary whose index isn't built): what it loaded and from where."""
+    resolver = Resolver(build_sources(cfg), cfg.resolver.english_stem_suffixes)
+    ctx = ensure(logctx)
+    for src in resolver.sources:
+        info = describe(src)
+        missing = info.get("found") is False
+        message = f"Source {info['name']} ({info['type']}): {info.get('entries', 0)} entries"
+        if missing:
+            ctx.warning(f"{message} — index not found at {info['path']}, run: python main.py --build-dicts",
+                        "source.load", Category.METHOD, metadata=info)
+        else:
+            ctx.debug(message, "source.load", Category.METHOD, metadata=info)
+    return resolver
 
 
 def ollama_factory(model: str, think: bool | None) -> ModelFactory:
@@ -59,12 +72,28 @@ def build_word_steps(cfg: Config, output_dir: Path | None = None, use_llm: bool 
         if use_llm and cfg.llm_picker.enabled:
             picker = PickerStep(LlmPicker(output_dir, ollama_factory("", cfg.llm_picker.think), cfg.data_path),
                                 cfg.llm_picker.run_on)
-        steps = WordSteps(build_resolver(cfg), load_manual_overrides(cfg), load_confirmed_sections(cfg),
+        steps = WordSteps(build_resolver(cfg, span), load_manual_overrides(cfg), load_confirmed_sections(cfg),
                           llm_source, picker)
+        log_llm_caches(span, steps)
         span.span_event.metadata.update(sources=len(steps.resolver.sources), llm_source=llm_source is not None,
                                    llm_picker=picker is not None, manual=len(steps.manual),
                                    confirmed_sections=len(steps.confirmed))
     return steps
+
+
+def log_llm_caches(logctx: LogContext, steps: WordSteps) -> None:
+    """A source.load event for the LLM source's and picker's caches: how many answers each loaded, and from where."""
+    if steps.llm_source:
+        llm = steps.llm_source.source
+        logctx.debug(f"Source {llm.source.name} (LlmSource): {len(llm.cache)} cached answers", "source.load",
+                     Category.METHOD, metadata={"name": llm.source.name, "type": "LlmSource",
+                                                "entries": len(llm.cache), "path": str(llm.path),
+                                                "model": llm.source.model, "prompt": llm.prompt_id})
+    if steps.picker:
+        picker = steps.picker.picker
+        logctx.debug(f"LLM picker: {len(picker.cache)} cached picks", "source.load", Category.METHOD,
+                     metadata={"name": "llm_picker", "type": "LlmPicker", "entries": len(picker.cache),
+                               "path": str(picker.path), "run_on": ", ".join(steps.picker.run_on)})
 
 
 def run(input_path: Path, output_dir: Path | None = None, use_llm: bool = True,

@@ -4,17 +4,15 @@ Picks are saved to output/llm_picks.json after every call, so a stopped run lose
 """
 from __future__ import annotations
 
-import logging
 from pathlib import Path
 
 from phonetic_validator.config import get_config
-from phonetic_validator.core.events import LogContext
+from phonetic_validator.core.events import Category, LogContext, ensure
 from phonetic_validator.core.exceptions import LlmError
 from phonetic_validator.core.protocols import LanguageModel, ModelFactory
 from phonetic_validator.services.ollama_client import timed_chat
 from phonetic_validator.utilities.files import load_cache, load_prompt, save_cache
 
-log = logging.getLogger(__name__)
 
 PICKS_FILE = "llm_picks.json"
 NOTE = "LLM picks for ambiguous entries. Delete a word to re-ask the LLM next run."
@@ -48,6 +46,9 @@ class LlmPicker:
         self.connect = connect
         self._client: LanguageModel | None = None
         self._unavailable = False
+        # Where the last pick() answer came from, for the step.pick event: cache, llm, llm_invalid, llm_failed
+        # or llm_unavailable.
+        self.last_from = ""
 
     def pick(self, word: str, candidates: list[dict], logctx: LogContext | None = None) -> dict | None:
         """{"pick", "respelling", "iast", "reason"}, from the cache or a new LLM call (saved immediately).
@@ -59,11 +60,14 @@ class LlmPicker:
         if prev:
             idx = next((i for i, c in enumerate(candidates) if same_candidate(c, prev)), None)
             if idx is not None:
+                self.last_from = "cache"
                 return {**prev, "pick": idx}
 
         client = self.client()
         if client is None:
+            self.last_from = "llm_unavailable"
             return None
+        self.last_from = "llm"
         user = build_user_msg(word, candidates)
         try:
             with timed_chat(logctx, client, "iast_pick", user, system=self.system_prompt) as span:
@@ -71,10 +75,15 @@ class LlmPicker:
                 span.span_event.metadata["candidates"] = len(candidates)
             idx = int((data or {}).get("pick", -1))
         except (LlmError, ValueError, TypeError) as e:  # call failed, or "pick" isn't a number
-            log.warning("LLM picker failed for %s: %s", word, e)
+            self.last_from = "llm_failed"
+            ensure(logctx).warning(f"LLM picker failed for {word}: {e}", "picker.failed", Category.METHOD,
+                                   metadata={"word": word, "error": str(e), "candidates": len(candidates)})
             return None
         if not 0 <= idx < len(candidates):
-            log.warning("LLM picker: invalid pick for %s: %r", word, data)
+            self.last_from = "llm_invalid"
+            ensure(logctx).warning(f"LLM picker: invalid pick for {word}: {data!r}", "picker.invalid",
+                                   Category.METHOD, metadata={"word": word, "answer": str(data),
+                                                              "candidates": len(candidates)})
             return None
         chosen = candidates[idx]
         self.cache[word] = {"pick": idx, "respelling": chosen["respelling"], "iast": chosen["iast"],

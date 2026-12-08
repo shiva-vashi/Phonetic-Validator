@@ -2,7 +2,7 @@
 title: Getting Started
 type: tutorial
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-08
 ---
 
 [Docs](../INDEX.md) › Guides › Getting Started
@@ -94,7 +94,7 @@ The run prints a summary and writes to `output/`:
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `mw index not found … run: python main.py --build-dicts` | Dictionaries not built | Run step 2. |
+| `Source mw (DictionarySource): 0 entries — index not found at …, run: python main.py --build-dicts` | Dictionaries not built | Run step 2. |
 | `ollama package not installed; skipping LLM steps` | Package missing | `python -m pip install ollama` |
 | `Ollama unavailable (…)` or `llm_unreachable` warnings | Server not running | Start Ollama; check `ollama list`. |
 | `no input: pass a path …` | No input path and no `input_file` | Pass a path or set `input_file`. |

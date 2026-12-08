@@ -122,6 +122,8 @@ class StubResolver:
 
 
 class StubLlmSource:
+    last_from = "llm"
+
     def __init__(self, answer):
         self.answer = answer
 
@@ -130,6 +132,8 @@ class StubLlmSource:
 
 
 class StubPicker:
+    last_from = "llm"
+
     def pick(self, word, candidates, logctx=None):
         return {"pick": 0, "reason": "r"}
 

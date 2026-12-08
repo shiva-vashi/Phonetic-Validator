@@ -2,7 +2,7 @@
 title: Monitoring
 type: reference
 version: 1.0.3
-last_updated: 2026-12-07
+last_updated: 2026-12-08
 ---
 
 [Docs](../INDEX.md) › Operations › Monitoring
@@ -111,15 +111,18 @@ Full list: [error codes](../reference/error-codes.md).
 | `run` | `run.finish` | INFO | Every command, with its duration | validate: `total`, `manual`, `confirmed`, `generated`, `skipped`, `review`, `llm_source`, `llm_picked`, `errors`, `exit_code` (10 slots). `--learn`: `learned`, `errors`, `exit_code` |
 | `run` | `session.start` | INFO | A process's first `PhoneticLookup` | `client`, `host_program`, `pid`, `cwd`, `package_version`, `python`, `platform`, `log_dir`, `task` |
 | `run` | `session.finish` | INFO | That process exits, with its duration | `lookups`, a count per status, `errors`, `exit_code` |
+| `method` | `source.load` | DEBUG; WARNING for a dictionary whose index isn't built | Each source as it loads (validate, `--word`, library), and the LLM source's and picker's caches | `name`, `type`, `entries`; dictionaries: `path`, `found`; folders: `files`, `file_names`; LLM: `path`, `model`, `prompt`; picker: `path`, `run_on` |
 | `method` | `steps.build` | INFO | Sources and LLM steps loaded | `sources`, `llm_source`, `llm_picker`, `manual`, `confirmed_sections` |
 | `method` | `input.read` | INFO | The input file is read | `words`, `sections`, `path`, `bytes`, `keys` |
+| `method` | `sources.drop_copies` | DEBUG; WARNING when it drops one | A folder source's file that is a copy of the input is skipped | `dropped`, `files` (`<source>/<file>`) |
 | `batch` | `batch.start` | INFO | Validation begins | `words`, `use_llm` |
 | `method` | `step.manual` / `step.confirmed` | DEBUG | Step 2-3: a manual override or confirmed section ends the word | `ran`, `respelling` |
 | `method` | `step.sources` | DEBUG | Step 4, with its duration | `ran`, `candidates`, `sources`, `confidence`, `respellings` (each with its sources and confidence), `best`, `iast`, `lookup_key`, `original` |
-| `method` | `step.llm_source` | DEBUG | Step 5, with its duration | `ran`, `result` (`answered`, `not_sanskrit`, `no_answer`), `iast`, `origin`, `reason` (the LLM's), `sources_confidence`; or `ran` false and `reason` |
+| `method` | `step.llm_source` | DEBUG | Step 5, with its duration | `ran`, `result` (`answered`, `not_sanskrit`, `no_answer`), `iast`, `origin`, `reason` (the LLM's), `sources_confidence`, `answer_from`; or `ran` false and `reason` |
 | `method` | `step.score` | DEBUG | Step 6 | `ran`, `confidence`, `respelling`, `candidates`, `iast`, `ipa`, `sources`, `candidate_confidence` |
-| `method` | `step.pick` | DEBUG | Step 7, with its duration | `ran`, `choices`, `picked`, `confidence_before`, `options`, `respelling`, `confidence`, `pick`, `reason` (the LLM's); or `ran` false and `reason` |
-| `method` | `outputs.write` | DEBUG, INFO for the last | Step 8: learned list and output files written | `words`, `of`, `review`, `learned_saved`, `final`, `output_dir` |
+| `method` | `step.pick` | DEBUG | Step 7, with its duration | `ran`, `choices`, `picked`, `confidence_before`, `options`, `answer_from`, `respelling`, `confidence`, `pick`, `reason` (the LLM's); or `ran` false and `reason` |
+| `method` | `step.learn` | DEBUG | After each word of a validate run | `ran`, `result` (`added`, `updated`, or why not: `learning off`, `status <status>`, `no IAST`, `confidence <level>`), `confidence`, `min_confidence` |
+| `method` | `outputs.write` | DEBUG, INFO for the last | Step 8: learned list and output files written | `words`, `of`, `review`, `learned_saved`, `final`, `output_dir`, `files` (the names written), `review_removed` |
 | `item` | `item.result` | INFO | Each word of a validate run | `status`, `confidence`, `respelling`, `iast`, `sources`, `candidates`, `picked_by`, `changed`, `origin`, `llm_reason` |
 | `item` | `lookup.result` | INFO | Each library lookup, with its duration | The same 10 as `item.result` |
 | `batch` | `batch.validate` | INFO | Validation ends, with its duration | `total`, `manual`, `confirmed`, `generated`, `skipped`, `pending`, `review`, `llm_source`, `llm_picked` |
@@ -127,11 +130,17 @@ Full list: [error codes](../reference/error-codes.md).
 | `method` | `word.candidates` | INFO | `--word` | `candidates`, `confidence`, `respelling` |
 | `method` | `learn.from_output` | INFO | `--learn` | `words_read`, `added`, `learned_total` |
 | `method` | `dictionary.build` | INFO | `--build-dicts` per dictionary, with its duration | `headwords`, `downloaded`, `raw_bytes`, `keys`, `index_bytes`, `label`; `app.provider` (the dictionary). When it downloads: `url.full`, `http.request.method`, `http.response.status_code`, `http.response.bytes` |
+| `method` | `llm_source.failed` / `llm_source.rejected` | WARNING | The LLM source's call failed, or both answers weren't valid IAST | `word`, `error` and `attempt`, or `answer` and `attempts` |
+| `method` | `picker.failed` / `picker.invalid` | WARNING | The picker's call failed, or it picked a number out of range | `word`, `error` or `answer`, `candidates` |
 | `error` | `run.command` | ERROR | Crash | Stack trace |
 | `log`, `error` | `<module>.<function>` | Any | Plain log lines | Carry the IDs of the word they ran for |
 
-A step that doesn't run still sends its event, with `ran` false and the `reason` (`LLM source off`, `sources
-already high`, `candidates agree`, …). A failed LLM call is a WARNING with `error.code` (`llm_unreachable`,
+Every word sends an event for every step, even when an earlier step settled it: a step that doesn't run sends
+its event with `ran` false and the `reason` (`manual override`, `section confirmed`, `not Sanskrit (english)`,
+`LLM source off`, `sources already high`, `candidates agree`, …). `answer_from` says where an LLM answer came
+from: `llm` (a new call, with its `ollama.chat` event), `cache`, `repaired` (a cached answer fixed by the current
+cleanup), `cache_rejected` (rejected before, not asked again), `llm_rejected`, `llm_failed`, `llm_invalid` or
+`llm_unavailable`. A failed LLM call is a WARNING with `error.code` (`llm_unreachable`,
 `timeout`, …), because the run goes on without that answer.
 
 ## Useful KQL

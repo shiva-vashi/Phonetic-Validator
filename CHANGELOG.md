@@ -14,6 +14,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - **Every step is logged**: `steps.build`, `input.read`, `outputs.write`, and per word `step.manual` /
   `step.confirmed` / `step.sources` / `step.llm_source` / `step.score` / `step.pick` (DEBUG, with the word's
   `trace.id`; a skipped step says why). `--word` and `--learn` send `word.candidates` and `learn.from_output`.
+  Every word sends an event for every step, even after a manual override, a confirmed section or an English
+  verdict ends it early; `step.learn` says whether each word was learned. `step.llm_source` and `step.pick` say
+  where the answer came from (`answer_from`: `llm`, `cache`, `repaired`, `cache_rejected`, `llm_failed`, …).
+  `source.load` records what each source and LLM cache loaded (a missing dictionary index is a WARNING);
+  `sources.drop_copies` the folder files skipped as copies of the input; `outputs.write` the files written.
+  LLM failures are named events (`llm_source.failed`, `llm_source.rejected`, `picker.failed`, `picker.invalid`)
+  with the word's `trace.id`.
 - **Library `lookup()` calls are logged** in this package's own files (`phonetic-validator-lookup-<pid>.log` and
   `-events.jsonl` in `log_dir`), one `lookup.result` event per word, with `session.start` / `session.finish`.
   Nothing goes to the calling app's handlers or log folder; the app logs its own side. The caller is named in

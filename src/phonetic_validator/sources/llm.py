@@ -6,20 +6,18 @@ from __future__ import annotations
 
 import functools
 import hashlib
-import logging
 import re
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
 from phonetic_validator.config import SourceConfig, get_config
-from phonetic_validator.core.events import LogContext
+from phonetic_validator.core.events import Category, LogContext, ensure
 from phonetic_validator.core.exceptions import LlmError
 from phonetic_validator.services.ollama_client import timed_chat
 from phonetic_validator.core.protocols import LanguageModel, ModelFactory
 from phonetic_validator.utilities.files import load_cache, load_json, load_prompt, save_cache
 
-log = logging.getLogger(__name__)
 
 CACHE_FILE = "llm_sources.json"
 NOTE = "LLM answers for the 'llm' source. Delete a word to ask again next run."
@@ -74,11 +72,15 @@ class LlmSource:
         self.connect = connect
         self._client: LanguageModel | None = None
         self._unavailable = False
+        # Where the last suggest() answer came from, for the step.llm_source event: cache, cache_rejected,
+        # repaired, llm, llm_rejected, llm_failed or llm_unavailable.
+        self.last_from = ""
 
     def suggest(self, word: str, section: str, logctx: LogContext | None = None) -> dict | None:
         """{"iast", "origin", "reason"} for the word, from the cache or a new LLM call.
         Returns a dict with origin but no iast for non-Sanskrit words, or None if the LLM failed."""
         prev = self.cache.get(word)
+        self.last_from = "cache"
         if prev and prev.get("origin") in NOT_SANSKRIT_ORIGINS:
             if prev.get("prompt") == self.prompt_id:
                 return prev  # cached as English/other: origin but no iast
@@ -87,16 +89,20 @@ class LlmSource:
             return prev
         # An answer with IAST but no origin is from the prompt before origin classification: asked again below.
         if prev and not prev.get("iast") and prev.get("version", 1) >= cleanup().version:
+            self.last_from = "cache_rejected"
             return None  # rejected under the current cleanup: not asked again every run
         if prev and prev.get("rejected"):  # rejected under an older cleanup: maybe repairable now, for free
             iast = clean_iast(prev["rejected"])
             if IAST_ONLY.match(iast):
+                self.last_from = "repaired"
                 return self.save(word, {"iast": iast, "origin": "sanskrit",
                                         "reason": "repaired: " + prev["rejected"]})
 
         client = self.client()
         if client is None:
+            self.last_from = "llm_unavailable"
             return None
+        self.last_from = "llm"
         user = f"Word: {word}"
         if section:
             user += f"\nTopic: {section.removeprefix('_section_').replace('_', ' ')}"
@@ -107,7 +113,9 @@ class LlmSource:
                     data = client.ask_json(self.system_prompt, user) or {}
                     span.span_event.metadata["answered"] = bool(data)
             except LlmError as e:
-                log.warning("LLM source failed for %s: %s", word, e)
+                self.last_from = "llm_failed"
+                ensure(logctx).warning(f"LLM source failed for {word}: {e}", "llm_source.failed", Category.METHOD,
+                                       metadata={"word": word, "error": str(e), "attempt": attempt + 1})
                 return None
             origin = str(data.get("origin") or "").strip().lower()
             if origin in NOT_SANSKRIT_ORIGINS:
@@ -121,7 +129,9 @@ class LlmSource:
             hint = "It is in Devanagari script. " if DEVANAGARI.search(raw) else ""
             user += (f"\n\nYour previous answer {raw!r} is not valid IAST. {hint}"
                      "Give the IAST spelling in Latin letters with IAST diacritics only.")
-        log.warning("LLM source: rejected answer for %s: %r", word, raw)
+        self.last_from = "llm_rejected"
+        ensure(logctx).warning(f"LLM source: rejected answer for {word}: {raw!r}", "llm_source.rejected",
+                               Category.METHOD, metadata={"word": word, "answer": raw, "attempts": 2})
         self.save(word, {"iast": "", "rejected": raw, "version": cleanup().version})
         return None
 

@@ -20,12 +20,15 @@ class Resolver:
         self.english_suffixes = english_suffixes
         self._endings: dict[str, str] = {}
 
-    def drop_folder_copies_of(self, input_data: dict) -> None:
-        """Skip folder files that are just a copy of the input file, so the input never counts twice."""
+    def drop_folder_copies_of(self, input_data: dict) -> list[str]:
+        """Skip folder files that are just a copy of the input file, so the input never counts twice. Returns
+        the skipped files as "<source>/<file>"."""
         words = {k.lower().strip(): str(v) for k, v in input_data.items() if not k.startswith("_")}
+        dropped: list[str] = []
         for src in self.sources:
             if isinstance(src, FolderSource):
-                src.drop_copies_of(words)
+                dropped += [f"{src.name}/{f}" for f in src.drop_copies_of(words)]
+        return dropped
 
     def resolve_all(self, key: str, original: str = "") -> list[Candidate]:
         """Candidates from every source. `original` is the word's current value in the input file."""

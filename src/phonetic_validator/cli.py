@@ -78,7 +78,7 @@ def show_word(word: str, logctx: LogContext) -> None:
     from phonetic_validator.bootstrap import build_resolver
     from phonetic_validator.core.candidates import best, settled_confidence
     with logctx.item(word, channel="word").span(Category.METHOD, "word.candidates", topic=word) as span:
-        candidates = build_resolver(get_config()).resolve_all(word)
+        candidates = build_resolver(get_config(), span).resolve_all(word)
         top = best(candidates)
         span.span_event.metadata.update(candidates=len(candidates), confidence=settled_confidence(candidates),
                                    respelling=top.respelling if top else "")

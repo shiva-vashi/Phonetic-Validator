@@ -40,14 +40,21 @@ class DictionaryIndex:
         self.name, self.path = name, path
         self._entries: dict[str, list[str]] | None = None
 
+    @property
+    def found(self) -> bool:
+        return self.path.is_file()
+
+    def load(self) -> dict[str, list[str]]:
+        """The index, read once; {} if it hasn't been built (bootstrap.build_resolver logs that as a
+        source.load warning)."""
+        if self._entries is None:
+            entries = read_json(self.path, None)
+            self._entries = entries if isinstance(entries, dict) else {}
+        return self._entries
+
     def lookup(self, word: str) -> list[str]:
         """IAST headwords matching a loosely romanized word, or []."""
-        if self._entries is None:
-            self._entries = read_json(self.path, None)
-            if not isinstance(self._entries, dict):
-                log.warning("%s index not found at %s — run: python main.py --build-dicts", self.name, self.path)
-                self._entries = {}
-        return self._entries.get(lookup_key(word), [])
+        return self.load().get(lookup_key(word), [])
 
 
 class DictionarySource:

@@ -7,13 +7,22 @@ import logging.handlers
 import os
 from pathlib import Path
 
+from test_llm import FakeModel, source_with
+from test_pipeline import word_steps
+
+from phonetic_validator.bootstrap import build_resolver
 from phonetic_validator.cli import main
-from phonetic_validator.config import get_config
+from phonetic_validator.config import SourceConfig, get_config
+from phonetic_validator.core.candidates import Candidate
 from phonetic_validator.core.events import Category, LogContext, LogEvent
 from phonetic_validator.core.exceptions import LlmError
+from phonetic_validator.ops.outputs import OutputWriter, PipelineResult
+from phonetic_validator.ops.picker import LlmPicker
+from phonetic_validator.ops.resolver import Resolver
 from phonetic_validator.ops.run_log import BUSY, EVENTS_LOG, run_command
+from phonetic_validator.ops.steps import Entry, WordSteps
 from phonetic_validator.ops.task_tracker import TaskTracker
-from test_llm import source_with
+from phonetic_validator.sources.folder import FolderSource
 
 # A copy of Metrics-Nest's elasticsearch/index-template.json: copy it again when that one changes.
 REF_TEMPLATE = Path(__file__).resolve().parent / "data" / "index-template.json"
@@ -150,7 +159,8 @@ def test_each_step_of_a_word_is_a_debug_event_with_its_trace_id(tmp_path):
 
     trace = by_action(events, "item.result")[0]["trace"]["id"]
     steps = [e for e in events if e["event"]["action"].startswith("step.")]
-    assert [e["event"]["action"] for e in steps] == ["step.sources", "step.llm_source", "step.score", "step.pick"]
+    assert [e["event"]["action"] for e in steps] == ["step.sources", "step.llm_source", "step.score", "step.pick",
+                                                     "step.learn"]
     assert {e["log"]["level"] for e in steps} == {"debug"}
     assert {e["trace"]["id"] for e in steps} == {trace}
     skipped = by_action(events, "step.llm_source")[0]["app"]
@@ -288,3 +298,132 @@ def test_no_event_of_a_run_or_a_lookup_drops_metadata(tmp_path):
 
     events += library_events(get_config().log_path)
     assert [e["event"]["action"] for e in events if "metadataDropped" in e["app"]] == []
+
+
+# --- Every step of every word, and where each answer came from ------------------------------------------
+
+def step_events(caplog) -> dict[str, LogEvent]:
+    return {r.event.operation: r.event for r in caplog.records
+            if getattr(r, "event", None) and r.event.operation.startswith("step.")}
+
+
+def test_a_manual_word_still_logs_every_later_step_as_skipped(caplog):
+    caplog.set_level(logging.DEBUG)
+    steps = WordSteps(Resolver([], ()), {"Shiva": "Shih-vuh"}, frozenset())
+    steps.process(Entry("Shiva", "", ""), LogContext(tracking_id="trk-1"))
+
+    events = step_events(caplog)
+    assert list(events) == ["step.manual", "step.sources", "step.llm_source", "step.score", "step.pick"]
+    assert all(e.metadata == {"ran": False, "reason": "manual override"} for e in list(events.values())[1:])
+    assert {e.tracking_id for e in events.values()} == {"trk-1"}
+
+
+def test_an_english_word_still_logs_its_score_and_pick_as_skipped(caplog):
+    caplog.set_level(logging.DEBUG)
+    rule = Candidate(iast="spotiphy", ipa="", respelling="Spo-tipy", sources=["rule"], confidence="low")
+    steps = word_steps([rule], {"iast": "", "origin": "english", "reason": "brand"}, ("low",))
+    steps.process(Entry("Spotify", "", ""))
+
+    events = step_events(caplog)
+    assert events["step.llm_source"].metadata["result"] == "not_sanskrit"
+    assert events["step.llm_source"].metadata["answer_from"] == "llm"
+    assert events["step.score"].metadata == {"ran": False, "reason": "not Sanskrit (english)"}
+    assert events["step.pick"].metadata == {"ran": False, "reason": "not Sanskrit (english)"}
+
+
+def test_the_llm_source_says_whether_its_answer_came_from_the_llm_or_the_cache(monkeypatch, tmp_path):
+    src, _ = source_with(monkeypatch, tmp_path, {"origin": "sanskrit", "iast": "śiva"})
+    src.suggest("Shiva", "")
+    assert src.last_from == "llm"
+    src.suggest("Shiva", "")
+    assert src.last_from == "cache"
+
+    src, _ = source_with(monkeypatch, tmp_path / "other", {"iast": "शिव"}, {"iast": "शिव"})
+    src.suggest("Shiva", "")
+    assert src.last_from == "llm_rejected"
+    src.suggest("Shiva", "")
+    assert src.last_from == "cache_rejected"
+
+
+def test_the_picker_says_whether_its_pick_came_from_the_llm_or_the_cache(tmp_path):
+    model = FakeModel({"pick": 1, "reason": "r"})
+    picker = LlmPicker(tmp_path, lambda: model)
+    candidates = [{"respelling": r, "iast": r.lower(), "ipa": "", "sources": ["x"], "confidence": "low"} for r in "AB"]
+    picker.pick("w", candidates)
+    assert picker.last_from == "llm"
+    picker.pick("w", candidates)
+    assert picker.last_from == "cache"
+
+
+def test_a_failed_llm_source_call_is_a_named_warning_with_the_words_trace(monkeypatch, tmp_path, caplog):
+    caplog.set_level(logging.INFO)
+    src, _ = source_with(monkeypatch, tmp_path, LlmError("connection refused"))
+    src.suggest("Shiva", "", LogContext(run_id="r", tracking_id="trk-9"))
+
+    [event] = [r.event for r in caplog.records if getattr(r, "event", None)
+               and r.event.operation == "llm_source.failed"]
+    assert event.tracking_id == "trk-9" and event.metadata["word"] == "Shiva"
+    assert src.last_from == "llm_failed"
+
+
+def test_a_failed_or_invalid_pick_is_a_named_warning_with_the_words_trace(tmp_path, caplog):
+    caplog.set_level(logging.INFO)
+    candidates = [{"respelling": r, "iast": r.lower(), "ipa": "", "sources": ["x"], "confidence": "low"} for r in "AB"]
+    picker = LlmPicker(tmp_path, lambda: FakeModel(LlmError("down"), {"pick": 7}))
+    ctx = LogContext(run_id="r", tracking_id="trk-3")
+    picker.pick("w", candidates, ctx)
+    assert picker.last_from == "llm_failed"
+    picker.pick("w", candidates, ctx)
+    assert picker.last_from == "llm_invalid"
+
+    events = [r.event for r in caplog.records if getattr(r, "event", None)
+              and r.event.operation in ("picker.failed", "picker.invalid")]
+    assert [(e.operation, e.tracking_id) for e in events] == [("picker.failed", "trk-3"), ("picker.invalid", "trk-3")]
+
+
+# --- Learning, sources, outputs -------------------------------------------------------------------------
+
+def test_a_run_logs_whether_each_word_was_learned(tmp_path):
+    [learn] = by_action(run_input(tmp_path), "step.learn")
+    assert learn["app"]["metadataKey1Name"] == "ran" and learn["app"]["metadataKey1Value"] == "false"
+    assert learn["app"]["metadataKey2Name"] == "result" and learn["app"]["metadataKey2Value"] == "no IAST"
+
+
+def test_every_source_logs_what_it_loaded(tmp_path):
+    events = run_input(tmp_path)
+    loaded = [e["app"]["metadataKey1Value"] for e in by_action(events, "source.load")]
+    expected = [s.name for s in get_config().resolver.enabled() if s.type != "llm"]
+    assert loaded == expected
+    assert by_action(events, "sources.drop_copies")[0]["app"]["metadataKey1Value"] == "0"
+
+
+def test_a_dictionary_without_an_index_is_a_source_load_warning(monkeypatch, tmp_path, caplog):
+    caplog.set_level(logging.DEBUG)
+    monkeypatch.setattr("phonetic_validator.sources.dictionary.index_path",
+                        lambda name, data_path=None: tmp_path / f"{name}_index.json")
+    build_resolver(get_config())
+
+    warnings = [r.event for r in caplog.records if getattr(r, "event", None)
+                and r.event.operation == "source.load" and r.levelno == logging.WARNING]
+    assert warnings and all(e.metadata["found"] is False and e.metadata["entries"] == 0 for e in warnings)
+
+
+def test_a_folder_file_that_copies_the_input_is_reported(tmp_path):
+    (tmp_path / "copy.json").write_text(json.dumps({"Shiva": "Shih-vuh"}), encoding="utf-8")
+    (tmp_path / "other.json").write_text(json.dumps({"Rama": "Raa-muh"}), encoding="utf-8")
+    folder = FolderSource(SourceConfig("files", "folder", path=str(tmp_path)), get_config())
+    resolver = Resolver([folder], ())
+
+    assert resolver.drop_folder_copies_of({"_note": "n", "Shiva": "Shih-vuh"}) == ["files/copy.json"]
+    assert list(folder.files) == ["other"]
+
+
+def test_the_output_writer_says_which_files_it_wrote(tmp_path):
+    writer = OutputWriter(tmp_path, "high")
+    result = PipelineResult(review={"w": {"reason": "single_guess"}})
+    assert writer.write(result, {}).files == [
+        "pronunciations.validated.json", "pronunciations.meta.json", "pronunciations.json",
+        "pronunciations.review.json"]
+
+    written = writer.write(PipelineResult(), {})
+    assert written.review_removed and "pronunciations.review.json" not in written.files

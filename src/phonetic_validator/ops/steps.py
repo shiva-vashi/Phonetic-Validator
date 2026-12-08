@@ -2,7 +2,9 @@
 
 Each step sends one DEBUG event (step.manual, step.confirmed, step.sources, step.llm_source, step.score,
 step.pick) with the word's trace.id: the log files and Kibana keep them, the console shows them with -v.
-A step that doesn't run says why (metadata "ran": false and a "reason").
+A step that doesn't run says why (metadata "ran": false and a "reason"), so every word has an event for
+every step, even when an earlier step settled it. step.llm_source and step.pick say where the answer came
+from ("answer_from": cache, llm, repaired, llm_failed, ...).
 """
 from __future__ import annotations
 
@@ -42,6 +44,15 @@ def skipped(logctx: LogContext, name: str, reason: str) -> None:
     """The DEBUG event of a step that didn't run, and why."""
     logctx.debug(f"{logctx.topic}: {name} skipped ({reason})", f"step.{name}", Category.METHOD,
                  metadata={"ran": False, "reason": reason})
+
+
+def skip_rest(logctx: LogContext, names: tuple[str, ...], reason: str) -> None:
+    """The skipped events of the steps after the one that settled the word."""
+    for name in names:
+        skipped(logctx, name, reason)
+
+
+AFTER_MANUAL = ("sources", "llm_source", "score", "pick")
 
 
 def picker_choices(candidates: list[Candidate]) -> list[Candidate]:
@@ -110,11 +121,13 @@ class WordSteps:
             e.status, e.manual_value = "manual", self.manual[e.word]
             ctx.debug(f"{e.word}: manual override -> {e.manual_value}", "step.manual", Category.METHOD,
                       metadata={"ran": True, "respelling": e.manual_value})
+            skip_rest(ctx, AFTER_MANUAL, "manual override")
             return
         if e.section in self.confirmed:
             e.status = "confirmed"
             ctx.debug(f"{e.word}: section {e.section} is confirmed, kept as {e.original}", "step.confirmed",
                       Category.METHOD, metadata={"ran": True, "respelling": e.original})
+            skip_rest(ctx, AFTER_MANUAL, "section confirmed")
             return
 
         # 4. Sources.
@@ -146,17 +159,21 @@ class WordSteps:
                     self.counts["llm_source"] += 1
                     span.span_event.metadata.update(ran=True, result="answered", iast=answer["iast"],
                                                     origin=answer.get("origin", ""), reason=answer.get("reason", ""),
-                                                    sources_confidence=settled)
+                                                    sources_confidence=settled, answer_from=llm.source.last_from)
                 elif answer and answer.get("origin"):
                     # English/other: leave it alone. A dictionary match alone doesn't make it Sanskrit (Samantha,
                     # data, Sahara are all Monier-Williams headwords); loanwords are kept by the prompt instead.
                     e.status, e.origin, e.llm_reason = "skipped", answer["origin"], answer.get("reason", "")
                     e.candidates = []
                     span.span_event.metadata.update(ran=True, result="not_sanskrit", origin=e.origin,
-                                                    reason=e.llm_reason, sources_confidence=settled)
-                    return
+                                                    reason=e.llm_reason, sources_confidence=settled,
+                                                    answer_from=llm.source.last_from)
                 else:
-                    span.span_event.metadata.update(ran=True, result="no_answer", sources_confidence=settled)
+                    span.span_event.metadata.update(ran=True, result="no_answer", sources_confidence=settled,
+                                                    answer_from=llm.source.last_from)
+            if e.status == "skipped":
+                skip_rest(ctx, ("score", "pick"), f"not Sanskrit ({e.origin})")
+                return
 
         # 6. Score.
         e.chosen = best(e.candidates)
@@ -183,7 +200,8 @@ class WordSteps:
                 pick = self.picker.picker.pick(word, [as_dict(c, HIDDEN_FROM_PICKER) for c in choices], span)
                 span.span_event.metadata.update(ran=True, choices=len(choices), picked=bool(pick),
                                                 confidence_before=e.confidence,
-                                                options=" | ".join(c.respelling for c in choices))
+                                                options=" | ".join(c.respelling for c in choices),
+                                                answer_from=self.picker.picker.last_from)
                 if pick:
                     e.chosen = choices[pick["pick"]]
                     e.confidence = e.chosen.confidence
