@@ -4,7 +4,9 @@ Thanks for helping improve Phonetic Validator.
 
 ## Code of conduct
 
-Be respectful and constructive. Follow the [Contributor Covenant](https://www.contributor-covenant.org/).
+Be respectful and constructive. By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md)
+(Contributor Covenant 2.1). Report security problems privately as described in [SECURITY.md](SECURITY.md),
+not in a public issue.
 
 ## Development setup
 

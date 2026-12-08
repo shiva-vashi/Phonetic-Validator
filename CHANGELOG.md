@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Added
+- **Community files:** a pull request template, `SECURITY.md` (how to report a vulnerability privately) and `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1); `CONTRIBUTING.md` links them.
 - **Issue forms** in `.github/ISSUE_TEMPLATE/`: Wrong pronunciation, Bug report and Feature request; blank
   issues are off and the docs are linked. `CONTRIBUTING.md` says how to report issues and where to find
   `good first issue` tasks.
