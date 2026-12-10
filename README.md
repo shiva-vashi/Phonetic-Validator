@@ -1,6 +1,6 @@
 # Phonetic Validator
 
-![version](https://img.shields.io/badge/version-1.0.3-blue)
+![version](https://img.shields.io/github/v/release/shiva-vashi/Phonetic-Validator)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![dependencies](https://img.shields.io/badge/runtime%20deps-none-lightgrey)
