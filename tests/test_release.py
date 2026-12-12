@@ -37,8 +37,8 @@ def test_real_pyproject_has_a_version():
 
 
 def test_packages_folder(monkeypatch):
-    monkeypatch.setenv("PIP_FIND_LINKS", "file:///D:/Work/cuustom%20pkgs")
-    assert release.packages_folder(None) == Path("D:/Work/cuustom pkgs")
+    monkeypatch.setenv("PIP_FIND_LINKS", "file:///D:/Work/.Python%20Custom%20Pkgs")
+    assert release.packages_folder(None) == Path("D:/Work/.Python Custom Pkgs")
     assert release.packages_folder("elsewhere") == Path("elsewhere")
     monkeypatch.delenv("PIP_FIND_LINKS")
     assert release.packages_folder(None) == release.DEFAULT_OUT

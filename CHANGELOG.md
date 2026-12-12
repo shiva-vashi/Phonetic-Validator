@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Changed
+- **The packages folder moved to `D:\Work\.Python Custom Pkgs`** (was `D:\Work\cuustom pkgs`): the
+  default of `scripts/release.py` and `scripts/install_release.py` when neither `--out`/`--dir` nor
+  `PIP_FIND_LINKS` is given, and the docs. Set `PIP_FIND_LINKS` to `file:///D:/Work/.Python%20Custom%20Pkgs`.
+
 ### Added
 - **Community files:** a pull request template, `SECURITY.md` (how to report a vulnerability privately) and `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1); `CONTRIBUTING.md` links them.
 - **Issue forms** in `.github/ISSUE_TEMPLATE/`: Wrong pronunciation, Bug report and Feature request; blank

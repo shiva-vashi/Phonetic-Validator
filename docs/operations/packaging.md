@@ -2,7 +2,7 @@
 title: Packaging
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Operations › Packaging
@@ -33,10 +33,10 @@ python -m pip install build
 From the project folder:
 
 ```powershell
-python -m build --wheel --outdir "D:\Work\cuustom pkgs"
+python -m build --wheel --outdir "D:\Work\.Python Custom Pkgs"
 ```
 
-This writes `D:\Work\cuustom pkgs\phonetic_validator-<version>-py3-none-any.whl`. The `build\` and
+This writes `D:\Work\.Python Custom Pkgs\phonetic_validator-<version>-py3-none-any.whl`. The `build\` and
 `src\phonetic_validator.egg-info\` folders it leaves are gitignored; delete them if you like.
 
 That is the manual build. For every build after the first, use the release script ([Versioning](#versioning)),
@@ -46,13 +46,13 @@ which also raises the version so pip sees the new wheel.
 
 | Variable | Value | Why |
 |---|---|---|
-| `PIP_FIND_LINKS` | `file:///D:/Work/cuustom%20pkgs` | pip looks in the folder for packages, so `pip install phonetic-validator` works anywhere. Written as a URL because pip splits a plain path at the space. |
+| `PIP_FIND_LINKS` | `file:///D:/Work/.Python%20Custom%20Pkgs` | pip looks in the folder for packages, so `pip install phonetic-validator` works anywhere. Written as a URL because pip splits a plain path at the space. |
 | `PHONETIC_VALIDATOR_HOME` | `D:\Work\Orgs\shiva-vashi\Phonetic-Validator` | Where the installed package finds `config.json`, `data\`, `output\` and `logs\`. Not needed when running from the source folder. |
 
 They were set with:
 
 ```powershell
-[Environment]::SetEnvironmentVariable('PIP_FIND_LINKS', 'file:///D:/Work/cuustom%20pkgs', 'User')
+[Environment]::SetEnvironmentVariable('PIP_FIND_LINKS', 'file:///D:/Work/.Python%20Custom%20Pkgs', 'User')
 ```
 
 ```powershell
@@ -136,7 +136,7 @@ It does, in order:
 3. Runs the tests. If they fail, the version is put back and it stops.
 4. Commits `pyproject.toml` as `Release vX.Y.Z`.
 5. Tags that commit `vX.Y.Z`.
-6. Builds the wheel into the `PIP_FIND_LINKS` folder (or `--out <folder>`, or `D:\Work\cuustom pkgs`).
+6. Builds the wheel into the `PIP_FIND_LINKS` folder (or `--out <folder>`, or `D:\Work\.Python Custom Pkgs`).
 
 Nothing is pushed: run `git push --follow-tags` when you want it on GitHub.
 

@@ -2,7 +2,7 @@
 title: Configuration
 type: reference
 version: 1.0.3
-last_updated: 2026-12-07
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Reference › Configuration
@@ -27,7 +27,7 @@ The project root is `PHONETIC_VALIDATOR_HOME` if set, else the source checkout's
 | Variable | Purpose |
 |---|---|
 | `PHONETIC_VALIDATOR_HOME` | Project folder for an installed package (`config.json`, `data/`, `output/`, `logs/`) |
-| `PIP_FIND_LINKS` | Local wheel folder (`file:///D:/Work/cuustom%20pkgs`) |
+| `PIP_FIND_LINKS` | Local wheel folder (`file:///D:/Work/.Python%20Custom%20Pkgs`) |
 | `UPDATE_GOLDEN` | `1` regenerates golden test files |
 
 ## Top level

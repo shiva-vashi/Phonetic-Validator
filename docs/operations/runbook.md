@@ -2,7 +2,7 @@
 title: Runbook
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-07
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Operations › Runbook
@@ -80,7 +80,7 @@ task as `crashed`.
 | Promote learned → known | Periodically | Move verified entries to `data/known_iast.json` |
 | Prune caches | After prompt or model changes | Delete affected words in `output/llm_*.json` |
 | Old logs | Automatic | Rotated nightly, kept `log_keep_days` |
-| Old wheels | Optional | Delete from `D:\Work\cuustom pkgs` |
+| Old wheels | Optional | Delete from `D:\Work\.Python Custom Pkgs` |
 
 ## Monitoring and alerting
 

@@ -2,7 +2,7 @@
 title: Deployment View
 section: arc42-07
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Architecture › 07 Deployment View
@@ -23,7 +23,7 @@ flowchart TB
             LOGS[(logs/)]
             SRC[src/phonetic_validator]
         end
-        PKGS[("D:\Work\cuustom pkgs<br/>wheels (PIP_FIND_LINKS)")]
+        PKGS[("D:\Work\.Python Custom Pkgs<br/>wheels (PIP_FIND_LINKS)")]
         APP["Other app venv<br/>(YouTube Automation)"]
         OLL["Ollama server<br/>localhost:11434<br/>qwen3:14b"]
         FB[Filebeat]
@@ -53,7 +53,7 @@ There are no separate QA, staging or production environments.
 
 | Artifact | Built by | Location |
 |---|---|---|
-| Wheel `phonetic_validator-<ver>-py3-none-any.whl` | `scripts/release.py` / `python -m build` | `D:\Work\cuustom pkgs` |
+| Wheel `phonetic_validator-<ver>-py3-none-any.whl` | `scripts/release.py` / `python -m build` | `D:\Work\.Python Custom Pkgs` |
 | Git tag `vX.Y.Z` | `scripts/release.py` | local repo; push with `git push --follow-tags` |
 | Dictionary indexes | `--build-dicts` | `data/<name>.txt`, `data/<name>_index.json` (gitignored) |
 

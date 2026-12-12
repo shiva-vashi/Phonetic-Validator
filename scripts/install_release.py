@@ -5,7 +5,7 @@
     python scripts/install_release.py --python "D:\\Work\\other-app\\.venv\\Scripts\\python.exe"
 
 Steps: find the release's tag, download its .whl with the GitHub CLI (`gh`) into the packages folder
-(--dir, else the PIP_FIND_LINKS folder, else D:\\Work\\cuustom pkgs), pip-install that exact version into
+(--dir, else the PIP_FIND_LINKS folder, else D:\\Work\\.Python Custom Pkgs), pip-install that exact version into
 --python (default: the Python running this script), and check the installed version.
 """
 from __future__ import annotations

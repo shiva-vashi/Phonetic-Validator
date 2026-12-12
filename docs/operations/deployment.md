@@ -2,7 +2,7 @@
 title: Deployment
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Operations › Deployment
@@ -24,7 +24,7 @@ last_updated: 2026-12-05
 Set once for your Windows user, then open a new terminal:
 
 ```powershell
-[Environment]::SetEnvironmentVariable('PIP_FIND_LINKS', 'file:///D:/Work/cuustom%20pkgs', 'User')
+[Environment]::SetEnvironmentVariable('PIP_FIND_LINKS', 'file:///D:/Work/.Python%20Custom%20Pkgs', 'User')
 ```
 
 ```powershell

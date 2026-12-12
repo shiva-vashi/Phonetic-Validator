@@ -8,7 +8,7 @@
 
 Steps: check the working tree is clean, raise `version` in pyproject.toml, run the tests, commit
 "Release vX.Y.Z", tag vX.Y.Z, build the wheel into the packages folder. Nothing is pushed.
-The folder is --out, else the PIP_FIND_LINKS folder, else D:\\Work\\cuustom pkgs.
+The folder is --out, else the PIP_FIND_LINKS folder, else D:\\Work\\.Python Custom Pkgs.
 
 `set` only edits files: pyproject.toml's version, and CHANGELOG.md's [Unreleased] notes moved under a new
 "## [X.Y.Z] - <date>" heading with the compare links updated. The Create Release workflow runs it and commits
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = ROOT / "pyproject.toml"
 CHANGELOG = ROOT / "CHANGELOG.md"
 UNRELEASED_LINK = re.compile(r"^\[Unreleased\]: (\S+)/compare/(\S+)\.\.\.HEAD$", re.MULTILINE)
-DEFAULT_OUT = Path(r"D:\Work\cuustom pkgs")
+DEFAULT_OUT = Path(r"D:\Work\.Python Custom Pkgs")
 VERSION_LINE = re.compile(r'^version\s*=\s*"(\d+\.\d+\.\d+(?:(?:a|b|rc)\d*)?)"', re.MULTILINE)
 VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)((?:a|b|rc)\d*)?")
 
