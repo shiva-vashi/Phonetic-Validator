@@ -2,7 +2,7 @@
 title: Architecture Constraints
 section: arc42-02
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Architecture › 02 Constraints
@@ -20,7 +20,8 @@ last_updated: 2026-12-05
 | Target voice | Kokoro TTS (misaki English G2P). Output values must be respellings the voice reads as written. |
 | Dictionaries | Cologne Digital Sanskrit Lexicon raw files (Monier-Williams, Apte), in SLP1 encoding. |
 | Storage | Plain JSON files. No database. |
-| Packaging | setuptools ≥ 77 wheel, installed from a local folder (`PIP_FIND_LINKS`). |
+| Packaging | setuptools ≥ 77 wheel, built with `uv build` and installed from a local folder (`PIP_FIND_LINKS`). |
+| Development tooling | [uv](https://docs.astral.sh/uv/): `uv sync` from the committed `uv.lock`, `uv run` for commands. Other apps still install the wheel with pip. |
 
 ## Organizational constraints
 

@@ -2,7 +2,7 @@
 title: Development Guide
 type: how-to
 version: 1.0.3
-last_updated: 2026-12-07
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Guides › Development
@@ -12,7 +12,7 @@ last_updated: 2026-12-07
 ## Local workflow
 
 1. Make a change.
-2. Run the tests: `python -m pytest`.
+2. Run the tests: `uv run pytest`.
 3. If output changes on purpose, regenerate the golden files and review the diff ([testing](testing.md#golden-files)).
 4. If you changed prompts, confidence rules or origin handling, run the stress test.
 5. Commit. Release with `python scripts/release.py <part>` ([deployment](../operations/deployment.md)).

@@ -94,3 +94,18 @@ def test_set_writes_version_and_changelog(tmp_path, monkeypatch):
 def test_set_rejects_a_missing_or_bad_version(argv):
     with pytest.raises(SystemExit):
         release.main(argv)
+
+
+def test_dry_run_locks_tests_and_builds_with_uv(tmp_path, monkeypatch, capsys):
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text('[project]\nversion = "1.0.2"\n', encoding="utf-8")
+    monkeypatch.setattr(release, "PYPROJECT", pyproject)
+    monkeypatch.setattr(release, "LOCKFILE", tmp_path / "uv.lock")
+    monkeypatch.setattr(release, "git", lambda *args: "")
+    release.main(["patch", "--dry-run", "--out", str(tmp_path / "pkgs")])
+    out = capsys.readouterr().out
+    assert "- lock: uv lock\n" in out
+    assert "- tests: uv run pytest -q\n" in out
+    assert "-- pyproject.toml uv.lock\n" in out
+    assert f"- build: uv build --wheel --out-dir {tmp_path / 'pkgs'}\n" in out
+    assert release.current_version(pyproject.read_text(encoding="utf-8")) == "1.0.2"

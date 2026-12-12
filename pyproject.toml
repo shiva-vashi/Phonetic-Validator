@@ -12,7 +12,12 @@ license-files = ["LICENSE"]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest"]
+# The LLM steps; without it the pipeline runs as --no-llm. Install with: uv sync --extra llm
+llm = ["ollama"]
+
+# Local development only; uv sync installs this group by default. Not part of the published package.
+[dependency-groups]
+dev = ["pytest", "coverage"]
 
 [project.scripts]
 phonetic-validator = "phonetic_validator.cli:main"

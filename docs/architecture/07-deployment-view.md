@@ -31,7 +31,7 @@ flowchart TB
     GH[(GitHub raw<br/>Cologne lexicon)]
     ES[(Elasticsearch / Kibana)]
 
-    SRC -- "python -m build" --> PKGS
+    SRC -- "uv build" --> PKGS
     PKGS -- "pip install" --> APP
     APP -- "reads data via PHONETIC_VALIDATOR_HOME" --> PRJ
     SRC -- HTTP --> OLL
@@ -43,9 +43,9 @@ flowchart TB
 
 | Environment | Description |
 |---|---|
-| Source checkout | `python main.py` in the project folder. Finds `config.json` on its own. |
+| Source checkout | `uv sync`, then `uv run python main.py` in the project folder. Finds `config.json` on its own. |
 | Installed package | Wheel installed in another app's environment. Needs `PHONETIC_VALIDATOR_HOME`. |
-| Tests | `pytest` with fakes; no Ollama, empty learned list and sources folder. |
+| Tests | `uv run pytest` with fakes; no Ollama, empty learned list and sources folder. |
 
 There are no separate QA, staging or production environments.
 
@@ -53,7 +53,7 @@ There are no separate QA, staging or production environments.
 
 | Artifact | Built by | Location |
 |---|---|---|
-| Wheel `phonetic_validator-<ver>-py3-none-any.whl` | `scripts/release.py` / `python -m build` | `D:\Work\.Python Custom Pkgs` |
+| Wheel `phonetic_validator-<ver>-py3-none-any.whl` | `scripts/release.py` / `uv build` | `D:\Work\.Python Custom Pkgs` |
 | Git tag `vX.Y.Z` | `scripts/release.py` | local repo; push with `git push --follow-tags` |
 | Dictionary indexes | `--build-dicts` | `data/<name>.txt`, `data/<name>_index.json` (gitignored) |
 
@@ -66,11 +66,11 @@ GitHub Actions workflows in `.github/workflows/`, copied from Project-Rudra:
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `build-and-test.yml` | Push or PR to `main` / `stage`; manual; called by release | Installs the package, runs pytest with coverage (gate: `fail_under` in `.coveragerc`, 75%), publishes test results and a coverage comment on PRs |
+| `build-and-test.yml` | Push or PR to `main` / `stage`; manual; called by release | Installs the package and dev tools with `uv sync --locked`, runs pytest with coverage (gate: `fail_under` in `.coveragerc`, 75%), publishes test results and a coverage comment on PRs |
 | `enforce-branch-rule.yml` | PR into `main` | Fails unless the PR comes from this repo's `stage` branch |
-| `release.yml` | Manual (`workflow_dispatch`) | Validates the version, runs build-and-test, writes the version into `pyproject.toml` and `CHANGELOG.md` and commits it, builds the wheel, tags `v<version>`, creates a GitHub release with that version's CHANGELOG section and the wheel attached, and fast-forwards `stage` |
+| `release.yml` | Manual (`workflow_dispatch`) | Validates the version, runs build-and-test, writes the version into `pyproject.toml` and `CHANGELOG.md`, refreshes `uv.lock` and commits them, builds the wheel with `uv build`, tags `v<version>`, creates a GitHub release with that version's CHANGELOG section and the wheel attached, and fast-forwards `stage` |
 
-`.github/dependabot.yml` opens one PR every two months (pip and GitHub Actions together) against `stage`.
+`.github/dependabot.yml` opens one PR every two months (uv lockfile and GitHub Actions together) against `stage`.
 
 ```mermaid
 flowchart LR

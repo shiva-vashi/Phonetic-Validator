@@ -2,7 +2,7 @@
 title: Testing Guide
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-05
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Guides › Testing
@@ -12,17 +12,17 @@ last_updated: 2026-12-05
 ## Run the tests
 
 ```powershell
-python -m pytest
+uv run pytest
 ```
 
-With coverage:
+With coverage (`coverage` is in the dev group, so `uv sync` already installed it; CI runs the same):
 
 ```powershell
-python -m pip install pytest-cov
+uv run coverage run -m pytest tests
 ```
 
 ```powershell
-python -m pytest --cov=phonetic_validator --cov-report=term-missing
+uv run coverage report -m
 ```
 
 ## Isolation rules
@@ -56,7 +56,7 @@ python -m pytest --cov=phonetic_validator --cov-report=term-missing
 After an intended output change, regenerate and review the diff before committing:
 
 ```powershell
-$env:UPDATE_GOLDEN = "1"; python -m pytest tests/test_pipeline.py; Remove-Item Env:UPDATE_GOLDEN
+$env:UPDATE_GOLDEN = "1"; uv run pytest tests/test_pipeline.py; Remove-Item Env:UPDATE_GOLDEN
 ```
 
 ```powershell

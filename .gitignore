@@ -29,6 +29,9 @@ data/*.db-shm
 data/backups/
 data/quarantine/
 
+# uv virtual environment (uv sync)
+.venv/
+
 # Package build leftovers
 *.egg-info/
 build/

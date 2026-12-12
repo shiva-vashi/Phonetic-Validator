@@ -2,7 +2,7 @@
 title: Getting Started
 type: tutorial
 version: 1.0.2
-last_updated: 2026-12-08
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Guides › Getting Started
@@ -18,21 +18,28 @@ This tutorial takes you from a fresh clone to your first validated file.
 | Windows | 10 / 11 | The documented commands use PowerShell |
 | Python | 3.11 or later | Everything |
 | Git | any | Cloning |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | current | Environment, dependencies, tests (`winget install astral-sh.uv`) |
 | Ollama | current | LLM steps (optional) |
 | `ollama` Python package | current | LLM steps (optional) |
 | Disk space | ~100 MB | Dictionaries and indexes |
 
 ## Step 1: Install the package
 
-From the project folder:
+From the project folder, create `.venv` with the package and the dev tools (pytest, coverage), as `uv.lock`
+pins them:
 
 ```powershell
-python -m pip install -e ".[dev]"
+uv sync
 ```
 
+With the LLM steps (adds the `ollama` package):
+
 ```powershell
-python -m pip install ollama
+uv sync --extra llm
 ```
+
+Run the commands below with `uv run` in front (`uv run python main.py …`), or activate the environment once
+with `.venv\Scripts\Activate.ps1`.
 
 ## Step 2: Build the dictionaries (once)
 
@@ -95,10 +102,10 @@ The run prints a summary and writes to `output/`:
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Source mw (DictionarySource): 0 entries — index not found at …, run: python main.py --build-dicts` | Dictionaries not built | Run step 2. |
-| `ollama package not installed; skipping LLM steps` | Package missing | `python -m pip install ollama` |
+| `ollama package not installed; skipping LLM steps` | Package missing | `uv sync --extra llm` |
 | `Ollama unavailable (…)` or `llm_unreachable` warnings | Server not running | Start Ollama; check `ollama list`. |
 | `no input: pass a path …` | No input path and no `input_file` | Pass a path or set `input_file`. |
-| `ModuleNotFoundError: phonetic_validator` | Running from elsewhere without install | Run `python main.py` from the project, or install the package. |
+| `ModuleNotFoundError: phonetic_validator` | Running from elsewhere without install | Run `uv run python main.py` from the project (after `uv sync`), or install the package. |
 | Installed package can't find `config.json` | `PHONETIC_VALIDATOR_HOME` not set | See [deployment](../operations/deployment.md#environment-variables). |
 
 Next: [Usage](usage.md) · [Development guide](development.md) · [Configuration](../reference/configuration.md)

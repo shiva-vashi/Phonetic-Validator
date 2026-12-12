@@ -6,13 +6,14 @@
     python scripts/release.py patch --dry-run   # show what would happen, change nothing
     python scripts/release.py set 1.0.3  # only write that version and its CHANGELOG section
 
-Steps: check the working tree is clean, raise `version` in pyproject.toml, run the tests, commit
-"Release vX.Y.Z", tag vX.Y.Z, build the wheel into the packages folder. Nothing is pushed.
+Steps: check the working tree is clean, raise `version` in pyproject.toml, refresh uv.lock (it records the
+project's version), run the tests with uv, commit "Release vX.Y.Z", tag vX.Y.Z, build the wheel with `uv build`
+into the packages folder. Nothing is pushed. Needs uv on PATH.
 The folder is --out, else the PIP_FIND_LINKS folder, else D:\\Work\\.Python Custom Pkgs.
 
 `set` only edits files: pyproject.toml's version, and CHANGELOG.md's [Unreleased] notes moved under a new
-"## [X.Y.Z] - <date>" heading with the compare links updated. The Create Release workflow runs it and commits
-the result.
+"## [X.Y.Z] - <date>" heading with the compare links updated. The Create Release workflow runs it, then
+`uv lock`, and commits the result.
 """
 from __future__ import annotations
 
@@ -20,13 +21,13 @@ import argparse
 import os
 import re
 import subprocess
-import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = ROOT / "pyproject.toml"
+LOCKFILE = ROOT / "uv.lock"
 CHANGELOG = ROOT / "CHANGELOG.md"
 UNRELEASED_LINK = re.compile(r"^\[Unreleased\]: (\S+)/compare/(\S+)\.\.\.HEAD$", re.MULTILINE)
 DEFAULT_OUT = Path(r"D:\Work\.Python Custom Pkgs")
@@ -131,17 +132,21 @@ def main(argv: list[str] | None = None) -> None:
     print(f"Release {old} -> {new}, wheel to {out}{' (dry run)' if args.dry_run else ''}")
 
     print(f"- pyproject.toml: version = \"{new}\"")
+    lock = LOCKFILE.read_text(encoding="utf-8") if LOCKFILE.exists() else None
     if not args.dry_run:
         PYPROJECT.write_text(with_version(text, new), encoding="utf-8")
     try:
+        step(args.dry_run, "lock", ["uv", "lock"])
         if not args.skip_tests:
-            step(args.dry_run, "tests", [sys.executable, "-m", "pytest", "-q"])
+            step(args.dry_run, "tests", ["uv", "run", "pytest", "-q"])
     except subprocess.CalledProcessError:
         PYPROJECT.write_text(text, encoding="utf-8")
-        raise SystemExit("Tests failed: version left at " + old)
-    step(args.dry_run, "commit", ["git", "commit", "-m", f"Release {tag}", "--", "pyproject.toml"])
+        if lock is not None:
+            LOCKFILE.write_text(lock, encoding="utf-8")
+        raise SystemExit("Lock or tests failed: version left at " + old)
+    step(args.dry_run, "commit", ["git", "commit", "-m", f"Release {tag}", "--", "pyproject.toml", "uv.lock"])
     step(args.dry_run, "tag", ["git", "tag", "-a", tag, "-m", f"Release {tag}"])
-    step(args.dry_run, "build", [sys.executable, "-m", "build", "--wheel", "--outdir", str(out)])
+    step(args.dry_run, "build", ["uv", "build", "--wheel", "--out-dir", str(out)])
     print(f"Done. Other apps: python -m pip install --upgrade phonetic-validator  (now {new})")
 
 

@@ -31,30 +31,31 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v7
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
 
-      # No runtime dependencies; the dictionary tests skip because the Cologne indexes are gitignored, and no
-      # test calls Ollama.
+      # Installs the package and the dev group (pytest, coverage) exactly as uv.lock pins them; fails if the lock is
+      # out of date with pyproject.toml. No runtime dependencies; the dictionary tests skip because the Cologne
+      # indexes are gitignored, and no test calls Ollama.
       - name: Install package and test tooling
-        run: python -m pip install --upgrade pip coverage -e ".[dev]"
+        run: uv sync --locked
 
       - name: Run tests with coverage
         run: >
-          python -m coverage run -m pytest tests
+          uv run coverage run -m pytest tests
           --junitxml=test-results/junit-py${{ matrix.python-version }}.xml
           -o junit_family=xunit2
 
       - name: Enforce coverage gate (.coveragerc fail_under)
-        run: python -m coverage report
+        run: uv run coverage report
 
       - name: Write coverage summary
         if: always() && matrix.python-version == env.COVERAGE_PYTHON
         run: |
           mkdir -p test-results
-          python -m coverage report --format=markdown --fail-under=0 > test-results/coverage.md || true
+          uv run coverage report --format=markdown --fail-under=0 > test-results/coverage.md || true
           {
             echo "## Coverage (Python ${{ matrix.python-version }})"
             cat test-results/coverage.md

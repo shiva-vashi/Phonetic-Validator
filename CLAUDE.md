@@ -14,4 +14,4 @@ When the user creates a GitHub release (Actions → Create Release) and asks to 
    `origin/stage`, so local branches and tags match GitHub's.
 
 If the script says the release has no wheel (made before the wheel step existed), offer to build it locally
-with `python -m build --wheel --outdir "D:\Work\.Python Custom Pkgs"` from that tag instead.
+with `uv build --wheel --out-dir "D:\Work\.Python Custom Pkgs"` from that tag instead.

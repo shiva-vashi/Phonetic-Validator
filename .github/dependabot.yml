@@ -1,6 +1,6 @@
 version: 2
 
-# One pull request every two months with every update, pip and GitHub Actions together.
+# One pull request every two months with every update, uv (uv.lock) and GitHub Actions together.
 # 06:00 New York time on the 1st of January, March, May, July, September, and November.
 # Security updates still come separately as soon as a vulnerability is known, if they're enabled in the
 # repository's settings (Security > Dependabot security updates).
@@ -16,7 +16,7 @@ multi-ecosystem-groups:
       prefix: "deps"
 
 updates:
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies

@@ -15,8 +15,9 @@ last_updated: 2026-12-11
 ## Prerequisites
 
 - Clean git working tree (the release script refuses a dirty one).
-- Tests pass: `python -m pytest`.
-- `python -m pip install build` (once).
+- Tests pass: `uv run pytest`.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) on PATH (the release script locks, tests and
+  builds with it).
 - Environment variables set (below).
 
 ## Environment variables
@@ -75,7 +76,7 @@ is rejected.
 
 ### Local release (optional)
 
-`python scripts/release.py patch` still bumps, tests, commits, tags and builds the wheel on your machine, for
+`python scripts/release.py patch` still bumps, re-locks, tests, commits, tags and builds the wheel on your machine, for
 a release without GitHub. Don't mix the two for one version: the workflow stops if the tag already exists.
 
 ## Install in a consuming app

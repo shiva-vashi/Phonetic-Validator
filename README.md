@@ -12,20 +12,24 @@ local LLM, scores the answers by agreement, and writes a drop-in `pronunciations
 
 ## Quick start
 
+Needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (`winget install astral-sh.uv`).
+`uv sync` creates `.venv` with the package and the dev tools; `uv run` runs a command in it (or activate it
+with `.venv\Scripts\Activate.ps1` and drop the `uv run`).
+
 ```powershell
-python -m pip install -e ".[dev]"
+uv sync
 ```
 
 ```powershell
-python main.py --build-dicts
+uv run python main.py --build-dicts
 ```
 
 ```powershell
-python main.py --word bhairava
+uv run python main.py --word bhairava
 ```
 
 ```powershell
-python main.py --stats
+uv run python main.py --stats
 ```
 
 | Command | What it does |
@@ -38,7 +42,7 @@ python main.py --stats
 | `--no-llm`, `-o <dir>`, `-v` | Skip LLM steps, set output folder, verbose logging |
 
 Results land in `output/`. For the LLM steps, install [Ollama](https://ollama.com), run `ollama pull qwen3:14b`
-and `python -m pip install ollama`; otherwise add `--no-llm`.
+and `uv sync --extra llm`; otherwise add `--no-llm`.
 
 From another Python app:
 

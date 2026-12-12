@@ -6,6 +6,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Changed
+- **Development moved to [uv](https://docs.astral.sh/uv/):** `uv sync` sets up `.venv` (package plus the
+  `dev` group: pytest, coverage) as pinned by the new `uv.lock`; `uv sync --extra llm` adds `ollama` (new
+  `llm` extra). The `dev` extra became a `[dependency-groups]` group, so `pip install -e ".[dev]"` no longer
+  pulls pytest. CI installs with `uv sync --locked` and builds the release wheel with `uv build`; the release
+  workflow and `scripts/release.py` refresh `uv.lock` on a version bump and `scripts/release.py` tests with
+  `uv run pytest` and builds with `uv build`. Dependabot now updates `uv.lock`. The build backend is still
+  setuptools, so the wheel is unchanged, and other apps still install it with pip.
 - **The packages folder moved to `D:\Work\.Python Custom Pkgs`** (was `D:\Work\cuustom pkgs`): the
   default of `scripts/release.py` and `scripts/install_release.py` when neither `--out`/`--dir` nor
   `PIP_FIND_LINKS` is given, and the docs. Set `PIP_FIND_LINKS` to `file:///D:/Work/.Python%20Custom%20Pkgs`.

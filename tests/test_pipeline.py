@@ -3,7 +3,7 @@
 Golden check: tests/fixtures/input.json is run without the LLM and every output file is compared with
 tests/fixtures/golden/. After an intended change to the output (a new mapping rule, say), regenerate it:
 
-    $env:UPDATE_GOLDEN = "1"; python -m pytest tests/test_pipeline.py; Remove-Item Env:UPDATE_GOLDEN
+    $env:UPDATE_GOLDEN = "1"; uv run pytest tests/test_pipeline.py; Remove-Item Env:UPDATE_GOLDEN
 """
 from __future__ import annotations
 

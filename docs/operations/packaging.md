@@ -22,10 +22,10 @@ serves both this project and every app that installs the package.
 
 Steps 1 to 3 are one-time setup; after that a new build is one command ([Versioning](#versioning)).
 
-## Step 1: Install the build tool (once)
+## Step 1: Install uv (once)
 
 ```powershell
-python -m pip install build
+winget install astral-sh.uv
 ```
 
 ## Step 2: Build the wheel into the custom packages folder
@@ -33,11 +33,11 @@ python -m pip install build
 From the project folder:
 
 ```powershell
-python -m build --wheel --outdir "D:\Work\.Python Custom Pkgs"
+uv build --wheel --out-dir "D:\Work\.Python Custom Pkgs"
 ```
 
-This writes `D:\Work\.Python Custom Pkgs\phonetic_validator-<version>-py3-none-any.whl`. The `build\` and
-`src\phonetic_validator.egg-info\` folders it leaves are gitignored; delete them if you like.
+This writes `D:\Work\.Python Custom Pkgs\phonetic_validator-<version>-py3-none-any.whl`. uv builds it with the
+setuptools backend from `pyproject.toml`, in an isolated environment, so the wheel is the same as before.
 
 That is the manual build. For every build after the first, use the release script ([Versioning](#versioning)),
 which also raises the version so pip sees the new wheel.
@@ -133,10 +133,15 @@ It does, in order:
 
 1. Checks the working tree is clean and the tag doesn't exist yet.
 2. Raises `version` in `pyproject.toml`.
-3. Runs the tests. If they fail, the version is put back and it stops.
-4. Commits `pyproject.toml` as `Release vX.Y.Z`.
-5. Tags that commit `vX.Y.Z`.
-6. Builds the wheel into the `PIP_FIND_LINKS` folder (or `--out <folder>`, or `D:\Work\.Python Custom Pkgs`).
+3. Refreshes `uv.lock` with `uv lock` (the lock records the project's own version).
+4. Runs the tests with `uv run pytest`. If the lock or the tests fail, `pyproject.toml` and `uv.lock` are put
+   back and it stops.
+5. Commits `pyproject.toml` and `uv.lock` as `Release vX.Y.Z`.
+6. Tags that commit `vX.Y.Z`.
+7. Builds the wheel with `uv build` into the `PIP_FIND_LINKS` folder (or `--out <folder>`, or
+   `D:\Work\.Python Custom Pkgs`).
+
+uv must be on PATH ([Step 1](#step-1-install-uv-once)).
 
 Nothing is pushed: run `git push --follow-tags` when you want it on GitHub.
 

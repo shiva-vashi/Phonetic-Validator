@@ -2,7 +2,7 @@
 title: Troubleshooting
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-08
+last_updated: 2026-12-11
 ---
 
 [Docs](../INDEX.md) › Guides › Troubleshooting
@@ -14,7 +14,7 @@ last_updated: 2026-12-08
 | Message / symptom | Cause | Fix |
 |---|---|---|
 | `Source <name> (DictionarySource): 0 entries — index not found at …, run: python main.py --build-dicts` | Dictionary not indexed | `python main.py --build-dicts` |
-| `ollama package not installed (pip install ollama); skipping LLM steps` | Package missing | `python -m pip install ollama` |
+| `ollama package not installed (pip install ollama); skipping LLM steps` | Package missing | `uv sync --extra llm` |
 | `Ollama unavailable (…); skipping LLM steps` | Server down | Start Ollama |
 | `LLM source failed for <word>: …` / `error.code: timeout` | Slow call | Raise `llm.timeout_seconds`, or set `think: false` |
 | `LLM source: rejected answer for <word>` | Model gave non-IAST twice | Add a repair to `data/iast_cleanup.json` and bump its `version`, or add the word to `known_iast.json` |

@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] Tests pass: `python -m pytest`
+- [ ] Tests pass: `uv run pytest`
 - [ ] If output changed on purpose: regenerated the golden files and reviewed the diff
 - [ ] If `data/prompts/`, confidence rules or origin handling changed: ran `python scripts/stress_lookup.py` and summarized the report below
 - [ ] New behavior has tests

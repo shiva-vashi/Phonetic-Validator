@@ -124,13 +124,14 @@ jobs:
           ref: ${{ inputs.target_branch }}
           fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.11"
 
-      # Writes the version into pyproject.toml and moves CHANGELOG.md's [Unreleased] notes under its heading, then
-      # commits and pushes that to the target branch. A rerun for the same version finds nothing to commit.
+      # Writes the version into pyproject.toml and moves CHANGELOG.md's [Unreleased] notes under its heading,
+      # refreshes uv.lock (it records the project's version), then commits and pushes that to the target branch.
+      # A rerun for the same version finds nothing to commit.
       - name: Bump version and changelog
         id: bump
         env:
@@ -138,9 +139,10 @@ jobs:
           TARGET_BRANCH: ${{ inputs.target_branch }}
         run: |
           python scripts/release.py set "$VERSION"
-          git add pyproject.toml CHANGELOG.md
+          uv lock
+          git add pyproject.toml CHANGELOG.md uv.lock
           if git diff --cached --quiet; then
-            echo "pyproject.toml and CHANGELOG.md already at $VERSION; nothing to commit."
+            echo "pyproject.toml, CHANGELOG.md and uv.lock already at $VERSION; nothing to commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -153,8 +155,7 @@ jobs:
         env:
           VERSION: ${{ needs.validate.outputs.version }}
         run: |
-          python -m pip install --upgrade pip build
-          python -m build --wheel --outdir dist
+          uv build --wheel --out-dir dist
           wheel=$(ls dist/*.whl)
           if [[ "$(basename "$wheel")" != "phonetic_validator-${VERSION}-"* ]]; then
             echo "::error::Built $(basename "$wheel"), but the release version is $VERSION."

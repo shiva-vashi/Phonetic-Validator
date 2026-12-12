@@ -10,17 +10,22 @@ not in a public issue.
 
 ## Development setup
 
+Needs [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
 ```powershell
-python -m pip install -e ".[dev]"
+uv sync
 ```
 
 ```powershell
-python main.py --build-dicts
+uv run python main.py --build-dicts
 ```
 
 ```powershell
-python -m pytest
+uv run pytest
 ```
+
+Changed a dependency in `pyproject.toml`? Run `uv lock` and commit `uv.lock` with it; CI installs with
+`uv sync --locked` and fails on a stale lock.
 
 Full walkthrough: [docs/guides/getting-started.md](docs/guides/getting-started.md).
 
