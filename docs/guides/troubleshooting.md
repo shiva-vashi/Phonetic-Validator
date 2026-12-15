@@ -55,11 +55,11 @@ The destination file takes new values only at `high` confidence. Check `.review.
 ## Log analysis
 
 ```powershell
-Select-String -Path "D:\Work\App Logs\Phonetic-Validator\Logs\phonetic-validator.log" -Pattern "WARNING|ERROR"
+Select-String -Path "D:\Work\Meta data\Phonetic-Validator\Logs\phonetic-validator.log" -Pattern "WARNING|ERROR"
 ```
 
 ```powershell
-Get-Content "D:\Work\App Logs\Phonetic-Validator\Logs\phonetic-validator-events.jsonl" | ConvertFrom-Json | Where-Object { $_.event.action -eq "run.finish" } | Select-Object -Last 1
+Get-Content "D:\Work\Meta data\Phonetic-Validator\Logs\phonetic-validator-events.jsonl" | ConvertFrom-Json | Where-Object { $_.event.action -eq "run.finish" } | Select-Object -Last 1
 ```
 
 What ran, and whether it finished: `python main.py --status`. A run that exits with code 3 was skipped

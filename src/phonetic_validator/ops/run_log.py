@@ -1,6 +1,6 @@
 """Run logging: where events go, run.start / run.finish, the task record, and the exit code.
 
-Each command writes to config.json's log_dir (on this machine "D:/Work/App Logs/Phonetic-Validator/Logs",
+Each command writes to config.json's log_dir (on this machine "D:/Work/Meta data/Phonetic-Validator/Logs",
 set in config.local.json):
 
     phonetic-validator.log              one readable line per event, with the run ID

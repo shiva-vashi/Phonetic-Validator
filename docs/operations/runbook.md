@@ -64,7 +64,7 @@ Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.Co
 ### Run exits with code 2
 
 Find the `run.command` event in `phonetic-validator-events.jsonl` in the log folder
-(`D:\Work\App Logs\Phonetic-Validator\Logs`); it holds the stack trace. `python main.py --status` shows the
+(`D:\Work\Meta data\Phonetic-Validator\Logs`); it holds the stack trace. `python main.py --status` shows the
 task as `crashed`.
 
 ### Output file locked (Windows)

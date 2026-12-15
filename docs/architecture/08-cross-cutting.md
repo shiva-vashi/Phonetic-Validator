@@ -54,7 +54,7 @@ The LLM client connects lazily, so a fully cached run never contacts Ollama.
 
 - `ops/run_log.run_command` wraps every command except `--status`, and records it as a task in
   `<log_dir>/tasks.json` (`ops/task_tracker.py`); only one validate run goes at a time.
-- Two files in `log_dir` (`D:/Work/App Logs/Phonetic-Validator/Logs` on this machine): a readable
+- Two files in `log_dir` (`D:/Work/Meta data/Phonetic-Validator/Logs` on this machine): a readable
   `phonetic-validator.log` and ECS `phonetic-validator-events.jsonl`. An app calling `lookup()` writes its own
   `phonetic-validator-lookup-<pid>` pair (`start_library_logging`) and is one `lookup` task.
 - Every step sends an event; each word's steps are DEBUG (in the files, on the console with `-v`).

@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Changed
+- **Logs moved to `D:/Work/Meta data/Phonetic-Validator/Logs`** (from `D:/Work/App Logs/...`): `log_dir` in
+  `config.local.example.json` and this machine's `config.local.json`, under Metrics-Nest's new `APP_LOGS_ROOT`
+  ([monitoring](docs/operations/monitoring.md)). The existing logs and `tasks.json` moved with it.
 - **Development moved to [uv](https://docs.astral.sh/uv/):** `uv sync` sets up `.venv` (package plus the
   `dev` group: pytest, coverage) as pinned by the new `uv.lock`; `uv sync --extra llm` adds `ollama` (new
   `llm` extra). The `dev` extra became a `[dependency-groups]` group, so `pip install -e ".[dev]"` no longer

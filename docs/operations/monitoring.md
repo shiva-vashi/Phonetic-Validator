@@ -15,8 +15,8 @@ process that uses the library, is also recorded as a task in `tasks.json`.
 
 ## Log files
 
-`log_dir` is `D:\Work\App Logs\Phonetic-Validator\Logs` on this machine (set in the git-ignored
-`config.local.json`; `config.json` keeps `logs`). It sits next to `D:\Work\App Logs\Project-Rudra\Logs`.
+`log_dir` is `D:\Work\Meta data\Phonetic-Validator\Logs` on this machine (set in the git-ignored
+`config.local.json`; `config.json` keeps `logs`). It sits next to `D:\Work\Meta data\Project-Rudra\Logs`.
 
 | File (in `log_dir`) | Written by | Contents |
 |---|---|---|
@@ -73,7 +73,7 @@ runs inside one of this package's own commands logs to that command's run instea
 
 ## Shipping to Elasticsearch
 
-Metrics-Nest's Filebeat reads `<App Logs root>\*\Logs\*events.jsonl*`, so it picks up both events files with no
+Metrics-Nest's Filebeat reads `<APP_LOGS_ROOT>\*\Logs\*events.jsonl*`, so it picks up both events files with no
 config change. Its onboarding guide and dashboards are in `D:\Work\Orgs\shiva-vashi\Metrics-Nest`.
 
 Every field written must be mapped in Metrics-Nest's `elasticsearch/index-template.json`. `tests/test_logging.py`
