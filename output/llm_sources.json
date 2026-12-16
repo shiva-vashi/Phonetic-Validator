@@ -264,6 +264,11 @@
     "iast": "aṃdha",
     "reason": "The correct IAST spelling includes the nasal diacritic (ṃ) for the 'n' sound in 'andha'."
   },
+  "Andhakasura": {
+    "iast": "andhakāsura",
+    "origin": "sanskrit",
+    "reason": "Andhakasura is a Sanskrit term referring to a demon in Hindu mythology."
+  },
   "Anga": {
     "iast": "āṅga",
     "reason": "Sanskrit word 'āṅga' (limb/part) is correctly spelled with long 'ā' and nasal diacritic."
@@ -1069,6 +1074,11 @@
   "Daksha": {
     "iast": "dakṣa",
     "reason": "The correct IAST spelling of Daksha includes the diacritic ṣ for the 'ṣa' sound, common in Sanskrit names related to Hindu mythology."
+  },
+  "Dakshina": {
+    "iast": "dakṣiṇā",
+    "origin": "sanskrit",
+    "reason": "Dakshina is a Sanskrit word meaning 'south' or 'offering', and is commonly used in Hindu religious contexts."
   },
   "Dakshinamurti": {
     "iast": "dakṣiṇāmūrti",
@@ -2418,6 +2428,11 @@
   "Mahavidya": {
     "iast": "mahāvidyā",
     "reason": "The term 'Mahavidya' requires long vowels (ā) and proper diacritics in IAST spelling."
+  },
+  "Mahavidyas": {
+    "iast": "mahāvidyās",
+    "origin": "sanskrit",
+    "reason": "Mahavidyas refers to a group of ten fierce goddesses in Hinduism, and it is derived from Sanskrit roots."
   },
   "Mahesha": {
     "iast": "maheśa",
@@ -4236,6 +4251,11 @@
     "iast": "smaraṇa",
     "reason": "The term 'Smarana' in Sanskrit includes an anusvara (ṇ) after 'r' for correct pronunciation in devotional contexts like Shivanandalahari."
   },
+  "Smashana": {
+    "iast": "smāśana",
+    "origin": "sanskrit",
+    "reason": "Smashana is a Sanskrit term referring to a cremation ground, and its IAST spelling is smāśana."
+  },
   "Smriti": {
     "iast": "smrīti",
     "reason": "The long 'i' is marked with a macron, and the 'r' is a regular consonant without diacritics in this context."
@@ -4936,6 +4956,11 @@
     "iast": "vedānta",
     "reason": "Vedantic is derived from the Sanskrit term vedānta, meaning 'end of the Veda' and referring to the philosophical tradition."
   },
+  "Vedantin": {
+    "iast": "vedāntin",
+    "origin": "sanskrit",
+    "reason": "Vedantin is derived from the Sanskrit term 'vedānta,' referring to the philosophical school of Vedanta."
+  },
   "Vedas": {
     "iast": "vedāḥ",
     "reason": "The Sanskrit plural of 'Veda' is 'Vedāḥ', with the 'āḥ' ending indicating the nominative plural."
@@ -5325,6 +5350,11 @@
     "origin": "english",
     "prompt": "9c04d03f129c",
     "reason": "The word 'attributeless' is an English adjective meaning without attributes, and is not derived from Sanskrit or any Indian language."
+  },
+  "bhairava": {
+    "iast": "bhairava",
+    "origin": "sanskrit",
+    "reason": "Bhairava is a Sanskrit term referring to a form of Shiva, commonly used in Hinduism."
   },
   "bhakta": {
     "iast": "bhakta",
