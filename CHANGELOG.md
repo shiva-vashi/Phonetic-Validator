@@ -6,6 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Changed
+- **CI moved to the shared workflows** ([shiva-vashi/shared-workflows](https://github.com/shiva-vashi/shared-workflows),
+  pinned `@v1`): Enforce Branch Rule, Workflow Lint (actionlint), CodeQL, Dependency Review, Version Bump,
+  Dependabot Auto-Merge, Create Pull Request and Pull Request Body are now short callers. Build and Test and Create
+  Release stay local: the shared Build and Test needs ruff, strict mypy and pytest-cov, and the shared release
+  doesn't build or attach the wheel that `scripts/install_release.py` installs. No dependency audit, as there are
+  no runtime dependencies. Every PR into `main` must now raise `[project].version`; it is 1.0.5. Required checks
+  renamed: `Source must be stage` → `branch-rule / Source must be stage`; new `version-bump / Version bumped`
+  ([deployment](docs/operations/deployment.md)).
 - **Logs moved to `D:/Work/Meta data/Phonetic-Validator/Logs`** (from `D:/Work/App Logs/...`): `log_dir` in
   `config.local.example.json` and this machine's `config.local.json`, under Metrics-Nest's new `APP_LOGS_ROOT`
   ([monitoring](docs/operations/monitoring.md)). The existing logs and `tasks.json` moved with it.
@@ -21,7 +29,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   `PIP_FIND_LINKS` is given, and the docs. Set `PIP_FIND_LINKS` to `file:///D:/Work/.Python%20Custom%20Pkgs`.
 
 ### Added
-- **Community files:** a pull request template, `SECURITY.md` (how to report a vulnerability privately) and `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1); `CONTRIBUTING.md` links them.
+- **ActionHub onboarding:** the shared task portal can run every task (`validate`, `learn`, `build-dicts`, `word`,
+  `status`). The tasks and their inputs are declared once in `src/phonetic_validator/tasks.py`, which the CLI's
+  argparse options are now built from; `python main.py --write-task-manifest` (new) generates
+  `task-manifest.json` from it. Started by ActionHub, a run uses `ACTIONHUB_RUN_ID` as its run ID and writes
+  progress events (run, each word, progress, warnings and errors) to `ACTIONHUB_EVENTS_FILE`; without it nothing
+  changes. The contract's schemas and checks are copied into `contract/actionhub/`, and
+  `tests/test_actionhub_contract.py` checks the manifest, every task's command line and the events. New dev
+  dependencies: `jsonschema`, `rfc3339-validator` ([API reference](docs/reference/api-reference.md#actionhub)).
+- **Community files:** a pull request template, with a `## Checks` section the shared Pull Request Body workflow
+  fills. The code of conduct (Contributor Covenant 2.1) and security policy come from the organization's
+  [`.github` repository](https://github.com/shiva-vashi/.github); `CONTRIBUTING.md` links them.
 - **Issue forms** in `.github/ISSUE_TEMPLATE/`: Wrong pronunciation, Bug report and Feature request; blank
   issues are off and the docs are linked. `CONTRIBUTING.md` says how to report issues and where to find
   `good first issue` tasks.

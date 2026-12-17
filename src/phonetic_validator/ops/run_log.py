@@ -117,11 +117,13 @@ def new_run_id() -> str:
 
 def start_run(log_dir: Path, command: str = "", verbose: bool = False, version: str = "", *,
               keep_days: int, task: str = "") -> RunReport:
-    """Set up the console and both log files for one run, and send run.start."""
+    """Set up the console and both log files for one run, and send run.start. Started by ActionHub, the run takes
+    its ID from ACTIONHUB_RUN_ID and also writes progress events to ACTIONHUB_EVENTS_FILE (services/actionhub.py)."""
     global _command
+    from phonetic_validator.services import actionhub
     stop_library_logging()
     stop_logging()
-    report = RunReport(command)
+    report = RunReport(command, actionhub.environment_run_id())
     _command = report
     run_filter = RunIdFilter(report.run_id)
 
@@ -129,6 +131,9 @@ def start_run(log_dir: Path, command: str = "", verbose: bool = False, version: 
     console.setFormatter(logging.Formatter(CONSOLE_FORMAT))
     console.setLevel(logging.DEBUG if verbose else logging.INFO)
     handlers: list[logging.Handler] = [console, report]
+    events = actionhub.from_environment(report.run_id, task)
+    if events is not None:
+        handlers.append(events)
     file_error = None
     try:
         handlers += log_files(log_dir, TEXT_LOG, EVENTS_LOG, keep_days, version)

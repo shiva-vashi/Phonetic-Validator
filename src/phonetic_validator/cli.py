@@ -12,32 +12,18 @@ from phonetic_validator.config import config_summary, get_config
 from phonetic_validator.core.events import Category, LogContext
 from phonetic_validator.ops.run_log import OK, run_command
 from phonetic_validator.ops.task_tracker import TaskTracker
+from phonetic_validator.tasks import add_arguments
 
 
 def main(argv: list[str] | None = None) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
 
-    parser = argparse.ArgumentParser(
-        description="Validate and regenerate Sanskrit pronunciations as respellings for Kokoro TTS",
-    )
-    parser.add_argument("input", nargs="?", type=Path, default=None,
-                        help="Path to pronunciations.json (default: input_file in config.json)")
-    parser.add_argument("-o", "--output-dir", type=Path, default=None, help="Output directory (default: output/)")
-    parser.add_argument("-v", "--verbose", action="store_true", help="Verbose logging")
-    parser.add_argument("--word", type=str, default=None,
-                        help="Show every source's candidates for one word (no LLM)")
-    parser.add_argument("--build-dicts", action="store_true",
-                        help="Download and index every enabled dictionary source in config.json, then exit")
-    parser.add_argument("--stats", action="store_true", help="Show source and confidence breakdown")
-    parser.add_argument("--no-llm", action="store_true",
-                        help="Skip both LLM steps (LLM source and LLM picker) for this run")
-    parser.add_argument("--learn", action="store_true",
-                        help="Add high-confidence words from output/pronunciations.meta.json to "
-                             "data/learned_iast.json (no LLM calls), then exit")
-    parser.add_argument("--status", action="store_true",
-                        help="Show the running task and the last ones (from <log_dir>/tasks.json), then exit")
-    args = parser.parse_args(argv)
+    args = build_parser().parse_args(argv)
+    if args.write_task_manifest:
+        from phonetic_validator.services.actionhub import write_task_manifest
+        print(f"Wrote {write_task_manifest()}")
+        return
 
     cfg = get_config()
     tracker = TaskTracker(cfg.log_path, cfg.task_history_keep)
@@ -74,6 +60,17 @@ def main(argv: list[str] | None = None) -> None:
                        settings=config_summary(cfg))
     if code != OK:
         sys.exit(code)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """The command line: every task's options from tasks.py, plus --write-task-manifest."""
+    parser = argparse.ArgumentParser(
+        description="Validate and regenerate Sanskrit pronunciations as respellings for Kokoro TTS",
+    )
+    add_arguments(parser)
+    parser.add_argument("--write-task-manifest", action="store_true",
+                        help="Write task-manifest.json (the tasks ActionHub can run) from tasks.py, then exit")
+    return parser
 
 
 def show_word(word: str, logctx: LogContext) -> None:

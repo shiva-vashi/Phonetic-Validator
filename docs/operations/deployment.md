@@ -2,7 +2,7 @@
 title: Deployment
 type: how-to
 version: 1.0.2
-last_updated: 2026-12-11
+last_updated: 2026-12-17
 ---
 
 [Docs](../INDEX.md) › Operations › Deployment
@@ -35,13 +35,19 @@ Set once for your Windows user, then open a new terminal:
 ## Branch flow
 
 Work lands on `stage` first (feature PRs and Dependabot target it). `main` only accepts PRs from `stage`;
-the `Source must be stage` check enforces this. Make it a required status check in the repository's branch
-protection for `main`, along with `Test (Python 3.11)`.
+the `branch-rule / Source must be stage` check enforces this. Every PR into `main` must also raise
+`[project].version` in `pyproject.toml` above `main`'s (run `uv lock` after), or `version-bump / Version bumped`
+fails. Make these required status checks in the branch protection (or ruleset) for `main`:
+
+- `branch-rule / Source must be stage`
+- `version-bump / Version bumped`
+- `Test (Python 3.11)`
+- `codeql / Analyze (python)` and `review / Dependency Review` (also on `stage`)
 
 ## Release a new version
 
-Releases run entirely in GitHub Actions. Before you start, merge `stage` into `main` and make sure
-`CHANGELOG.md`'s `[Unreleased]` section lists the changes.
+Releases run entirely in GitHub Actions. Before you start, merge `stage` into `main` (that PR already raised the
+version) and make sure `CHANGELOG.md`'s `[Unreleased]` section lists the changes. Release that same version.
 
 1. Actions → **Create Release** → Run workflow.
 2. Enter the version without a `v` (e.g. `1.0.3`). Choose it by Semantic Versioning:

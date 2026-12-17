@@ -14,3 +14,8 @@
 - [ ] New behavior has tests
 - [ ] Updated the affected docs
 - [ ] Added an entry under `[Unreleased]` in `CHANGELOG.md`
+
+## Checks
+
+<!-- pr-body:checks:start -->
+<!-- pr-body:checks:end -->

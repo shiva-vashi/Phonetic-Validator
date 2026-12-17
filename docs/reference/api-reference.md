@@ -2,7 +2,7 @@
 title: API Reference
 type: reference
 version: 1.0.3
-last_updated: 2026-12-07
+last_updated: 2026-12-17
 ---
 
 [Docs](../INDEX.md) › Reference › API
@@ -24,6 +24,7 @@ last_updated: 2026-12-07
 | `--no-llm` | off | Skip the LLM source and the LLM picker |
 | `--learn` | — | Add `high` words from `output/pronunciations.meta.json` to the learned list, then exit |
 | `--status` | — | Print the running task and the last 10 from `<log_dir>/tasks.json`, then exit (not itself a task) |
+| `--write-task-manifest` | — | Rewrite `task-manifest.json` from `src/phonetic_validator/tasks.py`, then exit ([ActionHub](#actionhub)) |
 
 Every other command is logged and recorded as a task ([monitoring](../operations/monitoring.md#tasks)).
 
@@ -40,6 +41,51 @@ Run summary format (numbers illustrative):
   212 LLM picks
   97 flagged for review
 ```
+
+## ActionHub
+
+ActionHub, the shared task portal (Project-ActionHub; its contract is in `docs/reference/task-contract.md` there),
+runs this CLI's tasks. It reads `task-manifest.json` at the repository root, which lists every task, the arguments
+that select it and every input it reads. The tasks and their inputs are declared once, in
+`src/phonetic_validator/tasks.py`: the argparse options above are built from the same declarations, and the
+manifest is generated from them:
+
+```powershell
+uv run python main.py --write-task-manifest
+```
+
+Run it after changing a task or an option, and commit the result. `tests/test_actionhub_contract.py` fails while
+the committed file is out of date.
+
+| Task | Command line | Inputs | Run lock | Prints only |
+|---|---|---|---|---|
+| `validate` | `[input]` | `input`, `output_dir`, `no_llm`, `stats`, `verbose` | yes | no |
+| `learn` | `--learn` | `output_dir`, `verbose` | no | no |
+| `build-dicts` | `--build-dicts` | `verbose` | no | no |
+| `word` | `--word WORD` | `word` (required), `verbose` | no | yes |
+| `status` | `--status` | — | no | yes |
+
+The manifest maps the [exit codes](error-codes.md) to outcomes: `0` succeeded, `1` failed, `2` crashed, `3` busy,
+`130` cancelled.
+
+ActionHub starts a run with two environment variables:
+
+- **`ACTIONHUB_RUN_ID`** becomes the run's ID, in the log files, `tasks.json` and ActionHub alike.
+- **`ACTIONHUB_EVENTS_FILE`** is where the run appends progress events, one JSON line each
+  (`src/phonetic_validator/services/actionhub.py`). They are mapped from the run's own log events:
+
+| Run's own event | ActionHub event |
+|---|---|
+| `run.start` | `run.started` |
+| `batch.start` | sets the total to its word count |
+| The first event of a new word | `item.started` (the word's `trace.id` and the word) |
+| `item.result` | `item.finished` (`failed` only for a failed word, else `succeeded`), then `run.progress` |
+| Any other WARNING or ERROR | `log` |
+| `run.finish` | `run.finished`, its outcome from the exit code |
+
+When `ACTIONHUB_EVENTS_FILE` isn't set, or the task is `word` or `status`, no events are written, so a run started
+by hand behaves as it always did. The schemas and checks are copies in `contract/actionhub/`, kept in step by the
+`actionhub-sync` skill; don't edit them here.
 
 ## Python API
 

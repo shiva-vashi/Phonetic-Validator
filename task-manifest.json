@@ -1,0 +1,171 @@
+{
+  "schema_version": "1",
+  "app": {
+    "name": "Phonetic-Validator",
+    "description": "Validates and regenerates Sanskrit pronunciation lists as respellings for Kokoro TTS."
+  },
+  "invoke": {
+    "command": [
+      "uv",
+      "run",
+      "python",
+      "main.py"
+    ],
+    "exit_codes": {
+      "0": "succeeded",
+      "1": "failed",
+      "2": "crashed",
+      "3": "busy",
+      "130": "cancelled"
+    }
+  },
+  "tasks": [
+    {
+      "name": "validate",
+      "description": "Validate and regenerate every pronunciation in the input file as respellings for Kokoro TTS, into the output directory",
+      "category": "validation",
+      "argv": [
+        "{input?}"
+      ],
+      "inputs": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string",
+            "description": "Path to pronunciations.json (default: input_file in config.json)"
+          },
+          "output_dir": {
+            "type": "string",
+            "description": "Output directory: validate writes to it, --learn reads pronunciations.meta.json from it (default: output_dir in config.json, output/)",
+            "x-cli": {
+              "flag": "--output-dir"
+            }
+          },
+          "no_llm": {
+            "type": "boolean",
+            "description": "Skip both LLM steps (LLM source and LLM picker) for this run",
+            "default": false,
+            "x-cli": {
+              "flag": "--no-llm",
+              "kind": "switch"
+            }
+          },
+          "stats": {
+            "type": "boolean",
+            "description": "Show source and confidence breakdown",
+            "default": false,
+            "x-cli": {
+              "flag": "--stats",
+              "kind": "switch"
+            }
+          },
+          "verbose": {
+            "type": "boolean",
+            "description": "Verbose logging",
+            "default": false,
+            "x-cli": {
+              "flag": "--verbose",
+              "kind": "switch"
+            }
+          }
+        }
+      },
+      "exclusive": true
+    },
+    {
+      "name": "learn",
+      "description": "Add high-confidence words from output/pronunciations.meta.json to data/learned_iast.json (no LLM calls), then exit",
+      "category": "maintenance",
+      "argv": [
+        "--learn"
+      ],
+      "inputs": {
+        "type": "object",
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "description": "Output directory: validate writes to it, --learn reads pronunciations.meta.json from it (default: output_dir in config.json, output/)",
+            "x-cli": {
+              "flag": "--output-dir"
+            }
+          },
+          "verbose": {
+            "type": "boolean",
+            "description": "Verbose logging",
+            "default": false,
+            "x-cli": {
+              "flag": "--verbose",
+              "kind": "switch"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "build-dicts",
+      "description": "Download and index every enabled dictionary source in config.json, then exit",
+      "category": "maintenance",
+      "argv": [
+        "--build-dicts"
+      ],
+      "inputs": {
+        "type": "object",
+        "properties": {
+          "verbose": {
+            "type": "boolean",
+            "description": "Verbose logging",
+            "default": false,
+            "x-cli": {
+              "flag": "--verbose",
+              "kind": "switch"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "word",
+      "description": "Show every source's candidates for one word (no LLM)",
+      "category": "lookup",
+      "argv": [
+        "--word",
+        "{word}"
+      ],
+      "inputs": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string",
+            "description": "Show every source's candidates for this word (no LLM)"
+          },
+          "verbose": {
+            "type": "boolean",
+            "description": "Verbose logging",
+            "default": false,
+            "x-cli": {
+              "flag": "--verbose",
+              "kind": "switch"
+            }
+          }
+        },
+        "required": [
+          "word"
+        ]
+      },
+      "prints_only": true
+    },
+    {
+      "name": "status",
+      "description": "Show the running task and the last ones (from <log_dir>/tasks.json), then exit",
+      "category": "maintenance",
+      "argv": [
+        "--status"
+      ],
+      "inputs": {
+        "type": "object",
+        "properties": {}
+      },
+      "prints_only": true
+    }
+  ]
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "phonetic-validator"
-version = "1.0.4"
+version = "1.0.5"
 description = "Validates and regenerates Sanskrit pronunciation lists as IPA for Kokoro TTS"
 requires-python = ">=3.11"
 license = "MIT"
@@ -17,7 +17,7 @@ llm = ["ollama"]
 
 # Local development only; uv sync installs this group by default. Not part of the published package.
 [dependency-groups]
-dev = ["pytest", "coverage"]
+dev = ["pytest", "coverage", "jsonschema", "rfc3339-validator"]
 
 [project.scripts]
 phonetic-validator = "phonetic_validator.cli:main"

@@ -4,8 +4,9 @@ Thanks for helping improve Phonetic Validator.
 
 ## Code of conduct
 
-Be respectful and constructive. By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md)
-(Contributor Covenant 2.1). Report security problems privately as described in [SECURITY.md](SECURITY.md),
+Be respectful and constructive. By taking part you agree to the [Code of Conduct](https://github.com/shiva-vashi/.github/blob/main/CODE_OF_CONDUCT.md)
+(Contributor Covenant 2.1). Report security problems privately as described in the
+[security policy](https://github.com/shiva-vashi/.github/blob/main/SECURITY.md),
 not in a public issue.
 
 ## Development setup

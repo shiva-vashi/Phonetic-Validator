@@ -1,7 +1,7 @@
 ---
 title: Documentation Home
 version: 1.0.4
-last_updated: 2026-12-08
+last_updated: 2026-12-17
 ---
 
 # Phonetic Validator Documentation
@@ -45,6 +45,7 @@ Documentation for version 1.0.4. Structure follows [Arc42](https://arc42.org/),
 ## Reference
 
 - [API reference (CLI and Python)](reference/api-reference.md)
+- [ActionHub: the task manifest and progress events](reference/api-reference.md#actionhub)
 - [Data models and file formats](reference/data-models.md)
 - [Configuration](reference/configuration.md)
 - [Error codes](reference/error-codes.md)
