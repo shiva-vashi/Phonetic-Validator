@@ -46,8 +46,13 @@ def manifest_task(name: str) -> dict[str, Any]:
 
 def sample_inputs(task: dict[str, Any]) -> dict[str, Any]:
     """Every input of `task` set once: each required one, and each optional one, with a value of its type."""
-    return {name: True if spec["type"] == "boolean" else "Sample value"
-            for name, spec in task["inputs"]["properties"].items()}
+    return {name: sample_value(spec) for name, spec in task["inputs"]["properties"].items()}
+
+
+def sample_value(spec: dict[str, Any]) -> Any:
+    if "enum" in spec:
+        return spec["enum"][-1]
+    return {"boolean": True, "integer": 3, "array": ["Sample", "words"]}.get(spec["type"], "Sample value")
 
 
 def read_events(path: Path) -> list[dict[str, Any]]:
@@ -98,8 +103,8 @@ def test_exit_codes_are_the_ones_a_run_returns():
         str(INTERRUPTED): "cancelled"}
 
 
-def test_only_validate_takes_the_run_lock_and_word_and_status_only_print():
-    assert [t["name"] for t in MANIFEST["tasks"] if t.get("exclusive")] == ["validate"]
+def test_only_validate_and_stress_take_the_run_lock_and_word_and_status_only_print():
+    assert [t["name"] for t in MANIFEST["tasks"] if t.get("exclusive")] == ["validate", "stress"]
     assert [t["name"] for t in MANIFEST["tasks"] if t.get("prints_only")] == ["word", "status"]
 
 

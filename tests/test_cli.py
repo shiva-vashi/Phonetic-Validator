@@ -1,11 +1,13 @@
-"""The command line: --word, --learn, --build-dicts, a run with --stats, and the input checks."""
+"""The command line: --word, --learn, --build-dicts, --stress, a run with --stats, and the input checks."""
 from __future__ import annotations
 
 import json
+import sys
 
 import pytest
 
 from conftest import needs_dictionaries, use_config
+from phonetic_validator import cli
 from phonetic_validator.cli import main
 from phonetic_validator.sources import dictionary
 
@@ -28,6 +30,36 @@ def test_build_dicts(monkeypatch):
     monkeypatch.setattr(dictionary, "build_all", lambda logctx: called.append(True))
     main(["--build-dicts"])
     assert called == [True]
+
+
+def test_stress_runs_the_stress_script_with_the_given_options(tmp_path, monkeypatch):
+    # Arrange: stand in for scripts/stress_lookup.py, which needs Ollama
+    script = tmp_path / "stress_lookup.py"
+    script.write_text("from __future__ import annotations\nimport json\n"
+                      "from dataclasses import dataclass\n"
+                      "@dataclass(frozen=True)\n"  # the real script has one: it needs the module in sys.modules
+                      "class Lists:\n"
+                      "    words: list\n"
+                      f"def main(argv): open({str(tmp_path / 'argv.json')!r}, 'w').write(json.dumps(argv))\n",
+                      encoding="utf-8")
+    monkeypatch.delitem(sys.modules, "stress_lookup", raising=False)
+    monkeypatch.setattr(cli, "STRESS_SCRIPT", script)
+
+    # Act
+    main(["--stress", "--passes", "1", "--min-confidence", "high", "--words", "Shiva", "Spotify",
+          "--words-file", "w.json", "--results-dir", "res"])
+
+    # Assert
+    assert json.loads((tmp_path / "argv.json").read_text(encoding="utf-8")) == [
+        "--passes", "1", "--min-confidence", "high", "--words", "Shiva", "Spotify", "--words-file", "w.json",
+        "--out", "res"]
+
+
+def test_stress_without_the_script_fails_the_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "STRESS_SCRIPT", tmp_path / "missing.py")
+    with pytest.raises(SystemExit) as e:
+        main(["--stress"])
+    assert e.value.code == 1
 
 
 @needs_dictionaries

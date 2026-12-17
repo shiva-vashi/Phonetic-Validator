@@ -31,8 +31,8 @@ def main(argv: list[str] | None = None) -> None:
         print("\n".join(tracker.status_lines()))
         return
 
-    # Only one validate run at a time: two would fight over Ollama and the output files. --learn stays safe to
-    # run during one (it only adds to the learned list).
+    # Only one validate or stress run at a time: two would fight over Ollama (and validate's output files).
+    # --learn stays safe to run during one (it only adds to the learned list).
     inputs: list[str] = []
     exclusive = False
     work: Callable[[LogContext], dict[str, int] | None]
@@ -42,6 +42,8 @@ def main(argv: list[str] | None = None) -> None:
         task, work = "build-dicts", build_dicts
     elif args.learn:
         task, work = "learn", partial(learn, args.output_dir)
+    elif args.stress:
+        task, work, exclusive = "stress", partial(stress, stress_argv(args)), True
     else:
         if args.input is None:
             args.input = get_config().input_path
@@ -101,6 +103,41 @@ def learn(output_dir: Path | None, logctx: LogContext) -> dict[str, int]:
     added = learn_from_output(output_dir, logctx=logctx)
     print(f"Added {added} words to {get_config().learned_path}")
     return {"learned": added}
+
+
+STRESS_SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "stress_lookup.py"
+
+
+def stress_argv(args: argparse.Namespace) -> list[str]:
+    """The stress script's own command line, from the stress inputs that were given."""
+    argv: list[str] = []
+    if args.passes is not None:
+        argv += ["--passes", str(args.passes)]
+    if args.min_confidence is not None:
+        argv += ["--min-confidence", args.min_confidence]
+    if args.words:
+        argv += ["--words", *args.words]
+    if args.words_file is not None:
+        argv += ["--words-file", str(args.words_file)]
+    if args.results_dir is not None:
+        argv += ["--out", str(args.results_dir)]
+    return argv
+
+
+def stress(argv: list[str], logctx: LogContext) -> None:
+    """--stress: scripts/stress_lookup.py with `argv`. The script isn't in the wheel, so this needs a checkout."""
+    if not STRESS_SCRIPT.is_file():
+        logctx.error(f"The stress test needs a checkout of the repository: {STRESS_SCRIPT} not found",
+                     "stress.missing", code="stress_missing")
+        return
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("stress_lookup", STRESS_SCRIPT)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Can't load {STRESS_SCRIPT}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # its @dataclass looks the module up there
+    spec.loader.exec_module(module)
+    module.main(argv)
 
 
 def missing_input(message: str, logctx: LogContext) -> None:

@@ -1,7 +1,7 @@
 ---
 title: API Reference
 type: reference
-version: 1.0.3
+version: 1.0.4
 last_updated: 2026-12-17
 ---
 
@@ -23,6 +23,7 @@ last_updated: 2026-12-17
 | `--stats` | off | After a run, print counts by agreeing sources and by confidence |
 | `--no-llm` | off | Skip the LLM source and the LLM picker |
 | `--learn` | — | Add `high` words from `output/pronunciations.meta.json` to the learned list, then exit |
+| `--stress` | — | Run the real-LLM stress test (`scripts/stress_lookup.py`; needs Ollama and a checkout) with `--passes N`, `--min-confidence low\|medium\|high`, `--words W...`, `--words-file PATH`, `--results-dir DIR` ([testing](../guides/testing.md#stress-test-real-llm)) |
 | `--status` | — | Print the running task and the last 10 from `<log_dir>/tasks.json`, then exit (not itself a task) |
 | `--write-task-manifest` | — | Rewrite `task-manifest.json` from `src/phonetic_validator/tasks.py`, then exit ([ActionHub](#actionhub)) |
 
@@ -64,9 +65,13 @@ the committed file is out of date.
 | `build-dicts` | `--build-dicts` | `verbose` | no | no |
 | `word` | `--word WORD` | `word` (required), `verbose` | no | yes |
 | `status` | `--status` | — | no | yes |
+| `stress` | `--stress` | `passes`, `min_confidence`, `words`, `words_file`, `results_dir`, `verbose` | yes | no |
 
 The manifest maps the [exit codes](error-codes.md) to outcomes: `0` succeeded, `1` failed, `2` crashed, `3` busy,
 `130` cancelled.
+
+ActionHub runs every task as `uv run --extra llm python main.py …` from the repository root. The
+`llm` extra makes sure the environment has the `ollama` package; without it the LLM steps would be skipped.
 
 ActionHub starts a run with two environment variables:
 

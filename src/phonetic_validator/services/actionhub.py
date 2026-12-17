@@ -38,7 +38,7 @@ RUN_ID_VAR = "ACTIONHUB_RUN_ID"
 SCHEMA_VERSION = "1"
 APP_NAME = "Phonetic-Validator"
 APP_DESCRIPTION = "Validates and regenerates Sanskrit pronunciation lists as respellings for Kokoro TTS."
-COMMAND = ["uv", "run", "python", "main.py"]
+COMMAND = ["uv", "run", "--extra", "llm", "python", "main.py"]  # --extra llm: else uv leaves out ollama
 MANIFEST_FILE = Path(__file__).resolve().parents[3] / "task-manifest.json"
 
 # How ActionHub reads each exit code of main.py (ops/run_log.py).
@@ -77,10 +77,15 @@ def _task(spec: TaskSpec) -> dict[str, Any]:
 
 def _input(spec: TaskInput, placed: bool) -> dict[str, Any]:
     entry: dict[str, Any] = {"type": spec.type, "description": spec.description}
+    if spec.type == "array":
+        entry["items"] = {"type": "string"}
+    if spec.choices:
+        entry["enum"] = list(spec.choices)
     if spec.default is not None:
         entry["default"] = spec.default
     if not placed:
-        entry["x-cli"] = {"flag": spec.flag, "kind": "switch"} if spec.type == "boolean" else {"flag": spec.flag}
+        kind = {"boolean": "switch", "array": "list"}.get(spec.type)
+        entry["x-cli"] = {"flag": spec.flag, "kind": kind} if kind else {"flag": spec.flag}
     return entry
 
 

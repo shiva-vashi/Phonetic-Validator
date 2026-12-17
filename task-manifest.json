@@ -8,6 +8,8 @@
     "command": [
       "uv",
       "run",
+      "--extra",
+      "llm",
       "python",
       "main.py"
     ],
@@ -166,6 +168,75 @@
         "properties": {}
       },
       "prints_only": true
+    },
+    {
+      "name": "stress",
+      "description": "Stress-test lookup() with the LLM on over many kinds of words (needs Ollama and a checkout of the repository; takes a while), then print the report",
+      "category": "validation",
+      "argv": [
+        "--stress"
+      ],
+      "inputs": {
+        "type": "object",
+        "properties": {
+          "passes": {
+            "type": "integer",
+            "description": "Stress test: fresh passes, each with an empty LLM cache",
+            "default": 2,
+            "x-cli": {
+              "flag": "--passes"
+            }
+          },
+          "min_confidence": {
+            "type": "string",
+            "description": "Stress test: the confidence a caller would take",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "default": "medium",
+            "x-cli": {
+              "flag": "--min-confidence"
+            }
+          },
+          "words": {
+            "type": "array",
+            "description": "Stress test: only these words (a short table instead of the full report)",
+            "items": {
+              "type": "string"
+            },
+            "x-cli": {
+              "flag": "--words",
+              "kind": "list"
+            }
+          },
+          "words_file": {
+            "type": "string",
+            "description": "Stress test: word lists (default: tests/fixtures/stress_words.json)",
+            "x-cli": {
+              "flag": "--words-file"
+            }
+          },
+          "results_dir": {
+            "type": "string",
+            "description": "Stress test: folder for its LLM caches, stress_results.json and stress_report.txt (default: a new temp folder)",
+            "x-cli": {
+              "flag": "--results-dir"
+            }
+          },
+          "verbose": {
+            "type": "boolean",
+            "description": "Verbose logging",
+            "default": false,
+            "x-cli": {
+              "flag": "--verbose",
+              "kind": "switch"
+            }
+          }
+        }
+      },
+      "exclusive": true
     }
   ]
 }

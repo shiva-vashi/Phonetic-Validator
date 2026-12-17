@@ -1,8 +1,8 @@
 ---
 title: Testing Guide
 type: how-to
-version: 1.0.2
-last_updated: 2026-12-11
+version: 1.0.3
+last_updated: 2026-12-17
 ---
 
 [Docs](../INDEX.md) › Guides › Testing
@@ -84,6 +84,13 @@ python scripts/stress_lookup.py --words Shivaratri Nataraja Spotify
 | `--words-file` | `tests/fixtures/stress_words.json` | Word list |
 | `--words` | — | Only these words |
 | `--out` | new temp folder | Caches and report |
+
+The same run as a logged task, which ActionHub can start (it takes the run lock, like validate). Its options
+are the ones above, except that `--out` is `--results-dir`:
+
+```powershell
+uv run --extra llm python main.py --stress --passes 1 --words Shivaratri Nataraja Spotify
+```
 
 The report lists misses, wrongly used words, crashes and words that differ between passes. Add a reported
 mistake to the word file to keep checking it (`must_use` / `must_not_use` groups).

@@ -29,6 +29,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   `PIP_FIND_LINKS` is given, and the docs. Set `PIP_FIND_LINKS` to `file:///D:/Work/.Python%20Custom%20Pkgs`.
 
 ### Added
+- **Stress test as an ActionHub task:** `python main.py --stress` runs `scripts/stress_lookup.py` as a
+  logged, recorded task that takes the run lock (like validate), so ActionHub can start it. Its inputs are the
+  script's options: `--passes`, `--min-confidence`, `--words`, `--words-file` and `--results-dir` (the script's
+  `--out`). It needs a checkout: the wheel has no `scripts/`, so without it the run fails with a
+  `stress.missing` ERROR (`error.code` `stress_missing`, exit 1). Task inputs can now be integers, fixed choices
+  (`enum`) and lists. ActionHub sees the run start and finish, with no per-word progress
+  ([API reference](docs/reference/api-reference.md#actionhub), [testing](docs/guides/testing.md)).
 - **ActionHub onboarding:** the shared task portal can run every task (`validate`, `learn`, `build-dicts`, `word`,
   `status`). The tasks and their inputs are declared once in `src/phonetic_validator/tasks.py`, which the CLI's
   argparse options are now built from; `python main.py --write-task-manifest` (new) generates
@@ -45,6 +52,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   `good first issue` tasks.
 
 ### Fixed
+- **ActionHub runs now have the LLM:** the manifest's run command is `uv run --extra llm python main.py`
+  (was `uv run python main.py`). Without the `llm` extra the environment could lack `ollama`, so a validate (or
+  stress) run started from ActionHub skipped the LLM steps with only a warning
+  ([API reference](docs/reference/api-reference.md#actionhub)).
 - **Docs versions:** the README version badge now follows the latest GitHub release instead of being
   hard-coded (it still said 1.0.3), and `docs/INDEX.md` says 1.0.4.
 

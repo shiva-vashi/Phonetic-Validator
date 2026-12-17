@@ -1,8 +1,8 @@
 ---
 title: Monitoring
 type: reference
-version: 1.0.3
-last_updated: 2026-12-08
+version: 1.0.4
+last_updated: 2026-12-17
 ---
 
 [Docs](../INDEX.md) › Operations › Monitoring
@@ -122,10 +122,11 @@ its `trace.id`.
 | `run` | `config.load` | INFO | Every command and library session: the settings it uses | `root` (with `(PHONETIC_VALIDATOR_HOME)` when set), `files` (`config.json, config.local.json`), `default_output`, `model`, `think`, `picker`, `sources`, `overwrite_min`, `review`, `learning` |
 | `run` | `task.abandoned` | WARNING | A task still marked running whose process is gone, found when the next task starts. Carries the dead task's `run_id` | `task`, `command`, `inputs`, `pid`, `host`, `started_at`, `found_by` (the run that found it) |
 | `run` | `task.start` | DEBUG | The task was recorded | `task`, `exclusive`, `inputs`, `pid`, `host`, `history` |
-| `run` | `task.busy` | WARNING | Skipped: another validate run is going | `running_task`, `running_run_id` |
+| `run` | `task.busy` | WARNING | Skipped: another validate or stress run is going | `running_task`, `running_run_id` |
 | `run` | `run.finish` | INFO | Every command, with its duration | validate: `total`, `manual`, `confirmed`, `generated`, `skipped`, `review`, `llm_source`, `llm_picked`, `errors`, `exit_code` (10 slots; warnings are in the message). `--learn`: `learned`, `errors`, `exit_code`, `warnings` |
 | `run` | `run.interrupted` | WARNING | Ctrl+C stopped the run (exit 130) | — |
 | `error` | `input.missing` | ERROR | Validate with no input, or an input file that doesn't exist (exit 1, task `failed`); `error.code` `input_missing` | — |
+| `error` | `stress.missing` | ERROR | `--stress` without `scripts/stress_lookup.py` (an installed package, not a checkout; exit 1); `error.code` `stress_missing` | — |
 | `run` | `session.start` | INFO | A process's first `PhoneticLookup` | `client`, `host_program`, `pid`, `cwd`, `package_version`, `python`, `platform`, `log_dir`, `task` |
 | `run` | `session.finish` | INFO | That process exits, with its duration | `lookups`, a count per status (up to 7 in all), `warnings`, `errors`, `exit_code` |
 | `error` | `lookup.failed` | ERROR | A `lookup()` raised: counted as `failed`, and the session ends `failed` (exit 1). The exception still reaches the caller | Stack trace in `error.*` |

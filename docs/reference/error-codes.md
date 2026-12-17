@@ -1,8 +1,8 @@
 ---
 title: Error Codes
 type: reference
-version: 1.0.3
-last_updated: 2026-12-08
+version: 1.0.4
+last_updated: 2026-12-17
 ---
 
 [Docs](../INDEX.md) › Reference › Error Codes
@@ -33,7 +33,8 @@ last_updated: 2026-12-08
 
 Failed LLM calls are WARNING events with `error.code`, for example `llm_unreachable` and `timeout`. The run
 continues without that answer. A validate run with no input file sends an `input.missing` ERROR with
-`error.code` `input_missing`.
+`error.code` `input_missing`. `--stress` without `scripts/stress_lookup.py` (an installed package) sends a
+`stress.missing` ERROR with `error.code` `stress_missing`.
 
 ## Review reasons
 
