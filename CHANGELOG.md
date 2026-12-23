@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Added
+- **Fix a wrong word guidance** in the README, with links to the spelling and respelling data files and the usage guide.
+
 ### Changed
 - **CI moved to the shared workflows** ([shiva-vashi/shared-workflows](https://github.com/shiva-vashi/shared-workflows),
   pinned `@v1`): Enforce Branch Rule, Workflow Lint (actionlint), CodeQL, Dependency Review, Version Bump,
