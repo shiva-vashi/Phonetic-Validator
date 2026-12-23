@@ -60,6 +60,12 @@ python scripts/install_release.py
 Add a version (`python scripts/install_release.py 1.0.3`) for a specific release, or
 `--python <path to python.exe>` to install into another app's environment.
 
+## Fix a wrong word
+
+If the IAST spelling is wrong, add the correct spelling to `data/known_iast.json`.
+If the word must sound exactly a certain way, add its respelling to `data/manual_overrides.json`.
+See [docs/guides/usage.md](docs/guides/usage.md) for details.
+
 ## Documentation
 
 | Area | Link |
